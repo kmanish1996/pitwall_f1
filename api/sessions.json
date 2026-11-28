@@ -8,14 +8,6 @@
   {
    "round": 22,
    "gp": "Qatar Grand Prix",
-   "key": "FP2",
-   "name": "Practice 2",
-   "start": "2026-11-27T17:00:00.000Z",
-   "minutes": 60
-  },
-  {
-   "round": 22,
-   "gp": "Qatar Grand Prix",
    "key": "FP3",
    "name": "Practice 3",
    "start": "2026-11-28T14:30:00.000Z",
