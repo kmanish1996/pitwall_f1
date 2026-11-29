@@ -123,11 +123,6 @@ const COMPLETED=22, TOTAL=23;
 
 // Weekend sessions from OpenF1, written by scripts/update_schedule.py
 const SESSIONS=[
- {rd:21,k:"FP1",n:"Practice 1",t:"2026-11-20T00:30Z",m:60},
- {rd:21,k:"FP2",n:"Practice 2",t:"2026-11-20T04:00Z",m:60},
- {rd:21,k:"FP3",n:"Practice 3",t:"2026-11-21T00:30Z",m:60},
- {rd:21,k:"Q",n:"Qualifying",t:"2026-11-21T04:00Z",m:60},
- {rd:21,k:"GP",n:"Grand Prix",t:"2026-11-22T04:00Z",m:120},
  {rd:22,k:"FP1",n:"Practice 1",t:"2026-11-27T13:30Z",m:60},
  {rd:22,k:"FP2",n:"Practice 2",t:"2026-11-27T17:00Z",m:60},
  {rd:22,k:"FP3",n:"Practice 3",t:"2026-11-28T14:30Z",m:60},

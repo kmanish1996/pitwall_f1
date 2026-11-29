@@ -268,58 +268,6 @@ URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2026/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-r21-fp1@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261120T003000Z
-DTEND:20261120T013000Z
-SUMMARY:Las Vegas Grand Prix: Practice 1
-LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 21 of 23\, Las Vegas Strip Circuit\, Las Vegas. Results\,
-  replay and lap-by-lap story after the session: https://pitwallf1.in/races
- /las-vegas-grand-prix-2026/
-URL:https://pitwallf1.in/races/las-vegas-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-r21-fp2@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261120T040000Z
-DTEND:20261120T050000Z
-SUMMARY:Las Vegas Grand Prix: Practice 2
-LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 21 of 23\, Las Vegas Strip Circuit\, Las Vegas. Results\,
-  replay and lap-by-lap story after the session: https://pitwallf1.in/races
- /las-vegas-grand-prix-2026/
-URL:https://pitwallf1.in/races/las-vegas-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-r21-fp3@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261121T003000Z
-DTEND:20261121T013000Z
-SUMMARY:Las Vegas Grand Prix: Practice 3
-LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 21 of 23\, Las Vegas Strip Circuit\, Las Vegas. Results\,
-  replay and lap-by-lap story after the session: https://pitwallf1.in/races
- /las-vegas-grand-prix-2026/
-URL:https://pitwallf1.in/races/las-vegas-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-r21-q@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261121T040000Z
-DTEND:20261121T050000Z
-SUMMARY:Las Vegas Grand Prix: Qualifying
-LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 21 of 23\, Las Vegas Strip Circuit\, Las Vegas. Results\,
-  replay and lap-by-lap story after the session: https://pitwallf1.in/races
- /las-vegas-grand-prix-2026/
-URL:https://pitwallf1.in/races/las-vegas-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-r21-gp@pitwallf1.in
 DTSTAMP:20260101T000000Z
 DTSTART:20261122T040000Z
