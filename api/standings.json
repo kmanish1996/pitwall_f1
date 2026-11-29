@@ -2,7 +2,7 @@
  "source": "https://pitwallf1.in",
  "licence": "Free to use with a link to pitwallf1.in. Unofficial; not associated with Formula 1.",
  "season": 2026,
- "afterRound": 21,
+ "afterRound": 22,
  "rounds": 23,
  "champion": "Kimi Antonelli",
  "drivers": [
@@ -12,8 +12,8 @@
    "name": "Kimi Antonelli",
    "number": 12,
    "team": "Mercedes",
-   "points": 390,
-   "wins": 9,
+   "points": 415,
+   "wins": 10,
    "url": "https://pitwallf1.in/drivers/kimi-antonelli/"
   },
   {
@@ -22,7 +22,7 @@
    "name": "Max Verstappen",
    "number": 3,
    "team": "Red Bull Racing",
-   "points": 279,
+   "points": 291,
    "wins": 4,
    "url": "https://pitwallf1.in/drivers/max-verstappen/"
   },
@@ -32,7 +32,7 @@
    "name": "George Russell",
    "number": 63,
    "team": "Mercedes",
-   "points": 262,
+   "points": 280,
    "wins": 3,
    "url": "https://pitwallf1.in/drivers/george-russell/"
   },
@@ -42,29 +42,29 @@
    "name": "Lewis Hamilton",
    "number": 44,
    "team": "Ferrari",
-   "points": 261,
+   "points": 269,
    "wins": 1,
    "url": "https://pitwallf1.in/drivers/lewis-hamilton/"
   },
   {
    "position": 5,
-   "code": "LEC",
-   "name": "Charles Leclerc",
-   "number": 16,
-   "team": "Ferrari",
-   "points": 249,
-   "wins": 1,
-   "url": "https://pitwallf1.in/drivers/charles-leclerc/"
-  },
-  {
-   "position": 6,
    "code": "NOR",
    "name": "Lando Norris",
    "number": 1,
    "team": "McLaren",
-   "points": 246,
+   "points": 256,
    "wins": 3,
    "url": "https://pitwallf1.in/drivers/lando-norris/"
+  },
+  {
+   "position": 6,
+   "code": "LEC",
+   "name": "Charles Leclerc",
+   "number": 16,
+   "team": "Ferrari",
+   "points": 255,
+   "wins": 1,
+   "url": "https://pitwallf1.in/drivers/charles-leclerc/"
   },
   {
    "position": 7,
@@ -72,7 +72,7 @@
    "name": "Oscar Piastri",
    "number": 81,
    "team": "McLaren",
-   "points": 158,
+   "points": 173,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/oscar-piastri/"
   },
@@ -82,7 +82,7 @@
    "name": "Isack Hadjar",
    "number": 6,
    "team": "Red Bull Racing",
-   "points": 120,
+   "points": 124,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/isack-hadjar/"
   },
@@ -92,7 +92,7 @@
    "name": "Liam Lawson",
    "number": 30,
    "team": "Racing Bulls",
-   "points": 85,
+   "points": 87,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/liam-lawson/"
   },
@@ -152,7 +152,7 @@
    "name": "Gabriel Bortoleto",
    "number": 5,
    "team": "Audi",
-   "points": 10,
+   "points": 11,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/gabriel-bortoleto/"
   },
@@ -241,31 +241,31 @@
   {
    "position": 1,
    "team": "Mercedes",
-   "points": 652,
+   "points": 695,
    "url": "https://pitwallf1.in/teams/mercedes/"
   },
   {
    "position": 2,
    "team": "Ferrari",
-   "points": 510,
+   "points": 524,
    "url": "https://pitwallf1.in/teams/ferrari/"
   },
   {
    "position": 3,
    "team": "McLaren",
-   "points": 404,
+   "points": 429,
    "url": "https://pitwallf1.in/teams/mclaren/"
   },
   {
    "position": 4,
    "team": "Red Bull Racing",
-   "points": 399,
+   "points": 415,
    "url": "https://pitwallf1.in/teams/red-bull-racing/"
   },
   {
    "position": 5,
    "team": "Racing Bulls",
-   "points": 124,
+   "points": 126,
    "url": "https://pitwallf1.in/teams/racing-bulls/"
   },
   {
@@ -283,7 +283,7 @@
   {
    "position": 8,
    "team": "Audi",
-   "points": 24,
+   "points": 25,
    "url": "https://pitwallf1.in/teams/audi/"
   },
   {

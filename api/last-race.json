@@ -1,28 +1,28 @@
 {
- "round": 21,
+ "round": 22,
  "total": 23,
- "name": "Las Vegas Grand Prix",
- "short": "Las Vegas GP",
- "circuit": "Las Vegas Strip Circuit",
- "place": "Las Vegas",
- "date": "2026-11-22T04:00:00+00:00",
- "laps": 50,
+ "name": "Qatar Grand Prix",
+ "short": "Qatar GP",
+ "circuit": "Lusail International Circuit",
+ "place": "Lusail",
+ "date": "2026-11-29T16:00:00+00:00",
+ "laps": 57,
  "podium": [
   {
    "pos": 1,
-   "code": "VER",
-   "name": "Max Verstappen",
-   "team": "Red Bull Racing",
-   "col": "#4781D7",
+   "code": "ANT",
+   "name": "Kimi Antonelli",
+   "team": "Mercedes",
+   "col": "#00D7B6",
    "gap": null
   },
   {
    "pos": 2,
-   "code": "NOR",
-   "name": "Lando Norris",
-   "team": "McLaren",
-   "col": "#F47600",
-   "gap": "+0.639s"
+   "code": "RUS",
+   "name": "George Russell",
+   "team": "Mercedes",
+   "col": "#00D7B6",
+   "gap": "+31.476s"
   },
   {
    "pos": 3,
@@ -30,18 +30,18 @@
    "name": "Oscar Piastri",
    "team": "McLaren",
    "col": "#F47600",
-   "gap": "+1.529s"
+   "gap": "+33.017s"
   }
  ],
- "pole": "ANT",
+ "pole": "RUS",
  "fastestLap": {
-  "code": "LAW",
-  "time": "1:35.591"
+  "code": "ANT",
+  "time": "1:25.407"
  },
- "time": "1:27:39.624",
+ "time": "1:23:58.209",
  "links": {
-  "story": "/races/las-vegas-grand-prix-2026/replay/",
-  "replay": "/race-centre?replay=11420",
-  "results": "/races/las-vegas-grand-prix-2026/"
+  "story": "/races/qatar-grand-prix-2026/replay/",
+  "replay": "/race-centre?replay=11428",
+  "results": "/races/qatar-grand-prix-2026/"
  }
 }

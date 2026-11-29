@@ -2,7 +2,7 @@
  "source": "https://pitwallf1.in",
  "licence": "Free to use with a link to pitwallf1.in. Unofficial; not associated with Formula 1.",
  "season": 2026,
- "afterRound": 21,
+ "afterRound": 22,
  "rounds": 23,
  "races": [
   {
@@ -286,9 +286,9 @@
    "dates": "27–29 Nov",
    "raceStart": "2026-11-29T16:00:00.000Z",
    "sprint": false,
-   "winner": null,
-   "winnerTeam": null,
-   "raceTime": null,
+   "winner": "ANT",
+   "winnerTeam": "Mercedes",
+   "raceTime": "1:23:58.209",
    "url": "https://pitwallf1.in/races/qatar-grand-prix-2026/"
   },
   {
