@@ -8,14 +8,6 @@
   {
    "round": 23,
    "gp": "Abu Dhabi Grand Prix",
-   "key": "FP1",
-   "name": "Practice 1",
-   "start": "2026-12-04T09:30:00.000Z",
-   "minutes": 60
-  },
-  {
-   "round": 23,
-   "gp": "Abu Dhabi Grand Prix",
    "key": "FP2",
    "name": "Practice 2",
    "start": "2026-12-04T13:00:00.000Z",
