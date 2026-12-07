@@ -2,7 +2,7 @@
  "source": "https://pitwallf1.in",
  "licence": "Free to use with a link to pitwallf1.in. Unofficial; not associated with Formula 1.",
  "season": 2026,
- "afterRound": 22,
+ "afterRound": 23,
  "rounds": 23,
  "champion": "Kimi Antonelli",
  "drivers": [
@@ -12,7 +12,7 @@
    "name": "Kimi Antonelli",
    "number": 12,
    "team": "Mercedes",
-   "points": 415,
+   "points": 430,
    "wins": 10,
    "url": "https://pitwallf1.in/drivers/kimi-antonelli/"
   },
@@ -22,8 +22,8 @@
    "name": "Max Verstappen",
    "number": 3,
    "team": "Red Bull Racing",
-   "points": 291,
-   "wins": 4,
+   "points": 316,
+   "wins": 5,
    "url": "https://pitwallf1.in/drivers/max-verstappen/"
   },
   {
@@ -32,7 +32,7 @@
    "name": "George Russell",
    "number": 63,
    "team": "Mercedes",
-   "points": 280,
+   "points": 292,
    "wins": 3,
    "url": "https://pitwallf1.in/drivers/george-russell/"
   },
@@ -42,7 +42,7 @@
    "name": "Lewis Hamilton",
    "number": 44,
    "team": "Ferrari",
-   "points": 269,
+   "points": 277,
    "wins": 1,
    "url": "https://pitwallf1.in/drivers/lewis-hamilton/"
   },
@@ -52,7 +52,7 @@
    "name": "Lando Norris",
    "number": 1,
    "team": "McLaren",
-   "points": 256,
+   "points": 266,
    "wins": 3,
    "url": "https://pitwallf1.in/drivers/lando-norris/"
   },
@@ -62,7 +62,7 @@
    "name": "Charles Leclerc",
    "number": 16,
    "team": "Ferrari",
-   "points": 255,
+   "points": 261,
    "wins": 1,
    "url": "https://pitwallf1.in/drivers/charles-leclerc/"
   },
@@ -72,7 +72,7 @@
    "name": "Oscar Piastri",
    "number": 81,
    "team": "McLaren",
-   "points": 173,
+   "points": 191,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/oscar-piastri/"
   },
@@ -82,7 +82,7 @@
    "name": "Isack Hadjar",
    "number": 6,
    "team": "Red Bull Racing",
-   "points": 124,
+   "points": 128,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/isack-hadjar/"
   },
@@ -102,7 +102,7 @@
    "name": "Pierre Gasly",
    "number": 10,
    "team": "Alpine",
-   "points": 43,
+   "points": 45,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/pierre-gasly/"
   },
@@ -132,7 +132,7 @@
    "name": "Oliver Bearman",
    "number": 87,
    "team": "Haas F1 Team",
-   "points": 23,
+   "points": 24,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/oliver-bearman/"
   },
@@ -241,25 +241,25 @@
   {
    "position": 1,
    "team": "Mercedes",
-   "points": 695,
+   "points": 722,
    "url": "https://pitwallf1.in/teams/mercedes/"
   },
   {
    "position": 2,
    "team": "Ferrari",
-   "points": 524,
+   "points": 538,
    "url": "https://pitwallf1.in/teams/ferrari/"
   },
   {
    "position": 3,
    "team": "McLaren",
-   "points": 429,
+   "points": 457,
    "url": "https://pitwallf1.in/teams/mclaren/"
   },
   {
    "position": 4,
    "team": "Red Bull Racing",
-   "points": 415,
+   "points": 444,
    "url": "https://pitwallf1.in/teams/red-bull-racing/"
   },
   {
@@ -271,13 +271,13 @@
   {
    "position": 6,
    "team": "Alpine",
-   "points": 74,
+   "points": 76,
    "url": "https://pitwallf1.in/teams/alpine/"
   },
   {
    "position": 7,
    "team": "Haas F1 Team",
-   "points": 30,
+   "points": 31,
    "url": "https://pitwallf1.in/teams/haas/"
   },
   {

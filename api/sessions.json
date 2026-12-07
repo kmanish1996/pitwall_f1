@@ -2,16 +2,7 @@
  "source": "https://pitwallf1.in",
  "licence": "Free to use with a link to pitwallf1.in. Unofficial; not associated with Formula 1.",
  "season": 2026,
- "afterRound": 22,
+ "afterRound": 23,
  "rounds": 23,
- "sessions": [
-  {
-   "round": 23,
-   "gp": "Abu Dhabi Grand Prix",
-   "key": "GP",
-   "name": "Grand Prix",
-   "start": "2026-12-06T13:00:00.000Z",
-   "minutes": 120
-  }
- ]
+ "sessions": []
 }

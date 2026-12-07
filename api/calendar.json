@@ -2,7 +2,7 @@
  "source": "https://pitwallf1.in",
  "licence": "Free to use with a link to pitwallf1.in. Unofficial; not associated with Formula 1.",
  "season": 2026,
- "afterRound": 22,
+ "afterRound": 23,
  "rounds": 23,
  "races": [
   {
@@ -299,9 +299,9 @@
    "dates": "4–6 Dec",
    "raceStart": "2026-12-06T13:00:00.000Z",
    "sprint": false,
-   "winner": null,
-   "winnerTeam": null,
-   "raceTime": null,
+   "winner": "VER",
+   "winnerTeam": "Red Bull Racing",
+   "raceTime": "1:27:36.635",
    "url": "https://pitwallf1.in/races/abu-dhabi-grand-prix-2026/"
   }
  ]

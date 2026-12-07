@@ -1,47 +1,47 @@
 {
- "round": 22,
+ "round": 23,
  "total": 23,
- "name": "Qatar Grand Prix",
- "short": "Qatar GP",
- "circuit": "Lusail International Circuit",
- "place": "Lusail",
- "date": "2026-11-29T16:00:00+00:00",
- "laps": 57,
+ "name": "Abu Dhabi Grand Prix",
+ "short": "Abu Dhabi GP",
+ "circuit": "Yas Marina Circuit",
+ "place": "Abu Dhabi",
+ "date": "2026-12-06T13:00:00+00:00",
+ "laps": 58,
  "podium": [
   {
    "pos": 1,
-   "code": "ANT",
-   "name": "Kimi Antonelli",
-   "team": "Mercedes",
-   "col": "#00D7B6",
+   "code": "VER",
+   "name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "col": "#4781D7",
    "gap": null
   },
   {
    "pos": 2,
-   "code": "RUS",
-   "name": "George Russell",
-   "team": "Mercedes",
-   "col": "#00D7B6",
-   "gap": "+31.476s"
-  },
-  {
-   "pos": 3,
    "code": "PIA",
    "name": "Oscar Piastri",
    "team": "McLaren",
    "col": "#F47600",
-   "gap": "+33.017s"
+   "gap": "+1.672s"
+  },
+  {
+   "pos": 3,
+   "code": "ANT",
+   "name": "Kimi Antonelli",
+   "team": "Mercedes",
+   "col": "#00D7B6",
+   "gap": "+2.315s"
   }
  ],
- "pole": "RUS",
+ "pole": "HAD",
  "fastestLap": {
-  "code": "ANT",
-  "time": "1:25.407"
+  "code": "VER",
+  "time": "1:27.335"
  },
- "time": "1:23:58.209",
+ "time": "1:27:36.635",
  "links": {
-  "story": "/races/qatar-grand-prix-2026/replay/",
-  "replay": "/race-centre?replay=11428",
-  "results": "/races/qatar-grand-prix-2026/"
+  "story": "/races/abu-dhabi-grand-prix-2026/replay/",
+  "replay": "/race-centre?replay=11436",
+  "results": "/races/abu-dhabi-grand-prix-2026/"
  }
 }
