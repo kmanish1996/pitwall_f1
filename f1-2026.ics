@@ -281,58 +281,6 @@ URL:https://pitwallf1.in/races/las-vegas-grand-prix-2026/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-r22-fp1@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261127T133000Z
-DTEND:20261127T143000Z
-SUMMARY:Qatar Grand Prix: Practice 1
-LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 22 of 23\, Lusail International Circuit\, Lusail. Results
- \, replay and lap-by-lap story after the session: https://pitwallf1.in/rac
- es/qatar-grand-prix-2026/
-URL:https://pitwallf1.in/races/qatar-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-r22-fp2@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261127T170000Z
-DTEND:20261127T180000Z
-SUMMARY:Qatar Grand Prix: Practice 2
-LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 22 of 23\, Lusail International Circuit\, Lusail. Results
- \, replay and lap-by-lap story after the session: https://pitwallf1.in/rac
- es/qatar-grand-prix-2026/
-URL:https://pitwallf1.in/races/qatar-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-r22-fp3@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261128T143000Z
-DTEND:20261128T153000Z
-SUMMARY:Qatar Grand Prix: Practice 3
-LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 22 of 23\, Lusail International Circuit\, Lusail. Results
- \, replay and lap-by-lap story after the session: https://pitwallf1.in/rac
- es/qatar-grand-prix-2026/
-URL:https://pitwallf1.in/races/qatar-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-r22-q@pitwallf1.in
-DTSTAMP:20260101T000000Z
-DTSTART:20261128T180000Z
-DTEND:20261128T190000Z
-SUMMARY:Qatar Grand Prix: Qualifying
-LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 22 of 23\, Lusail International Circuit\, Lusail. Results
- \, replay and lap-by-lap story after the session: https://pitwallf1.in/rac
- es/qatar-grand-prix-2026/
-URL:https://pitwallf1.in/races/qatar-grand-prix-2026/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-r22-gp@pitwallf1.in
 DTSTAMP:20260101T000000Z
 DTSTART:20261129T160000Z
