@@ -63,7 +63,7 @@ function building(w, h, d, opts = {}) {
   const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [fd, fd, roof, roof, fw, fw]); box.position.y = h / 2; box.castShadow = box.receiveShadow = true; g.add(box);
   const par = new THREE.MeshStandardMaterial({ color: opts.trim || "#eef1f5", roughness: 0.6 });
   const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.7, d + 0.6), par); cap.position.y = h + 0.1; cap.castShadow = true; g.add(cap);
-  const inner = new THREE.Mesh(new THREE.BoxGeometry(w - 0.6, 0.8, d - 0.6), roof); inner.position.y = h + 0.2; g.add(inner);
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(w - 1.2, 0.3, d - 1.2), roof); inner.position.y = h + 0.5; g.add(inner);
   for (let k = 0; k < Math.max(1, Math.floor(w / 18)); k++) { const u = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 2.2), new THREE.MeshStandardMaterial({ color: "#9aa1ab", roughness: 0.6, metalness: 0.4 })); u.position.set(-w / 2 + 6 + k * 14, h + 1.2, (k % 2 ? 1 : -1) * d * 0.2); u.castShadow = true; g.add(u); }
   if (opts.sign) {
     const sh = opts.signH || 2, sw = Math.min(w * 0.85, opts.sign.length * 0.62 * sh);
@@ -184,14 +184,15 @@ export function buildWorld(scene) {
   const glass = new THREE.MeshStandardMaterial({ map: glassT, emissiveMap: glassT, emissive: "#ffffff", emissiveIntensity: 0.32, roughness: 0.3, metalness: 0.3 });
   const upper = add(new THREE.BoxGeometry(pbW, 6, PB.z1 - PB.z0 - 2), [mat.white, mat.white, mat.white, mat.white, mat.white, glass], [pbX, 10, pbZ + 1]);
   const front = new THREE.Mesh(new THREE.PlaneGeometry(pbW, 5.4), facadeTex(pbW, 5.4, { band: true, floor: 2.7, bay: 2.2, lit: 0.45, wall: "#d9dee6", glass: "#142030" })); front.position.set(pbX, 10, PB.z0 - 0.02 + 1); front.rotation.y = Math.PI; scene.add(front);
-  add(new THREE.BoxGeometry(pbW + 2, 0.5, PB.z1 - PB.z0 + 4), mat.dark, [pbX, 13.2, pbZ]);
+  add(new THREE.BoxGeometry(pbW + 2, 0.5, PB.z1 - PB.z0 + 4), mat.dark, [pbX, 13.3, pbZ]);
   // garage openings
   const garMat = new THREE.MeshStandardMaterial({ color: "#0d1118", emissive: "#a8c6ff", emissiveIntensity: 0.18, roughness: 0.7 });
   for (let i = 0; i < 10; i++) {
     const x = -114 + i * 22;
     const hi = i === 4;
     const gm = hi ? new THREE.MeshStandardMaterial({ color: "#0d1118", emissive: "#d8ecff", emissiveIntensity: 0.5, roughness: 0.7 }) : garMat;
-    const o = new THREE.Mesh(new THREE.PlaneGeometry(18, 4.6), gm); o.position.set(x, 2.4, PB.z0 - 0.03); o.rotation.y = Math.PI; scene.add(o);
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(18, 4.6), gm); o.position.set(x, 2.4, PB.z0 - 0.12); o.rotation.y = Math.PI; scene.add(o);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(18.6, 0.5, 0.3), mat.dark); lintel.position.set(x, 4.95, PB.z0 - 0.15); scene.add(lintel);
     if (hi) {
       // the garage we follow: interior visible through the open door, with engineers' screens
       const g = new THREE.Group(); g.position.set(x, 0, PB.z0 - 0.2); scene.add(g);
@@ -215,12 +216,12 @@ export function buildWorld(scene) {
   // timing tower opposite the line
   const tower = add(new THREE.BoxGeometry(3, 18, 1.2), mat.dark, [0, 9, 44]);
   const towerScr = new THREE.MeshStandardMaterial({ color: "#05080d", emissive: "#FFC83D", emissiveIntensity: 0.45 });
-  add(new THREE.PlaneGeometry(2.6, 14), towerScr, [0, 10, 44.61]).rotation.y = 0;
+  add(new THREE.PlaneGeometry(2.6, 14), towerScr, [0, 10, 44.7]).rotation.y = 0;
   W.screens.push(towerScr);
 
   // grandstand on the infield side of the straight
   const gs = new THREE.Group(); gs.position.set(-50, 0, 40); scene.add(gs);
-  for (let k = 0; k < 9; k++) add(new THREE.BoxGeometry(110, 0.9, 1.6), k % 2 ? mat.concrete : new THREE.MeshStandardMaterial({ color: "#2a3a55", roughness: 0.8 }), [0, 0.5 + k * 0.9, -k * 1.5], gs);
+  for (let k = 0; k < 9; k++) add(new THREE.BoxGeometry(110, 0.9 * (k + 1), 1.5), k % 2 ? mat.concrete : new THREE.MeshStandardMaterial({ color: "#2a3a55", roughness: 0.8 }), [0, 0.45 * (k + 1), -k * 1.5], gs);
   add(new THREE.BoxGeometry(112, 0.25, 15), new THREE.MeshStandardMaterial({ color: "#8b939e", roughness: 0.5, metalness: 0.5 }), [0, 11.2, -6], gs).rotation.x = 0.08;
   for (const x of [-54, -18, 18, 54]) add(new THREE.CylinderGeometry(0.3, 0.3, 11, 8), mat.steel, [x, 5.5, -13], gs);
 
@@ -277,9 +278,9 @@ export function buildWorld(scene) {
     const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
     g.lookAt(0, 0, 0);
     add(new RoundedBoxGeometry(2.6, 2.6, 2.2, 2, 0.12), mat.white, [0, 1.3, 0], g);
-    add(new THREE.BoxGeometry(3, 0.2, 2.6), mat.dark, [0, 2.7, 0], g);
+    add(new THREE.BoxGeometry(3, 0.2, 2.6), mat.dark, [0, 2.75, 0], g);
     const pm = new THREE.MeshStandardMaterial({ color: "#111", emissive: "#FFC83D", emissiveIntensity: 0.0 });
-    add(new THREE.BoxGeometry(1.6, 1.6, 0.2), pm, [1.9, 3.4, 0.8], g); add(new THREE.CylinderGeometry(0.08, 0.08, 3, 6), mat.steel, [1.9, 1.5, 0.8], g);
+    add(new THREE.BoxGeometry(1.6, 1.6, 0.2), pm, [1.9, 3.85, 0.8], g); add(new THREE.CylinderGeometry(0.08, 0.08, 3, 6), mat.steel, [1.9, 1.5, 0.8], g);
     W.panels.push(pm);
   }
   W.anchors.marshals = new THREE.Vector3(184, 5, 46);

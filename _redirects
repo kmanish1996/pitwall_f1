@@ -3,6 +3,8 @@
 # canonical link (app/<section>.html). Real pages such as /circuits/ or /learn-f1/ are files and win.
 # The homepage loads the same light copy (app/home.html); index.html stays as the full source.
 /calendar                 /schedule                         301
+/f1-data-journey          /learn-f1/data-journey/           301
+/f1-data-journey/*        /learn-f1/data-journey/           301
 /                         /app/home.html                    200!
 /standings                /app/standings.html               200
 /race-centre              /app/race-centre.html             200

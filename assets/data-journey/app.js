@@ -21,13 +21,13 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const CAT = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
 // ---------------------------------------------------------------- renderer & scene
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: CAPTURE });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: CAPTURE, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2("#727c98", 0.0003);
-const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 6000);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 6000);
 camera.position.set(-140, 330, -340);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -36,7 +36,7 @@ scene.environmentIntensity = 0.55;
 // sky dome: dusk gradient with a low sun
 const sunDir = new THREE.Vector3(-0.55, 0.32, -0.77).normalize();
 const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 24), new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, fog: false,
+  side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
   uniforms: { uSun: { value: sunDir } },
   vertexShader: "varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
   fragmentShader: `uniform vec3 uSun; varying vec3 vD;
@@ -47,7 +47,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 24), new THREE.Sha
       float s = max(dot(normalize(vD), uSun), 0.0); c += vec3(1.0,0.75,0.5) * (pow(s, 900.0) * 1.6 + pow(s, 12.0) * 0.18);
       gl_FragColor = vec4(c, 1.0); }`,
 }));
-scene.add(sky);
+sky.renderOrder = -1; scene.add(sky);
 scene.add(new THREE.HemisphereLight("#a9bdf0", "#3a3426", 0.95));
 const sun = new THREE.DirectionalLight("#ffd6ad", 2.0);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
@@ -97,9 +97,12 @@ function poseCar(simT) {
 }
 
 // ---------------------------------------------------------------- data flows
-const linkVS = "varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }";
-const linkFS = `uniform vec3 uColor; uniform float uOpacity, uDash, uLen, uTime, uDashLen; varying vec2 vUv; varying float vD;
-  void main(){ float s = vUv.x * uLen;
+const linkVS = "#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv;\n#include <logdepthbuf_vertex>\n}";
+const linkFS = `#include <logdepthbuf_pars_fragment>
+uniform vec3 uColor; uniform float uOpacity, uDash, uLen, uTime, uDashLen; varying vec2 vUv; varying float vD;
+  void main(){
+#include <logdepthbuf_fragment>
+    float s = vUv.x * uLen;
     if (uDash > 0.5 && fract(s / uDashLen) > 0.55) discard;
     float pulse = pow(0.5 + 0.5 * sin((s / uDashLen - uTime * 1.6) * 3.14159), 8.0);
     gl_FragColor = vec4(uColor * (0.55 + 0.35 * pulse), uOpacity * smoothstep(6.0, 40.0, vD)); }`;
@@ -214,16 +217,19 @@ const spotEls = CAR_SPOTS.map((s, i) => {
   labelsEl.appendChild(el); return { s, el };
 });
 const v3 = new THREE.Vector3();
-let showSpots = new Set(), labelMode = "all";
+let showSpots = new Set(), labelMode = "all", stepNodes = new Set(Object.keys(NODES));
 function project(p) { v3.copy(p).project(camera); const r = canvas.getBoundingClientRect(); return { x: (v3.x * 0.5 + 0.5) * r.width, y: (-v3.y * 0.5 + 0.5) * r.height, ok: v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 }; }
 function updateLabels() {
   const carNear = camera.position.distanceTo(carState.pos) < 40;
   beacon.material.opacity = clamp((camera.position.distanceTo(carState.pos) - 30) / 200, 0, 0.35);
+  const placed = [];
   for (const { id, el } of nodeLabels) {
     const p = id === "car" ? carState.pos.clone().add(new THREE.Vector3(0, carNear ? 1.6 : 6, 0)) : anchor(id).add(new THREE.Vector3(0, isWorld(id) ? 6 : 2.5, 0));
     const q = project(p);
-    const near = mode !== "tour" || camera.position.distanceTo(p) < camera.position.distanceTo(controls.target) * 1.6 + 60;
-    const show = q.ok && near && labelMode !== "none" && !(id === "car" && carNear) && (labelMode === "all" || labelMode === id);
+    const near = mode !== "tour" ? camera.position.distanceTo(p) < Math.max(420, camera.position.distanceTo(controls.target) * 2.2) : stepNodes.has(id) && camera.position.distanceTo(p) < camera.position.distanceTo(controls.target) * 1.6 + 60;
+    let show = q.ok && near && labelMode !== "none" && !(id === "car" && carNear) && (labelMode === "all" || labelMode === id);
+    if (show) { const w = el._w || (el._w = Math.max(60, el.textContent.length * 6.6 + 26)); const r = [q.x - 8, q.y - 11, q.x + w, q.y + 11];
+      if (placed.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) show = false; else placed.push(r); }
     el.style.display = show ? "" : "none";
     if (show) el.style.transform = `translate(${q.x}px,${q.y}px)`;
   }
@@ -235,7 +241,7 @@ function updateLabels() {
   for (const il of islandLabels) { const q = project(il.p); const show = q.ok && labelMode !== "none" && (mode !== "tour" || camera.position.distanceTo(il.p) < camera.position.distanceTo(controls.target) * 1.6 + 60); il.el.style.display = show ? "" : "none"; if (show) il.el.style.transform = `translate(${q.x}px,${q.y}px)`; }
   for (const h of haulLabels) {
     const q = project(h.rec.curve.getPoint(h.u));
-    const show = q.ok && active.has(h.rec.cat) && camera.position.distanceTo(carState.pos) > 60;
+    const show = q.ok && mode === "tour" && active.has(h.rec.cat) && camera.position.distanceTo(carState.pos) > 60;
     h.el.style.display = show ? "" : "none"; if (show) h.el.style.transform = `translate(${q.x}px,${q.y}px)`;
   }
 }
@@ -317,6 +323,8 @@ function renderStep(i) {
   [...ui.dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
   setActive(s.show === "all" ? CATEGORIES.map((c) => c.id) : s.show, false);
   showSpots = new Set(s.spots || []);
+  stepNodes = new Set(s.show === "all" ? Object.keys(NODES) : LINKS.filter((l) => s.show.includes(l.cat)).flatMap((l) => [l.from, l.to]));
+  stepNodes.delete("car");
   labelMode = STEP_POSE[i] === "car" || STEP_POSE[i] === "carNose" ? "none" : "all";
   root.classList.toggle("is-compact", i > 0);
   ui.card.classList.remove("swap"); void ui.card.offsetWidth; ui.card.classList.add("swap");
@@ -344,13 +352,30 @@ function nodePose(id) {
 }
 // sources drawer
 ui.sources.querySelector(".dj-srclist").innerHTML = Object.entries(SOURCES).map(([id, s]) => `<li id="src-${id}"><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><small>${esc(s.k)}</small></li>`).join("");
-root.querySelector("[data-act=sources]").addEventListener("click", () => (ui.sources.hidden = !ui.sources.hidden));
+root.querySelector("[data-act=resume]").addEventListener("click", () => { setMode("tour"); playing = true; syncPlay(); });
+$(".dj-keycats").innerHTML = CATEGORIES.map((c) => `<div><i style="--c:${c.color}"></i>${esc(c.name)}</div>`).join("");
+root.querySelectorAll("[data-act=sources]").forEach((b) => b.addEventListener("click", () => { ui.sources.hidden = !ui.sources.hidden; ui.info.hidden = true; }));
 ui.sources.querySelector(".dj-x").addEventListener("click", () => (ui.sources.hidden = true));
 
 // ---------------------------------------------------------------- modes and interaction
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 3; controls.maxDistance = 1400;
 controls.target.set(40, 10, 190);
+controls.zoomToCursor = false; controls.screenSpacePanning = false; controls.panSpeed = 1.1;
+let dragMove = true;
+function setDrag(move) {
+  dragMove = move;
+  controls.mouseButtons = move ? { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE } : { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+  controls.touches = move ? { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE } : { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  root.querySelectorAll("[data-drag]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.drag === "move") === move)));
+  const h = $(".dj-hint"); if (h) h.textContent = move ? "Drag to move · right-drag or two fingers to rotate · scroll or pinch to zoom" : "Drag to rotate · right-drag to move · scroll or pinch to zoom";
+}
+setDrag(true);
+root.querySelectorAll("[data-drag]").forEach((b) => b.addEventListener("click", () => setDrag(b.dataset.drag === "move")));
+const zoomBy = (k) => { if (mode === "tour") setMode("explore", true); fly = null; followCar = mode === "car" && followCar; const d = camera.position.clone().sub(controls.target); const len = clamp(d.length() * k, controls.minDistance, controls.maxDistance); camera.position.copy(controls.target).add(d.setLength(len)); };
+root.querySelector("[data-act=zin]").addEventListener("click", () => zoomBy(0.7));
+root.querySelector("[data-act=zout]").addEventListener("click", () => zoomBy(1.45));
+root.querySelector("[data-act=home]").addEventListener("click", () => { if (mode === "car") flyTo(null, true); else { if (mode === "tour") setMode("explore", true); flyTo(POSES.overview()); } });
 let mode = "tour", tourT = 0, playing = !REDUCED, simT = 40, followCar = false, fly = null;
 function setMode(m, keepCam) {
   if (m !== mode) ui.info.hidden = true;
@@ -359,8 +384,9 @@ function setMode(m, keepCam) {
   root.classList.toggle("is-tour", m === "tour"); root.classList.toggle("is-car", m === "car");
   ui.aero.hidden = m !== "car";
   if (m === "tour") { blendFrom = { pos: camera.position.clone(), target: controls.target.clone(), step: stepAt(tourT) }; tourT = STEP_START[stepAt(tourT)]; renderStep(stepAt(tourT)); }
-  if (m === "explore") { labelMode = "all"; showSpots = new Set(); followCar = false; if (!keepCam) flyTo(POSES.overview()); }
-  if (m === "car") { labelMode = "none"; showSpots = new Set(CAR_SPOTS.map((s) => s.id)); followCar = true; setActive(CATEGORIES.map((c) => c.id)); flyTo(null, true); }
+  if (m === "explore") { labelMode = "all"; showSpots = new Set(); followCar = false; setDrag(true); if (!keepCam) flyTo(POSES.overview()); }
+  if (m === "car") { labelMode = "none"; showSpots = new Set(CAR_SPOTS.map((s) => s.id)); followCar = true; setDrag(false); setActive(CATEGORIES.map((c) => c.id)); flyTo(null, true); }
+  root.classList.toggle("is-explore", m === "explore");
 }
 ui.modeBtns.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 function flyTo(pose, toCar) { fly = { from: { pos: camera.position.clone(), target: controls.target.clone() }, to: pose, toCar, t: 0 }; followCar = !!toCar; }
@@ -373,7 +399,35 @@ let aeroForce = null;
 ui.aero.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { aeroForce = b.dataset.aero === "auto" ? null : Number(b.dataset.aero); ui.aero.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
 // user takes over the camera during the tour
 canvas.addEventListener("pointerdown", () => { if (mode === "tour") { setMode("explore", true); } fly = null; });
-canvas.addEventListener("wheel", () => { if (mode === "tour") setMode("explore", true); fly = null; }, { passive: true });
+// Map-style wheel zoom: move the camera and its target together toward the ground point under the cursor.
+const zRay = new THREE.Raycaster(), zNdc = new THREE.Vector2(), zGround = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), zP = new THREE.Vector3();
+canvas.parentElement.addEventListener("wheel", (e) => {
+  if (e.target !== canvas && !e.target.closest(".dj-labels")) return;
+  e.preventDefault(); e.stopPropagation();
+  if (mode === "tour") setMode("explore", true); fly = null;
+  const k = Math.exp(clamp(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY, -240, 240) * 0.0016);
+  if (mode === "car") { zoomBy(k); return; }
+  const r = canvas.getBoundingClientRect();
+  zNdc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  zRay.setFromCamera(zNdc, camera);
+  const dist = camera.position.distanceTo(controls.target);
+  const hit = zRay.ray.intersectPlane(zGround, zP);
+  if (!hit || camera.position.distanceTo(zP) > dist * 4) zP.copy(controls.target);
+  const nd = clamp(dist * k, controls.minDistance, controls.maxDistance), f = 1 - nd / dist;
+  camera.position.lerp(zP, f); controls.target.lerp(zP, f);
+}, { capture: true, passive: false });
+// A drag that starts on a label still moves the map; a click without movement opens it.
+let lblDown = null, lblDrag = false;
+labelsEl.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest(".dj-node,.dj-spot") || e.button > 2) return;
+  lblDown = e; lblDrag = false;
+});
+addEventListener("pointermove", (e) => {
+  if (!lblDown || lblDrag || e.pointerId !== lblDown.pointerId || Math.hypot(e.clientX - lblDown.clientX, e.clientY - lblDown.clientY) < 6) return;
+  lblDrag = true; canvas.dispatchEvent(new PointerEvent("pointerdown", lblDown)); canvas.dispatchEvent(new PointerEvent("pointermove", e));
+});
+addEventListener("pointerup", () => { if (!lblDrag) lblDown = null; });
+labelsEl.addEventListener("click", (e) => { if (lblDrag) { e.stopPropagation(); e.preventDefault(); } lblDown = null; lblDrag = false; }, true);
 root.querySelector("[data-act=full]").addEventListener("click", () => { document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.(); });
 addEventListener("keydown", (e) => {
   if (!root.matches(":hover") && document.activeElement && !root.contains(document.activeElement)) return;
@@ -438,6 +492,9 @@ function loop(now) {
       const d = carState.pos.clone().sub(controls.target); d.y = 0; camera.position.add(d); controls.target.add(d);
     }
     controls.update();
+    const tg = controls.target; const r = Math.hypot(tg.x - 120, tg.z - 230);
+    if (r > 620) { const k = 620 / r, nx = 120 + (tg.x - 120) * k, nz = 230 + (tg.z - 230) * k; camera.position.x += nx - tg.x; camera.position.z += nz - tg.z; tg.x = nx; tg.z = nz; }
+    if (tg.y < 0) { camera.position.y -= tg.y; tg.y = 0; }
   }
   frame(wall, simT, cam);
   // adaptive quality: drop bloom, then pixel ratio, then shadows on slow GPUs

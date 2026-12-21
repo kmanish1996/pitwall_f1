@@ -1338,6 +1338,12 @@ def build_games():
 
 
 LEARN_CSS = """<style>
+.dj-feature{display:grid;gap:6px;margin:22px 0 26px;padding:22px 24px;border-radius:8px;text-decoration:none;color:#F1F3F7;background:radial-gradient(120% 140% at 100% 0%,rgba(56,210,255,.28),transparent 55%),linear-gradient(135deg,#0d1424,#121a2c);border:1px solid rgba(56,210,255,.35);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.dj-feature .k{font:800 12px var(--fd);letter-spacing:.2em;text-transform:uppercase;color:#38D2FF}
+.dj-feature b{font:italic 900 clamp(26px,3.4vw,36px)/1 var(--fd);text-transform:uppercase}
+.dj-feature span:not(.k){color:#cfd6e4;max-width:62ch}
+.dj-feature em{font-style:normal;font:800 14px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:6px}
+.dj-feature:hover{border-color:#38D2FF}.dj-feature:hover em{color:#38D2FF}
 .ln-svg,.ln-tyre{display:block;width:100%;height:auto;border-radius:4px;background:#12161E}
 .ln-t{font-family:var(--fd);font-weight:700;font-size:12px;letter-spacing:.06em;fill:#F1F3F7;text-transform:uppercase}
 .ln-t.y{fill:#FFC93C}.ln-t.r{fill:#ff5a52}.ln-t.g{fill:#2FD480}.ln-t.w{fill:#fff}.ln-t.k{fill:#111}.ln-t.s{font-size:10px;fill:#B9C0CF}.ln-t.big{font-size:30px;font-family:var(--fm)}
@@ -1494,8 +1500,9 @@ def build_learn_pages(L, A, D):
     hub = f"""<h1>Learn F1: Formula 1 explained for beginners</h1>
 <p class="sub">New to F1, or want to understand what the commentators are on about? Start here.</p>
 <p class="lead">Formula 1 is the world's fastest racing championship: 11 teams, 22 drivers, 23 Grands Prix and cars that reach 350 km/h. These guides explain it all with animated pictures, from how a race weekend works to what every button on the steering wheel does.</p>
+<a class="dj-feature" href="/learn-f1/data-journey/"><span class="k">New · Interactive 3D</span><b>The journey of data</b><span>Follow a reading from a sensor on a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen. Guided tour, free explore and an active-aero car view.</span><em>Start the tour →</em></a>
 <div class="lg">{''.join(f'<article><div class="tx"><div class="k">{i+1:02d}</div><h3><a href="/learn-f1/{s}/">{e(short)}</a></h3><p>{e(d)}</p></div></article>' for i, (s, k, short, h1, d) in enumerate(LEARN_TOPICS))}</div>
-<h2>Try it hands-on</h2><ul><li><a href="/f1-data-journey/">The journey of data</a>: an interactive 3D tour of how data travels from a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen.</li>
+<h2>Try it hands-on</h2><ul><li><a href="/learn-f1/data-journey/">The journey of data</a>: an interactive 3D tour of how data travels from a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen.</li>
 <li><a href="/learn">The interactive Learn F1 section</a>: a 3D car and steering wheel you can spin and click.</li>
 <li><a href="/f1-reaction-test/">F1 reaction test</a>: can you beat Valtteri Bottas's 0.201s start?</li>
 <li><a href="/f1-qualifying-game/">F1 qualifying game</a>: three laps against the 2026 grid.</li>
@@ -1875,6 +1882,8 @@ def write_app_shells(APP):
            "# canonical link (app/<section>.html). Real pages such as /circuits/ or /learn-f1/ are files and win.\n"
            + "# The homepage loads the same light copy (app/home.html); index.html stays as the full source.\n"
            + f"{'/calendar':<26}{'/schedule':<34}301\n"
+           + f"{'/f1-data-journey':<26}{'/learn-f1/data-journey/':<34}301\n"
+           + f"{'/f1-data-journey/*':<26}{'/learn-f1/data-journey/':<34}301\n"
            + f"{'/':<26}{'/app/home.html':<34}200!\n"
            + "".join(f"{a:<26}{b:<34}200\n" for a, b in rules))
     rp = os.path.join(ROOT, "_redirects")
@@ -1911,7 +1920,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [How fast is an F1 car?]({SITE}/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
 - [Learn F1]({SITE}/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test]({SITE}/f1-reaction-test/): the five-light start, playable in the browser
-- [The journey of data]({SITE}/f1-data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
+- [The journey of data]({SITE}/learn-f1/data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
 - [F1 qualifying game]({SITE}/f1-qualifying-game/): three-lap qualifying against the {YEAR} grid
 - Race pages: {SITE}/races/<grand-prix>-{YEAR}/ (for example {SITE}{race_url(last['rd'])})
 - Race stories: {SITE}/races/<grand-prix>-{YEAR}/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy
