@@ -1225,3 +1225,63 @@ nav.tabs a:first-child{padding-left:0}
 .nw-new{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;font:800 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);border:0;border-radius:999px;padding:11px 18px;box-shadow:0 10px 30px -8px var(--red-glow);cursor:pointer}
 .nw-note{margin:26px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:80ch}
 .nw-note a{color:inherit}
+/* ---------- Off-season hero (no next round and no weekend recap) ---------- */
+.next.is-off #countdown,.next.is-off #cdFor,.next.is-off #sessions,.next.is-off #nxUp,.next.is-off #nxWin{display:none}
+.next.is-off .lights{margin-bottom:6px}
+.hero:has(.next.is-off) .hero-side{align-self:start}
+.hero:has(.next.is-off) .pulse-card{flex:none}
+.off{position:relative;z-index:1;display:grid;gap:18px;margin:10px 0 6px}
+.off h3{margin:0 0 10px;font:800 13px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.off-count{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.off-c{display:flex;align-items:center;gap:14px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.off-c b{font:700 clamp(36px,5vw,52px)/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.off-c.go b{color:var(--red)}
+.off-c span{display:block;font:800 15px/1.15 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.off-c small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.off-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.off-t{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:14px 14px 12px;min-width:0;overflow:hidden}
+.off-t::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--a,var(--red))}
+.off-t .k{font:800 11.5px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--a,var(--red))}
+.off-t h4{margin:0;font:800 20px/1.1 var(--f-display);text-transform:uppercase;font-style:italic}
+.off-t p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.off-t .more{margin-top:auto;padding-top:4px;font:700 13px var(--f-body);color:var(--fg);text-decoration:underline;text-decoration-color:var(--a,var(--red));text-underline-offset:3px}
+.off-hl{display:grid;gap:5px;margin:2px 0}
+.off-hl a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;color:var(--fg);text-decoration:none;font-size:13px;font-weight:600;background:var(--panel)}
+.off-hl a:hover{border-color:#FF0033}
+.off-hl a i{font-style:normal;font:800 11px var(--f-display);letter-spacing:.08em;color:#FF4D6A;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px}
+.off-hl svg.flag{border-radius:2px}
+.off-news{display:grid;gap:7px;margin:2px 0}
+.off-news a{display:block;color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.3;padding-left:10px;border-left:2px solid var(--line)}
+.off-news a:hover{border-left-color:var(--red);color:var(--fg)}
+.off-news a small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+.off-rx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.off-rx b{font:700 40px/1 var(--f-mono);color:var(--amber);letter-spacing:-.02em}
+.off-rx span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.off-btn{align-self:flex-start;margin-top:auto;font:800 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:3px;padding:9px 14px;text-decoration:none}
+.off-btn:hover{filter:brightness(1.1)}
+.off-calw{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 22px;min-width:0;position:relative;overflow:hidden}
+.off-calw::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--red),transparent 70%)}
+.off-calh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px;margin-bottom:16px}
+.off-calh h2{margin:2px 0 4px;font:italic 900 clamp(26px,3vw,36px)/1 var(--f-display);text-transform:uppercase}
+.off-calh p{margin:0;color:var(--muted);font-size:14px;max-width:70ch}
+.off-months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(98px,1fr);gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.off-mo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.off-mh{font:800 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 2px 4px;border-bottom:1px solid var(--line)}
+
+.off-rd{position:relative;display:flex;flex-direction:column;gap:3px;padding:8px 8px 7px;border:1px solid var(--line);border-radius:4px;background:var(--panel-2);color:var(--fg);text-decoration:none;min-width:0}
+.off-rd:hover{border-color:var(--muted)}
+.off-rd .t{display:flex;align-items:center;gap:6px;font:800 10.5px var(--f-display);letter-spacing:.08em;color:var(--muted)}
+.off-rd .t svg{flex:none;border-radius:2px}
+.off-rd b{font:800 13.5px/1.1 var(--f-display);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.off-rd small{font:600 11px var(--f-mono);color:var(--muted);white-space:nowrap}
+.off-rd .tag,.off-cal-foot .tag{margin-left:auto;font-size:9px!important;font:800 9.5px var(--f-display);letter-spacing:.08em;padding:1px 4px;border-radius:2px;text-transform:uppercase}
+.off-cal-foot .tag{margin:0}
+.off-rd .tag.s,.off-cal-foot .tag.s{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.off-rd .tag.n,.off-cal-foot .tag.n{background:var(--red);color:#fff}
+.off-rd.first{border-color:color-mix(in srgb,var(--red) 70%,var(--line));background:color-mix(in srgb,var(--red) 10%,var(--panel-2))}
+.off-rd.test{border-style:dashed}
+.off-cal-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.off-cal-foot a{color:var(--fg);font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.off-cal-foot .key{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:760px){.off-tiles{grid-template-columns:1fr}.off-calw{padding:16px 14px 16px}.off-months{grid-auto-columns:minmax(112px,42%)}}
+@media (max-width:430px){.off-count{grid-template-columns:1fr}.off-c b{font-size:40px}}
