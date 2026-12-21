@@ -254,7 +254,7 @@ function offRender(){
   const hl=done.map(r=>{const v=hlFor(r.rd).Race;return `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="off-r${r.rd}">${FLAG(GP_FLAG[r.short],20)}<span>${esc(offShort(LONG_NAMES[r.rd]||r.name))}</span><i>${HL_ICON} Race</i></a>`}).join("");
   const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 13 outlets, one card per story in 60 words.</p>';
   const tiles=`<div class="off-tiles">
-    <div class="off-t" style="--a:#FF0033"><span class="k">Missed a race?</span><h4>Watch the highlights</h4>${hl?`<div class="off-hl">${hl}</div>`:"<p>Official highlights from every Grand Prix weekend.</p>"}<a class="more" href="/schedule">Every ${YEAR_NOW} weekend's highlights</a></div>
+    <div class="off-t" style="--a:#FF0033"><span class="k">Missed a race?</span><h4>Watch the highlights</h4>${hl?`<div class="off-hl">${hl}</div>`:"<p>Official highlights from every Grand Prix weekend.</p>"}<a class="more" href="/replay#rpCal">Every ${YEAR_NOW} weekend's highlights</a></div>
     <div class="off-t"><span class="k">What's new</span><h4>The latest F1 news</h4><div class="off-news">${news}</div><a class="more" href="/news">All F1 news</a></div>
     <div class="off-t" style="--a:var(--amber)"><span class="k">Off-season challenge</span><h4>Faster than Bottas?</h4><div class="off-rx"><b>0.201s</b><span>the time to beat</span></div><p>Five red lights, then go. See how your reactions compare with an F1 driver's.</p><a class="off-btn" href="/f1-reaction-test/">Take the reaction test</a></div>
   </div>`;
@@ -268,7 +268,7 @@ function offRender(){
       ["/learn-f1/data-journey/","#4781D7","New · 3D","The journey of data","Follow one lap of telemetry from the car to the factory."],
       ["/race-centre","#F47600","Race centre",`Replay any ${YEAR_NOW} race`,"Lap by lap, with the timing tower, tyres and team radio."],
       ["/travel","#D4B26A","Race travel",`Plan a ${YEAR_NOW+1} race trip`,"Ticket prices for every circuit and a trip cost planner."],
-      ["/games","#ED1131","Games","Pit Wall Dash","A three-lap qualifying game against the grid."]];
+      ["/replay","#9B7BFF",`Season replay ${YEAR_NOW}`,"Relive it race by race","The title fight animated, then every round's winner, highlights and replays."]];
     ex.innerHTML=`<span class="label">Off-season</span><h2 id="offExT">Explore Pit Wall</h2>
       <div class="off-exg">${T.map(([h,c,k,t,d])=>`<a class="off-x" href="${h}" style="--a:${c}"><span class="k">${esc(k)}</span><b>${esc(t)}</b><small>${esc(d)}</small><i aria-hidden="true">→</i></a>`).join("")}</div>`;}
   if(ex)ex.hidden=false;
@@ -282,7 +282,7 @@ function offRender(){
         <span class="t">${FLAG(GP_FLAG[r.short],18)}R${r.rd}${r.new?'<span class="tag n">Back</span>':r.sprint?'<span class="tag s">Sprint</span>':""}</span><b>${esc(OFF_NAME[r.short]||offShort(r.gp))}</b><small>${offDate(r.from,r.race)}</small></a>`;
     cw.innerHTML=`<div class="off-calh"><div><span class="label">Next season</span><h2 id="offCalT">The ${ny} calendar</h2>
         <p>${R.length} races and ${R.filter(r=>r.sprint).length} sprint weekends, from ${esc(OFF_NAME[R[0].short]||R[0].gp)} on ${offDate(R[0].race,R[0].race)} to ${esc(OFF_NAME[R[R.length-1].short]||R[R.length-1].gp)} on ${offDate(R[R.length-1].race,R[R.length-1].race)}.${R.some(r=>r.new)?` ${R.filter(r=>r.new).map(r=>OFF_NAME[r.short]||r.gp).join(" and ")} return.`:""}</p></div>
-        <div class="off-cal-foot"><a href="/f1-calendar-${ny}/">Full ${ny} calendar</a><a href="/f1-${ny}-grid/">${ny} grid</a><a href="/subscribe/">📅 Add ${ny} to your calendar</a></div></div>
+        <div class="off-cal-foot"><a href="/schedule">Full ${ny} schedule</a><a href="/f1-${ny}-grid/">${ny} grid</a><a href="/subscribe/">📅 Add ${ny} to your calendar</a></div></div>
       <div class="off-months">${months.map(g=>`<div class="off-mo"><div class="off-mh">${esc(mName(g.m))}</div>${g.list.map(tile).join("")}</div>`).join("")}</div>`;
     cw.hidden=false;
   }
@@ -347,7 +347,7 @@ function tickCountdown(){
   setNum("cdD",d);setNum("cdH",h);setNum("cdM",m);setNum("cdS",s);
   const sess=st.live||st.next;const rd=RACES.find(r=>r.rd===sess.rd);
   $("#cdFor").innerHTML=st.live?`<strong>${sess.n}</strong> is live now · time left in the session`:`Until <strong>${sess.n}</strong> · ${esc(rd.name)} · ${fmtDay.format(sess.start)}, ${fmtTime.format(sess.start)}`;
-  if(!tickCountdown.min||tickCountdown.min!==now.getMinutes()){tickCountdown.min=now.getMinutes();renderSessions(now);const nr=nextRound(now);if(!$("#p-schedule").hidden&&(nr&&nr.rd)!==calRd){calRd=nr&&nr.rd;renderCalendar(false)}}
+  if(!tickCountdown.min||tickCountdown.min!==now.getMinutes()){tickCountdown.min=now.getMinutes();renderSessions(now);const nr=nextRound(now);if(!$("#p-replay").hidden&&(nr&&nr.rd)!==calRd){calRd=nr&&nr.rd;renderCalendar(false)}}
 }
 $("#tzline").textContent=`Times shown in your time zone${tz?" ("+tz.replace(/_/g," ")+")":""}.`;
 
@@ -691,6 +691,7 @@ function renderCalendar(animate){
      sessions as small links. */
   const now=new Date();const nr=nextRound(now);const box=$("#cal");box.innerHTML="";let i=0;
   const up=RACES.filter(r=>r.rd>COMPLETED),past=RACES.filter(r=>r.rd<=COMPLETED).reverse();
+  {const sg=$("#calSeg");if(sg){sg.hidden=!up.length;if(!up.length)calFilter="all"}}
   const order=[];
   if(calFilter!=="done"&&up.length)order.push(["Still to come",up.length+(up.length===1?" race":" races")],...up);
   if(calFilter!=="up"&&past.length)order.push(["Results",`${past.length} rounds · latest first`],...past);
@@ -727,6 +728,43 @@ function renderCalendar(animate){
   });
 }
 $("#calSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;calFilter=b.dataset.f;$("#calSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCalendar(true)});
+
+/* ---------- Schedule: next season's calendar (data/season-<year>.json), card by card ---------- */
+const S27={f:"all"};
+const fold27=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function nextSeasonData(){
+  if(!nextSeasonData.p)nextSeasonData.p=fetch(`/data/season-${YEAR_NOW+1}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+  return nextSeasonData.p;
+}
+function renderSchedule27(animate){
+  const box=$("#cal27");if(!box)return;
+  nextSeasonData().then(d=>{
+    if(!d||!d.rounds){box.innerHTML='<p class="note">The next season\'s calendar could not be loaded. See the <a href="/f1-calendar-2027/">2027 calendar page</a>.</p>';return}
+    const R=d.rounds,T=(d.testing||[])[0],ny=d.year,day=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short"});
+    const mo=new Intl.DateTimeFormat(undefined,{month:"long"});
+    $("#s27Lab").textContent=`${R.length} rounds · ${R.filter(r=>r.sprint).length} sprints · ${offDate(R[0].race,R[0].race)} to ${offDate(R[R.length-1].race,R[R.length-1].race)}`;
+    const list=R.filter(r=>S27.f==="all"||(S27.f==="sprint"?r.sprint:!!r.new));
+    let i=0,cur="",html="";
+    const items=S27.f==="all"&&T?[{test:1,...T},...list]:list;
+    items.forEach(r=>{
+      const m=(r.test?r.from:r.from).slice(0,7);
+      const st=`style="${animate?`animation-delay:${(i++%12)*30}ms`:"animation:none"}"`;
+      if(r.test){html+=`<article class="sc sc-up s27-test" ${st}><div class="sc-top"><span class="sc-rd">TEST</span><span class="sc-date">${offDate(r.from,r.to)}</span><span class="sc-state">${offDays(r.from)} days</span></div>
+        <h4>${FLAG("bh",24)}<span>Pre-season testing</span></h4><div class="sc-cir">${esc(r.place)}</div>
+        <div class="sc-cd"><b>${offDays(r.from)}</b> days to go<div class="sc-sm">${offDays(r.to)-offDays(r.from)+1} days of running before the season</div></div>
+        <div class="sc-rp"><a class="s27-go" href="/f1-${ny}-testing/">Testing guide</a></div></article>`;return}
+      const dd=offDays(r.race);
+      html+=`<article class="sc sc-up${r.rd===1?" sc-next":""}" ${st}>
+        <div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${offDate(r.from,r.race)}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${r.new?'<span class="sc-tag s27-back">Back</span>':""}<span class="sc-state${r.rd===1?" nx":""}">${r.rd===1?"Opener":r.rd===R.length?"Finale":dd+" days"}</span></div>
+        <h4>${FLAG(GP_FLAG[r.short],24)}<span>${esc(r.gp.replace(/ Grand Prix$/," GP"))}</span></h4><div class="sc-cir">${esc(r.circuit)}${fold27(r.circuit).includes(fold27(r.place))?"":" · "+esc(r.place)}</div>
+        <div class="sc-cd"><b>${dd}</b> days to go<div class="sc-sm">Race day ${day.format(new Date(r.race+"T12:00:00"))}${r.sprint?" · sprint weekend":""}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
+        <div class="sc-rp"><a class="s27-go" href="/travel">Plan a trip</a><span class="sc-more">Session times to follow</span></div></article>`;
+    });
+    box.innerHTML=html||'<p class="note">No races match this filter.</p>';
+    const n=$("#s27Note");if(n&&d.note&&!n.dataset.on){n.dataset.on=1;n.insertAdjacentHTML("afterbegin",esc(d.note)+" ")}
+  });
+}
+$("#s27Seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S27.f=b.dataset.f;$("#s27Seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSchedule27(true)});
 
 /* ================= TITLE FIGHT ================= */
 function renderTitleDecided(){
@@ -1389,7 +1427,6 @@ const SITE={
   radioPlayer:false                         // true = play team radio in the page, streamed from F1's servers; false = each clip opens on F1's site
 };
 /* free, cookie-free visitor counts (GoatCounter) once SITE.goatcounter is set; app sections are counted as /#section */
-if(/[?&]embed=dash\b/.test(location.search))document.documentElement.classList.add("embed");
 if(SITE.goatcounter&&!document.documentElement.classList.contains("embed")){SITE.analytics="GoatCounter";
   window.goatcounter={path:()=>location.pathname};
   const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${SITE.goatcounter}.goatcounter.com/count`;document.head.appendChild(g);}
@@ -1564,26 +1601,15 @@ function renderFooter(){
 /* ================= GAMES ================= */
 const GM_STORE={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let gmReady=false,gmTab="rx";
-const GM_PATH={rx:"reaction-test",race:"qualifying"};
+const GM_PATH={rx:"reaction-test"};
 function gmInit(){
-  const sub=location.pathname.split("/")[2],fromUrl=sub===GM_PATH.rx?"rx":sub===GM_PATH.race?"race":null;
-  if(!gmReady){gmReady=true;rxSetup();dashSetup();
-    document.querySelectorAll(".gm-tabs [role=tab]").forEach(b=>b.addEventListener("click",()=>gmShow(b.id==="gmTabRace"?"race":"rx")));
-    gmShow(fromUrl||((GM_STORE.get("pw_gm_tab")==="race")?"race":"rx"))}
-  else if(fromUrl&&fromUrl!==gmTab)gmShow(fromUrl);
-  else gmUrl();
-  if(gmTab==="race")dashResize();
+  if(!gmReady){gmReady=true;rxSetup()}
+  gmUrl();
 }
-/* each game has its own address: /games/reaction-test and /games/qualifying */
+/* the game has its own address: /games/reaction-test */
 function gmUrl(){if(document.documentElement.classList.contains("embed")||!/^\/games(\/|$)/.test(location.pathname))return;
   const want="/games/"+GM_PATH[gmTab];if(location.pathname!==want)history.replaceState(null,"",want+location.search)}
-function gmShow(t){
-  gmTab=t;GM_STORE.set("pw_gm_tab",t);
-  $("#gmTabRx").setAttribute("aria-selected",t==="rx");$("#gmTabRace").setAttribute("aria-selected",t==="race");
-  $("#gmRx").hidden=t!=="rx";$("#gmRace").hidden=t!=="race";gmUrl();
-  if(t==="race"){rxCancel();dashResize()}else dashPause();
-}
-function gmLeave(){if(!gmReady)return;rxCancel();dashPause()}
+function gmLeave(){if(!gmReady)return;rxCancel()}
 const gmVisible=()=>!$("#p-games").hidden;
 
 /* ---------- Lights out reaction test ---------- */
@@ -1667,314 +1693,6 @@ function pwShare(btn,text,url){
   box.appendChild(m);
 }
 const rxShareText=ms=>{const t=(ms/1000).toFixed(3);return ms<=201?`I beat Bottas! My F1 start reaction: ${t}s, quicker than his famous 0.201s. Can you beat me?`:`My F1 start reaction: ${t}s. Bottas did 0.201s. Can you beat me?`};
-function dashShare(show){const b=$("#dashShareBtn");if(b)b.hidden=!show;const m=document.querySelector("#dashOver .pw-menu");if(m)m.remove()}
-function dashShareText(){const t=D.lastSb,p=qPosition(t);return p===1?`I took POLE in Pit Wall Dash with a ${qFmt(t)}, beating the whole 2026 F1 grid. Can you beat me?`:`I qualified P${p} on the 2026 F1 grid in Pit Wall Dash with a ${qFmt(t)}. Can you beat me?`}
-
-/* ---------- Pit Wall Dash: three-lap qualifying against the grid ---------- */
-/* qualifying physics: shared by the player, the reference lap and the ghost.
-   The car follows the track by itself; steering moves it across the road.
-   Take a corner faster than its grip allows and the car slides wide (understeer). */
-const DW=360,DH=560,PY=DH*0.8,QZ=1.3;
-const Q={L:12000,HW:74,VMAX:560,VERS:160,VBRAKE:180,VGRASS:170,G0:260,G1:0.2,STEER:190,K:3.45,LAPS:3};
-const Q_A=[200,70,20];
-const Q_CH=[[2700,900,70],[6300,760,62],[9700,1000,74]];
-const qSm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-function qOff(d){
-  const L=Q.L,lp=((d%L)+L)%L,u=lp/L,tw=2*Math.PI;
-  let o=Q_A[0]*Math.sin(tw*2*u)+Q_A[1]*Math.sin(tw*5*u+0.8)+Q_A[2]*Math.sin(tw*9*u+2.1);
-  for(const [c,P,a] of Q_CH){const z=(lp-c)/520;o+=a*Math.exp(-z*z)*Math.sin(tw*(lp-c)/P)}
-  return o*qSm(lp/900)*qSm((L-lp)/900);
-}
-const qCX=d=>DW/2+qOff(d);
-const qSlope=d=>(qOff(d+6)-qOff(d-6))/12;
-/* fastest speed the car can hold at distance d without sliding */
-const qVlim=d=>Q.G0/(Math.abs(qSlope(d))+Q.G1);
-function qStep(s,inp,dt){
-  let dir=inp.dir||0,boost=inp.boost,brake=inp.brake;
-  s.vx+=(dir*Q.STEER-s.vx)*Math.min(1,dt*10);
-  /* the tyres can give the car at most "grip" of sideways speed: following the bend plus your steering */
-  const sl=qSlope(s.d),grip=Math.max(40,Q.G0-Q.G1*s.v),want=sl*s.v+s.vx,got=Math.max(-grip,Math.min(grip,want));
-  s.slide=Math.abs(want-got);s.r+=(got-sl*s.v)*dt;
-  s.r=Math.max(-Q.HW-60,Math.min(Q.HW+60,s.r));
-  const ex=Math.abs(s.r);s.off=ex>Q.HW+9;s.wide=ex>Q.HW+22;
-  s.boosting=!!(boost&&s.ers>0.01&&!brake);
-  let target=Q.VMAX+(s.boosting?Q.VERS:0);if(brake)target=Q.VBRAKE;if(s.off)target=Math.min(target,Q.VGRASS);
-  const rate=target<s.v?(brake?2.8:s.off?3.2:1.0):0.9;
-  s.v+=(target-s.v)*Math.min(1,dt*rate);
-  if(s.boosting)s.ers=Math.max(0,s.ers-dt*0.32);else if(brake)s.ers=Math.min(1,s.ers+dt*0.12);
-  s.d+=s.v*dt;s.x=qCX(s.d)+s.r;s.head=Math.atan(sl+s.vx/Math.max(60,s.v));
-}
-/* speed you could still slow to by distance dd ahead if you braked now */
-const qReach=(v,dd)=>Q.VBRAKE+(v-Q.VBRAKE)*Math.exp(-2.8*dd/Math.max(200,v*0.75));
-/* the reference driver (its braking point tuned for the fastest clean lap): brakes just in time for every corner, uses ERS where it's flat out */
-function qBot(s){
-  let brake=false,far=1e9;
-  for(let k=0;k<=s.v*0.9;k+=12){if(qVlim(s.d+k)<qReach(s.v,k+0.2*s.v)+4){brake=true;break}}
-  for(let k=0;k<=s.v*1.2;k+=20)far=Math.min(far,qVlim(s.d+k));
-  return{dir:Math.max(-1,Math.min(1,-s.r/10)),boost:!brake&&far>Q.VMAX+Q.VERS,brake};
-}
-function qNew(d,v){const s={d,r:0,v,vx:0,ers:1,spin:0};s.x=qCX(d);s.head=0;return s}
-/* reference flying lap sampled every 20 units: time and x at each distance */
-function qReference(){
-  const s=qNew(-4000,Q.VMAX),dt=1/240,N=Q.L/20;
-  const T=new Float32Array(N+1),X=new Float32Array(N+1);let t=0,i=0,crossed=false,off=0;
-  while(i<=N){
-    const prev=s.d;qStep(s,qBot(s),dt);
-    if(!crossed&&prev<0&&s.d>=0){crossed=true;t=-(s.d)/s.v;s.ers=1}
-    if(crossed){t+=dt;if(s.off)off+=dt;while(i<=N&&s.d>=i*20){T[i]=t-(s.d-i*20)/s.v;X[i]=s.x;i++}}
-  }
-  return{T,X,lap:T[N],off};
-}
-const qFmt=gs=>{if(gs==null||!isFinite(gs))return"–";const s=gs*Q.K,m=Math.floor(s/60);return m+":"+(s-m*60).toFixed(3).padStart(6,"0")};
-const fmtGap=gs=>(gs<0?"-":"+")+(Math.abs(gs)*Q.K).toFixed(3);
-const D={state:"idle",raf:0,team:"Ferrari",keys:{},touch:new Map(),boostTouch:false,brakeTouch:false,fx:[],scale:1,acc:0,
-  s:null,t:0,lap:0,lapT0:0,del:false,laps:[],sec:[null,null,null],secT0:0,secIdx:0,coolT:0,ref:null,grid:null,best:null,sBest:[null,null,null]};
-function qRng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function qBuildGrid(){
-  /* the 22 race drivers: each team's two highest scorers this season */
-  const byTeam={};DRIVERS.forEach(d=>{(byTeam[d.team]=byTeam[d.team]||[]).push(d)});
-  const field=Object.values(byTeam).flatMap(a=>a.slice().sort((x,y)=>y.pts-x.pts).slice(0,2));
-  field.sort((a,b)=>b.pts-a.pts);
-  const R=qRng(2026),opt=D.ref.lap;
-  const g=field.map((d,i)=>({code:d.code,name:d.first+" "+d.last,team:d.team,t:opt*(1.045+i*0.0068+R()*0.006)}));
-  g.sort((a,b)=>a.t-b.t);
-  /* best sectors on the sheet: the reference lap's split, at pole pace, a touch quicker */
-  const N=D.ref.T.length-1,f=[D.ref.T[Math.round(N/3)],D.ref.T[Math.round(2*N/3)]-D.ref.T[Math.round(N/3)],D.ref.lap-D.ref.T[Math.round(2*N/3)]].map(x=>x/D.ref.lap);
-  D.secBest=f.map(x=>x*g[0].t*0.997);
-  return g;
-}
-function qSheet(myBest){
-  const rows=D.grid.map(r=>({...r}));if(myBest!=null)rows.push({code:"YOU",name:"You",team:D.team,t:myBest,me:true});
-  rows.sort((a,b)=>a.t-b.t);return rows;
-}
-function qPosition(t){return qSheet(t).findIndex(r=>r.me)+1}
-function qTarget(){
-  /* who to chase: the driver just ahead of your best, or the pole-sitter */
-  if(D.best==null)return D.grid[0];
-  const ahead=D.grid.filter(r=>r.t<D.best);return ahead.length?ahead[ahead.length-1]:D.grid[0];
-}
-function qRenderSheet(){
-  const rows=qSheet(D.best),pole=rows[0].t;
-  $("#qSheet").innerHTML=rows.map((r,i)=>`<li${r.me?' class="me"':""}><span>P${i+1}</span><i style="--c:${tc(r.team)}"></i><span>${r.code}</span><span>${qFmt(r.t)}</span><span class="g">${i?fmtGap(r.t-pole):""}</span></li>`).join("");
-  $("#dashBest").textContent=D.best!=null?qFmt(D.best):"–";
-  const p=D.best!=null?qPosition(D.best):null;
-  $("#dashPos").textContent=p?`P${p} of 23 on the grid`:"Set a lap to join the timing sheet";
-}
-function dashSetup(){
-  D.cv=$("#dashCv");D.ctx=D.cv.getContext("2d");
-  D.ref=qReference();D.grid=qBuildGrid();
-  const b=parseFloat(GM_STORE.get("pw_quali_best"));D.best=isFinite(b)?b:null;
-  const saved=GM_STORE.get("pw_dash_team");if(saved&&TEAMS[saved])D.team=saved;
-  const tw=$("#dashTeams");
-  tw.innerHTML=Object.entries(TEAMS).map(([k,t])=>`<button type="button" role="radio" aria-checked="${k===D.team}" data-team="${esc(k)}" style="--c:${t.c}"><i></i>${esc(t.short)}</button>`).join("");
-  tw.addEventListener("click",e=>{const b=e.target.closest("[data-team]");if(!b)return;D.team=b.dataset.team;GM_STORE.set("pw_dash_team",D.team);
-    tw.querySelectorAll("[data-team]").forEach(x=>x.setAttribute("aria-checked",x===b));qRenderSheet();dashDraw()});
-  $("#dashGo").addEventListener("click",()=>{if(D.state==="paused")dashResume();else{if(D.state==="over")pwTrack("retry/qualifying");dashStart()}});
-  $("#dashShareBtn").addEventListener("click",e=>pwShare(e.currentTarget,dashShareText(),"https://pitwallf1.in/f1-qualifying-game/"));
-  $("#dashTeamBtn").addEventListener("click",dashIntro);
-  const live=()=>D.state==="out"||D.state==="lap";
-  addEventListener("keydown",e=>{
-    if(!gmVisible()||gmTab!=="race")return;
-    const k=e.key.toLowerCase();
-    if((k==="p"||k==="escape")&&live()){dashPause();return}
-    if(k==="p"&&D.state==="paused"){dashResume();return}
-    if(["arrowleft","arrowright","arrowup","arrowdown","a","d","w","s"," "].includes(k)&&live()){e.preventDefault();D.keys[k]=true}
-  });
-  addEventListener("keyup",e=>{D.keys[e.key.toLowerCase()]=false});
-  const wrap=$("#dashWrap");
-  const steer=e=>{const r=D.cv.getBoundingClientRect();D.touch.set(e.pointerId,(e.clientX-r.left)/r.width<0.5?-1:1)};
-  wrap.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||e.target.closest(".dash-over,.dash-pad"))return;if(!live())return;e.preventDefault();steer(e)});
-  wrap.addEventListener("pointermove",e=>{if(D.touch.has(e.pointerId))steer(e)});
-  ["pointerup","pointercancel","pointerleave"].forEach(t=>wrap.addEventListener(t,e=>D.touch.delete(e.pointerId)));
-  const pad=(id,key)=>{const b=$(id);b.addEventListener("pointerdown",e=>{e.preventDefault();D[key]=true;b.classList.add("on")});
-    ["pointerup","pointercancel","pointerleave"].forEach(t=>b.addEventListener(t,()=>{D[key]=false;b.classList.remove("on")}))};
-  pad("#dashBoost","boostTouch");pad("#dashBrake","brakeTouch");
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)dashPause()});
-  addEventListener("resize",()=>{if(gmVisible()&&gmTab==="race")dashResize()});
-  D.s=qNew(-1400,0);D.corners=qCorners();
-  qRenderSheet();dashIntro();dashResize();
-}
-function qCorners(){
-  const out=[];let prev=qVlim(-20),cur=qVlim(0);
-  for(let d=20;d<=Q.L;d+=20){const nx=qVlim(d);if(cur<prev&&cur<=nx&&cur<Q.VMAX-40)out.push({d:d-20,v:cur,dir:Math.sign(qSlope(d-20))});prev=cur;cur=nx}
-  return out;
-}
-function dashIntro(){
-  const tg=qTarget(),p=D.best!=null?qPosition(D.best):null;
-  $("#dashTitle").textContent="Qualifying";
-  $("#dashSub").innerHTML=`<p>Three flying laps around Pit Wall Park. Your best lap counts, and putting all four wheels off the track deletes the lap. The car follows the track: you steer across it, and if you arrive too fast you slide wide. Brake when the line turns red, and use ERS on the green straights.</p>
-    <p class="q-target">${D.best==null?`Pole to beat: <b>${tg.code} ${qFmt(tg.t)}</b>`:p===1?`You're on pole with <b>${qFmt(D.best)}</b>. Can you go faster?`:`You're P${p}. Next to beat: <b>${tg.code} ${qFmt(tg.t)}</b>`}</p>`;
-  $("#dashTeams").hidden=false;$("#dashKeys").hidden=false;$("#dashTeamBtn").hidden=true;$("#dashGo").textContent=D.best==null?"Leave the garage":"Go again";dashShare(false);
-}
-function dashResize(){
-  if(!D.cv)return;const wrap=$("#dashWrap"),host=wrap.parentElement;
-  const hh=(document.querySelector("header")||{}).offsetHeight||0;
-  const avail=Math.min(host.clientWidth||DW,560,Math.max(280,(innerHeight-hh-24)*DW/DH));
-  wrap.style.maxWidth=Math.round(avail)+"px";
-  const cw=wrap.clientWidth||avail,dpr=Math.min(devicePixelRatio||1,2);
-  D.cv.width=Math.round(cw*dpr);D.cv.height=Math.round(cw*DH/DW*dpr);
-  D.scale=cw*dpr/DW;dashDraw();
-}
-function dashStart(){
-  D.s=qNew(-1400,380);
-  Object.assign(D,{state:"out",t:0,lap:0,lapT0:0,del:false,laps:[],sec:[null,null,null],secIdx:0,secT0:0,coolT:0,acc:0,fx:[],sBest:[null,null,null],target:qTarget()});
-  D.keys={};D.touch.clear();
-  D.fx.push({x:DW/2,y:DH*0.3,t:0,txt:"OUT LAP",c:"#fff",big:1});
-  $("#dashOver").hidden=true;dashShare(false);$("#dashHud").hidden=false;$("#dashBoost").hidden=false;$("#dashBrake").hidden=false;
-  ["#hudS1","#hudS2","#hudS3"].forEach(i=>$(i).className="");
-  $("#hudDeltaL").textContent="Δ "+D.target.code;$("#hudBest").textContent="–";
-  dashFocus();dashLoop();
-}
-function dashFocus(){const w=$("#dashWrap"),hh=(document.querySelector("header")||{}).offsetHeight||0,r=w.getBoundingClientRect();
-  if(r.top<hh||r.bottom>innerHeight)scrollBy({top:r.top-hh-(Math.max(0,innerHeight-hh-r.height)/2),behavior:reduce?"auto":"smooth"})}
-function dashPause(){
-  if(D.state!=="out"&&D.state!=="lap")return;D.prev=D.state;D.state="paused";cancelAnimationFrame(D.raf);
-  $("#dashTitle").textContent="Paused";$("#dashSub").innerHTML="<p>Box, box. The session clock stops while you're in the garage.</p>";
-  $("#dashTeams").hidden=true;$("#dashTeamBtn").hidden=true;$("#dashGo").textContent="Resume";dashShare(false);$("#dashOver").hidden=false;
-}
-function dashResume(){if(D.state!=="paused")return;D.state=D.prev||"lap";D.keys={};$("#dashOver").hidden=true;dashLoop()}
-function dashLoop(){D.last=performance.now();cancelAnimationFrame(D.raf);const f=t=>{const dt=Math.min(0.05,(t-D.last)/1000);D.last=t;
-  try{dashStep(dt)}catch(err){console.error(err)}dashDraw();if(D.state==="out"||D.state==="lap"||D.state==="cool")D.raf=requestAnimationFrame(f)};D.raf=requestAnimationFrame(f)}
-/* ghost: where the target driver is, this many seconds into the lap */
-function qGhostLp(tl,ratio){const T=D.ref.T,n=T.length-1,tt=tl/ratio;if(tt>=T[n])return null;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=tt)lo=m;else hi=m}
-  const f=(tt-T[lo])/Math.max(1e-6,T[hi]-T[lo]);return{lp:(lo+f)*20,x:D.ref.X[lo]+(D.ref.X[hi]-D.ref.X[lo])*f}}
-function qRefT(lp){const i=Math.max(0,Math.min(D.ref.T.length-2,Math.floor(lp/20))),f=lp/20-i;return D.ref.T[i]+(D.ref.T[i+1]-D.ref.T[i])*f}
-function dashStep(dt){
-  D.fx=D.fx.filter(f=>(f.t+=dt)<1.1);
-  const s=D.s,k=D.keys;
-  if(D.state==="cool"){D.coolT+=dt;D.acc+=dt;while(D.acc>=1/240){D.acc-=1/240;qStep(s,{dir:Math.max(-1,Math.min(1,-s.r/30)),brake:s.v>380},1/240)}if(D.coolT>1.6)dashOver();return}
-  const touchDir=[...D.touch.values()].reduce((a,b)=>a+b,0);
-  const inp={dir:Math.max(-1,Math.min(1,((k.arrowleft||k.a)?-1:0)+((k.arrowright||k.d)?1:0)+touchDir)),
-    boost:!!(k.arrowup||k.w||k[" "]||D.boostTouch),brake:!!(k.arrowdown||k.s||D.brakeTouch)};
-  D.acc+=dt;
-  while(D.acc>=1/240){
-    D.acc-=1/240;const prev=s.d;qStep(s,inp,1/240);D.t+=1/240;
-    const L=Q.L,nPrev=Math.floor(prev/L),nNow=Math.floor(s.d/L);
-    if(D.state==="lap"&&s.wide&&!D.del){D.del=true;D.fx.push({x:DW/2,y:DH*0.3,t:0,txt:"TRACK LIMITS · LAP DELETED",c:"#ff5a52"})}
-    // sector splits
-    if(D.state==="lap"){const lp=s.d-D.lap*L+L,si=lp>=2*L/3?2:lp>=L/3?1:0;
-      if(si>D.secIdx){qSector(D.secIdx,D.t-D.secT0);D.secIdx=si;D.secT0=D.t}}
-    if(nNow>nPrev){ // crossed the line
-      const tCross=D.t-(s.d-nNow*L)/Math.max(1,s.v);
-      if(D.state==="lap"){qSector(2,tCross-D.secT0);qLapDone(tCross-D.lapT0)}
-      s.ers=1;
-      if(D.laps.length>=Q.LAPS){D.state="cool";D.coolT=0;break}
-      D.state="lap";D.lap=nNow+1;D.lapT0=tCross;D.secT0=tCross;D.secIdx=0;D.del=false;
-      ["#hudS1","#hudS2","#hudS3"].forEach(i=>$(i).className="");
-    }
-  }
-}
-function qSector(i,t){
-  const el=$("#hudS"+(i+1));if(!el||D.del){if(el)el.className="";return}
-  let cls="yel";if(t<D.secBest[i]){cls="pur";D.secBest[i]=t}else if(D.sBest[i]==null||t<D.sBest[i])cls="grn";
-  if(D.sBest[i]==null||t<D.sBest[i])D.sBest[i]=t;el.className=cls;
-}
-function qLapDone(t){
-  const valid=!D.del;D.laps.push({t,valid});
-  if(!valid){D.fx.push({x:DW/2,y:DH*0.24,t:0,txt:"Lap deleted",c:"#ff5a52",big:1});return}
-  const sessBest=Math.min(...D.laps.filter(l=>l.valid).map(l=>l.t));
-  $("#hudBest").textContent=qFmt(sessBest);
-  const p=qPosition(t);
-  D.fx.push({x:DW/2,y:DH*0.24,t:0,txt:qFmt(t)+"  P"+p,c:p===1?"#B54BE8":t<=sessBest?"#2FD480":"#FFC93C",big:1});
-}
-function dashOver(){
-  D.state="over";cancelAnimationFrame(D.raf);
-  $("#dashBoost").hidden=true;$("#dashBrake").hidden=true;D.brakeTouch=D.boostTouch=false;
-  const valid=D.laps.filter(l=>l.valid).map(l=>l.t),sb=valid.length?Math.min(...valid):null;
-  const pb=sb!=null&&(D.best==null||sb<D.best);
-  if(pb){D.best=sb;GM_STORE.set("pw_quali_best",sb.toFixed(4))}
-  const lapsHtml=`<div class="q-laps">${D.laps.map((l,i)=>`<span class="${!l.valid?"del":l.t===sb?"best":""}">L${i+1} ${qFmt(l.t)}</span>`).join("")}</div>`;
-  if(sb==null){
-    $("#dashTitle").textContent="No time set";
-    $("#dashSub").innerHTML=`<p>All three laps were deleted for track limits. Brake a little earlier for the chicanes and keep it between the white lines.</p>${lapsHtml}`;
-  }else{
-    const p=qPosition(sb),rows=qSheet(sb),me=rows.findIndex(r=>r.me),pole=rows[0].t;
-    const title=p===1?"POLE POSITION!":p<=10?`P${p} · Into Q3`:p<=16?`P${p} · Out in Q2`:`P${p} · Out in Q1`;
-    $("#dashTitle").textContent=title;
-    const mini=rows.slice(Math.max(0,Math.min(me-2,rows.length-5)),Math.max(0,Math.min(me-2,rows.length-5))+5);
-    $("#dashSub").innerHTML=`<p class="q-target">${p===1?`<b>${qFmt(sb)}</b>, ${fmtGap(sb-qSheet(null)[0].t).replace("-","")}s clear of ${qSheet(null)[0].code}`:`<b>${qFmt(sb)}</b>, ${fmtGap(sb-pole)} to pole`}${pb?" · new personal best":""}</p>${lapsHtml}
-      <ol class="q-mini">${mini.map(r=>{const i=rows.indexOf(r);return`<li${r.me?' class="me"':""}><span>P${i+1}</span><i style="--c:${tc(r.team)}"></i><span>${r.code}</span><span>${qFmt(r.t)}</span><span class="g">${i?fmtGap(r.t-pole):""}</span></li>`}).join("")}</ol>`;
-    if(p===1)qConfetti();
-  }
-  qRenderSheet();
-  $("#dashTeams").hidden=true;$("#dashKeys").hidden=true;$("#dashTeamBtn").hidden=false;$("#dashGo").textContent="Retry";D.lastSb=sb;dashShare(sb!=null);$("#dashOver").hidden=false;
-}
-/* pole position: a burst of purple, team colours and chequered flags over the game */
-function qConfetti(){
-  if(reduce)return;const wrap=$("#dashWrap"),cv=document.createElement("canvas");cv.className="q-confetti";wrap.appendChild(cv);
-  const W=wrap.clientWidth,H=wrap.clientHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
-  const cols=["#B54BE8","#E3C4FF",TEAMS[D.team].c,"#FFFFFF","#E9C46A"],P=[];
-  for(let i=0;i<120;i++)P.push({x:W/2+(Math.random()-.5)*60,y:H*0.32,vx:(Math.random()-.5)*520,vy:-200-Math.random()*420,r:Math.random()*6,va:(Math.random()-.5)*12,
-    c:cols[i%cols.length],w:5+Math.random()*6,h:3+Math.random()*4,e:i%9===0?"🏁":i%17===0?"🏆":null});
-  let last=performance.now(),t0=last;
-  const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;c.clearRect(0,0,W,H);
-    for(const q of P){q.vy+=620*dt;q.vx*=0.99;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=q.va*dt;c.save();c.translate(q.x,q.y);c.rotate(q.r);
-      if(q.e){c.font="20px serif";c.fillText(q.e,-10,8)}else{c.fillStyle=q.c;c.fillRect(-q.w/2,-q.h/2,q.w,q.h)}c.restore()}
-    if(now-t0<2600)requestAnimationFrame(f);else cv.remove()};
-  requestAnimationFrame(f);
-}
-function dashCar(ctx,x,y,col,tilt,alpha){
-  ctx.save();ctx.translate(x,y);ctx.rotate(tilt||0);ctx.scale(1/QZ,1/QZ);ctx.globalAlpha=alpha==null?1:alpha;
-  ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(-12,-22,26,48);
-  ctx.fillStyle="#0b0b0b";ctx.fillRect(-13,-18,6,11);ctx.fillRect(7,-18,6,11);ctx.fillRect(-14,8,7,13);ctx.fillRect(7,8,7,13);
-  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(3,-13);ctx.lineTo(8,-4);ctx.lineTo(8,13);ctx.lineTo(4,20);ctx.lineTo(-4,20);ctx.lineTo(-8,13);ctx.lineTo(-8,-4);ctx.lineTo(-3,-13);ctx.closePath();ctx.fill();
-  ctx.fillRect(-12,-25,24,4);ctx.fillStyle="#111";ctx.fillRect(-12,20,24,5);ctx.fillStyle=col;ctx.fillRect(-12,21,24,2);
-  ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(-1.5,4,3,14);
-  ctx.fillStyle="#0a0a0a";ctx.beginPath();ctx.ellipse(0,-1,3.6,6,0,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#f5f5f5";ctx.beginPath();ctx.arc(0,0,2.6,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="#222";ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-4,-6);ctx.quadraticCurveTo(0,-9,4,-6);ctx.stroke();
-  ctx.restore();
-}
-function dashDraw(){
-  const ctx=D.ctx;if(!ctx||!D.s)return;const s=D.s;ctx.setTransform(D.scale,0,0,D.scale,0,0);
-  const cam=qCX(s.d),L=Q.L,HW=Q.HW/QZ,KB=9/QZ;
-  const SX=wx=>DW/2+(wx-cam)/QZ,SY=d=>PY-(d-s.d)/QZ;
-  const live=D.state==="out"||D.state==="lap"||D.state==="cool";
-  for(let y=-8;y<DH+8;y+=4){
-    const d=s.d+(PY-y)*QZ,c=SX(qCX(d)),band=Math.floor(d/60)&1,lp=((d%L)+L)%L;
-    ctx.fillStyle=band?"#1f6b2c":"#237a32";ctx.fillRect(0,y,DW,4);
-    ctx.fillStyle=band?"#2c3038":"#30343d";ctx.fillRect(c-HW,y,HW*2,4);
-    const kb=Math.floor(d/22)&1;ctx.fillStyle=kb?"#E10600":"#f2f2f2";ctx.fillRect(c-HW-KB,y,KB,4);ctx.fillRect(c+HW,y,KB,4);
-    ctx.fillStyle="rgba(255,255,255,.8)";ctx.fillRect(c-HW+2,y,1.5,4);ctx.fillRect(c+HW-3.5,y,1.5,4);
-    if(lp<20){const sq=7,row=Math.floor(lp/5)&1;for(let x=c-HW,i=0;x<c+HW;x+=sq,i++){ctx.fillStyle=(i+row)&1?"#111":"#fafafa";ctx.fillRect(x,y,Math.min(sq,c+HW-x),4)}}
-    else if(Math.abs(lp-L/3)<4||Math.abs(lp-2*L/3)<4){ctx.fillStyle="rgba(181,75,232,.7)";ctx.fillRect(c-HW,y,HW*2,3)}
-    /* racing-line assist: green flat out, amber a slower corner ahead, red brake now */
-    else if(y<PY+30){const ahead=d-s.d;if(ahead>-40){const vl=qVlim(d);let col="rgba(47,212,128,.55)";
-      if(live&&ahead>0&&vl<qReach(s.v,Math.max(0,ahead-0.06*s.v))+4)col="rgba(255,60,50,.9)";else if(vl<s.v+20)col="rgba(255,201,60,.8)";
-      ctx.fillStyle=col;ctx.fillRect(c-1.5,y,3,4)}}
-  }
-  /* corner signs: which way it turns and how fast you can take it */
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  for(const cn of D.corners||[])for(const base of [Math.floor(s.d/L)*L,Math.floor(s.d/L)*L+L]){
-    const d=base+cn.d-cn.v*0.9,y=SY(d);if(y<-30||y>DH+30)continue;
-    const side=cn.dir>0?-1:1,x=SX(qCX(d))+side*(HW+KB+20);
-    ctx.fillStyle="#f4f4f4";ctx.fillRect(x-17,y-15,34,30);ctx.fillStyle="#E10600";ctx.fillRect(x-17,y-15,34,4);
-    ctx.fillStyle="#111";ctx.font='900 13px "Saira Condensed","Arial Narrow",sans-serif';ctx.fillText(cn.dir>0?"↱":"↰",x,y-3);
-    ctx.font='700 9px "JetBrains Mono",monospace';ctx.fillText(Math.round(cn.v*0.435),x,y+9)}
-  /* ghost of the driver you're chasing */
-  if(D.state==="lap"&&D.target){const g=qGhostLp(D.t-D.lapT0,D.target.t/D.ref.lap);
-    if(g){const gd=D.lap*L-L+g.lp,y=SY(gd);if(y>-40&&y<DH+40){const gx=SX(g.x);dashCar(ctx,gx,y,tc(D.target.team),Math.atan(qSlope(gd)),0.42);
-      ctx.fillStyle="rgba(255,255,255,.85)";ctx.font='700 10px "JetBrains Mono",monospace';ctx.fillText(D.target.code,gx,y-28)}}}
-  const px=SX(s.x),col=TEAMS[D.team].c;
-  dashCar(ctx,px,PY,col,s.head||0,1);
-  if(live&&s.slide>70){ctx.fillStyle="rgba(20,20,20,.5)";ctx.fillRect(px-9,PY+14,3,10);ctx.fillRect(px+6,PY+14,3,10);ctx.fillStyle="rgba(255,201,60,.95)";ctx.font='italic 900 14px "Saira Condensed","Arial Narrow",sans-serif';ctx.fillText("TOO FAST",px,PY-36)}
-  if(s.boosting){ctx.fillStyle="rgba(255,201,60,.6)";for(let i=0;i<3;i++)ctx.fillRect(px-5+i*4,PY+20,2,6+Math.random()*12)}
-  if(D.state!=="idle"&&D.state!=="over"){
-    ctx.textAlign="center";ctx.fillStyle="rgba(5,7,10,.6)";ctx.fillRect(DW/2-34,DH-46,68,40);ctx.font='italic 900 24px "Saira Condensed","Arial Narrow",sans-serif';ctx.fillStyle="#fff";
-    ctx.fillText(Math.round(s.v*0.435)+"",DW/2,DH-30);ctx.font='700 9px "JetBrains Mono",monospace';ctx.fillStyle="rgba(255,255,255,.7)";ctx.fillText("KM/H",DW/2,DH-14);
-    if(D.del&&D.state==="lap"){ctx.fillStyle="rgba(225,6,0,.85)";ctx.fillRect(0,96,DW,20);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font='700 11px "JetBrains Mono",monospace';ctx.fillText("LAP DELETED · TRACK LIMITS",DW/2,106)}
-  }
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  for(const f of D.fx){ctx.globalAlpha=Math.max(0,1-f.t/1.1);ctx.fillStyle=f.c;ctx.font=`italic 900 ${f.big?30:18}px "Saira Condensed","Arial Narrow",sans-serif`;ctx.fillText(f.txt,f.x,f.y-f.t*30);ctx.globalAlpha=1}
-  if(D.state==="out"||D.state==="lap"||D.state==="cool"){
-    $("#hudLap").textContent=D.state==="out"?"Out":D.state==="cool"?"In":`${Math.min(D.lap,Q.LAPS)}/${Q.LAPS}`;
-    const tl=D.state==="lap"?D.t-D.lapT0:null;$("#hudTime").textContent=tl==null?"–":qFmt(tl);
-    const dEl=$("#hudDelta");
-    if(D.state==="lap"&&D.target&&!D.del){const lp=s.d-(D.lap-1)*L,dlt=tl-qRefT(lp)*(D.target.t/D.ref.lap);dEl.textContent=fmtGap(dlt);dEl.className="mono "+(dlt<0?"neg":"pos")}
-    else{dEl.textContent=D.del?"DEL":"–";dEl.className="mono"}
-    $("#hudErs").style.width=Math.round(s.ers*100)+"%";
-  }
-}
 
 /* ================= TRACKS: 3D / 2D circuit explorer ================= */
 /* circuit facts; shape, height and telemetry come from data/tracks/<slug>.json (scripts/build_track.py).
@@ -3264,7 +2982,7 @@ function lnLeave(){/* the wheel's render loop stops itself when the panel is hid
 /* ================= NAV TABS: scroll hints ================= */
 function navFades(){const n=document.querySelector("nav.tabs");if(!n)return;const max=n.scrollWidth-n.clientWidth;
   n.classList.toggle("nav-fl",n.scrollLeft>4);n.classList.toggle("nav-fr",max>4&&n.scrollLeft<max-4)}
-function navCenter(r){const n=document.querySelector("nav.tabs"),a=n&&n.querySelector(`a[href="/${r}"]`);
+function navCenter(r){const n=document.querySelector("nav.tabs"),a=n&&n.querySelector(`a[href="${r==="standings"?"/":"/"+r}"]`);
   if(a&&n.scrollWidth>n.clientWidth){n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2),behavior:"auto"})}setTimeout(navFades,50)}
 (function(){const n=document.querySelector("nav.tabs");if(n){n.addEventListener("scroll",navFades,{passive:true});addEventListener("resize",navFades);navFades()}})();
 
@@ -3286,7 +3004,7 @@ function themeApply(t,save){
 /* ================= ROUTING ================= */
 const ROUTES=["news","standings","race-centre","replay","schedule","tracks","title-fight","travel","games","learn"];
 /* each section's title and description: the browser tab here, and each address's own <head> (scripts/build_pages.py reads this line) */
-const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 stories in 60 words","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story in 60 words, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship race by race","d":"Watch the 2026 Formula 1 championship unfold race by race: the points table animated from Australia to the latest Grand Prix.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2026 schedule: countdowns, results and replays","d":"The 2026 F1 schedule, round by round: dates and start times in your time zone, winners, fastest laps, lap records and replays of every session.","h":"F1 2026 schedule","og":"calendar","c":"/f1-calendar-2026/"},"tracks":{"t":"Every F1 circuit in 3D: explore all 2026 tracks","d":"Spin, zoom and fly around every 2026 Formula 1 circuit in 3D, built from real pole-lap telemetry: speed, gears, elevation and corner names.","h":"Every F1 circuit in 3D","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 games: reaction test and qualifying game","d":"Two free Formula 1 games: the lights-out reaction test and Pit Wall Dash, a three-lap qualifying game against the 2026 grid.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"games/qualifying":{"t":"F1 qualifying game: three laps to beat the 2026 grid","d":"Pit Wall Dash, a free browser F1 qualifying game: three flying laps, a ghost car and the whole 2026 grid on the timing sheet.","h":"F1 qualifying game","og":"quali","c":"/f1-qualifying-game/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
+const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 stories in 60 words","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story in 60 words, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"Every F1 circuit in 3D: explore all 2026 tracks","d":"Spin, zoom and fly around every 2026 Formula 1 circuit in 3D, built from real pole-lap telemetry: speed, gears, elevation and corner names.","h":"Every F1 circuit in 3D","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
 const HOME_TITLE="Pit Wall F1 · Every F1 Stat, Every Lap, Every Track",HOME_H1="Pit Wall F1: live Formula 1 2026 standings, stats, race replays and 3D tracks";
 function routeMeta(h){const m=ROUTE_META[h];if(m)return m;const t=h.match(/^tracks\/([\w-]+)/);if(t&&typeof TRACK_INFO!=="undefined"&&TRACK_INFO[t[1]]){const I=TRACK_INFO[t[1]];return{t:`${I.full} in 3D: F1 track map and pole lap`,h:`${I.full} in 3D`,c:`/circuits/${t[1]}/`}}return ROUTE_META[h.split("/")[0]]||null}
 function setRouteMeta(h){const m=h?routeMeta(h):null;document.title=m?`${m.t} · Pit Wall F1`:HOME_TITLE;const e=document.querySelector(".pw-h1");if(e)e.textContent=m?m.h:HOME_H1;
@@ -3374,14 +3092,15 @@ function route(){
   const isLegal=Object.prototype.hasOwnProperty.call(LEGAL_ROUTES,h);
   $(".hero").hidden=isLegal;$("#p-legal").hidden=!isLegal;
   if(isLegal){ROUTES.forEach(x=>{$("#p-"+x).hidden=true});document.querySelectorAll("nav.tabs a").forEach(a=>a.removeAttribute("aria-current"));renderLegal(h);gmLeave();if(typeof rcPause==="function"&&RCX.playing)rcPause();scrollTo(0,0);return}
-  const hb=h.split("/")[0],r=document.documentElement.classList.contains("embed")?"games":ROUTES.includes(hb)?hb:"standings";
+  const hb=h.split("/")[0],r=ROUTES.includes(hb)?hb:"standings";
   ROUTES.forEach(x=>{$("#p-"+x).hidden=x!==r});
   {const cta=$("#learnCta");if(cta){if(r==="learn")cta.setAttribute("aria-current","page");else cta.removeAttribute("aria-current")}}
   navCenter(r);
-  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="/"+r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const navHref=r==="standings"?"/":"/"+r;
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")===navHref)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(r==="standings")renderTower();
-  if(r==="replay"){if(!replayDrawn){replayDrawn=true;rd=0;drawReplay();setTimeout(()=>{if(!playing)play()},500)}drawLine()}
-  if(r==="schedule")renderCalendar(true);
+  if(r==="replay"){if(!replayDrawn){replayDrawn=true;rd=0;drawReplay();setTimeout(()=>{if(!playing)play()},500)}drawLine();renderCalendar(true)}
+  if(r==="schedule")renderSchedule27(true);
   if(r==="title-fight"){renderAlive();if(champDecided())renderTitleDecided();else evalScenario(false)}
   if(r==="travel"){renderTravel(true);renderChecklist()}
   if(r==="games")gmInit();else gmLeave();
@@ -3392,17 +3111,20 @@ function route(){
 }
 /* clean URLs: /calendar, /tracks/monza, /games/reaction-test … are the app's sections (Netlify serves index.html for them) */
 const APP_PATH=new RegExp("^/(?:(?:"+[...ROUTES,...Object.keys(LEGAL_ROUTES)].join("|")+")(?:/[\\w-]*)?)?/?$");
+/* a link such as /replay#rpCal goes to that part of the section */
+function hashTo(h){const t=document.getElementById(h);if(!t||!t.offsetParent)return false;t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});return true}
 function go(path,opt){
-  opt=opt||{};if(path===location.pathname+location.search)return;
+  opt=opt||{};if(path===location.pathname+location.search){if(opt.hash)hashTo(opt.hash);return}
   history[opt.replace?"replaceState":"pushState"](null,"",path);route();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname})}catch(e){}
+  if(opt.hash&&hashTo(opt.hash))return;
   if(opt.scroll!==false){const p=document.querySelector("section.panel:not([hidden])");if(p)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 }
 document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest&&e.target.closest("a[href^='/']");if(!a||a.target||a.hasAttribute("download"))return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin||!APP_PATH.test(u.pathname))return;
-  e.preventDefault();go(u.pathname+u.search,{scroll:u.pathname!=="/"});
+  e.preventDefault();go(u.pathname+u.search,{scroll:u.pathname!=="/",hash:u.hash.slice(1)});
 });
 addEventListener("popstate",()=>route());
 
@@ -3435,7 +3157,7 @@ function hlLoad(){
   return fetch("/data/highlights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
     if(!d||!d.rounds)return;HL=d.rounds;
     try{renderSessions(new Date())}catch(e){}
-    if(!$("#p-schedule").hidden)renderCalendar(false);
+    if(!$("#p-replay").hidden)renderCalendar(false);
     if(RCX.d)rcHlBtn();
     renderLastRace();
   }).catch(()=>{});
@@ -3458,14 +3180,12 @@ function rcHlBtn(){
 /* ================= BOOT ================= */
 renderLastRace();
 hlLoad();
-/* ?embed=dash shows only Pit Wall Dash (used inside /f1-qualifying-game/) */
-if(document.documentElement.classList.contains("embed"))GM_STORE.set("pw_gm_tab","race");
 /* old #section links (shared before clean URLs) still work: #tracks/monza becomes /tracks/monza */
 if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")history.replaceState(null,"","/schedule"+location.search);  // the section was renamed
 {const m=(location.hash||"").match(/^#([\w-]+(?:\/[\w-]+)?)$/);if(m&&APP_PATH.test("/"+m[1])&&!document.documentElement.classList.contains("embed"))history.replaceState(null,"","/"+m[1]+location.search)}
 renderFooter();renderPulse();renderPicks();
 try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){RCX.pending=+q;history.replaceState(null,"","/race-centre")}}catch(e){}
-rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-schedule").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawLegend();drawReplay();renderSessions(new Date());
-route();tickCountdown();setInterval(tickCountdown,1000);
+rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawLegend();drawReplay();renderSessions(new Date());
+route();if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);tickCountdown();setInterval(tickCountdown,1000);
 if(!reduce)setTimeout(()=>runLights(false),400);
 })();

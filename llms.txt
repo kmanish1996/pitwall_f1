@@ -24,18 +24,17 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [Learn F1](https://pitwallf1.in/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test](https://pitwallf1.in/f1-reaction-test/): the five-light start, playable in the browser
 - [The journey of data](https://pitwallf1.in/learn-f1/data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
-- [F1 qualifying game](https://pitwallf1.in/f1-qualifying-game/): three-lap qualifying against the 2026 grid
 - Race pages: https://pitwallf1.in/races/<grand-prix>-2026/ (for example https://pitwallf1.in/races/abu-dhabi-grand-prix-2026/)
 - Race stories: https://pitwallf1.in/races/<grand-prix>-2026/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy
 
 ## Interactive app (JavaScript)
 - [Race centre](https://pitwallf1.in/race-centre): every 2026 race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
-- [Season replay](https://pitwallf1.in/replay): the 2026 championship table animated race by race
-- [Schedule](https://pitwallf1.in/schedule): live countdowns in your time zone, results and session replays
+- [Season replay](https://pitwallf1.in/replay): the 2026 championship table animated race by race, then every round's winner, results, highlights and replays
+- [Schedule](https://pitwallf1.in/schedule): the 2027 calendar, round by round, with countdowns
 - [Tracks](https://pitwallf1.in/tracks): every circuit in 3D, for example https://pitwallf1.in/tracks/monza
 - [Title fight](https://pitwallf1.in/title-fight): championship maths
 - [Race travel](https://pitwallf1.in/travel): ticket prices and trip planner
-- [Games](https://pitwallf1.in/games/reaction-test): reaction test and https://pitwallf1.in/games/qualifying
+- [Games](https://pitwallf1.in/games/reaction-test): the F1 reaction test
 - [Learn F1](https://pitwallf1.in/learn): interactive guides, for example https://pitwallf1.in/learn/wheel (3D steering wheel)
 
 ## Learn F1 topics

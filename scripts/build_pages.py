@@ -135,7 +135,7 @@ THEME_BTN = """<button type="button" class="theme-btn" aria-label="Switch betwee
 CHANGED = {}
 
 
-OG_BY_PREFIX = [("/circuits/", "circuits"), ("/f1-reaction-test/", "reaction"), ("/f1-qualifying-game/", "quali"), ("/formula-1-standings-", "standings"),
+OG_BY_PREFIX = [("/circuits/", "circuits"), ("/f1-reaction-test/", "reaction"), ("/formula-1-standings-", "standings"),
                 ("/f1-calendar-", "calendar"), ("/races/", "calendar"), ("/formula-1-world-champions/", "champions"), ("/drivers/", "drivers"), ("/teams/", "teams")]
 
 
@@ -1275,7 +1275,7 @@ RX_PAGE = """<h1>F1 reaction test</h1>
 <h2>The famous 0.201s</h2>
 <p>At the 2017 Austrian Grand Prix, Valtteri Bottas got away so fast that rivals thought he had jumped the start. The FIA looked at the data, found he had reacted in 0.201 seconds, and let his win stand. His time was measured from lights out to the car moving; yours here is from lights out to your tap.</p>
 <h2>More to play</h2>
-<p>Try <a href="/f1-qualifying-game/">Pit Wall Dash</a>, a three-lap qualifying game against the 2026 grid, or open the <a href="/games">games page</a> for your full history.</p>
+<p>Open the <a href="/games">games page</a> for your full history, or relive the season in the <a href="/replay">2026 season replay</a>.</p>
 <script>
 (function(){var st="idle",T=[],t0=0,best=null;try{best=parseFloat(localStorage.getItem("pw_rx_best"))||null}catch(e){}
 var g=document.getElementById("rxg"),tt=document.getElementById("rxt"),m=document.getElementById("rxm"),b=document.getElementById("rxb"),box=document.getElementById("rx");
@@ -1305,22 +1305,6 @@ box.addEventListener("pointerdown",function(e){if(e.button>0)return;e.preventDef
 box.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press()}});})();
 </script>"""
 
-QG_PAGE = """<h1>F1 qualifying game</h1>
-<p class="sub">Pit Wall Dash: three flying laps, 22 drivers to beat.</p>
-<p class="lead">Take your team's car out for qualifying at Pit Wall Park. Your best of three laps goes on the timing sheet against the whole 2026 grid. A ghost car of the driver just ahead shows you where you're losing time, with live delta and purple, green and yellow sectors like the real timing screens.</p>
-<div class="qg-frame"><iframe src="/?embed=dash" title="Pit Wall Dash: F1 qualifying game" allow="fullscreen" style="display:block;width:100%;height:clamp(600px,92svh,880px);border:0;border-radius:4px;background:#0A0C11"></iframe></div>
-<p class="note" style="margin-top:8px">Tap the game first so it picks up your keys. Best on a laptop with arrow keys, and works on phones too. Your best lap is saved on this device.</p>
-<h2>How to play</h2>
-<ul><li><b>Steer</b> with ← → or A and D. On a phone, hold the left or right side of the screen.</li>
-<li><b>Brake</b> with ↓ or S, or the BRAKE button. The car follows the track; arrive at a corner too fast and it slides wide.</li>
-<li><b>ERS boost</b> with ↑ or W, or the ⚡ button. It refills every lap, so spend it on the straights.</li>
-<li><b>Track limits</b>: put all four wheels off the track and the lap is deleted.</li>
-<li>The racing line turns red where you need to brake, and corner signs show the speed each corner can be taken at.</li></ul>
-<h2>Where will you qualify?</h2>
-<p>P1 is pole position. P2 to P10 make it into Q3, P11 to P16 are out in Q2, and P17 or lower are out in Q1. Most first runs end up in the midfield; braking later and using ERS well gets you to the front.</p>
-<p>Warming up? Try the <a href="/f1-reaction-test/">F1 reaction test</a> first.</p>"""
-
-
 def build_games():
     out = []
     out.append(page("/f1-reaction-test/", f"F1 reaction test: can you beat Bottas's 0.201s? | {BRAND}",
@@ -1328,11 +1312,6 @@ def build_games():
                     RX_PAGE, [("F1 reaction test", "/f1-reaction-test/")],
                     {"@context": "https://schema.org", "@type": "WebApplication", "name": "F1 reaction test", "applicationCategory": "GameApplication",
                      "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": f"{SITE}/f1-reaction-test/"}))
-    out.append(page("/f1-qualifying-game/", f"F1 qualifying game: beat the 2026 grid in Pit Wall Dash | {BRAND}",
-                    "Free browser F1 qualifying game: three flying laps, a ghost car to chase, sector times and the 2026 grid to beat. Play on phone or desktop.",
-                    QG_PAGE, [("F1 qualifying game", "/f1-qualifying-game/")],
-                    {"@context": "https://schema.org", "@type": "VideoGame", "name": "Pit Wall Dash", "genre": "Racing", "gamePlatform": "Web browser",
-                     "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": f"{SITE}/f1-qualifying-game/"}))
     out.append(DJ.build(page, e, SITE, BRAND, ROOT))
     return out
 
@@ -1505,7 +1484,6 @@ def build_learn_pages(L, A, D):
 <h2>Try it hands-on</h2><ul><li><a href="/learn-f1/data-journey/">The journey of data</a>: an interactive 3D tour of how data travels from a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen.</li>
 <li><a href="/learn">The interactive Learn F1 section</a>: a 3D car and steering wheel you can spin and click.</li>
 <li><a href="/f1-reaction-test/">F1 reaction test</a>: can you beat Valtteri Bottas's 0.201s start?</li>
-<li><a href="/f1-qualifying-game/">F1 qualifying game</a>: three laps against the 2026 grid.</li>
 <li><a href="/circuits/">Every 2026 circuit</a>, with maps and pole-lap telemetry.</li></ul>"""
     hub_qa = [("Is F1 hard to understand?", "Not once you know the basics: 22 drivers race for points over a season, the fastest in Saturday's qualifying starts at the front, and the top ten in Sunday's race score points. These guides explain the rest."),
               ("How many races are in an F1 season?", "23 Grands Prix in 2026, from Australia in March to Abu Dhabi in December, six of them with an extra Saturday sprint."),
@@ -1884,6 +1862,8 @@ def write_app_shells(APP):
            + f"{'/calendar':<26}{'/schedule':<34}301\n"
            + f"{'/f1-data-journey':<26}{'/learn-f1/data-journey/':<34}301\n"
            + f"{'/f1-data-journey/*':<26}{'/learn-f1/data-journey/':<34}301\n"
+           + f"{'/f1-qualifying-game/*':<26}{'/f1-reaction-test/':<34}301\n"
+           + f"{'/games/qualifying':<26}{'/games/reaction-test':<34}301\n"
            + f"{'/':<26}{'/app/home.html':<34}200!\n"
            + "".join(f"{a:<26}{b:<34}200\n" for a, b in rules))
     rp = os.path.join(ROOT, "_redirects")
@@ -1921,18 +1901,17 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [Learn F1]({SITE}/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test]({SITE}/f1-reaction-test/): the five-light start, playable in the browser
 - [The journey of data]({SITE}/learn-f1/data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
-- [F1 qualifying game]({SITE}/f1-qualifying-game/): three-lap qualifying against the {YEAR} grid
 - Race pages: {SITE}/races/<grand-prix>-{YEAR}/ (for example {SITE}{race_url(last['rd'])})
 - Race stories: {SITE}/races/<grand-prix>-{YEAR}/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy
 
 ## Interactive app (JavaScript)
 - [Race centre]({SITE}/race-centre): every {YEAR} race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
-- [Season replay]({SITE}/replay): the {YEAR} championship table animated race by race
-- [Schedule]({SITE}/schedule): live countdowns in your time zone, results and session replays
+- [Season replay]({SITE}/replay): the {YEAR} championship table animated race by race, then every round's winner, results, highlights and replays
+- [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
 - [Tracks]({SITE}/tracks): every circuit in 3D, for example {SITE}/tracks/monza
 - [Title fight]({SITE}/title-fight): championship maths
 - [Race travel]({SITE}/travel): ticket prices and trip planner
-- [Games]({SITE}/games/reaction-test): reaction test and {SITE}/games/qualifying
+- [Games]({SITE}/games/reaction-test): the F1 reaction test
 - [Learn F1]({SITE}/learn): interactive guides, for example {SITE}/learn/wheel (3D steering wheel)
 
 ## Learn F1 topics
