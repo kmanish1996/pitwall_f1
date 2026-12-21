@@ -261,6 +261,17 @@ function offRender(){
   const count=first?`<div class="off-count">
     ${T?`<div class="off-c"><b>${offDays(T.from)}</b><div><span>days to testing</span><small>${offDate(T.from,T.to)} · ${esc(T.place.split(",").pop().trim())}</small></div></div>`:""}
     <div class="off-c go"><b>${offDays(first.race)}</b><div><span>days to lights out</span><small>${esc(first.gp)} · ${offDate(first.race,first.race)}</small></div></div></div>`:"";
+  const ex=$("#offExplore");
+  if(ex&&!ex.dataset.on){ex.dataset.on=1;
+    const T=[["/learn","#E10600","Learn F1","Wanna learn about F1?","Tyres, flags, points and the car, explained with animations."],
+      ["/tracks","#00D7B6","Tracks","Every circuit in 3D","Fly around each track, built from real pole-lap telemetry."],
+      ["/learn-f1/data-journey/","#4781D7","New · 3D","The journey of data","Follow one lap of telemetry from the car to the factory."],
+      ["/race-centre","#F47600","Race centre",`Replay any ${YEAR_NOW} race`,"Lap by lap, with the timing tower, tyres and team radio."],
+      ["/travel","#D4B26A","Race travel",`Plan a ${YEAR_NOW+1} race trip`,"Ticket prices for every circuit and a trip cost planner."],
+      ["/games","#ED1131","Games","Pit Wall Dash","A three-lap qualifying game against the grid."]];
+    ex.innerHTML=`<span class="label">Off-season</span><h2 id="offExT">Explore Pit Wall</h2>
+      <div class="off-exg">${T.map(([h,c,k,t,d])=>`<a class="off-x" href="${h}" style="--a:${c}"><span class="k">${esc(k)}</span><b>${esc(t)}</b><small>${esc(d)}</small><i aria-hidden="true">→</i></a>`).join("")}</div>`;}
+  if(ex)ex.hidden=false;
   const cw=$("#offCal");
   if(cw&&R.length){
     const items=[...(T?[{test:1,from:T.from,to:T.to}]:[]),...R],months=[];
@@ -292,7 +303,7 @@ function renderSessions(now){
   const rd=rc||nextRound(now);
   $("#nextCard").classList.toggle("is-recap",!!rc);
   if(!rd){$("#sessions").innerHTML="";offRender();return}
-  if($("#offSeason")){$("#nextCard").classList.remove("is-off");$("#offSeason").hidden=true;$("#offCal").hidden=true}
+  if($("#offSeason")){$("#nextCard").classList.remove("is-off");$("#offSeason").hidden=true;$("#offCal").hidden=true;$("#offExplore").hidden=true}
   $("#nxRound").textContent=`Round ${rd.rd} of ${TOTAL} · ${rc?"Weekend recap":"Next up"}`;
   const win=$("#nxWin"),wd=rc&&rd.win&&DRIVERS.find(z=>z.code===rd.win);
   win.hidden=!wd;
