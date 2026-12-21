@@ -5,7 +5,8 @@ Sources are read from assets/data-journey/data.js so the page and the experience
 """
 import os, re
 
-PATH = "/f1-data-journey/"
+PATH = "/learn-f1/data-journey/"
+OLD_PATH = "/f1-data-journey/"
 
 
 def _sources(root):
@@ -24,7 +25,7 @@ def build(page, e, SITE, BRAND, ROOT):
 <div class="dj-labels"></div>
 <div class="dj-head"><div class="dj-kick">Interactive · 2026 season</div><h1>The journey of data</h1><p>How a reading from a sensor on a Formula 1 car reaches engineers, race control, the broadcast and your screen.</p></div>
 <div class="dj-tools">
- <div class="dj-row"><div class="dj-modes dj-glass" role="group" aria-label="View"><button type="button" data-mode="tour" aria-pressed="true">Tour</button><button type="button" data-mode="explore" aria-pressed="false">Explore</button><button type="button" data-mode="car" aria-pressed="false">Car</button></div>
+ <div class="dj-row"><div class="dj-modes dj-glass" role="group" aria-label="View"><button type="button" data-mode="tour" aria-pressed="true">Guided tour</button><button type="button" data-mode="explore" aria-pressed="false">Explore</button><button type="button" data-mode="car" aria-pressed="false">The car</button></div>
  <button type="button" class="dj-iconbtn dj-glass" data-act="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
  <div class="dj-chips" role="group" aria-label="Show data flows"></div>
 </div>
@@ -33,15 +34,19 @@ def build(page, e, SITE, BRAND, ROOT):
  <h2></h2><p></p><div class="dj-src"></div>
  <div class="dj-nav"><button type="button" data-act="prev" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-act="play" aria-label="Pause tour"><span class="pz">❚❚ Pause</span><span class="pl">▶ Play tour</span></button><button type="button" data-act="next" aria-label="Next step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button><span class="sp"></span></div>
 </div>
-<div class="dj-legend dj-glass">
- <div><span class="pin"></span>At the circuit</div><div><span class="pin w"></span>Elsewhere in the world (not to scale)</div>
- <div><span class="sw"></span>Documented or reported route</div><div><span class="sw d"></span>Assumed route (not public)</div>
- <button type="button" data-act="sources">Sources &amp; method</button>
+<div class="dj-navc" role="group" aria-label="Camera">
+ <div class="dj-seg dj-glass" role="group" aria-label="Drag to"><button type="button" data-drag="move" aria-pressed="true" title="Drag moves the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>Move</button><button type="button" data-drag="rotate" aria-pressed="false" title="Drag rotates the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Rotate</button></div>
+ <div class="dj-zoom dj-glass"><button type="button" data-act="zin" aria-label="Zoom in">+</button><button type="button" data-act="zout" aria-label="Zoom out">−</button><button type="button" data-act="home" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></button></div>
+ <button type="button" class="dj-keybtn dj-glass" data-act="sources">Key &amp; sources</button>
 </div>
 <div class="dj-aero dj-glass" role="group" aria-label="Active aero" hidden><span>Active aero</span><button type="button" data-aero="auto" aria-pressed="true">Auto</button><button type="button" data-aero="0" aria-pressed="false">Corner mode</button><button type="button" data-aero="1" aria-pressed="false">Straight mode</button></div>
-<div class="dj-hint">Drag to orbit · scroll to zoom · tap a numbered point</div>
+<button type="button" class="dj-resume dj-glass" data-act="resume">▶ <span class="full">Back to the guided tour</span><span class="short">Tour</span></button>
+<div class="dj-hint">Drag to move · right-drag or two fingers to rotate · scroll or pinch to zoom</div>
 <aside class="dj-info dj-glass" hidden></aside>
-<aside class="dj-sources dj-glass" hidden><button type="button" class="dj-x" aria-label="Close">×</button><h3>Sources &amp; method</h3>
+<aside class="dj-sources dj-glass" hidden><button type="button" class="dj-x" aria-label="Close">×</button><h3>Key</h3>
+ <div class="dj-key"><div><span class="pin"></span>At the circuit</div><div><span class="pin w"></span>Elsewhere in the world (not to scale)</div><div><span class="sw"></span>Documented or reported route</div><div><span class="sw d"></span>Assumed route (not public)</div>
+ <div class="dj-keycats"></div></div>
+ <h3 style="margin-top:16px">Sources &amp; method</h3>
  <p style="font-size:13.5px;color:#cfd6e4">Each fact and route is tagged <span class="dj-conf c-doc">Documented</span> (FIA, Formula 1, a team or technology partner), <span class="dj-conf c-rep">Reported</span> (specialist press or reference sites) or <span class="dj-conf c-asm">Assumed</span> (our engineering assumption, drawn dashed). Places away from the circuit are drawn as islands and not to scale.</p>
  <ul class="dj-srclist"></ul></aside>
 </section>
