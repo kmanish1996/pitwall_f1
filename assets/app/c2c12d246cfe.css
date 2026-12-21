@@ -1305,7 +1305,7 @@ nav.tabs a[aria-current] .nav-yr,nav.tabs a:hover .nav-yr{-webkit-text-stroke:0;
 .yr-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
 .yr-h .yr{font:italic 900 1.18em/1 var(--f-display);letter-spacing:-.01em;background:linear-gradient(100deg,var(--red) 10%,#FF7A45 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;position:relative}
 .yr-h .yr::after{content:"";position:absolute;left:0;right:.1em;bottom:-.08em;height:.1em;background:repeating-linear-gradient(90deg,var(--fg) 0 .3em,transparent .3em .6em);opacity:.35;transform:skewX(-20deg)}
-.rp-cal{margin-top:34px}
+.rp-cal{margin-top:34px;scroll-margin-top:120px}
 .rp-cal-h{margin:0;font:800 26px var(--f-display);text-transform:uppercase;font-style:italic}
 .s27-back{background:var(--red)!important;color:#fff!important;border-color:transparent!important}
 .s27-test{border-style:dashed}

@@ -751,7 +751,7 @@ function renderSchedule27(animate){
       const st=`style="${animate?`animation-delay:${(i++%12)*30}ms`:"animation:none"}"`;
       if(r.test){html+=`<article class="sc sc-up s27-test" ${st}><div class="sc-top"><span class="sc-rd">TEST</span><span class="sc-date">${offDate(r.from,r.to)}</span><span class="sc-state">${offDays(r.from)} days</span></div>
         <h4>${FLAG("bh",24)}<span>Pre-season testing</span></h4><div class="sc-cir">${esc(r.place)}</div>
-        <div class="sc-cd"><b>${offDays(r.from)}</b> days to go<div class="sc-sm">Three days of running before the season</div></div>
+        <div class="sc-cd"><b>${offDays(r.from)}</b> days to go<div class="sc-sm">${offDays(r.to)-offDays(r.from)+1} days of running before the season</div></div>
         <div class="sc-rp"><a class="s27-go" href="/f1-${ny}-testing/">Testing guide</a></div></article>`;return}
       const dd=offDays(r.race);
       html+=`<article class="sc sc-up${r.rd===1?" sc-next":""}" ${st}>
@@ -3111,17 +3111,20 @@ function route(){
 }
 /* clean URLs: /calendar, /tracks/monza, /games/reaction-test … are the app's sections (Netlify serves index.html for them) */
 const APP_PATH=new RegExp("^/(?:(?:"+[...ROUTES,...Object.keys(LEGAL_ROUTES)].join("|")+")(?:/[\\w-]*)?)?/?$");
+/* a link such as /replay#rpCal goes to that part of the section */
+function hashTo(h){const t=document.getElementById(h);if(!t||!t.offsetParent)return false;t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});return true}
 function go(path,opt){
-  opt=opt||{};if(path===location.pathname+location.search)return;
+  opt=opt||{};if(path===location.pathname+location.search){if(opt.hash)hashTo(opt.hash);return}
   history[opt.replace?"replaceState":"pushState"](null,"",path);route();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname})}catch(e){}
+  if(opt.hash&&hashTo(opt.hash))return;
   if(opt.scroll!==false){const p=document.querySelector("section.panel:not([hidden])");if(p)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 }
 document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest&&e.target.closest("a[href^='/']");if(!a||a.target||a.hasAttribute("download"))return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin||!APP_PATH.test(u.pathname))return;
-  e.preventDefault();go(u.pathname+u.search,{scroll:u.pathname!=="/"});
+  e.preventDefault();go(u.pathname+u.search,{scroll:u.pathname!=="/",hash:u.hash.slice(1)});
 });
 addEventListener("popstate",()=>route());
 
@@ -3183,6 +3186,6 @@ if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")histor
 renderFooter();renderPulse();renderPicks();
 try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){RCX.pending=+q;history.replaceState(null,"","/race-centre")}}catch(e){}
 rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawLegend();drawReplay();renderSessions(new Date());
-route();tickCountdown();setInterval(tickCountdown,1000);
+route();if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);tickCountdown();setInterval(tickCountdown,1000);
 if(!reduce)setTimeout(()=>runLights(false),400);
 })();
