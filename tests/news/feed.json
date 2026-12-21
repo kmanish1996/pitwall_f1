@@ -1,0 +1,813 @@
+{
+ "updated": "2026-12-21T14:15:00.000Z",
+ "summaries": true,
+ "sources": [
+  {
+   "id": "f1com",
+   "name": "Formula1.com",
+   "home": "https://www.formula1.com/en/latest",
+   "ok": true,
+   "lastOk": 1797878953129
+  },
+  {
+   "id": "autosport",
+   "name": "Autosport",
+   "home": "https://www.autosport.com/f1/news/",
+   "ok": true,
+   "lastOk": 1797878953130
+  },
+  {
+   "id": "motorsport",
+   "name": "Motorsport.com",
+   "home": "https://www.motorsport.com/f1/news/",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "therace",
+   "name": "The Race",
+   "home": "https://www.the-race.com/formula-1/",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "planetf1",
+   "name": "PlanetF1",
+   "home": "https://www.planetf1.com/news",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "crash",
+   "name": "Crash.net",
+   "home": "https://www.crash.net/f1/news",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "racefans",
+   "name": "RaceFans",
+   "home": "https://www.racefans.net/",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "bbc",
+   "name": "BBC Sport",
+   "home": "https://www.bbc.com/sport/formula1",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "sky",
+   "name": "Sky Sports",
+   "home": "https://www.skysports.com/f1/news",
+   "ok": true,
+   "lastOk": 1797878953130
+  },
+  {
+   "id": "gpfans",
+   "name": "GPFans",
+   "home": "https://www.gpfans.com/en/f1-news/",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "racer",
+   "name": "RACER",
+   "home": "https://racer.com/f1/",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "msweek",
+   "name": "Motorsport Week",
+   "home": "https://www.motorsportweek.com/",
+   "ok": false,
+   "lastOk": null
+  },
+  {
+   "id": "checkered",
+   "name": "The Checkered Flag",
+   "home": "https://www.thecheckeredflag.co.uk/open-wheel/formula-1/",
+   "ok": false,
+   "lastOk": null
+  }
+ ],
+ "stories": [
+  {
+   "id": "IzTmajTJHC",
+   "h": "Andy Cowell leaves Aston Martin as ex-Honda engineer arrives",
+   "s": "Andy Cowell has left Aston Martin, Autosport reports. The team has hired David George, who previously worked at Honda, to take charge of fitting the power unit into the car.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/6xEwV7M0/s6/andy-cowell-aston-martin-racin-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/cowell-leaves-aston-martin-as-former-honda-engineer-joins/10884219"
+   },
+   "t": "2026-12-21T13:38:29.000Z",
+   "up": "2026-12-21T13:38:29.000Z",
+   "teams": [
+    "aston-martin"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/cowell-leaves-aston-martin-as-former-honda-engineer-joins/10884219"
+    }
+   ]
+  },
+  {
+   "id": "sDqrouPZb-",
+   "h": "Wache explains how Red Bull bounced back in 2026",
+   "s": "Red Bull technical director Pierre Wache has set out the reasons the team climbed from the midfield to third in the 2026 constructors' championship, in an interview with Autosport.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/0mXyMaM6/s6/max-verstappen-red-bull-racing-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/red-bull-explains-the-key-factors-to-its-2026-f1-turnaround/10884144"
+   },
+   "t": "2026-12-21T09:24:17.000Z",
+   "up": "2026-12-21T09:24:17.000Z",
+   "teams": [
+    "red-bull"
+   ],
+   "drivers": [],
+   "topic": "tech",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/red-bull-explains-the-key-factors-to-its-2026-f1-turnaround/10884144"
+    }
+   ]
+  },
+  {
+   "id": "x2_ZfH72gp",
+   "h": "Sky pundits pick their driver and team boss of 2026",
+   "s": "Sky Sports' pundits debate which drivers stood out in 2026, from Max Verstappen to champion Kimi Antonelli, and name their team boss of the year.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e2.365dm.com/26/12/1920x1080/skysports-f1-drivers-group_7436220.jpg?20261217234727",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13625057/max-verstappen-kimi-antonelli-f1-pundits-pick-best-drivers-and-team-principal-of-the-2026-season-in-podcast-debate"
+   },
+   "t": "2026-12-21T06:00:00.000Z",
+   "up": "2026-12-21T06:00:00.000Z",
+   "teams": [
+    "red-bull",
+    "mercedes"
+   ],
+   "drivers": [
+    "verstappen",
+    "antonelli"
+   ],
+   "topic": "feature",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13625057/max-verstappen-kimi-antonelli-f1-pundits-pick-best-drivers-and-team-principal-of-the-2026-season-in-podcast-debate"
+    }
+   ]
+  },
+  {
+   "id": "s0PpRR_qd9",
+   "h": "When and where F1's 2027 pre-season testing happens",
+   "s": "Autosport has put together a guide to pre-season testing for 2027: the dates, the venue and how the running is organised before the new season begins.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/0ZqAz9V6/s6/lewis-hamilton-ferrari-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/f1-2027-pre-season-testing-all-dates-details-and-key-information/10883782"
+   },
+   "t": "2026-12-20T13:00:03.000Z",
+   "up": "2026-12-20T13:00:03.000Z",
+   "teams": [],
+   "drivers": [],
+   "topic": "feature",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/f1-2027-pre-season-testing-all-dates-details-and-key-information/10883782"
+    }
+   ]
+  },
+  {
+   "id": "xRWJDgryUd",
+   "h": "Why Antonelli's title means so much to Italy",
+   "s": "Formula1.com looks at why Kimi Antonelli's championship has struck such a chord with Italian fans.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://media.formula1.com/image/preview3.jpg",
+    "c": "Formula1.com",
+    "l": "https://www.formula1.com/en/latest/article/what-antonellis-breakthrough-f1-title-win-means-to-italy.preview3"
+   },
+   "t": "2026-12-20T09:00:00.000Z",
+   "up": "2026-12-20T09:00:00.000Z",
+   "teams": [
+    "mercedes"
+   ],
+   "drivers": [
+    "antonelli"
+   ],
+   "topic": "feature",
+   "major": false,
+   "src": [
+    {
+     "n": "Formula1.com",
+     "u": "https://www.formula1.com/en/latest/article/what-antonellis-breakthrough-f1-title-win-means-to-italy.preview3"
+    }
+   ]
+  },
+  {
+   "id": "uuBsQ55X5S",
+   "h": "Cadillac opens its own F1 engine factory for 2030",
+   "s": "General Motors' engine company has opened a plant in North Carolina, Autosport reports. It is where Cadillac's own V8 Formula 1 engine for 2030 will be built.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/YpbA4gd0/s6/general-motors-performance-pow-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/cadillac-opens-factory-for-f1-2030-v8-engines/10883874"
+   },
+   "t": "2026-12-19T08:18:07.000Z",
+   "up": "2026-12-19T08:18:07.000Z",
+   "teams": [
+    "cadillac"
+   ],
+   "drivers": [],
+   "topic": "business",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/cadillac-opens-factory-for-f1-2030-v8-engines/10883874"
+    }
+   ]
+  },
+  {
+   "id": "L5FZOgIVDE",
+   "h": "Ferrari's track engineering chief Togninalli is leaving",
+   "s": "Matteo Togninalli, who has run Ferrari's track engineering for years, is leaving Maranello, Autosport reports. He is one of the longest-serving engineers in the team, and his exit adds to a period of upheaval at the top of the Scuderia.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e1.365dm.com/26/12/1920x1080/skysports-matteo-togninalli_7436429.jpg?20261218110241",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/live-blog/12433/12466779/f1-news-rumours-and-gossip-formula-1-latest-updates-on-teams-driver-transfer-market-and-contracts"
+   },
+   "t": "2026-12-18T09:20:57.000Z",
+   "up": "2026-12-18T14:00:00.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/key-ferrari-f1-engineer-matteo-togninalli-departs-maranello/10883646"
+    },
+    {
+     "n": "Formula1.com",
+     "u": "https://www.formula1.com/en/latest/article/ferrari-announce-another-senior-departure-after-vasseur-exit.preview2"
+    },
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/live-blog/12433/12466779/f1-news-rumours-and-gossip-formula-1-latest-updates-on-teams-driver-transfer-market-and-contracts"
+    }
+   ]
+  },
+  {
+   "id": "M8vjQnJh1o",
+   "h": "Wolff: Mercedes marked out 2026 while it was struggling",
+   "s": "Toto Wolff says Mercedes picked out 2026 as its season to target even while the team was struggling with the ground-effect cars of the previous rules, Autosport reports.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/YBVjRgJY/s6/george-russell-mercedes-andrea.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/mercedes-highlighted-f1-2026-as-our-year-during-ground-effect-struggles/10883503"
+   },
+   "t": "2026-12-17T17:00:03.000Z",
+   "up": "2026-12-17T17:00:03.000Z",
+   "teams": [
+    "mercedes"
+   ],
+   "drivers": [],
+   "topic": "feature",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/mercedes-highlighted-f1-2026-as-our-year-during-ground-effect-struggles/10883503"
+    }
+   ]
+  },
+  {
+   "id": "SM4TqvUPfP",
+   "h": "Ferrari want 'leadership, not big names' in their next boss",
+   "s": "Ferrari CEO Benedetto Vigna has explained what he is looking for in the team's next principal, Autosport reports. Leadership counts for more than a famous name, he says, as Ferrari begin the search for Fred Vasseur's successor.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e1.365dm.com/26/12/1920x1080/skysports-benedetto-vigna-lewis-hamilton_7435957.jpg?20261217191307",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13624554/ferrari-receive-lots-of-approaches-to-succeed-frederic-vasseur-as-team-boss-as-benedetto-vigna-details-what-they-are-looking-for"
+   },
+   "t": "2026-12-16T17:03:19.000Z",
+   "up": "2026-12-16T18:15:00.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/5pm-gmt-what-ferrari-wants-in-its-next-team-principal-we-need-leadership-not-big-names/10883324"
+    },
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13624554/ferrari-receive-lots-of-approaches-to-succeed-frederic-vasseur-as-team-boss-as-benedetto-vigna-details-what-they-are-looking-for"
+    }
+   ]
+  },
+  {
+   "id": "n4ojv3aR04",
+   "h": "Ferrari's 2027 car is the SF-27, launching in February",
+   "s": "Ferrari have confirmed that their 2027 challenger will be called the SF-27 and that it will be revealed in February, according to Autosport.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/YBVjdKWY/s6/lewis-hamilton-ferrari-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314"
+   },
+   "t": "2026-12-16T17:00:02.000Z",
+   "up": "2026-12-16T17:00:02.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [],
+   "topic": "tech",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314"
+    }
+   ]
+  },
+  {
+   "id": "NqLulUEEle",
+   "h": "Cadillac F1 owners cleared in US criminal investigation",
+   "s": "The owners behind Cadillac's Formula 1 team have been cleared in a criminal investigation in the United States, Autosport reports, with Mark Walter no longer under investigation.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/0mXywp56/s6/sergio-perez-cadillac-racing-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/cadillac-f1-owners-cleared-from-criminal-investigation-in-united-states/10883315"
+   },
+   "t": "2026-12-16T16:49:01.000Z",
+   "up": "2026-12-16T16:49:01.000Z",
+   "teams": [
+    "cadillac"
+   ],
+   "drivers": [],
+   "topic": "business",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/cadillac-f1-owners-cleared-from-criminal-investigation-in-united-states/10883315"
+    }
+   ]
+  },
+  {
+   "id": "IM3qxEvjpV",
+   "h": "Wolff: team orders 'put a shadow' over a title",
+   "s": "Toto Wolff has explained why he dislikes team orders, saying they can cast a shadow over a championship. Thinking back to Qatar, the Mercedes boss told Autosport why he avoids using them.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/2GdwQvVY/s6/andrea-kimi-antonelli-mercedes-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/wolff-on-why-he-doesnt-like-f1-team-orders-it-puts-a-shadow-onto-a-championship/10883181"
+   },
+   "t": "2026-12-16T11:15:09.000Z",
+   "up": "2026-12-16T11:15:09.000Z",
+   "teams": [
+    "mercedes"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/wolff-on-why-he-doesnt-like-f1-team-orders-it-puts-a-shadow-onto-a-championship/10883181"
+    }
+   ]
+  },
+  {
+   "id": "IrzrzH1ZOd",
+   "h": "Hynes and Symonds leave as Cadillac's shake-up goes on",
+   "s": "Cadillac's reshuffle is continuing, Autosport reports: two senior figures at the new team, Marc Hynes and Pat Symonds, are leaving.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/6n7ApNl0/s6/marc-hynes-cadillac-f1-team-ch.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/cadillac-f1-overhaul-continues-as-hynes-and-symonds-leave/10883123"
+   },
+   "t": "2026-12-16T08:13:10.000Z",
+   "up": "2026-12-16T08:13:10.000Z",
+   "teams": [
+    "cadillac"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/cadillac-f1-overhaul-continues-as-hynes-and-symonds-leave/10883123"
+    }
+   ]
+  },
+  {
+   "id": "mUiB2PiORi",
+   "h": "Lambiase starts at McLaren in July 2027 as Red Bull reshuffle",
+   "s": "Gianpiero Lambiase will begin as McLaren's chief racing officer in July 2027 after leaving Red Bull, Sky Sports reports. Red Bull have reorganised their race team following the exit of Max Verstappen's race engineer.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/YBe5ZPl2/s6/gianpiero-lambiase-red-bull-ra-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/lambiase-to-join-mclaren-in-july/10883024"
+   },
+   "t": "2026-12-15T16:40:00.000Z",
+   "up": "2026-12-15T16:42:19.000Z",
+   "teams": [
+    "mclaren",
+    "red-bull"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13624153/mclaren-reveal-start-date-for-gianpiero-lambiase-as-red-bull-announce-new-racing-structure-following-departure-of-max-verstappens-engineer"
+    },
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/lambiase-to-join-mclaren-in-july/10883024"
+    }
+   ]
+  },
+  {
+   "id": "MwolCjI_0D",
+   "h": "Williams will reveal its 2027 colours on its 50th birthday",
+   "s": "Williams will show its 2027 livery in London on the date of the team's 50th anniversary, with a fan event planned alongside it, Autosport reports.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/0R7BbxB2/s6/carlos-sainz-williams-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/williams-to-unveil-f1-2027-livery-in-february/10883003"
+   },
+   "t": "2026-12-15T15:36:15.000Z",
+   "up": "2026-12-15T15:36:15.000Z",
+   "teams": [
+    "williams"
+   ],
+   "drivers": [],
+   "topic": "other",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/williams-to-unveil-f1-2027-livery-in-february/10883003"
+    }
+   ]
+  },
+  {
+   "id": "lYb1_-CnVM",
+   "h": "Wolff: Antonelli's title can help Russell's mindset",
+   "s": "Toto Wolff thinks George Russell will go into 2027 in a better frame of mind now that his Mercedes team-mate Kimi Antonelli is world champion, Autosport reports.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/0o5AVVDY/s6/george-russell-mercedes-andrea-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/wolff-antonelli-being-f1-champion-should-help-russell-in-f1-2027/10882951"
+   },
+   "t": "2026-12-15T14:13:12.000Z",
+   "up": "2026-12-15T14:13:12.000Z",
+   "teams": [
+    "mercedes"
+   ],
+   "drivers": [
+    "russell",
+    "antonelli"
+   ],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/wolff-antonelli-being-f1-champion-should-help-russell-in-f1-2027/10882951"
+    }
+   ]
+  },
+  {
+   "id": "8oshYey9_Q",
+   "h": "Hamilton thanks Vasseur after his Ferrari exit",
+   "s": "Lewis Hamilton has spoken for the first time since Fred Vasseur left Ferrari, Sky Sports reports, saying his career would have taken a different path without him.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e1.365dm.com/26/12/1920x1080/skysports-ferrari-lewis-hamilton_7433769.jpg?20261215140751",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13624093/lewis-hamilton-releases-statement-following-fred-vasseurs-departure-as-ferrari-team-principal"
+   },
+   "t": "2026-12-15T13:57:00.000Z",
+   "up": "2026-12-15T16:59:28.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [
+    "hamilton"
+   ],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13624093/lewis-hamilton-releases-statement-following-fred-vasseurs-departure-as-ferrari-team-principal"
+    },
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/ferrari-drivers-react-to-vasseur-exit/10883030"
+    }
+   ]
+  },
+  {
+   "id": "Sbx_Jgc2Uh",
+   "h": "Chandhok: give Hamilton a say in Vasseur's successor",
+   "s": "Sky Sports F1's Karun Chandhok believes Ferrari should involve Lewis Hamilton when they choose the person who replaces Fred Vasseur as team principal.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e2.365dm.com/26/12/1920x1080/skysports-lewis-hamilton-ferrari_7433455.jpg?20261214232154",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13623925/ferrari-should-involve-lewis-hamilton-in-decision-over-who-replaces-fred-vasseur-as-team-principal-says-karun-chandhok"
+   },
+   "t": "2026-12-15T09:00:00.000Z",
+   "up": "2026-12-15T09:00:00.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [
+    "hamilton"
+   ],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13623925/ferrari-should-involve-lewis-hamilton-in-decision-over-who-replaces-fred-vasseur-as-team-principal-says-karun-chandhok"
+    }
+   ]
+  },
+  {
+   "id": "3bcExrAJIE",
+   "h": "Brundle: Vasseur's exit will have shocked Ferrari's drivers",
+   "s": "Martin Brundle says Lewis Hamilton and Charles Leclerc will have been caught by surprise by Fred Vasseur's sudden departure as Ferrari team principal.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e1.365dm.com/26/12/1920x1080/skysports-lewis-hamilton-charles_7433399.jpg?20261214214447",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13623926/fred-vasseur-lewis-hamilton-and-charles-leclerc-will-be-shocked-by-ferrari-team-principals-sudden-exit-says-martin-brundle"
+   },
+   "t": "2026-12-14T21:45:00.000Z",
+   "up": "2026-12-14T21:45:00.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [
+    "hamilton",
+    "leclerc"
+   ],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13623926/fred-vasseur-lewis-hamilton-and-charles-leclerc-will-be-shocked-by-ferrari-team-principals-sudden-exit-says-martin-brundle"
+    }
+   ]
+  },
+  {
+   "id": "M4V4WPXv_J",
+   "h": "Horner, Stella and Rivola among names for the Ferrari job",
+   "s": "Ferrari are hunting for a team principal for the sixth time in 13 years. Sky Sports runs through the possible candidates, a list that includes Christian Horner, Andrea Stella and Massimo Rivola. None has been confirmed as a target.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e1.365dm.com/26/12/1920x1080/skysports-f1-ferrari-christian-horner_7433088.jpg?20261214150635",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13623791/fred-vasseur-the-potential-candidates-for-ferraris-next-team-principal-including-christian-horner-andrea-stella-massimo-rivola"
+   },
+   "t": "2026-12-14T15:53:00.000Z",
+   "up": "2026-12-14T15:53:00.000Z",
+   "teams": [
+    "ferrari",
+    "mclaren"
+   ],
+   "drivers": [],
+   "topic": "rumour",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13623791/fred-vasseur-the-potential-candidates-for-ferraris-next-team-principal-including-christian-horner-andrea-stella-massimo-rivola"
+    }
+   ]
+  },
+  {
+   "id": "J3H7QLxwu-",
+   "h": "Fred Vasseur quits as Ferrari team principal",
+   "s": "Fred Vasseur has stepped down as Ferrari's team principal and general manager, effective straight away, Sky Sports reports. He gave personal reasons for leaving.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e0.365dm.com/26/09/1920x1080/skysports-ferrari-frederic-vasseur_7363897.jpg?20260929110534",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
+   },
+   "t": "2026-12-14T09:21:00.000Z",
+   "up": "2026-12-15T10:00:00.000Z",
+   "teams": [
+    "ferrari"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
+    },
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/fred-vasseur-resigns-from-ferrari-f1-team-principal-role/10882695"
+    },
+    {
+     "n": "Formula1.com",
+     "u": "https://www.formula1.com/en/latest/article/vasseur-issues-first-reaction-after-ferrari-resignation.preview1"
+    }
+   ]
+  },
+  {
+   "id": "pMwllFEVqv",
+   "h": "Antonelli lifts his F1 title trophy at the FIA Awards",
+   "s": "Kimi Antonelli has formally received the 2026 drivers' championship trophy at the FIA Awards in Shanghai, Sky Sports reports, with Mercedes also honoured as constructors' champions.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://e1.365dm.com/26/12/1920x1080/skysports-kimi-antonelli_7431233.jpg?20261212150358",
+    "c": "Sky Sports",
+    "l": "https://www.skysports.com/f1/news/12433/13622686/kimi-antonelli-collects-drivers-championship-trophy-for-2026-f1-title-win-at-fia-awards-with-mercedes-also-crowned"
+   },
+   "t": "2026-12-12T15:00:00.000Z",
+   "up": "2026-12-12T15:00:00.000Z",
+   "teams": [
+    "mercedes"
+   ],
+   "drivers": [
+    "antonelli"
+   ],
+   "topic": "results",
+   "major": false,
+   "src": [
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13622686/kimi-antonelli-collects-drivers-championship-trophy-for-2026-f1-title-win-at-fia-awards-with-mercedes-also-crowned"
+    }
+   ]
+  },
+  {
+   "id": "cu1NMBkkYz",
+   "h": "McLaren's Norris appeal fails, so Red Bull keep third",
+   "s": "McLaren's right of review over Lando Norris's Abu Dhabi time penalty has been rejected, Autosport reports. The penalty stands, which means Red Bull hold on to third place in the constructors' championship.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/YBVjd4nY/s6/lando-norris-mclaren-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/red-bull-retains-third-in-f1-standings-as-mclaren-right-of-review-is-rejected/10882392"
+   },
+   "t": "2026-12-12T09:03:53.000Z",
+   "up": "2026-12-12T09:06:00.000Z",
+   "teams": [
+    "mclaren",
+    "red-bull"
+   ],
+   "drivers": [
+    "norris"
+   ],
+   "topic": "rules",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/red-bull-retains-third-in-f1-standings-as-mclaren-right-of-review-is-rejected/10882392"
+    },
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13622908/mclaren-unsuccessful-in-bid-to-overturn-lando-norris-abu-dhabi-grand-prix-penalty"
+    }
+   ]
+  },
+  {
+   "id": "Pg5_xaK5_O",
+   "h": "Aston Martin name Jonathan Wheatley as team principal",
+   "s": "Aston Martin have confirmed Jonathan Wheatley as their new Formula 1 team principal, Autosport reports.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/6grQ4pbY/s6/jonathan-wheatley-3.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/aston-martin-f1-confirms-wheatley-as-new-team-principal/10882051"
+   },
+   "t": "2026-12-10T16:31:49.000Z",
+   "up": "2026-12-10T16:32:00.000Z",
+   "teams": [
+    "aston-martin"
+   ],
+   "drivers": [],
+   "topic": "people",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/aston-martin-f1-confirms-wheatley-as-new-team-principal/10882051"
+    },
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13621307/jonathan-wheatley-joining-aston-martin-as-team-principal-from-2027-reporting-to-adrian-newey"
+    }
+   ]
+  },
+  {
+   "id": "o0wrnOyLKS",
+   "h": "FIA confirms F1's switch back to V8 engines for 2030",
+   "s": "The FIA World Motor Sport Council has formally approved Formula 1's return to V8 engines from 2030, Autosport reports, signing off the next engine formula.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/2GzGaxE0/s6/a-huge-fia-flag-flies-on-the-g-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/wmsc-approves-f1-return-to-v8-in-2030/10881992"
+   },
+   "t": "2026-12-10T12:09:56.000Z",
+   "up": "2026-12-10T12:35:00.000Z",
+   "teams": [],
+   "drivers": [],
+   "topic": "rules",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/wmsc-approves-f1-return-to-v8-in-2030/10881992"
+    },
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13622289/f1s-return-to-v8-engines-for-2030-season-made-official-as-fresh-details-including-overtake-mode-revealed-by-fia"
+    }
+   ]
+  },
+  {
+   "id": "UIvrtmTqK5",
+   "h": "Red Bull top the Abu Dhabi test as Ferrari hit engine trouble",
+   "s": "Red Bull set the pace at the post-season test in Abu Dhabi, Autosport reports, while Ferrari's running was interrupted by an engine problem.",
+   "by": "claude-haiku-5-5",
+   "img": {
+    "u": "https://cdn-1.motorsport.com/images/amp/68Vw1Ax2/s6/isack-hadjar-red-bull-racing-2.jpg",
+    "c": "Autosport",
+    "l": "https://www.autosport.com/f1/news/abu-dhabi-post-season-f1-test-red-bull-quickest-while-ferrari-suffers-engine-issue/10881568"
+   },
+   "t": "2026-12-08T14:36:48.000Z",
+   "up": "2026-12-08T15:15:00.000Z",
+   "teams": [
+    "red-bull",
+    "ferrari"
+   ],
+   "drivers": [],
+   "topic": "race",
+   "major": false,
+   "src": [
+    {
+     "n": "Autosport",
+     "u": "https://www.autosport.com/f1/news/abu-dhabi-post-season-f1-test-red-bull-quickest-while-ferrari-suffers-engine-issue/10881568"
+    },
+    {
+     "n": "Sky Sports",
+     "u": "https://www.skysports.com/f1/news/12433/13621550/f1-abu-dhabi-post-season-test-isack-hadjar-fastest-as-lewis-hamilton-charles-leclerc-suffer-ferrari-power-unit-issues"
+    }
+   ]
+  }
+ ]
+}

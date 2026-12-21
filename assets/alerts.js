@@ -1,9 +1,11 @@
-/* Race alerts: opt-in browser notifications when a race (or qualifying / sprint) goes live and when the result is in.
+/* Race alerts: opt-in browser notifications when a race (or qualifying / sprint) goes live, when the result is in,
+   and (optional) when a big F1 news story breaks.
    Any element with [data-alerts] becomes a button that opens the alert settings. Works on the app and the static pages. */
 (function () {
   "use strict";
   var KINDS = [["race", "Race start", "When the lights go out"], ["quali", "Qualifying", "When qualifying starts"],
-               ["sprint", "Sprint", "When a sprint starts"], ["results", "Race result", "Winner and podium, with the race story"]];
+               ["sprint", "Sprint", "When a sprint starts"], ["results", "Race result", "Winner and podium, with the race story"],
+               ["news", "Big F1 stories", "When three or more outlets report the same story within 30 minutes (at most four a day)"]];
   var LS = "pw-alerts";
   function load() { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } }
   function save(v) { try { v ? localStorage.setItem(LS, JSON.stringify(v)) : localStorage.removeItem(LS); } catch (e) {} }
@@ -57,15 +59,17 @@
 
   function open(btn) {
     if (!document.getElementById("pwa-css")) { var st = document.createElement("style"); st.id = "pwa-css"; st.textContent = css; document.head.appendChild(st); }
-    var on = load(), prefs = on || { race: true, quali: false, sprint: false, results: true };
+    var fromNews = btn && btn.getAttribute && btn.getAttribute("data-alerts") === "news";
+    var on = load(), prefs = on ? Object.assign({}, on) : (fromNews ? { race: false, quali: false, sprint: false, results: false, news: true } : { race: true, quali: false, sprint: false, results: true, news: false });
+    if (fromNews) prefs.news = true;
     var bg = document.createElement("div"); bg.className = "pwa-bg";
-    var box = '<div class="pwa" role="dialog" aria-modal="true" aria-labelledby="pwaT"><h3 id="pwaT">🔔 Race alerts</h3>';
+    var box = '<div class="pwa" role="dialog" aria-modal="true" aria-labelledby="pwaT"><h3 id="pwaT">🔔 ' + (fromNews ? "Big-story alerts" : "Race alerts") + "</h3>";
     if (!supported || (ios && !standalone)) {
       box += ios ? "<p>On iPhone and iPad, alerts work once Pit Wall is on your Home Screen: tap <b>Share</b> → <b>Add to Home Screen</b>, open Pit Wall from there, then turn alerts on.</p>"
                  : "<p>This browser can't show notifications. Try Chrome, Edge, Firefox or Safari, or add the race calendar instead.</p>";
       box += '<div class="row"><a class="go" href="/subscribe/" style="font-weight:700;color:#E10600">Add the calendar instead</a><button type="button" data-x>Close</button></div></div>';
     } else {
-      box += "<p>A notification on this device when the session starts. Free, no sign-up, turn off any time.</p>";
+      box += "<p>" + (fromNews ? "A notification on this device when a big F1 story breaks." : "A notification on this device when the session starts.") + " Free, no sign-up, turn off any time.</p>";
       KINDS.forEach(function (k) { box += '<label><input type="checkbox" name="' + k[0] + '"' + (prefs[k[0]] ? " checked" : "") + '><span>' + k[1] + "<small>" + k[2] + "</small></span></label>"; });
       box += '<div class="row"><button type="button" class="go" data-on>' + (on ? "Save" : "Turn on alerts") + "</button>" + (on ? '<button type="button" data-off>Turn off</button>' : "") + '<button type="button" data-x>Close</button></div><div class="msg" aria-live="polite"></div></div>';
     }
@@ -94,7 +98,10 @@
 
   function label() {
     var on = load();
-    document.querySelectorAll("[data-alerts]").forEach(function (b) { b.textContent = on ? "🔔 Race alerts on" : "🔔 Get race-live alerts"; b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.querySelectorAll("[data-alerts]").forEach(function (b) {
+      if (b.getAttribute("data-alerts") === "news") { var n = !!(on && on.news); b.textContent = n ? "🔔 Big-story alerts on" : "🔔 Alert me to big stories"; b.setAttribute("aria-pressed", n ? "true" : "false"); return; }
+      b.textContent = on ? "🔔 Race alerts on" : "🔔 Get race-live alerts"; b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
   // keep the saved state honest if the browser dropped the subscription
   if (supported && load()) currentSub().then(function (s) { if (!s) { save(null); label(); } }).catch(function () {});

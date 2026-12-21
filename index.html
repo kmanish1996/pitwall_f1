@@ -1211,6 +1211,72 @@ nav.tabs a:first-child{padding-left:0}
 .theme-btn:hover{border-color:var(--muted)}
 .theme-btn svg{width:17px;height:17px}
 .theme-btn .sun{display:none}:root[data-theme="light"] .theme-btn .sun{display:block}:root[data-theme="light"] .theme-btn .moon{display:none}
+/* ---------- F1 News ---------- */
+.nw-head p{color:var(--muted);max-width:60ch;margin:6px 0 0}
+.nw-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red-glow);margin-right:7px;vertical-align:1px;animation:nwPulse 2.4s infinite}
+@keyframes nwPulse{0%{box-shadow:0 0 0 0 var(--red-glow)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.nw-live{animation:none}}
+.nw-bell{font:700 13px var(--f-body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.nw-bell:hover{border-color:var(--muted)}
+.nw-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 14px;padding:2px 16px 4px;scroll-padding:16px}
+.nw-filters::-webkit-scrollbar{display:none}
+@media (min-width:860px){.nw-filters{flex-wrap:wrap;overflow:visible;margin:6px 0 18px;padding:0}}
+.nw-chip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 13px;font:600 13px/1.2 var(--f-body);cursor:pointer;white-space:nowrap}
+.nw-chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));flex:none}
+.nw-chip small{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.nw-chip:hover{border-color:var(--muted)}
+.nw-chip[aria-pressed="true"]{background:var(--fg);color:var(--carbon);border-color:var(--fg)}
+.nw-chip[aria-pressed="true"] small{color:inherit;opacity:.65}
+.nw-chip.nw-sep{margin-left:6px}
+.nw-feed{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:860px){.nw-feed{grid-template-columns:1fr 1fr;gap:18px}}
+@media (min-width:1180px){.nw-feed{grid-template-columns:1fr 1fr 1fr}}
+.nw-card{--tc:var(--red);position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.nw-card:hover{border-color:color-mix(in srgb,var(--tc) 60%,var(--line));box-shadow:0 10px 28px -18px color-mix(in srgb,var(--tc) 70%,transparent)}
+.nw-card:focus-within{border-color:var(--tc)}
+.nw-go{position:absolute;inset:0;z-index:1;border-radius:10px}
+.nw-go:focus-visible{outline:2px solid var(--tc);outline-offset:-2px}
+.nw-img{position:relative;aspect-ratio:16/9;background:#0D1119;overflow:hidden;flex:none}
+.nw-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.nw-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc);z-index:2}
+.nw-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px 16px;color:#fff;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tc) 70%,#0B0E15) 0%,#0B0E15 62%),#0B0E15}
+.nw-ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px);mask:linear-gradient(90deg,transparent,#000 55%)}
+.nw-ph b{position:relative;font:italic 900 13px var(--f-display);letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.nw-ph span{position:relative;font:italic 900 clamp(26px,4vw,36px)/1 var(--f-display);text-transform:uppercase}
+.nw-credit{position:absolute;right:8px;bottom:9px;z-index:3;font:600 11px var(--f-body);color:#fff;background:rgba(5,7,12,.62);padding:2px 7px;border-radius:3px;text-decoration:none;backdrop-filter:blur(3px)}
+.nw-credit:hover{text-decoration:underline}
+.nw-noimg .nw-credit{display:none}
+.nw-chip.nw-zero{opacity:.5}
+.nw-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 13px;flex:1}
+.nw-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:600 12px var(--f-body);color:var(--muted)}
+.nw-tm{font:800 12px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 85%,var(--fg))}
+.nw-pill{font:800 10.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--red);color:#fff}
+.nw-pill.rum{background:transparent;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 55%,transparent)}
+.nw-card h3{margin:0;font:800 23px/1.12 var(--f-display);font-style:normal;text-transform:none;letter-spacing:0;text-wrap:balance}
+.nw-card p{margin:0;font-size:15px;line-height:1.55;color:color-mix(in srgb,var(--fg) 84%,var(--muted))}
+.nw-src{position:relative;z-index:2;margin-top:auto;padding-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.nw-src a{color:var(--muted);text-decoration:none;font-weight:600}
+.nw-src a:hover{color:var(--fg);text-decoration:underline}
+.nw-src a+a::before{content:"·";margin:0 6px;color:var(--muted);font-weight:400;display:inline-block}
+@media (min-width:860px){
+  .nw-card.nw-lead{grid-column:1/-1;flex-direction:row}
+  .nw-lead .nw-img{flex:0 0 58%;aspect-ratio:auto;min-height:330px}
+  .nw-lead .nw-body{padding:24px 26px 20px;gap:12px}
+  .nw-lead h3{font-size:clamp(30px,2.8vw,42px)}
+  .nw-lead p{font-size:16.5px}
+}
+.nw-card.nw-flash{animation:nwFlash 1.8s ease 2}
+@keyframes nwFlash{50%{border-color:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 40%,transparent)}}
+.nw-sk{background:var(--panel);border:1px solid var(--line);border-radius:10px;height:360px;position:relative;overflow:hidden}
+.nw-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--fg) 6%,transparent) 50%,transparent 70%);animation:nwSk 1.4s infinite;transform:translateX(-100%)}
+@keyframes nwSk{to{transform:translateX(100%)}}
+.nw-empty{grid-column:1/-1;padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.nw-more{display:block;margin:20px auto 0;font:700 14px var(--f-body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:6px;padding:11px 22px;cursor:pointer}
+.nw-more:hover{border-color:var(--muted)}
+.nw-new{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;font:800 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);border:0;border-radius:999px;padding:11px 18px;box-shadow:0 10px 30px -8px var(--red-glow);cursor:pointer}
+.nw-note{margin:26px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:80ch}
+.nw-note a{color:inherit}
 </style>
 
 <header class="strip">
@@ -1220,6 +1286,7 @@ nav.tabs a:first-child{padding-left:0}
     <a href="/learn" class="learn-cta" id="learnCta"><i aria-hidden="true"></i><span class="full">Wanna learn about F1?</span><span class="short">Learn F1</span></a>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Light / dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
     <nav class="tabs" aria-label="Sections">
+      <a href="/news" class="nav-news">News</a>
       <a href="/standings">Standings</a>
       <a href="/race-centre">Race centre</a>
       <a href="/replay">Season replay</a>
@@ -1276,6 +1343,19 @@ nav.tabs a:first-child{padding-left:0}
   </div>
 
   <!-- STANDINGS -->
+  <section class="panel" id="p-news" hidden>
+    <div class="p-head nw-head">
+      <div><div class="label"><i class="nw-live" aria-hidden="true"></i><span id="nwUpd">Updated every 5 minutes</span></div><h2>F1 News</h2>
+        <p>The latest Formula 1 stories, rumours and paddock news from 13 outlets, one card per story, each in 60 words. Tap a card to read it at the source.</p></div>
+      <button type="button" class="nw-bell" data-alerts="news">🔔 Alert me to big stories</button>
+    </div>
+    <div class="nw-filters" id="nwFilters" role="toolbar" aria-label="Show stories about"></div>
+    <div class="nw-feed" id="nwFeed" aria-live="polite" aria-busy="true"></div>
+    <button type="button" class="nw-more" id="nwMore" hidden>Show more stories</button>
+    <button type="button" class="nw-new" id="nwNew" hidden></button>
+    <p class="nw-note">Headlines and summaries are written by AI (Claude, by Anthropic) from each outlet's own headline and teaser, then linked to the original reporting: read the full story there. When several outlets report the same story it appears once, with every source listed. Pictures are shown from the outlet credited on each one. Pit Wall F1 is an unofficial fan site, not associated with Formula 1 or any outlet listed.</p>
+  </section>
+
   <section class="panel" id="p-standings">
     <div class="p-head">
       <div><div class="label" id="stAfter">After round 18 of 23</div><h2>Championship</h2></div>
@@ -3148,8 +3228,10 @@ LEGAL.privacy=()=>`
 <li>the items you tick on the first-timer checklist</li>
 </ul>
 <p>You can clear it at any time through your browser's settings (clear site data). The site works normally without it.</p>
-<h3>Race alerts (only if you turn them on)</h3>
-<p>If you turn on race alerts, your browser gives us a push subscription: an anonymous web address at your browser's push service (Google, Mozilla, Apple or Microsoft) plus encryption keys, and we store it with the alerts you picked. It contains no name, email or location. We use it only to send the alerts you chose, and delete it when you turn alerts off or when the push service tells us it no longer works. It is stored with our host, Netlify.</p>
+<h3>Race and news alerts (only if you turn them on)</h3>
+<p>If you turn on race or big-story alerts, your browser gives us a push subscription: an anonymous web address at your browser's push service (Google, Mozilla, Apple or Microsoft) plus encryption keys, and we store it with the alerts you picked. It contains no name, email or location. We use it only to send the alerts you chose, and delete it when you turn alerts off or when the push service tells us it no longer works. It is stored with our host, Netlify.</p>
+<h3>F1 News</h3>
+<p>The F1 News page lists stories from other outlets, with links to them. Each story's picture is loaded straight from that outlet's servers (we don't copy it), so when you view the page your browser asks those servers for the picture, as it would on their own site; we tell your browser not to send them the address of the page you are on. Opening a story takes you to the outlet's own site, where its privacy policy applies. Headlines and summaries are written for us by an AI model (Claude, from Anthropic) from the outlets' published headlines and teasers; nothing about you is sent to it.</p>
 <h3>Highlights videos</h3>
 <p>Highlights buttons link to official videos on the FORMULA 1 YouTube channel, which open on YouTube in a new tab. Nothing is loaded from YouTube on this site; on YouTube, its own privacy policy applies.</p>
 <h3>Information collected automatically</h3>
@@ -5014,13 +5096,88 @@ function themeApply(t,save){
 })();
 
 /* ================= ROUTING ================= */
-const ROUTES=["standings","race-centre","replay","schedule","tracks","title-fight","travel","games","learn"];
+const ROUTES=["news","standings","race-centre","replay","schedule","tracks","title-fight","travel","games","learn"];
 /* each section's title and description: the browser tab here, and each address's own <head> (scripts/build_pages.py reads this line) */
-const ROUTE_META={"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship race by race","d":"Watch the 2026 Formula 1 championship unfold race by race: the points table animated from Australia to the latest Grand Prix.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2026 schedule: countdowns, results and replays","d":"The 2026 F1 schedule, round by round: dates and start times in your time zone, winners, fastest laps, lap records and replays of every session.","h":"F1 2026 schedule","og":"calendar","c":"/f1-calendar-2026/"},"tracks":{"t":"Every F1 circuit in 3D: explore all 2026 tracks","d":"Spin, zoom and fly around every 2026 Formula 1 circuit in 3D, built from real pole-lap telemetry: speed, gears, elevation and corner names.","h":"Every F1 circuit in 3D","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 games: reaction test and qualifying game","d":"Two free Formula 1 games: the lights-out reaction test and Pit Wall Dash, a three-lap qualifying game against the 2026 grid.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"games/qualifying":{"t":"F1 qualifying game: three laps to beat the 2026 grid","d":"Pit Wall Dash, a free browser F1 qualifying game: three flying laps, a ghost car and the whole 2026 grid on the timing sheet.","h":"F1 qualifying game","og":"quali","c":"/f1-qualifying-game/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
+const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 stories in 60 words","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story in 60 words, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship race by race","d":"Watch the 2026 Formula 1 championship unfold race by race: the points table animated from Australia to the latest Grand Prix.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2026 schedule: countdowns, results and replays","d":"The 2026 F1 schedule, round by round: dates and start times in your time zone, winners, fastest laps, lap records and replays of every session.","h":"F1 2026 schedule","og":"calendar","c":"/f1-calendar-2026/"},"tracks":{"t":"Every F1 circuit in 3D: explore all 2026 tracks","d":"Spin, zoom and fly around every 2026 Formula 1 circuit in 3D, built from real pole-lap telemetry: speed, gears, elevation and corner names.","h":"Every F1 circuit in 3D","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 games: reaction test and qualifying game","d":"Two free Formula 1 games: the lights-out reaction test and Pit Wall Dash, a three-lap qualifying game against the 2026 grid.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"games/qualifying":{"t":"F1 qualifying game: three laps to beat the 2026 grid","d":"Pit Wall Dash, a free browser F1 qualifying game: three flying laps, a ghost car and the whole 2026 grid on the timing sheet.","h":"F1 qualifying game","og":"quali","c":"/f1-qualifying-game/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
 const HOME_TITLE="Pit Wall F1 · Every F1 Stat, Every Lap, Every Track",HOME_H1="Pit Wall F1: live Formula 1 2026 standings, stats, race replays and 3D tracks";
 function routeMeta(h){const m=ROUTE_META[h];if(m)return m;const t=h.match(/^tracks\/([\w-]+)/);if(t&&typeof TRACK_INFO!=="undefined"&&TRACK_INFO[t[1]]){const I=TRACK_INFO[t[1]];return{t:`${I.full} in 3D: F1 track map and pole lap`,h:`${I.full} in 3D`,c:`/circuits/${t[1]}/`}}return ROUTE_META[h.split("/")[0]]||null}
 function setRouteMeta(h){const m=h?routeMeta(h):null;document.title=m?`${m.t} · Pit Wall F1`:HOME_TITLE;const e=document.querySelector(".pw-h1");if(e)e.textContent=m?m.h:HOME_H1;
   const c=document.querySelector('link[rel="canonical"]');if(c&&!/^(privacy|terms|contact|about)$/.test(h))c.href="https://pitwallf1.in"+(m?(m.c||"/"+h):"/")}
+
+/* ---------- F1 News (data: /api/news, refreshed every 5 minutes by netlify/functions/news-ingest.mjs) ---------- */
+const NW_TEAMS=[["mercedes","Mercedes","#00D7B6"],["ferrari","Ferrari","#ED1131"],["mclaren","McLaren","#F47600"],["red-bull","Red Bull","#4781D7"],
+  ["aston-martin","Aston Martin","#229971"],["alpine","Alpine","#00A1E8"],["williams","Williams","#1868DB"],["racing-bulls","Racing Bulls","#6C98FF"],
+  ["haas","Haas","#9C9FA2"],["audi","Audi","#C9CED3"],["cadillac","Cadillac","#D4B26A"]];
+const NW={data:null,at:0,shown:18,f:"all",timer:0,pending:null,focus:null,busy:false};
+const nwEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const nwHref=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return""}};
+function nwAgo(t){const s=(Date.now()-Date.parse(t))/1e3;if(s<90)return"just now";const m=Math.round(s/60);if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+(h===1?" hour ago":" hours ago");const d=Math.round(h/24);if(d<7)return d+(d===1?" day ago":" days ago");return new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+const nwIs=(s,f)=>f==="all"||(f==="top"?(s.major||s.src.length>=3):f==="rumour"?s.topic==="rumour":s.teams.includes(f));
+function nwCard(s,lead){
+  const tid=s.teams.includes(NW.f)?NW.f:s.teams[0],tm=NW_TEAMS.find(t=>t[0]===tid),src=s.src.filter(x=>nwHref(x.u)),go=src[0]?nwHref(src[0].u):"";
+  const img=s.img&&nwHref(s.img.u)?`<img src="${nwEsc(nwHref(s.img.u))}" alt="" loading="${lead?"eager":"lazy"}" decoding="async" referrerpolicy="no-referrer" onerror="var c=this.closest('.nw-card');c.classList.remove('nw-lead');this.parentNode.classList.add('nw-noimg');this.remove()">`+
+    (nwHref(s.img.l)?`<a class="nw-credit" href="${nwEsc(nwHref(s.img.l))}" target="_blank" rel="noopener">Image: ${nwEsc(s.img.c)}</a>`:""):"";
+  const pills=(s.major||s.src.length>=3?`<span class="nw-pill">Top story</span>`:"")+(s.topic==="rumour"?`<span class="nw-pill rum">Rumour</span>`:"");
+  const teams=[tid,...s.teams.filter(x=>x!==tid)].filter(Boolean).slice(0,2).map(id=>(NW_TEAMS.find(t=>t[0]===id)||[0,""])[1]).filter(Boolean).join(" · ");
+  return `<article class="nw-card${lead?" nw-lead":""}" data-id="${nwEsc(s.id)}" style="--tc:${tm?tm[2]:"var(--red)"}">
+    ${go?`<a class="nw-go" href="${nwEsc(go)}" target="_blank" rel="noopener" aria-label="${nwEsc(s.h)}: read the full story at ${nwEsc(src[0].n)}"></a>`:""}
+    <div class="nw-img"><div class="nw-ph" aria-hidden="true"><b>Pit Wall F1 News</b><span>${nwEsc(tm?tm[1]:"Formula 1")}</span></div>${img}</div>
+    <div class="nw-body">
+      <div class="nw-meta">${teams?`<span class="nw-tm">${nwEsc(teams)}</span>`:""}<time datetime="${nwEsc(s.t)}">${nwAgo(s.t)}</time>${pills}</div>
+      <h3>${nwEsc(s.h)}</h3>${s.s?`<p>${nwEsc(s.s)}</p>`:""}
+      <div class="nw-src">Sources: ${src.map(x=>`<a href="${nwEsc(nwHref(x.u))}" target="_blank" rel="noopener">${nwEsc(x.n)}</a>`).join("")}</div>
+    </div></article>`;
+}
+function nwFilters(){
+  const box=$("#nwFilters");if(!box)return;const L=(NW.data&&NW.data.stories)||[],n=f=>L.filter(s=>nwIs(s,f)).length;
+  const chip=(f,label,c,cls)=>`<button type="button" class="nw-chip${cls?" "+cls:""}${NW.data&&!n(f)?" nw-zero":""}" data-f="${f}" aria-pressed="${NW.f===f}"${c?` style="--c:${c}"`:""}>${c?"<i></i>":""}${label}${NW.data?` <small>${n(f)}</small>`:""}</button>`;
+  box.innerHTML=chip("all","All F1 news")+chip("top","Top stories")+chip("rumour","Rumours")+NW_TEAMS.map((t,i)=>chip(t[0],t[1],t[2],i?"":"nw-sep")).join("");
+}
+function nwRender(){
+  const feed=$("#nwFeed");if(!feed)return;
+  if(!NW.data){feed.innerHTML='<div class="nw-sk"></div>'.repeat(6);return}
+  const L=NW.data.stories.filter(s=>nwIs(s,NW.f));
+  if(NW.focus){const i=L.findIndex(s=>s.id===NW.focus);if(i>=NW.shown)NW.shown=i+6}
+  feed.setAttribute("aria-busy","false");
+  const label=(NW_TEAMS.find(t=>t[0]===NW.f)||[0,NW.f==="top"?"top":NW.f==="rumour"?"rumour":""])[1];
+  feed.innerHTML=L.length?L.slice(0,NW.shown).map((s,i)=>nwCard(s,i===0&&NW.f==="all"&&!!s.img)).join(""):`<div class="nw-empty">No ${nwEsc(label)} stories in the last few days. <button type="button" class="nw-chip" data-f="all" aria-pressed="false">Show all F1 news</button></div>`;
+  $("#nwMore").hidden=L.length<=NW.shown;
+  const u=$("#nwUpd");if(u&&NW.data.updated)u.textContent="Updated "+nwAgo(NW.data.updated);
+  if(NW.focus){const c=feed.querySelector(`[data-id="${CSS.escape(NW.focus)}"]`);NW.focus=null;if(c){c.classList.add("nw-flash");setTimeout(()=>c.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"}),60)}}
+}
+async function nwLoad(quiet){
+  if(NW.busy)return;NW.busy=true;
+  try{
+    const r=await fetch("/api/news");if(!r.ok)throw new Error(r.status);const d=await r.json();
+    if(quiet&&NW.data){const had=new Set(NW.data.stories.map(s=>s.id)),fresh=d.stories.filter(s=>!had.has(s.id)).length;
+      if(fresh){NW.pending=d;const b=$("#nwNew");b.textContent=`▲ ${fresh} new ${fresh===1?"story":"stories"}`;b.hidden=false}
+      else{NW.data=d;nwRender()}}
+    else{NW.data=d;nwFilters();nwRender()}
+    NW.at=Date.now();
+  }catch(e){if(!NW.data)$("#nwFeed").innerHTML='<div class="nw-empty">The news feed is taking a pit stop. Try again in a minute.</div>'}
+  finally{NW.busy=false}
+}
+function nwInit(){
+  const q=new URLSearchParams(location.search),f=q.get("team")||q.get("f");
+  NW.f=f&&(f==="top"||f==="rumour"||NW_TEAMS.some(t=>t[0]===f))?f:"all";NW.focus=q.get("s");
+  if(!$("#nwFilters").dataset.on){
+    $("#nwFilters").dataset.on=1;
+    $("#p-news").addEventListener("click",e=>{
+      const c=e.target.closest(".nw-chip[data-f]");
+      if(c){NW.f=c.dataset.f;NW.shown=18;const qs=NW.f==="all"?"":NW_TEAMS.some(t=>t[0]===NW.f)?"?team="+NW.f:"?f="+NW.f;history.replaceState(null,"","/news"+qs);nwFilters();nwRender();
+        c.blur();try{window.goatcounter&&goatcounter.count({path:"news/filter/"+NW.f,title:"news filter",event:true})}catch(x){}return}
+      const a=e.target.closest(".nw-card a[href]");
+      if(a){const card=a.closest(".nw-card");try{window.goatcounter&&goatcounter.count({path:"news/open/"+(card&&card.dataset.id),title:"news open",event:true})}catch(x){}}
+    });
+    $("#nwMore").addEventListener("click",()=>{NW.shown+=18;nwRender()});
+    $("#nwNew").addEventListener("click",()=>{$("#nwNew").hidden=true;if(NW.pending){NW.data=NW.pending;NW.pending=null;nwFilters();nwRender()}$("#p-news").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#p-news").hidden&&Date.now()-NW.at>6e4)nwLoad(true)});
+  }
+  nwFilters();nwRender();
+  if(!NW.data||Date.now()-NW.at>6e4)nwLoad(!!NW.data);
+  clearInterval(NW.timer);NW.timer=setInterval(()=>{if(!document.hidden)nwLoad(true)},12e4);
+}
+function nwLeave(){clearInterval(NW.timer);NW.timer=0;const b=$("#nwNew");if(b)b.hidden=true}
 
 let replayDrawn=false;
 function route(){
@@ -5042,6 +5199,7 @@ function route(){
   if(r==="games")gmInit();else gmLeave();
   if(r==="tracks")tkInit();else if(typeof TK!=="undefined"&&TK.full)tkExitFull();
   if(r==="learn")lnInit();
+  if(r==="news")nwInit();else nwLeave();
   if(r==="race-centre")rcInit();else if(typeof rcPause==="function"&&RCX.playing){rcPause()}
 }
 /* clean URLs: /calendar, /tracks/monza, /games/reaction-test … are the app's sections (Netlify serves index.html for them) */

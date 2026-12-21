@@ -1,0 +1,106 @@
+// Replays recorded feeds (tests/news/fixtures) through the real F1 News ingest and checks the result.
+//   node scripts/test_news.mjs              heuristic only (no Claude)
+//   node scripts/test_news.mjs --cards F    use the cards in F (JSON: outlet headline -> card) in place of Claude, write the feed to tests/news/feed.json
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { runIngest, parseFeed, canonicalUrl, clampWords, words, similarity, isMajor } from "../netlify/lib/news-core.mjs";
+import { SOURCES } from "../netlify/lib/news-sources.mjs";
+
+const FX = new URL("../tests/news/fixtures/", import.meta.url);
+const read = (f) => fs.readFileSync(new URL(f, FX), "utf8");
+const NOW = Date.parse("2026-12-21T14:10:00Z");
+const OG = { preview1: "2026-12-15T10:00:00Z", preview2: "2026-12-18T10:05:00Z", preview3: "2026-12-20T09:00:00Z" };
+const calls = [];
+async function fetchFn(url) {
+  calls.push(url);
+  const ok = (body, type = "application/rss+xml") => new Response(body, { status: 200, headers: { "content-type": type, etag: '"x"' } });
+  if (url.startsWith("https://www.skysports.com/rss/")) return ok(read("sky.xml"));
+  if (url === "https://www.autosport.com/rss/f1/news/") return ok(read("autosport.xml"));
+  if (url === "https://www.formula1.com/en/latest/all.xml") return ok(read("f1com.xml"));
+  const m = url.match(/\.(preview\d)$/);
+  if (m) return ok(`<html><head><meta property="og:image" content="https://media.formula1.com/image/${m[1]}.jpg"><meta property="article:published_time" content="${OG[m[1]]}"></head></html>`, "text/html");
+  if (url.includes("bbci")) throw new TypeError("fetch failed");             // a dead feed
+  if (url.includes("the-race")) return new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("aborted"), { name: "AbortError" })), 50));
+  return new Response("not found", { status: 404 });
+}
+function memStore() { const m = new Map(); return { m, get: async (k) => (m.has(k) ? structuredClone(m.get(k)) : null), set: async (k, v) => { m.set(k, structuredClone(v)); } }; }
+
+// unit checks
+assert.equal(canonicalUrl("https://www.autosport.com/f1/news/x/1/?utm_source=RSS&utm_medium=referral#top"), "https://www.autosport.com/f1/news/x/1");
+assert.equal(words(clampWords("one two three. ".repeat(30))), 60 - 0 <= 60 ? words(clampWords("one two three. ".repeat(30))) : -1);
+assert.ok(words(clampWords("word ".repeat(90))) <= 60);
+assert.equal(parseFeed(read("autosport.xml")).length, 20);
+assert.ok(parseFeed(read("sky.xml"))[0].image.startsWith("https://e1.365dm.com/"));
+assert.ok(!/Keep reading/.test(parseFeed(read("autosport.xml"))[0].excerpt));
+
+const cardsFile = process.argv.includes("--cards") ? process.argv[process.argv.indexOf("--cards") + 1] : null;
+let card = null;
+if (cardsFile) {
+  const CARDS = JSON.parse(fs.readFileSync(cardsFile, "utf8"));
+  card = async (p) => {
+    const c = CARDS[p.new_article.headline];
+    if (!c) throw new Error("no card for: " + p.new_article.headline);
+    let same = "none";
+    // the stand-in answers both ways round, as Claude would: "A is the same as B" also means "B is the same as A"
+    const hit = p.recent_stories.find((s) => s.outlet_headlines.some((h) => h === c.same || (CARDS[h] && CARDS[h].same === p.new_article.headline) ||
+                                                                             (CARDS[h] && c.same && CARDS[h].same === c.same)));
+    if (hit) same = hit.id;
+    const text = c.summary ? c : CARDS[c.same]; // (stand-in only) a card left blank borrows its story's text
+    return { same_story_as: same, headline: text.headline, summary: text.summary, teams: c.teams || [], drivers: c.drivers || [], topic: c.topic || "other" };
+  };
+}
+const store = memStore(), log = [];
+const pushes = [];
+// first run seeds; then a second run five minutes later must add nothing
+const r1 = await runIngest({ store, fetchFn, card, sources: SOURCES, now: NOW, maxAgeMs: 30 * 864e5, perRun: 60, budgetMs: 60000, keepMs: 30 * 864e5, windowMs: 30 * 864e5, log: (x) => log.push(x), send: async (s) => pushes.push(s) });
+const r2 = await runIngest({ store, fetchFn, card, sources: SOURCES, now: NOW + 3e5, maxAgeMs: 30 * 864e5, perRun: 60, budgetMs: 60000, keepMs: 30 * 864e5, windowMs: 30 * 864e5, log: (x) => log.push(x) });
+const stories = store.m.get("stories"), feed = store.m.get("feed"), state = store.m.get("state");
+console.log("run 1:", JSON.stringify({ ...r1, sources: undefined }), "\nsources:", JSON.stringify(r1.sources));
+console.log("run 2:", r2.fresh, "new,", r2.created, "created");
+for (const s of stories) console.log(`${s.sources.length}× ${new Date(s.published).toISOString().slice(5, 16)} [${s.teams.join(",")}] ${s.headline}\n     ${s.sources.map((x) => x.name + ": " + x.title).join("\n     ")}`);
+
+assert.equal(r2.fresh, 0, "second run must skip everything already seen");
+assert.ok(state.src.bbc.ok === false && state.src.bbc.lastError, "a dead feed is recorded");
+assert.ok(state.src.therace.ok === false, "a timed-out feed is recorded");
+assert.ok(state.src.sky.ok && state.src.autosport.ok && state.src.f1com.ok, "the others still worked");
+const find = (t) => { const s = stories.find((s) => s.sources.some((x) => x.title === t)); assert.ok(s, "missing story: " + t); return s; };
+assert.equal(find("Vasseur resigns as Ferrari team principal"), find("Vasseur resigns as Ferrari F1 team principal"), "same event, two outlets: one card");
+assert.equal(find("Aston Martin sign Wheatley as new team boss in Newey reunion"), find("Aston Martin confirms Wheatley as new F1 team principal"));
+assert.notEqual(find("Vasseur resigns as Ferrari team principal"), find("Ferrari reveals name and launch date for 2027 F1 car"), "same team, different news: two cards");
+const f1 = find("What Antonelli's breakthrough F1 title win means to Italy");
+assert.equal(new Date(f1.published).toISOString(), "2026-12-20T09:00:00.000Z", "date read from the article page");
+assert.ok(f1.image && f1.image.url.includes("preview3"), "image read from the article page");
+assert.ok(feed.stories.every((c) => !c.s || words(c.s) <= 60), "summaries are 60 words at most");
+assert.ok(isMajor({ sources: [{ published: 0 }, { published: 10 * 60e3 }, { published: 25 * 60e3 }] }) && !isMajor({ sources: [{ published: 0 }, { published: 20 * 60e3 }, { published: 50 * 60e3 }] }));
+if (card) {
+  for (const [a, b] of [["Key Ferrari F1 engineer Togninalli departs Maranello", "Ferrari axe long-time senior figure days after Vasseur exit"],
+                        ["Lambiase to officially join McLaren in July during 2027 F1 season", "McLaren reveal Lambiase start date as Red Bull confirm new racing structure"],
+                        ["FIA WMSC approves F1's return to V8s in 2030", "Fresh details of future F1 engines revealed as V8 return made official"]])
+    assert.equal(find(a), find(b), "Claude's merge: " + a);
+  assert.ok(feed.stories.every((c) => c.s && c.h), "every card has a headline and a summary");
+}
+console.log(`\nOK: ${stories.length} stories from ${r1.fresh} articles; feed ${JSON.stringify(feed).length} bytes; pushes on first fill: ${pushes.length}`);
+// a big story: three outlets within 30 minutes (a made-up name, so it can never be mistaken for real news)
+{
+  const st = memStore(), sent = [];
+  const opts = { store: st, card: null, sources: SOURCES, maxAgeMs: 30 * 864e5, keepMs: 30 * 864e5, windowMs: 30 * 864e5, perRun: 60, budgetMs: 60000, log: () => {}, send: async (s) => sent.push(s) };
+  await runIngest({ ...opts, fetchFn, now: NOW });
+  const T = (m) => new Date(NOW + m * 60e3).toUTCString();
+  const add = { sky: ["Ferrari name Alex Testperson as new team principal", T(20)], autosport: ["Ferrari confirms Alex Testperson as new F1 team principal", T(31)], f1com: ["Ferrari appoint Alex Testperson as team principal", null] };
+  const inject = async (url) => {
+    const r = await fetchFn(url); if (!/xml/.test(r.headers.get("content-type") || "")) return r;
+    const id = url.includes("skysports") ? "sky" : url.includes("autosport") ? "autosport" : url.includes("formula1.com/en/latest/all") ? "f1com" : null;
+    if (!id) return r;
+    const [title, date] = add[id];
+    const x = `<item><title>${title}</title><link>https://example.com/${id}/testperson</link>${date ? `<pubDate>${date}</pubDate>` : ""}<description>Test item.</description></item>`;
+    return new Response((await r.text()).replace("</channel>", x + "</channel>"), { headers: { "content-type": "application/rss+xml" } });
+  };
+  await runIngest({ ...opts, fetchFn: inject, now: NOW + 40 * 60e3 });
+  const big = st.m.get("stories").find((s) => s.sources.some((x) => x.title.includes("Testperson")));
+  assert.equal(big.sources.length, 3, "three outlets, one card");
+  assert.equal(sent.length, 1, "one push for the big story");
+  await runIngest({ ...opts, fetchFn: inject, now: NOW + 45 * 60e3 });
+  assert.equal(sent.length, 1, "never pushed twice");
+  console.log("push check: 1 notification for", JSON.stringify(big.headline), "from", big.sources.map((s) => s.name).join(", "));
+}
+if (cardsFile) fs.writeFileSync(new URL("../tests/news/feed.json", import.meta.url), JSON.stringify(feed, null, 1));
