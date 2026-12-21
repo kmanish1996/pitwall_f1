@@ -23,6 +23,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [How fast is an F1 car?](https://pitwallf1.in/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
 - [Learn F1](https://pitwallf1.in/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test](https://pitwallf1.in/f1-reaction-test/): the five-light start, playable in the browser
+- [The journey of data](https://pitwallf1.in/f1-data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
 - [F1 qualifying game](https://pitwallf1.in/f1-qualifying-game/): three-lap qualifying against the 2026 grid
 - Race pages: https://pitwallf1.in/races/<grand-prix>-2026/ (for example https://pitwallf1.in/races/abu-dhabi-grand-prix-2026/)
 - Race stories: https://pitwallf1.in/races/<grand-prix>-2026/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy

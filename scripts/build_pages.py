@@ -14,6 +14,7 @@ import hashlib, html, json, math, os, re, subprocess, unicodedata
 from datetime import datetime, timedelta, timezone
 
 import replay_pages as RP
+import data_journey_page as DJ
 import make_page_og as OG
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1332,6 +1333,7 @@ def build_games():
                     QG_PAGE, [("F1 qualifying game", "/f1-qualifying-game/")],
                     {"@context": "https://schema.org", "@type": "VideoGame", "name": "Pit Wall Dash", "genre": "Racing", "gamePlatform": "Web browser",
                      "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": f"{SITE}/f1-qualifying-game/"}))
+    out.append(DJ.build(page, e, SITE, BRAND, ROOT))
     return out
 
 
@@ -1493,7 +1495,8 @@ def build_learn_pages(L, A, D):
 <p class="sub">New to F1, or want to understand what the commentators are on about? Start here.</p>
 <p class="lead">Formula 1 is the world's fastest racing championship: 11 teams, 22 drivers, 23 Grands Prix and cars that reach 350 km/h. These guides explain it all with animated pictures, from how a race weekend works to what every button on the steering wheel does.</p>
 <div class="lg">{''.join(f'<article><div class="tx"><div class="k">{i+1:02d}</div><h3><a href="/learn-f1/{s}/">{e(short)}</a></h3><p>{e(d)}</p></div></article>' for i, (s, k, short, h1, d) in enumerate(LEARN_TOPICS))}</div>
-<h2>Try it hands-on</h2><ul><li><a href="/learn">The interactive Learn F1 section</a>: a 3D car and steering wheel you can spin and click.</li>
+<h2>Try it hands-on</h2><ul><li><a href="/f1-data-journey/">The journey of data</a>: an interactive 3D tour of how data travels from a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen.</li>
+<li><a href="/learn">The interactive Learn F1 section</a>: a 3D car and steering wheel you can spin and click.</li>
 <li><a href="/f1-reaction-test/">F1 reaction test</a>: can you beat Valtteri Bottas's 0.201s start?</li>
 <li><a href="/f1-qualifying-game/">F1 qualifying game</a>: three laps against the 2026 grid.</li>
 <li><a href="/circuits/">Every 2026 circuit</a>, with maps and pole-lap telemetry.</li></ul>"""
@@ -1908,6 +1911,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [How fast is an F1 car?]({SITE}/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
 - [Learn F1]({SITE}/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test]({SITE}/f1-reaction-test/): the five-light start, playable in the browser
+- [The journey of data]({SITE}/f1-data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
 - [F1 qualifying game]({SITE}/f1-qualifying-game/): three-lap qualifying against the {YEAR} grid
 - Race pages: {SITE}/races/<grand-prix>-{YEAR}/ (for example {SITE}{race_url(last['rd'])})
 - Race stories: {SITE}/races/<grand-prix>-{YEAR}/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy
