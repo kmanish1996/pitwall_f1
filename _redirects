@@ -5,6 +5,8 @@
 /calendar                 /schedule                         301
 /f1-data-journey          /learn-f1/data-journey/           301
 /f1-data-journey/*        /learn-f1/data-journey/           301
+/f1-qualifying-game/*     /f1-reaction-test/                301
+/games/qualifying         /games/reaction-test              301
 /                         /app/home.html                    200!
 /news                     /app/news.html                    200
 /standings                /app/standings.html               200
@@ -16,7 +18,6 @@
 /travel                   /app/travel.html                  200
 /games                    /app/games.html                   200
 /games/reaction-test      /app/games-reaction-test.html     200
-/games/qualifying         /app/games-qualifying.html        200
 /learn                    /app/learn.html                   200
 /learn/about              /app/learn-about.html             200
 /learn/weekend            /app/learn-weekend.html           200

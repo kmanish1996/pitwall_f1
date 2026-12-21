@@ -1299,3 +1299,17 @@ nav.tabs a:first-child{padding-left:0}
 .off-cal-foot .key{display:inline-flex;align-items:center;gap:5px}
 @media (max-width:760px){.off-tiles{grid-template-columns:1fr}.off-calw{padding:16px 14px 16px}.off-months{grid-auto-columns:minmax(112px,42%)}}
 @media (max-width:430px){.off-count{grid-template-columns:1fr}.off-c b{font-size:40px}}
+/* stylised season year (nav and headings) */
+.nav-yr{display:inline-block;margin-left:5px;font:italic 900 .82em/1 var(--f-display);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px var(--red);background:linear-gradient(100deg,var(--red),#FF7A45);-webkit-background-clip:text;background-clip:text;transform:skewX(-6deg) translateY(-1px)}
+nav.tabs a[aria-current] .nav-yr,nav.tabs a:hover .nav-yr{-webkit-text-stroke:0;color:transparent}
+.yr-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.yr-h .yr{font:italic 900 1.18em/1 var(--f-display);letter-spacing:-.01em;background:linear-gradient(100deg,var(--red) 10%,#FF7A45 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;position:relative}
+.yr-h .yr::after{content:"";position:absolute;left:0;right:.1em;bottom:-.08em;height:.1em;background:repeating-linear-gradient(90deg,var(--fg) 0 .3em,transparent .3em .6em);opacity:.35;transform:skewX(-20deg)}
+.rp-cal{margin-top:34px}
+.rp-cal-h{margin:0;font:800 26px var(--f-display);text-transform:uppercase;font-style:italic}
+.s27-back{background:var(--red)!important;color:#fff!important;border-color:transparent!important}
+.s27-test{border-style:dashed}
+.s27-go{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:7px 11px}
+.s27-go::after{content:"→";font:700 15px/1 var(--f-body);color:var(--red);transition:transform .15s}
+.s27-go:hover{border-color:var(--muted)}
+.s27-go:hover::after{transform:translateX(3px)}
