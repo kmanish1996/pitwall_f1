@@ -170,6 +170,8 @@ const FLAG=(()=>{
     sg:`<rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/>`+crescent(6,5,3,1.1,2.7,"#fff","#EF3340")+[0,1,2,3,4].map(i=>{const a=(-90+i*72)*Math.PI/180;return star(9.3+1.35*Math.cos(a),5+1.35*Math.sin(a),.5,"#fff")}).join(""),
     my:(()=>{let s=`<rect width="30" height="20" fill="#fff"/>`;const h=20/14;for(let i=0;i<14;i+=2)s+=`<rect y="${(i*h).toFixed(2)}" width="30" height="${h.toFixed(2)}" fill="#CC0001"/>`;s+=`<rect width="15" height="${(8*h).toFixed(2)}" fill="#010066"/>`+crescent(5.4,5.7,3.5,1,3,"#FFCC00","#010066")+star(10.6,5.7,2,"#FFCC00",14,.45);return s})(),
     bh:`<rect width="30" height="20" fill="#CE1126"/>`+serr(6,5,"#fff"),
+    pt:`<rect width="12" height="20" fill="#046A38"/><rect x="12" width="18" height="20" fill="#DA291C"/><circle cx="12" cy="10" r="3.6" fill="#FFE900"/><path d="M10,8h4v3.2q-2,1.6-4,0z" fill="#fff" stroke="#DA291C" stroke-width=".6"/>`,
+    tr:`<rect width="30" height="20" fill="#E30A17"/>`+crescent(11.5,10,5,1.3,4,"#fff","#E30A17")+star(17.6,10,2.3,"#fff",5,.38,180),
     qa:`<rect width="30" height="20" fill="#8A1538"/>`+serr(8,9,"#fff"),
     ae:`<rect width="30" height="6.67" fill="#00732F"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#111"/><rect width="7.5" height="20" fill="#FF0000"/>`,
     za:`<rect width="30" height="10" fill="#E03C31"/><rect y="10" width="30" height="10" fill="#001489"/><polygon points="0,-1 5,-1 14,7 31,7 31,13 14,13 5,21 0,21" fill="#fff"/><polygon points="0,1 3.5,1 12.5,8.3 31,8.3 31,11.7 12.5,11.7 3.5,19 0,19" fill="#007749"/><polygon points="0,3.5 8.5,10 0,16.5" fill="#FFB612"/><polygon points="0,5.2 6.3,10 0,14.8" fill="#000"/>`,
@@ -178,7 +180,7 @@ const FLAG=(()=>{
   return (code,w=24)=>D[code]?`<svg class="flag" viewBox="0 0 30 20" width="${w}" height="${w*2/3}" role="img" aria-label="${code.toUpperCase()} flag">${D[code]}</svg>`:"";
 })();
 const NAT_FLAG={ITA:"it",GBR:"gb",NED:"nl",MON:"mc",AUS:"au",FRA:"fr",NZL:"nz",ARG:"ar",GER:"de",BRA:"br",ESP:"es",THA:"th",JPN:"jp",CAN:"ca",FIN:"fi",MEX:"mx"};
-const GP_FLAG={AUS:"au",CHN:"cn",JPN:"jp",MIA:"us",CAN:"ca",MON:"mc",BCN:"es",AUT:"at",GBR:"gb",BEL:"be",HUN:"hu",NED:"nl",ITA:"it",ESP:"es",AZE:"az",BHR:"bh",SAU:"sa",SGP:"sg",USA:"us",MEX:"mx",BRA:"br",LVG:"us",QAT:"qa",ABU:"ae"};
+const GP_FLAG={POR:"pt",TUR:"tr",AUS:"au",CHN:"cn",JPN:"jp",MIA:"us",CAN:"ca",MON:"mc",BCN:"es",AUT:"at",GBR:"gb",BEL:"be",HUN:"hu",NED:"nl",ITA:"it",ESP:"es",AZE:"az",BHR:"bh",SAU:"sa",SGP:"sg",USA:"us",MEX:"mx",BRA:"br",LVG:"us",QAT:"qa",ABU:"ae"};
 
 /* ================= HELMET BADGE (original illustration) ================= */
 function helmet(team,no,size=40,col){
@@ -227,6 +229,66 @@ function cdShort(ms){
   ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
   return d?`${d}d ${h}h ${String(m).padStart(2,"0")}m`:`${h}h ${String(m).padStart(2,"0")}m`;
 }
+/* ---------- Off-season hero: when the season is over, the next-race card becomes a hub for the break:
+   countdown to next year's testing and opener, highlights of the last races, the latest news, the reaction test
+   and next year's whole calendar (data/season-<next year>.json). ---------- */
+const OFF={season:null,news:null,asked:false};
+const offDays=iso=>{const t=new Date(iso+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.round((t-n)/864e5))};
+const offDate=(a,b)=>{const f=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}),A=new Date(a+"T12:00:00"),B=new Date(b+"T12:00:00");
+  if(a===b)return f.format(A);try{return f.formatRange(A,B)}catch(e){return `${f.format(A)} – ${f.format(B)}`}};
+const OFF_NAME={BHR:"Bahrain",SAU:"Saudi Arabia",AUS:"Australia",JPN:"Japan",CHN:"China",MIA:"Miami",CAN:"Canada",MON:"Monaco",POR:"Portugal",GBR:"Britain",AUT:"Austria",BEL:"Belgium",HUN:"Hungary",ITA:"Italy",ESP:"Spain",AZE:"Azerbaijan",TUR:"Türkiye",SGP:"Singapore",USA:"USA",MEX:"Mexico",BRA:"Brazil",LVG:"Las Vegas",QAT:"Qatar",ABU:"Abu Dhabi"};
+const offShort=gp=>gp.replace(/ Grand Prix$/,"").replace(/^United States$/,"USA");
+function offRender(){
+  const card=$("#nextCard"),box=$("#offSeason");if(!box)return;
+  card.classList.add("is-off");box.hidden=false;
+  if(!OFF.asked){OFF.asked=true;const ny=YEAR_NOW+1;
+    fetch(`/data/season-${ny}.json`).then(r=>r.ok?r.json():null).then(d=>{OFF.season=d;offRender()}).catch(()=>{});
+    fetch("/api/news?limit=4").then(r=>r.ok?r.json():null).then(d=>{OFF.news=d&&d.stories||[];offRender()}).catch(()=>{OFF.news=[];offRender()})}
+  const S=OFF.season,R=S&&S.rounds||[],T=S&&S.testing&&S.testing[0],first=R[0],ny=S?S.year:YEAR_NOW+1;
+  $("#nxRound").textContent=`Off-season · ${YEAR_NOW} is in the books`;
+  $("#nxName").textContent=first?`See you in ${first.place==="Sakhir"?"Bahrain":first.place}`:"See you next season";
+  $("#nxCircuit").textContent=first?`The ${ny} season starts ${offDate(first.race,first.race)} at ${first.circuit}: ${R.length} races, ${R.filter(r=>r.sprint).length} sprints.`:"";
+  const chip=$("#nxStatus");chip.className="chip";chip.textContent="Off-season";
+  // the last four Grands Prix with official highlights
+  const done=RACES.filter(r=>hlFor(r.rd).Race).slice(-5).reverse();
+  const hl=done.map(r=>{const v=hlFor(r.rd).Race;return `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="off-r${r.rd}">${FLAG(GP_FLAG[r.short],20)}<span>${esc(offShort(LONG_NAMES[r.rd]||r.name))}</span><i>${HL_ICON} Race</i></a>`}).join("");
+  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 13 outlets, one card per story in 60 words.</p>';
+  const tiles=`<div class="off-tiles">
+    <div class="off-t" style="--a:#FF0033"><span class="k">Missed a race?</span><h4>Watch the highlights</h4>${hl?`<div class="off-hl">${hl}</div>`:"<p>Official highlights from every Grand Prix weekend.</p>"}<a class="more" href="/schedule">Every ${YEAR_NOW} weekend's highlights</a></div>
+    <div class="off-t"><span class="k">What's new</span><h4>The latest F1 news</h4><div class="off-news">${news}</div><a class="more" href="/news">All F1 news</a></div>
+    <div class="off-t" style="--a:var(--amber)"><span class="k">Off-season challenge</span><h4>Faster than Bottas?</h4><div class="off-rx"><b>0.201s</b><span>the time to beat</span></div><p>Five red lights, then go. See how your reactions compare with an F1 driver's.</p><a class="off-btn" href="/f1-reaction-test/">Take the reaction test</a></div>
+  </div>`;
+  const count=first?`<div class="off-count">
+    ${T?`<div class="off-c"><b>${offDays(T.from)}</b><div><span>days to testing</span><small>${offDate(T.from,T.to)} · ${esc(T.place.split(",").pop().trim())}</small></div></div>`:""}
+    <div class="off-c go"><b>${offDays(first.race)}</b><div><span>days to lights out</span><small>${esc(first.gp)} · ${offDate(first.race,first.race)}</small></div></div></div>`:"";
+  const ex=$("#offExplore");
+  if(ex&&!ex.dataset.on){ex.dataset.on=1;
+    const T=[["/learn","#E10600","Learn F1","Wanna learn about F1?","Tyres, flags, points and the car, explained with animations."],
+      ["/tracks","#00D7B6","Tracks","Every circuit in 3D","Fly around each track, built from real pole-lap telemetry."],
+      ["/learn-f1/data-journey/","#4781D7","New · 3D","The journey of data","Follow one lap of telemetry from the car to the factory."],
+      ["/race-centre","#F47600","Race centre",`Replay any ${YEAR_NOW} race`,"Lap by lap, with the timing tower, tyres and team radio."],
+      ["/travel","#D4B26A","Race travel",`Plan a ${YEAR_NOW+1} race trip`,"Ticket prices for every circuit and a trip cost planner."],
+      ["/games","#ED1131","Games","Pit Wall Dash","A three-lap qualifying game against the grid."]];
+    ex.innerHTML=`<span class="label">Off-season</span><h2 id="offExT">Explore Pit Wall</h2>
+      <div class="off-exg">${T.map(([h,c,k,t,d])=>`<a class="off-x" href="${h}" style="--a:${c}"><span class="k">${esc(k)}</span><b>${esc(t)}</b><small>${esc(d)}</small><i aria-hidden="true">→</i></a>`).join("")}</div>`;}
+  if(ex)ex.hidden=false;
+  const cw=$("#offCal");
+  if(cw&&R.length){
+    const items=[...(T?[{test:1,from:T.from,to:T.to}]:[]),...R],months=[];
+    items.forEach(r=>{const m=(r.from||r.race).slice(0,7);let g=months.find(x=>x.m===m);if(!g)months.push(g={m,list:[]});g.list.push(r)});
+    const mName=m=>new Intl.DateTimeFormat(undefined,{month:"short"}).format(new Date(m+"-15T12:00:00"));
+    const tile=(r,i)=>r.test?`<a class="off-rd test" href="/f1-${ny}-testing/"><span class="t">${FLAG(GP_FLAG.BHR,18)}Test</span><b>Testing</b><small>${offDate(r.from,r.to)}</small></a>`:
+      `<a class="off-rd${r.rd===1?" first":""}" href="/f1-calendar-${ny}/" title="${esc(r.gp)} · ${esc(r.circuit)}, ${esc(r.place)}${r.sprint?" · sprint weekend":""}${r.new?" · "+esc(r.new):""}">
+        <span class="t">${FLAG(GP_FLAG[r.short],18)}R${r.rd}${r.new?'<span class="tag n">Back</span>':r.sprint?'<span class="tag s">Sprint</span>':""}</span><b>${esc(OFF_NAME[r.short]||offShort(r.gp))}</b><small>${offDate(r.from,r.race)}</small></a>`;
+    cw.innerHTML=`<div class="off-calh"><div><span class="label">Next season</span><h2 id="offCalT">The ${ny} calendar</h2>
+        <p>${R.length} races and ${R.filter(r=>r.sprint).length} sprint weekends, from ${esc(OFF_NAME[R[0].short]||R[0].gp)} on ${offDate(R[0].race,R[0].race)} to ${esc(OFF_NAME[R[R.length-1].short]||R[R.length-1].gp)} on ${offDate(R[R.length-1].race,R[R.length-1].race)}.${R.some(r=>r.new)?` ${R.filter(r=>r.new).map(r=>OFF_NAME[r.short]||r.gp).join(" and ")} return.`:""}</p></div>
+        <div class="off-cal-foot"><a href="/f1-calendar-${ny}/">Full ${ny} calendar</a><a href="/f1-${ny}-grid/">${ny} grid</a><a href="/subscribe/">📅 Add ${ny} to your calendar</a></div></div>
+      <div class="off-months">${months.map(g=>`<div class="off-mo"><div class="off-mh">${esc(mName(g.m))}</div>${g.list.map(tile).join("")}</div>`).join("")}</div>`;
+    cw.hidden=false;
+  }
+  box.innerHTML=count+tiles;
+}
+
 function renderUpNext(now){
   const box=$("#nxUp");if(!box)return;
   const rc=recapRound(now);box.hidden=!rc;if(!rc)return;
@@ -240,7 +302,8 @@ function renderSessions(now){
   const rc=recapRound(now);
   const rd=rc||nextRound(now);
   $("#nextCard").classList.toggle("is-recap",!!rc);
-  if(!rd){$("#nxName").textContent="Season complete";$("#sessions").innerHTML="";return}
+  if(!rd){$("#sessions").innerHTML="";offRender();return}
+  if($("#offSeason")){$("#nextCard").classList.remove("is-off");$("#offSeason").hidden=true;$("#offCal").hidden=true;$("#offExplore").hidden=true}
   $("#nxRound").textContent=`Round ${rd.rd} of ${TOTAL} · ${rc?"Weekend recap":"Next up"}`;
   const win=$("#nxWin"),wd=rc&&rd.win&&DRIVERS.find(z=>z.code===rd.win);
   win.hidden=!wd;
