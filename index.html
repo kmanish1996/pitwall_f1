@@ -5062,17 +5062,18 @@ const APP_PATH=new RegExp("^/(?:(?:"+[...ROUTES,...Object.keys(LEGAL_ROUTES)].jo
 /* a link such as /replay#rpCal goes to that part of the section */
 function hashTo(h){const t=document.getElementById(h);if(!t||!t.offsetParent)return false;t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});return true}
 function go(path,opt){
-  opt=opt||{};if(path===location.pathname+location.search){if(opt.hash)hashTo(opt.hash);return}
+  opt=opt||{};if(path===location.pathname+location.search){if(opt.hash)hashTo(opt.hash);else if(opt.top)scrollTo({top:0,behavior:reduce?"auto":"smooth"});return}
   history[opt.replace?"replaceState":"pushState"](null,"",path);route();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname})}catch(e){}
   if(opt.hash&&hashTo(opt.hash))return;
+  if(opt.top){scrollTo({top:0,behavior:"auto"});return}
   if(opt.scroll!==false){const p=document.querySelector("section.panel:not([hidden])");if(p)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 }
 document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest&&e.target.closest("a[href^='/']");if(!a||a.target||a.hasAttribute("download"))return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin||!APP_PATH.test(u.pathname))return;
-  e.preventDefault();go(u.pathname+u.search,{scroll:u.pathname!=="/",hash:u.hash.slice(1)});
+  e.preventDefault();go(u.pathname+u.search,{scroll:u.pathname!=="/",top:u.pathname==="/"&&!u.hash,hash:u.hash.slice(1)});
 });
 addEventListener("popstate",()=>route());
 
