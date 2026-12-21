@@ -405,6 +405,7 @@ function frame(t, simTime, cam) {
   poseCar(simTime);
   if (aeroForce !== null && mode === "car") car.userData.setAero(aeroForce);
   if (cam) { camera.position.copy(cam.pos); controls.target.copy(cam.target); camera.lookAt(cam.target); }
+  camera.updateMatrixWorld();
   shadowFollow(controls.target, camera.position.distanceTo(controls.target));
   updateFlows(simTime, t);
   // timing loops flash as the car passes; marshal panels during the race-control step
