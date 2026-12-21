@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The journey of data in F1: interactive 3D explainer | Pit Wall F1</title>
+<meta name="description" content="Interactive 3D explainer: how data travels from the sensors on a 2026 Formula 1 car to the garage, race control, Biggin Hill, the cloud, team factories and your screen. With sources.">
+<link rel="canonical" href="https://pitwallf1.in/f1-data-journey/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pit Wall F1">
+<meta property="og:title" content="The journey of data in F1: interactive 3D explainer | Pit Wall F1">
+<meta property="og:description" content="Interactive 3D explainer: how data travels from the sensors on a 2026 Formula 1 car to the garage, race control, Biggin Hill, the cloud, team factories and your screen. With sources.">
+<meta property="og:url" content="https://pitwallf1.in/f1-data-journey/">
+<meta property="og:image" content="https://pitwallf1.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pitwallf1.in/assets/og-image.png">
+<meta name="theme-color" content="#0A0C11">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem("pw_theme");if(t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script data-goatcounter="https://pitwallf1.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Pit Wall F1: race stories" href="/feed.xml">
+<script src="/assets/neon.js" defer></script>
+<script src="/assets/alerts.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800;900&family=Barlow:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+.hlw{margin:6px 0 18px}.hlbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hlb{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:4px;font-weight:700;font-size:14px;text-decoration:none;color:var(--fg)}
+.hlb svg{width:18px;height:13px}.hlb.on{border-color:#FF2D2D;background:rgba(255,45,45,.12)}
+.hlf{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;background:radial-gradient(60% 80% at 50% 40%,#1c2230,#0a0c11);cursor:pointer;overflow:hidden;padding:0;color:var(--fg)}
+.hlf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hlp{position:absolute;left:50%;top:44%;width:84px;height:58px;margin:-29px 0 0 -42px;border-radius:14px;background:#FF2D2D;box-shadow:0 10px 30px rgba(255,45,45,.35)}
+.hlp::after{content:"";position:absolute;left:34px;top:17px;border-left:22px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.hlt{position:absolute;left:0;right:0;top:62%;text-align:center;font-weight:800;font-size:18px;letter-spacing:.02em}
+.h2h-win{color:#2FD480;font-weight:700}.h2h-lose{color:var(--muted)}main h3{margin:20px 0 8px;font-size:18px}
+:root{--bg:#0A0C11;--panel:#12161E;--panel2:#1A1F2A;--line:#262C39;--fg:#F1F3F7;--muted:#8C94A6;--red:#E10600;--purple:#B54BE8;
+--fd:"Saira Condensed","Arial Narrow",Impact,sans-serif;--fb:"Barlow","Segoe UI",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:var(--red);font-weight:700;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+header.top .w{display:flex;align-items:center;gap:4px 20px;min-height:60px;flex-wrap:wrap;padding-top:14px;padding-bottom:6px}
+.brand{display:flex;align-items:flex-start;gap:10px;color:var(--fg);font:italic 900 24px/1 var(--fd);text-transform:uppercase}
+.brand:hover{text-decoration:none}.brand i{flex:none;margin-top:var(--flag-top,.12em);width:22px;height:22px;background:conic-gradient(#F1F3F7 25%,#0A0C11 0 50%,#F1F3F7 0 75%,#0A0C11 0) 0 0/11px 11px;border:1px solid #F1F3F7;transform:skewX(-12deg)}
+.brand b{color:var(--red)}.brand small{display:block;font:500 11px var(--fb);text-transform:none;color:var(--muted);margin-top:2px}
+nav.main{display:flex;gap:4px 16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);font:700 14px var(--fd);text-transform:uppercase;letter-spacing:.08em}nav.main a:hover{color:var(--fg);text-decoration:none}
+.crumbs{font-size:13px;color:var(--muted);margin:22px 0 6px}.crumbs a{color:var(--muted);font-weight:500}
+h1,h2,h3{font-family:var(--fd);text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px);font-weight:900;font-style:italic;margin:4px 0 8px}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;font-style:italic;margin:36px 0 12px}
+h3{font-size:20px;font-weight:800;margin:24px 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.lead{font-size:18px;max-width:72ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:18px 0}
+.tile{background:var(--panel);padding:12px 14px}.tile span{display:block;font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.tile b{font:700 24px var(--fm)}.tile small{display:block;color:var(--muted);font-size:12px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:left;padding:9px 10px;background:var(--panel2);white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);white-space:nowrap}
+td.n{font:700 14px var(--fm);text-align:right}th.n{text-align:right}
+td.pos{font:italic 900 17px var(--fd);width:40px}
+.sw{display:inline-block;width:4px;height:16px;vertical-align:-3px;margin-right:8px;background:var(--team,#888)}
+button.btn{border:0;cursor:pointer}
+.btn{display:inline-block;background:var(--red);color:#fff;font:800 13px var(--fd);text-transform:uppercase;letter-spacing:.08em;padding:9px 14px;border-radius:3px}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.note{color:var(--muted);font-size:14px}
+.rec{border-left:3px solid var(--purple);padding:8px 12px;background:var(--panel);margin:16px 0}.rec b{color:var(--purple);font-family:var(--fm)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0;flex-wrap:wrap}
+details{margin:10px 0}summary{cursor:pointer;font:800 18px var(--fd);text-transform:uppercase}
+footer.site{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 32px;text-align:center;font-size:13px;color:var(--muted)}
+footer.site p{margin:8px auto;max-width:110ch}footer.site nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+footer.site nav a{color:var(--fg);font-weight:500}
+@media (max-width:640px){header.top .w{padding-block:10px;row-gap:6px}header.top .brand{margin-right:auto}nav.main{margin-left:0;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}nav.main a{white-space:nowrap}}
+:root[data-theme="light"]{--bg:#F3F4F7;--panel:#FFFFFF;--panel2:#EEF0F4;--line:#DCE0E7;--fg:#12151C;--muted:#5A6272;--red:#D70500;--purple:#8A32CF;color-scheme:light}
+.theme-btn{display:inline-grid;place-items:center;width:34px;height:32px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.theme-btn svg{width:17px;height:17px}.theme-btn .sun{display:none}:root[data-theme="light"] .theme-btn .sun{display:block}:root[data-theme="light"] .theme-btn .moon{display:none}
+</style>
+<link rel="stylesheet" href="/assets/data-journey/dj.css">
+<style>html,body{overflow-x:clip}</style>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three-r170/three.module.min.js","three/addons/":"/assets/vendor/three-r170/addons/"}}</script>
+<link rel="modulepreload" href="/assets/vendor/three-r170/three.module.min.js">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pitwallf1.in/"}, {"@type": "ListItem", "position": 2, "name": "Learn F1", "item": "https://pitwallf1.in/learn-f1/"}, {"@type": "ListItem", "position": 3, "name": "The journey of data", "item": "https://pitwallf1.in/f1-data-journey/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The journey of data in Formula 1", "description": "Interactive 3D explainer: how data travels from the sensors on a 2026 Formula 1 car to the garage, race control, Biggin Hill, the cloud, team factories and your screen. With sources.", "learningResourceType": "Interactive simulation", "educationalLevel": "Beginner", "url": "https://pitwallf1.in/f1-data-journey/", "about": ["Formula 1 telemetry", "Formula 1 timing", "Broadcast technology"]}</script>
+</head>
+<body>
+<header class="top"><div class="w">
+<a class="brand" href="/"><i aria-hidden="true"></i><span>Pit Wall <b>F1</b><small>The unofficial Formula 1 fan hub</small></span></a>
+<button type="button" class="theme-btn" aria-label="Switch between light and dark mode" title="Light / dark mode" onclick="var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('pw_theme',t)}catch(e){}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
+<nav class="main" aria-label="Main"><a href="/next-f1-race/">Next race</a><a href="/formula-1-standings-2026/">Standings</a><a href="/f1-results-2026/">Results</a><a href="/f1-stats-2026/">Stats</a><a href="/f1-calendar-2026/">Schedule</a><a href="/circuits/">Circuits</a><a href="/learn-f1/">Learn F1</a><a href="/drivers/">Drivers</a><a href="/teams/">Teams</a><a href="/formula-1-world-champions/">Champions</a><a href="/f1-reaction-test/">Reaction test</a></nav>
+</div></header>
+<main class="w">
+<div class="crumbs"><a href="/">Home</a> › <a href="/learn-f1/">Learn F1</a> › The journey of data</div>
+<section class="dj is-tour" id="dj" aria-label="Interactive 3D model: how data travels in Formula 1">
+<canvas tabindex="0" aria-label="3D scene of a circuit, team garage, race control, Biggin Hill and the cloud, with data moving between them"></canvas>
+<div class="dj-loading">Building the circuit<span></span></div>
+<div class="dj-labels"></div>
+<div class="dj-head"><div class="dj-kick">Interactive · 2026 season</div><h1>The journey of data</h1><p>How a reading from a sensor on a Formula 1 car reaches engineers, race control, the broadcast and your screen.</p></div>
+<div class="dj-tools">
+ <div class="dj-row"><div class="dj-modes dj-glass" role="group" aria-label="View"><button type="button" data-mode="tour" aria-pressed="true">Tour</button><button type="button" data-mode="explore" aria-pressed="false">Explore</button><button type="button" data-mode="car" aria-pressed="false">Car</button></div>
+ <button type="button" class="dj-iconbtn dj-glass" data-act="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+ <div class="dj-chips" role="group" aria-label="Show data flows"></div>
+</div>
+<div class="dj-card dj-glass" aria-live="polite">
+ <div class="dj-cardtop"><span class="dj-count">1 / 14</span><div class="dj-dots"></div></div>
+ <h2></h2><p></p><div class="dj-src"></div>
+ <div class="dj-nav"><button type="button" data-act="prev" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-act="play" aria-label="Pause tour"><span class="pz">❚❚ Pause</span><span class="pl">▶ Play tour</span></button><button type="button" data-act="next" aria-label="Next step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button><span class="sp"></span></div>
+</div>
+<div class="dj-legend dj-glass">
+ <div><span class="pin"></span>At the circuit</div><div><span class="pin w"></span>Elsewhere in the world (not to scale)</div>
+ <div><span class="sw"></span>Documented or reported route</div><div><span class="sw d"></span>Assumed route (not public)</div>
+ <button type="button" data-act="sources">Sources &amp; method</button>
+</div>
+<div class="dj-aero dj-glass" role="group" aria-label="Active aero" hidden><span>Active aero</span><button type="button" data-aero="auto" aria-pressed="true">Auto</button><button type="button" data-aero="0" aria-pressed="false">Corner mode</button><button type="button" data-aero="1" aria-pressed="false">Straight mode</button></div>
+<div class="dj-hint">Drag to orbit · scroll to zoom · tap a numbered point</div>
+<aside class="dj-info dj-glass" hidden></aside>
+<aside class="dj-sources dj-glass" hidden><button type="button" class="dj-x" aria-label="Close">×</button><h3>Sources &amp; method</h3>
+ <p style="font-size:13.5px;color:#cfd6e4">Each fact and route is tagged <span class="dj-conf c-doc">Documented</span> (FIA, Formula 1, a team or technology partner), <span class="dj-conf c-rep">Reported</span> (specialist press or reference sites) or <span class="dj-conf c-asm">Assumed</span> (our engineering assumption, drawn dashed). Places away from the circuit are drawn as islands and not to scale.</p>
+ <ul class="dj-srclist"></ul></aside>
+</section>
+<script type="module" src="/assets/data-journey/app.js"></script><div class="djx">
+<p class="lead" style="margin-top:28px">An F1 weekend runs on several data networks at once. They share some cables and radio spectrum, but they are run by different people for different purposes, and not everything passes through a team's garage. Here is what we found, and how the model above is built.</p>
+
+<h2>Five journeys, not one</h2>
+<div class="grid">
+<div><b style="color:#38D2FF">Team telemetry</b><p>About 300 sensors feed the FIA standard ECU<sup><a href="#s-awsTP">[8]</a></sup><sup><a href="#s-tag320">[4]</a></sup>. A transmitter built by an FIA-designated supplier sends selected channels one way, by radio, to antennas around the circuit that all teams share<sup><a href="#s-fia21">[1]</a></sup><sup><a href="#s-f1i">[5]</a></sup>. Each team decodes its own cars in its garage and reads them in ATLAS<sup><a href="#s-f1i">[5]</a></sup>. The rest is downloaded by cable when the car comes in<sup><a href="#s-rbr">[6]</a></sup>.</p></div>
+<div><b style="color:#FFC83D">Official timing</b><p>A transponder on each car trips wire loops set into the track at the line, the sectors, the pit lane and about every 200 m<sup><a href="#s-loops">[17]</a></sup>. The timing system in F1's Event Technical Centre processes 350,000 to 400,000 passings a weekend<sup><a href="#s-drive">[12]</a></sup>. It is independent of team telemetry.</p></div>
+<div><b style="color:#FF5266">Race control</b><p>The FIA monitors around 200 audio and video signals<sup><a href="#s-racewatch">[20]</a></sup>. A GPS marshalling system carries flag signals from marshal posts to race control, trackside light panels and LEDs in each cockpit<sup><a href="#s-flags">[18]</a></sup><sup><a href="#s-gpr">[19]</a></sup>. A Remote Operations Centre at Biggin Hill now supports it<sup><a href="#s-roc">[21]</a></sup><sup><a href="#s-rocBH">[22]</a></sup>.</p></div>
+<div><b style="color:#B98CFF">Broadcast</b><p>Cameras, microphones and onboards go to the ETC, then over a dedicated fibre backbone to the Media &amp; Technology Centre at Biggin Hill in 180–250 ms<sup><a href="#s-yahoo">[16]</a></sup><sup><a href="#s-tata">[11]</a></sup><sup><a href="#s-lenovo">[13]</a></sup>. From there, two AWS Direct Connect links feed F1 Insights, which return in under a second<sup><a href="#s-awsSA">[9]</a></sup>.</p></div>
+<div><b style="color:#3DDC97">Team to factory</b><p>Teams send data home over their own private links, not F1's: McLaren timed 181 ms from car to Woking during Singapore, Mercedes about 10 ms at European races, and Aston Martin buys its link from two providers<sup><a href="#s-mcl">[23]</a></sup><sup><a href="#s-merc">[24]</a></sup><sup><a href="#s-amr">[25]</a></sup>.</p></div>
+</div>
+
+<h2>What stays at the circuit, and what leaves</h2>
+<p><b>Stays:</b> the full-rate team telemetry and garage downloads (a team sends home what it chooses), the marshalling and light-panel network, and race control's own systems. <b>Leaves:</b> F1's fibre from the ETC to Biggin Hill (video, audio, timing and data), each team's private link to its factory, and the FIA's link to its Remote Operations Centre. From Biggin Hill, data goes to the AWS cloud and back, and the world feed goes to broadcasters in 180+ territories<sup><a href="#s-drive">[12]</a></sup>.</p>
+
+<h2>Team, official and public data</h2>
+<div class="tbl"><table><thead><tr><th>Data</th><th>Who sees it</th><th>How much</th></tr></thead><tbody>
+<tr><td>Team telemetry</td><td>The team; the FIA has access to ECU data<sup><a href="#s-fia15">[2]</a></sup></td><td>1,000–2,000 channels by radio, reported<sup><a href="#s-f1dict">[7]</a></sup>; more by cable</td></tr>
+<tr><td>Official timing &amp; positions</td><td>FIA, F1, all teams, broadcasters</td><td>Every loop passing, GPS positions</td></tr>
+<tr><td>Public live timing</td><td>Everyone, via F1's live timing service<sup><a href="#s-fastf1">[30]</a></sup></td><td>Speed, RPM, gear, throttle, brake at about 3.7 Hz<sup><a href="#s-openf1">[29]</a></sup></td></tr>
+</tbody></table></div>
+
+<h2>The 2026 car in the model</h2>
+<p>The car is a generic 2026-regulation design built to the published dimensions: a 3400 mm maximum wheelbase and 1900 mm width, both down from 2025, with a 768 kg minimum weight<sup><a href="#s-fia26">[33]</a></sup>. Following the rules, it has movable front and rear wings with Corner Mode and Straight Mode (switch them in <b>Car</b> view)<sup><a href="#s-xz26">[32]</a></sup><sup><a href="#s-mcl26">[34]</a></sup>, a front wing 100 mm narrower with a two-element flap, a three-element rear wing and no beam wing<sup><a href="#s-xz26">[32]</a></sup>, no front wheel arches or “eyebrow” winglets, regulated in-wash boards ahead of the sidepods, and a flatter floor with a larger diffuser<sup><a href="#s-aero26">[31]</a></sup><sup><a href="#s-race26">[35]</a></sup>. Front and rear tyres are 25 mm and 30 mm narrower than in 2025<sup><a href="#s-kite">[36]</a></sup>.</p>
+
+<h2>Assumptions and limitations</h2>
+<ul>
+<li>How the shared antenna network is cabled to each garage, and where F1 takes its copy of car data, are not public. Those routes are drawn dashed.</li>
+<li>Where the public live timing service is hosted is not public; we draw it leaving from Biggin Hill.</li>
+<li>Positions of the ECU, telemetry antenna and transponder on the car differ by team; ours are representative.</li>
+<li>Suspension layout, sidepod shape, livery and tyre diameter are generic. The car is not any team's design.</li>
+<li>Places away from the circuit are islands at symbolic distances. Latencies come from the sources quoted, which were measured at different times.</li>
+<li>Radio frequencies, link speeds and network architectures beyond those quoted are deliberately left out.</li>
+</ul>
+
+<h2>Sources</h2>
+<ol class="srcs"><li id="s-fia21"><a href="https://www.fia.com/sites/default/files/2021_formula_1_technical_regulations_-_iss_10_-_2021-06-28.pdf" rel="noopener" target="_blank">FIA 2021 Formula 1 Technical Regulations, Art. 8.5 Telemetry</a> <small>· FIA regulation</small></li><li id="s-fia15"><a href="https://www.fia.com/sites/default/files/regulation/file/1-2015%20TECHNICAL%20REGULATIONS%202014-06-29.pdf" rel="noopener" target="_blank">FIA 2015 Formula 1 Technical Regulations, Art. 8.4 Data acquisition</a> <small>· FIA regulation</small></li><li id="s-gridlap"><a href="https://gridlap.club/en/articles/telemetry" rel="noopener" target="_blank">Gridlap: F1 telemetry explained (2026 regulations note)</a> <small>· Explainer</small></li><li id="s-tag320"><a href="https://cdn.mclarenapplied.com/media%2FMotorsport%2FTAG-320B%20Product%20Summary.pdf" rel="noopener" target="_blank">McLaren Applied: TAG-320B ECU product summary</a> <small>· Supplier</small></li><li id="s-f1i"><a href="https://f1i.com/magazine/73067-f1-telemetry-data-race.html/amp" rel="noopener" target="_blank">F1i: F1 telemetry, the data race</a> <small>· Technical feature</small></li><li id="s-rbr"><a href="https://www.redbullracing.com/int-en/bulls-guide-to-team-radio" rel="noopener" target="_blank">Red Bull Racing: Bull&#x27;s guide to team radio</a> <small>· Team</small></li><li id="s-f1dict"><a href="https://www.formula1-dictionary.net/telemetry.html" rel="noopener" target="_blank">Formula1-Dictionary: Telemetry</a> <small>· Reference site</small></li><li id="s-awsTP"><a href="https://aws.amazon.com/blogs/media/f1-revs-up-race-day-broadcasts-with-real-time-data-storytelling" rel="noopener" target="_blank">AWS: F1 revs up race-day broadcasts with real-time data storytelling (Track Pulse)</a> <small>· Technology partner</small></li><li id="s-awsSA"><a href="https://siliconangle.com/2025/11/03/aws-partnering-f1-reshape-auto-racing/" rel="noopener" target="_blank">SiliconANGLE: How AWS is partnering with F1 (Nov 2025)</a> <small>· Technology press</small></li><li id="s-awsIns"><a href="https://www.aboutamazon.com/news/aws/f1-ai-insights-grand-prix?es_id=b09bae4751" rel="noopener" target="_blank">About Amazon: F1 Insights powered by AWS</a> <small>· Technology partner</small></li><li id="s-tata"><a href="https://www.tata.com/newsroom/business/tata-communications-formula-1-f1" rel="noopener" target="_blank">Tata: The Invisible Race (F1 connectivity)</a> <small>· Technology partner</small></li><li id="s-drive"><a href="https://www.thedrive.com/news/inside-the-globe-trotting-tent-that-broadcasts-f1-around-the-world-every-weekend" rel="noopener" target="_blank">The Drive: Inside the globe-trotting tent that broadcasts F1</a> <small>· Press visit</small></li><li id="s-lenovo"><a href="https://news.lenovo.com/technology-magic-f1-world-unassuming-industrial-building-south-east-london/" rel="noopener" target="_blank">Lenovo StoryHub: the technology bringing F1 to the world</a> <small>· Technology partner</small></li><li id="s-svg"><a href="https://www.sportsvideo.org/2026/07/28/a-new-way-to-watch-how-formula-1-and-sky-sports-are-pushing-race-coverage-into-a-new-era/" rel="noopener" target="_blank">Sports Video Group: How Formula 1 and Sky Sports are pushing race coverage (Jul 2026)</a> <small>· Broadcast trade press</small></li><li id="s-dcd"><a href="https://www.datacenterdynamics.com/en/analysis/biggin-hill-once-an-raf-base-now-formula-1s-key-broadcasting-hub/" rel="noopener" target="_blank">DCD: Biggin Hill, Formula 1&#x27;s key broadcasting hub</a> <small>· Data-centre trade press</small></li><li id="s-yahoo"><a href="https://sports.yahoo.com/articles/faster-f1-car-data-behind-120000552.html" rel="noopener" target="_blank">Yahoo Sports: Inside the Event Technical Centre</a> <small>· Press</small></li><li id="s-loops"><a href="https://buttondown.com/handwrittenlaptimes/archive/teaching-you-everything-i-know-about-timekeeping" rel="noopener" target="_blank">Handwritten Lap Times: everything I know about timekeeping</a> <small>· Timekeeper&#x27;s newsletter</small></li><li id="s-flags"><a href="https://au.motorsport.com/f1/news/insider-guide-f1-flag-rules/7088027/" rel="noopener" target="_blank">Motorsport.com: Insider&#x27;s guide to F1&#x27;s flag rules</a> <small>· Press</small></li><li id="s-gpr"><a href="https://www.pressreader.com/uk/f1-racing-uk/20201001/283369064478219" rel="noopener" target="_blank">GP Racing (Oct 2020): race control systems</a> <small>· Magazine</small></li><li id="s-racewatch"><a href="https://www.autosport.com/f1/news/inside-the-digital-brain-that-supports-the-fias-decisions-in-f1/10795927/" rel="noopener" target="_blank">Autosport: Inside the &#x27;digital brain&#x27; that supports the FIA&#x27;s decisions</a> <small>· Press</small></li><li id="s-roc"><a href="https://www.the-race.com/formula-1/f1-race-control-remote-operations-stewards-fia-evolution/" rel="noopener" target="_blank">The Race: How F1&#x27;s post-2021 race control aid has changed (ROC 3.0, Oct 2026)</a> <small>· Press</small></li><li id="s-rocBH"><a href="https://www.autosport.com/f1/news/mission-control-inside-the-fia-and-f1s-latest-answer-to-footballs-var/10866997/" rel="noopener" target="_blank">Autosport: Inside the FIA and F1&#x27;s answer to football&#x27;s VAR (Biggin Hill)</a> <small>· Press visit</small></li><li id="s-mcl"><a href="https://www.autosport.com/f1/news/solving-for-the-future-of-race-operations-today/10387043/" rel="noopener" target="_blank">Autosport: Solving for the future of race operations (McLaren Mission Control)</a> <small>· Team / partner</small></li><li id="s-merc"><a href="https://www.teamviewer.com/en/success-stories/mercedes-f1-grid-ready/" rel="noopener" target="_blank">TeamViewer: Getting Mercedes-AMG PETRONAS F1 Team grid-ready</a> <small>· Team / partner</small></li><li id="s-amr"><a href="https://www.mobileworldlive.com/industry/interview-how-does-an-f1-team-join-the-data-dots/" rel="noopener" target="_blank">Mobile World Live: How does an F1 team join the data dots? (Aston Martin)</a> <small>· Team interview</small></li><li id="s-riedel"><a href="https://www.svgeurope.org/blog/headlines/live-from-monza-in-the-paddock-and-pit-lane-with-riedel/" rel="noopener" target="_blank">SVG Europe: In the paddock and pit lane with Riedel</a> <small>· Broadcast trade press</small></li><li id="s-tetra"><a href="https://wiki.radioreference.com/index.php/Formula_1_(F1)" rel="noopener" target="_blank">RadioReference wiki: Formula 1 radio systems</a> <small>· Community reference</small></li><li id="s-radio15"><a href="https://insidersport.com/2025/11/03/how-formula-1-broadcast-stories/" rel="noopener" target="_blank">Insider Sport: Inside F1&#x27;s team radio storytelling</a> <small>· Press</small></li><li id="s-openf1"><a href="https://openf1.org" rel="noopener" target="_blank">OpenF1 API documentation (car data sample rate)</a> <small>· Open-source project</small></li><li id="s-fastf1"><a href="https://github.com/oscr/Fast-F1" rel="noopener" target="_blank">FastF1: uses F1&#x27;s live timing service</a> <small>· Open-source project</small></li><li id="s-aero26"><a href="https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-new-aerodynamics.7IAt0auc32UkCEFE5ypkTB" rel="noopener" target="_blank">Formula1.com: 2026 regulations explained, aerodynamics</a> <small>· Formula 1</small></li><li id="s-xz26"><a href="https://www.formula1.com/en/latest/article/explained-2026-aerodynamic-regulations-fia-x-mode-z-mode-.26c1CtOzCmN3GfLMywrgb2" rel="noopener" target="_blank">Formula1.com: X-mode and Z-mode, unpicking the 2026 aero rules</a> <small>· Formula 1</small></li><li id="s-fia26"><a href="https://www.fia.com/news/new-era-competition-fia-showcases-future-focused-formula-1-regulations-2026-and-beyond" rel="noopener" target="_blank">FIA: A new era of competition, 2026 regulations showcase</a> <small>· FIA</small></li><li id="s-mcl26"><a href="https://www.mclaren.com/racing/formula-1/2026/explaining-f1s-new-2026-regulations/" rel="noopener" target="_blank">McLaren: Explaining F1&#x27;s new 2026 regulations</a> <small>· Team</small></li><li id="s-race26"><a href="https://www.the-race.com/formula-1/f1-2026-new-car-rules-explained/" rel="noopener" target="_blank">The Race: F1 2026&#x27;s brand-new car rules explained</a> <small>· Press</small></li><li id="s-kite"><a href="https://formulakite.org/analysis/fia-implements-2026-technical-regulation-refinements/" rel="noopener" target="_blank">Formula Kite: 2026 technical regulation refinements (tyre widths)</a> <small>· Reference site</small></li></ol>
+<p class="note">Pit Wall F1 is an unofficial fan site and is not associated with Formula 1, the FIA or any team or partner named here.</p>
+</div>
+</main>
+<footer class="site"><div class="w">
+<p>This website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.</p>
+<nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact us</a><a href="/about">About us</a></nav>
+<p>©2026 Pit Wall F1. Timing data from OpenF1.</p>
+</div></footer>
+</body>
+</html>
