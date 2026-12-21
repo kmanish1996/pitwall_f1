@@ -56,7 +56,7 @@ def build(page, e, SITE, BRAND, ROOT):
 <div><b style="color:#FFC83D">Official timing</b><p>A transponder on each car trips wire loops set into the track at the line, the sectors, the pit lane and about every 200 m{ref("loops")}. The timing system in F1's Event Technical Centre processes 350,000 to 400,000 passings a weekend{ref("drive")}. It is independent of team telemetry.</p></div>
 <div><b style="color:#FF5266">Race control</b><p>The FIA monitors around 200 audio and video signals{ref("racewatch")}. A GPS marshalling system carries flag signals from marshal posts to race control, trackside light panels and LEDs in each cockpit{ref("flags", "gpr")}. A Remote Operations Centre at Biggin Hill now supports it{ref("roc", "rocBH")}.</p></div>
 <div><b style="color:#B98CFF">Broadcast</b><p>Cameras, microphones and onboards go to the ETC, then over a dedicated fibre backbone to the Media &amp; Technology Centre at Biggin Hill in 180–250 ms{ref("yahoo", "tata", "lenovo")}. From there, two AWS Direct Connect links feed F1 Insights, which return in under a second{ref("awsSA")}.</p></div>
-<div><b style="color:#3DDC97">Team to factory</b><p>Teams send data home over their own private links, not F1's: McLaren timed 181 ms from car to Woking during Singapore, Mercedes about 10 ms at European races, and Aston Martin buys its link from two providers{ref("mcl", "merc", "amr")}.</p></div>
+<div><b style="color:#3DDC97">Team to factory</b><p>Teams send data home over their own private links, not F1's: McLaren timed 181 ms from car to Woking during Singapore, Mercedes sees about 10 ms at European races, and Aston Martin moves about 1.5 TB each way per week{ref("mcl", "merc", "amr")}.</p></div>
 </div>
 
 <h2>What stays at the circuit, and what leaves</h2>

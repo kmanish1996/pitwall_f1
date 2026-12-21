@@ -460,7 +460,7 @@ if (CAPTURE) {
     },
     still(name) { const p = POSES[name](); camera.position.copy(p.pos); controls.target.copy(p.target); camera.lookAt(p.target); frame(1, 40, p); },
     car: () => carState,
-    lookCar(off, look, simTime = 40, aero = null) { poseCar(simTime); const p = carPose(off, look); aeroForce = aero; mode = aero === null ? "tour" : "car"; frame(1, simTime, p); },
+    lookCar(off, look, simTime = 40, aero = null) { poseCar(simTime); const p = carPose(off, look); aeroForce = aero; mode = aero === null ? "tour" : "car"; frame(1, simTime, p); frame(1, simTime, p); },
     pose(px, py, pz, tx, ty, tz, simTime = 40) { const p = { pos: P(px, py, pz), target: P(tx, ty, tz) }; frame(1, simTime, p); },
   };
   blendFrom = null;

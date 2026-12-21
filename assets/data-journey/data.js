@@ -166,7 +166,7 @@ export const NODES = {
     facts: [
       ["McLaren measured 181 ms from data leaving the car to arriving in Mission Control in Woking, from Singapore.", "mcl", "doc"],
       ["Mercedes moves about 11 TB per weekend between the track and its UK sites, with about 10 ms latency at European races.", "merc", "doc"],
-      ["Aston Martin buys its link from two providers; about 1.5 TB flows each way per week.", "amr", "doc"],
+      ["Aston Martin moves about 1.5 TB each way per week between the track and its factory.", "amr", "doc"],
     ],
   },
   fans: {
@@ -227,7 +227,7 @@ export const CAR_SPOTS = [
     text: "Tyre pressure and temperature, brake temperatures, ride height and suspension travel are among roughly 300 sensors on each car." },
   { id: "aero", name: "Active aero (rear)", at: [-2.2, 0.86, 0.3], conf: "doc", src: "xz26",
     text: "New for 2026: front and rear wing flaps move. Corner Mode (closed) is the default; Straight Mode opens the flaps in designated zones to cut drag." },
-  { id: "aerof", name: "Active aero (front)", at: [2.3, 0.2, 0.62], conf: "doc", src: "aero26",
+  { id: "aerof", name: "Active aero (front)", at: [2.3, 0.2, 0.62], conf: "doc", src: "xz26",
     text: "The 2026 front wing is 100 mm narrower with a two-element flap that moves with the rear wing." },
   { id: "cam", name: "Onboard camera (T-cam)", at: [0.02, 0.98, 0], conf: "doc", src: "yahoo",
     text: "Onboard cameras feed the world broadcast through the circuit's RF network and the ETC." },

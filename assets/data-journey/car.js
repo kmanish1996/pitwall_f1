@@ -32,7 +32,7 @@ function materials() {
   const weave = carbonTexture();
   return {
     paint: new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.05, roughness: 0.46, clearcoat: 0.55, clearcoatRoughness: 0.22, envMapIntensity: 0.6 }),
-    carbon: new THREE.MeshPhysicalMaterial({ color: LIV.carbon, metalness: 0.25, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.18, bumpMap: weave, bumpScale: 0.6 }),
+    carbon: new THREE.MeshPhysicalMaterial({ color: LIV.carbon, metalness: 0.2, roughness: 0.52, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 0.5, bumpMap: weave, bumpScale: 0.6 }),
     satin: new THREE.MeshStandardMaterial({ color: "#11141a", metalness: 0.1, roughness: 0.62 }),
     rubber: new THREE.MeshStandardMaterial({ color: "#17181b", metalness: 0, roughness: 0.92 }),
     tread: new THREE.MeshStandardMaterial({ color: "#1e1f22", metalness: 0, roughness: 0.8 }),
@@ -134,7 +134,7 @@ function sweep(zs, spec, { thick = 0.1, camber = 0.07 } = {}) {
       const lx = -u * s.c, ly = v * s.c;
       pos.push(s.x + lx * ca + ly * sa, s.y - lx * sa + ly * ca, z);
     }
-    if (i) for (let j = 0; j < m - 1; j++) { const a = (i - 1) * m + j, b = a + m; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    if (i) for (let j = 0; j < m - 1; j++) { const a = (i - 1) * m + j, b = a + m; idx.push(a, b, a + 1, a + 1, b, b + 1); }
   });
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   return g;
@@ -305,7 +305,7 @@ export function buildCar() {
   for (let i = 0; i < rp.count; i++) { const x = rp.getX(i), t = (-1.4 - x) / 0.66; rp.setY(i, 0.055 + 0.27 * Math.pow(Math.max(0, t), 1.6)); }
   ramp.computeVertexNormals();
   const rm = add(ramp, M.carbon); rm.material = M.carbon.clone(); rm.material.side = THREE.DoubleSide;
-  for (const z of [-0.34, -0.17, 0, 0.17, 0.34]) add(plate([[-1.5, 0.06], [-2.05, 0.06], [-2.05, 0.31], [-1.5, 0.07]], 0.006, 0.0015), M.carbon).position.z = z;
+  for (const z of [-0.3, 0, 0.3]) add(plate([[-1.55, 0.06], [-2.03, 0.1], [-2.03, 0.31], [-1.55, 0.075]], 0.006, 0.0015), M.carbon).position.z = z;
 
   // rear crash structure, gearbox fairing, rain light, exhaust
   add(loft([{ x: -1.85, w: 0.1, b: 0.27, t: 0.43 }, { x: -2.2, w: 0.075, b: 0.29, t: 0.41 }, { x: -2.42, w: 0.055, b: 0.3, t: 0.4 }], { capEnd: true, colorFn: () => LIV.graphite }), M.paint);
