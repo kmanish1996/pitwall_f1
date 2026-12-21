@@ -1300,8 +1300,7 @@ nav.tabs a:first-child{padding-left:0}
 @media (max-width:760px){.off-tiles{grid-template-columns:1fr}.off-calw{padding:16px 14px 16px}.off-months{grid-auto-columns:minmax(112px,42%)}}
 @media (max-width:430px){.off-count{grid-template-columns:1fr}.off-c b{font-size:40px}}
 /* stylised season year (nav and headings) */
-.nav-yr{display:inline-block;margin-left:5px;font:italic 900 .82em/1 var(--f-display);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px var(--red);background:linear-gradient(100deg,var(--red),#FF7A45);-webkit-background-clip:text;background-clip:text;transform:skewX(-6deg) translateY(-1px)}
-nav.tabs a[aria-current] .nav-yr,nav.tabs a:hover .nav-yr{-webkit-text-stroke:0;color:transparent}
+.nav-yr{display:inline-block;margin-left:5px;font:italic 900 .82em/1 var(--f-display);letter-spacing:.02em;color:transparent;background:linear-gradient(100deg,var(--red),#FF7A45);-webkit-background-clip:text;background-clip:text;transform:skewX(-6deg) translateY(-1px)}
 .yr-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
 .yr-h .yr{font:italic 900 1.18em/1 var(--f-display);letter-spacing:-.01em;background:linear-gradient(100deg,var(--red) 10%,#FF7A45 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;position:relative}
 .yr-h .yr::after{content:"";position:absolute;left:0;right:.1em;bottom:-.08em;height:.1em;background:repeating-linear-gradient(90deg,var(--fg) 0 .3em,transparent .3em .6em);opacity:.35;transform:skewX(-20deg)}
