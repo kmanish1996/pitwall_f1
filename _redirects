@@ -6,6 +6,7 @@
 /f1-data-journey          /learn-f1/data-journey/           301
 /f1-data-journey/*        /learn-f1/data-journey/           301
 /                         /app/home.html                    200!
+/news                     /app/news.html                    200
 /standings                /app/standings.html               200
 /race-centre              /app/race-centre.html             200
 /replay                   /app/replay.html                  200

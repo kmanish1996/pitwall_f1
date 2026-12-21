@@ -1,12 +1,12 @@
 // /api/alerts: turn race alerts on or off for one browser.
 //   GET              -> { publicKey }  (the site's VAPID key, needed to subscribe)
-//   POST {subscription, prefs: {race, quali, sprint, results}}  -> saves or updates the subscription
+//   POST {subscription, prefs: {race, quali, sprint, results, news}}  -> saves or updates the subscription
 //   DELETE {endpoint} -> forgets it
 // Subscriptions are stored in Netlify Blobs (private to the site). Nothing else about the visitor is kept.
 import { getStore } from "@netlify/blobs";
 import { getVapid, validSubscription, subKey, sendPush } from "../lib/webpush.mjs";
 
-const KINDS = ["race", "quali", "sprint", "results"];
+const KINDS = ["race", "quali", "sprint", "results", "news"];
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
 export default async (req) => {
@@ -28,7 +28,7 @@ export default async (req) => {
     let test = null;
     if (isNew) {
       try {
-        test = await sendPush(clean, { title: "✅ Race alerts are on", body: "You'll get a notification here when the session starts. Turn them off any time from the 🔔 button.", url: "https://pitwallf1.in/", tag: "welcome" },
+        test = await sendPush(clean, { title: prefs.news && !prefs.race && !prefs.quali && !prefs.sprint && !prefs.results ? "✅ Big-story alerts are on" : "✅ Alerts are on", body: "You'll get a notification here when it matters. Turn them off any time from the 🔔 button.", url: "https://pitwallf1.in/", tag: "welcome" },
                               await getVapid(store), { ttl: 600, urgency: "normal" });
       } catch { test = 0; }
     }

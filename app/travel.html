@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/app/b78cb797a56d.css">
+<link rel="stylesheet" href="/assets/app/f9f73cebcf6e.css">
 
 <header class="strip">
   <div class="strip-in">
@@ -59,6 +59,7 @@
     <a href="/learn" class="learn-cta" id="learnCta"><i aria-hidden="true"></i><span class="full">Wanna learn about F1?</span><span class="short">Learn F1</span></a>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Light / dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
     <nav class="tabs" aria-label="Sections">
+      <a href="/news" class="nav-news">News</a>
       <a href="/standings">Standings</a>
       <a href="/race-centre">Race centre</a>
       <a href="/replay">Season replay</a>
@@ -115,6 +116,19 @@
   </div>
 
   <!-- STANDINGS -->
+  <section class="panel" id="p-news" hidden>
+    <div class="p-head nw-head">
+      <div><div class="label"><i class="nw-live" aria-hidden="true"></i><span id="nwUpd">Updated every 5 minutes</span></div><h2>F1 News</h2>
+        <p>The latest Formula 1 stories, rumours and paddock news from 13 outlets, one card per story, each in 60 words. Tap a card to read it at the source.</p></div>
+      <button type="button" class="nw-bell" data-alerts="news">🔔 Alert me to big stories</button>
+    </div>
+    <div class="nw-filters" id="nwFilters" role="toolbar" aria-label="Show stories about"></div>
+    <div class="nw-feed" id="nwFeed" aria-live="polite" aria-busy="true"></div>
+    <button type="button" class="nw-more" id="nwMore" hidden>Show more stories</button>
+    <button type="button" class="nw-new" id="nwNew" hidden></button>
+    <p class="nw-note">Headlines and summaries are written by AI (Claude, by Anthropic) from each outlet's own headline and teaser, then linked to the original reporting: read the full story there. When several outlets report the same story it appears once, with every source listed. Pictures are shown from the outlet credited on each one. Pit Wall F1 is an unofficial fan site, not associated with Formula 1 or any outlet listed.</p>
+  </section>
+
   <section class="panel" id="p-standings">
     <div class="p-head">
       <div><div class="label" id="stAfter">After round 18 of 23</div><h2>Championship</h2></div>
@@ -640,7 +654,7 @@
   <div id="drBody"></div>
 </aside>
 
-<script src="/assets/app/c97548b42d75.js"></script>
+<script src="/assets/app/843fe63da97f.js"></script>
 
 </body>
 </html>
