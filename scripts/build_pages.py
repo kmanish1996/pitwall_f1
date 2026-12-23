@@ -2056,6 +2056,16 @@ def write_api(A, D, C, RACES, wins, race_url, gp_long, dslug, tslug, done, total
         "docs": f"{SITE}/llms.txt"})
 
 
+def title_reset():
+    """From 1 January 2027, Indian time, the Title fight page starts again for the new season (tf27On in index.html).
+    TITLE_RESET=1 shows the new text early, for testing."""
+    return YEAR == 2026 and next_season() is not None and (os.environ.get("TITLE_RESET") == "1" or datetime.now(timezone.utc) >= datetime(2026, 12, 31, 18, 30, tzinfo=timezone.utc))
+
+
+TITLE_META_2027 = {"t": "F1 2027 title fight: every driver starts on zero", "h": "F1 2027 title fight", "og": "champions", "sm": 1,
+                   "d": "The 2027 Formula 1 championship starts from zero: how many points there are to win, how the title maths works, and a picker for the first podium of the season."}
+
+
 def section_content(A, key, src):
     """Written, crawlable text for app sections whose page is otherwise all JavaScript (travel, title fight).
     Worked out from the same data the app uses, so it stays correct after every race."""
@@ -2126,6 +2136,15 @@ def section_content(A, key, src):
 <h3>Planning tips</h3><ul><li><b>Book early:</b> the cheapest general admission tickets usually sell out first.</li><li><b>Hotels matter more than tickets</b> at expensive cities: the planner above adds hotels, food and flights for your home city.</li><li><b>Go for Friday too:</b> practice day is quieter, and you can explore the circuit on foot.</li></ul>
 <h3>Every {Y} race weekend and its cheapest ticket</h3><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>{Y} dates</th><th class="n">From</th></tr></thead><tbody>{bydate}</tbody></table>
 <p>Prices are official circuit prices in US dollars before fees, compiled by GP Destinations (May {YEAR}).{" Prices for the " + " and the ".join(e(r["gp"]) for r in newv) + " are not published yet." if newv else ""} See every track in our <a href="/circuits/">circuit guides</a> and the full <a href="/f1-calendar-{YEAR}/">{YEAR} calendar</a>.</p></section>"""
+    if key == "title-fight" and title_reset():
+        N = next_season(); R = N["rounds"]; ns = sum(1 for r in R if r["sprint"]); mx = len(R) * 25 + ns * 8; first = R[0]; Y = N["year"]
+        ch = (A.get("CHAMPIONS") or [[0, ""]])[-1]
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">The {Y} title maths</h2>
+<p>Every driver starts the {Y} season on zero. There are <b>{mx} points to win</b>: 25 at each of the {len(R)} Grands Prix and 8 at each of the {ns} sprints. The first are on offer at the <a href="{first["page"]}">{e(first["gp"])}</a> on {nice_date(first["race"] + "T00:00:00Z")}.</p>
+<p>A team can score at most 43 points at a Grand Prix (a 1-2) and 15 at a sprint, so {len(R) * 43 + ns * 15:,} over the season.</p>
+<h3>How the maths works</h3><ul><li>A Grand Prix pays 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1 point to the top ten. A sprint pays 8 down to 1 for the top eight. There is no bonus point for the fastest lap.</li>
+<li>A title is decided once the leader's advantage is bigger than the points still available to everyone else. On equal points, the driver with more wins is ahead.</li></ul>
+<p>{e(ch[1])} is the defending champion. See <a href="/f1-{YEAR}-season-review/">how the {YEAR} title was won</a>, the <a href="/f1-{Y}-grid/">{Y} grid</a> and the <a href="/f1-calendar-{Y}/">{Y} calendar</a>.</p></section>"""
     if key == "title-fight":
         D, C = A["DRIVERS"], A["CONSTRUCTORS"]
         left = RACES[done:]
@@ -2250,6 +2269,7 @@ def write_app_shells(APP):
     m = re.search(r"const ROUTE_META=(\{.*?\});\n", src)
     if not m: return []
     meta = json.loads(m.group(1))
+    if title_reset(): meta["title-fight"] = TITLE_META_2027
     learn_desc = {f"/learn-f1/{t[0]}/": t[4] for t in LEARN_TOPICS}
     home_desc = re.search(r'<meta name="description" content="([^"]*)"', src).group(1)
     os.makedirs(os.path.join(ROOT, "app"), exist_ok=True)

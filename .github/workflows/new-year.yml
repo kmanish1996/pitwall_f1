@@ -1,0 +1,35 @@
+name: New year
+
+# The Title fight page starts again for the new season at midnight on 1 January, Indian time (18:30 UTC the day before).
+# The page itself switches on time in every browser; this rebuilds the text that search engines read.
+on:
+  schedule:
+    - cron: "36 18 31 12 *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install --quiet pyyaml pillow
+      - name: Rebuild the pages
+        run: |
+          python3 scripts/build_pages.py
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "pitwall-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -q -m "Title fight: start the new season"
+            for i in 1 2 3; do git push -q && break; git pull -q --rebase || { git rebase --abort; exit 1; }; done
+          fi

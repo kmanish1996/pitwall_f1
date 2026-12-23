@@ -848,6 +848,36 @@ function evalScenario(fx){
   $("#afterTable").innerHTML=`<tr><th>Pos</th><th>Driver</th><th style="text-align:right">Pts</th><th style="text-align:right">Max possible</th></tr>`+
     order.slice(0,5).map((c,i)=>`<tr><td class="mono">P${i+1}</td><td><span style="display:inline-block;width:4px;height:12px;background:${tc(byCode[c].team)};margin-right:6px;vertical-align:-1px"></span>${esc(byCode[c].first)} ${esc(byCode[c].last)}</td><td class="mono">${t[c]}</td><td class="mono">${t[c]+left*25}</td></tr>`).join("");
 }
+/* From 1 January 2027 (Indian time) the page starts again for the new season: everybody on zero, and a first race to
+   predict. It stays like this until the 2027 results come in and YEAR_NOW moves on. ?tf=2027 shows it early. */
+const TF27=Date.UTC(2026,11,31,18,30);
+function tf27On(){return YEAR_NOW===2026&&(Date.now()>=TF27||/[?&]tf=2027/.test(location.search))}
+const T27={pick:null};
+function renderTitle27(){
+  const sec=$("#p-title-fight"),old=sec.querySelector(".sec-about");if(old&&!/2027/.test(old.textContent.slice(0,80)))old.remove();
+  nextSeasonData().then(d=>{
+    if(!d||!d.grid||!d.rounds)return;
+    const R=d.rounds,ns=R.filter(r=>r.sprint).length,max=R.length*25+ns*8,after=max-25-(R[0].sprint?8:0),days=offDays(R[0].race);
+    const D=d.grid.flatMap(t=>t.drivers.map(([n])=>{const k=DRIVERS.find(x=>fold27(x.first+" "+x.last)===fold27(n))||DRIVERS.find(x=>fold27(x.last)===fold27(n.split(" ").pop()));return{n,team:t.team,last:k?k.last:n.split(" ").pop(),code:k?k.code:n.slice(0,3).toUpperCase()}}));
+    if(!T27.pick)T27.pick=[-1,-1,-1];
+    const opts=(sel)=>`<option value="-1">Choose a driver</option>`+D.map((x,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(x.n)}</option>`).join("");
+    sec.querySelector(".p-head").innerHTML=`<div><div class="label">${R.length} races · ${ns} sprints · nobody has scored yet</div><h2 class="yr-h">Title fight <span class="yr">2027</span></h2></div>`;
+    sec.querySelector(".tf").innerHTML=`<div class="box"><h3 class="t27-h">Who can still win it? Everyone.</h3>
+      <p class="note">All ${D.length} drivers start on zero with <b>${max} points</b> to win: 25 at each of the ${R.length} races and 8 at each of the ${ns} sprints.</p>
+      <div class="t27-g">${D.map(x=>`<div class="t27-d" style="--team:${tc(x.team)}"><b>${esc(x.code)}</b><span>${esc(x.n)}<small>${esc(x.team)}</small></span><em>0</em></div>`).join("")}</div></div>
+      <div class="box"><h3 class="t27-h">Call the first podium</h3><p class="note">${esc(R[0].gp)}, ${esc(offDate(R[0].race,R[0].race))}${days>0?`, ${days} days away`:""}. Pick your top three and see the first standings of 2027.</p>
+      <div class="picks">${[0,1,2].map(i=>`<div class="pick t27-p"><span class="stripe"></span><label for="t27-${i}">P${i+1}<small>${POINTS[i]} points</small></label><select id="t27-${i}" data-i="${i}">${opts(T27.pick[i])}</select></div>`).join("")}</div>
+      <div class="verdict" id="t27v" aria-live="polite"></div><table class="pts-table" id="t27t"></table>
+      <p class="note t27-l"><a href="${esc(R[0].page)}">${esc(R[0].gp)} times</a> · <a href="/schedule">2027 schedule</a> · <a href="/f1-2027-grid/">2027 grid</a> · <a href="/replay">How 2026 was won</a></p></div>`;
+    const upd=()=>{const P=T27.pick,v=$("#t27v"),t=$("#t27t"),got=P.filter(x=>x>=0);
+      sec.querySelectorAll(".t27-p").forEach((e,i)=>e.style.setProperty("--team",P[i]>=0?tc(D[P[i]].team):"var(--line)"));
+      if(new Set(got).size!==got.length){v.className="verdict err";v.innerHTML='<div class="vh">Same driver twice</div><p>One driver can only finish in one place. Change one of the picks.</p>';t.innerHTML="";return}
+      if(got.length<3){v.className="verdict";v.innerHTML=`<div class="vh">Lights out in ${days>0?days+" days":"Bahrain"}</div><p>Choose all three drivers to see the table.</p>`;t.innerHTML="";return}
+      const W=D[P[0]],S=D[P[1]];v.className="verdict champ";v.innerHTML=`<div class="vh">${esc(W.last)} leads the championship</div><p>7 points clear of ${esc(S.last)}, with ${after} still to win after the ${esc(R[0].gp.replace(/ Grand Prix$/,""))} weekend.${R[0].sprint?" Sprint points are not counted here.":""}</p>`;
+      t.innerHTML='<tr><th>Pos</th><th>Driver</th><th style="text-align:right">Pts</th><th style="text-align:right">Max possible</th></tr>'+P.map((k,i)=>`<tr><td class="mono">P${i+1}</td><td><span style="display:inline-block;width:4px;height:12px;background:${tc(D[k].team)};margin-right:6px;vertical-align:-1px"></span>${esc(D[k].n)}</td><td class="mono">${POINTS[i]}</td><td class="mono">${POINTS[i]+after}</td></tr>`).join("")};
+    sec.querySelectorAll(".t27-p select").forEach(e=>e.addEventListener("change",()=>{T27.pick[+e.dataset.i]=+e.value;upd()}));upd();
+  });
+}
 function flagFall(){
   if(reduce)return;const f=el("div",{className:"flagfall"});document.body.appendChild(f);
   for(let i=0;i<46;i++){const s=el("i",{style:`left:${Math.random()*100}%;animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s;--rot:${(Math.random()*720-360)|0}deg;transform:scale(${.6+Math.random()*.9})`});f.appendChild(s)}
@@ -1906,7 +1936,7 @@ const TRACK_INFO={
     "<b>Off the calendar.</b> F1 cancelled the 2022 race and ended its contract with Russia's promoter."]}
 };
 const TRACK_SOURCES=[["Wikipedia: List of Formula One circuits","https://en.wikipedia.org/wiki/List_of_Formula_One_circuits"],["Sky Sports Albert Park guide","https://www.skysports.com/f1/grandprix/australia/circuit-guide"],["Autosport on Albert Park's 2022 changes","https://www.autosport.com/f1/news/f1-australian-gp-track-changes-albert-park/9517500/"]];
-const TK={ready:false,slug:"albert-park",data:null,mode:"3d",cam:"orbit",t:0,rate:1,playing:!reduce,speedMap:false,ex:10,raf:0,last:0,
+const TK={ready:false,slug:"albert-park",data:null,mode:"3d",cam:"orbit",t:0,rate:1,playing:!reduce,speedMap:true,night:(()=>{try{return localStorage.getItem("pw-tk-day")!=="1"}catch(e){return true}})(),ex:10,raf:0,last:0,
   three:null,v2:{s:1,rot:0,ox:0,oy:0},labels:[],hintT:0};
 const TK_W=13; /* track width in metres */
 function tkVisible(){return !$("#p-tracks").hidden&&!$("#tkDetail").hidden&&!document.hidden}
@@ -1949,15 +1979,22 @@ function tkInit(){
   const pick=$("#tkPick");
   const grids=[...document.querySelectorAll("#tkWall .cw-grid")].map(g=>[...g.querySelectorAll(".cw")].map(a=>a.getAttribute("href").split("/").pop()));
   const order=[...(grids[0]||[]),...(grids[1]||[])],at=k=>{const i=order.indexOf(k);return i<0?99:i},next=(RACES.find(r=>r.rd===COMPLETED+1)?tkDefaultSlug():order[0]);
-  pick.innerHTML=Object.entries(TRACK_INFO).sort((a,b)=>at(a[0])-at(b[0])).map(([k,t])=>{const rd=(grids[0]||[]).indexOf(k)+1;return`<button type="button" role="tab" data-track="${k}" aria-selected="false">${FLAG(t.flag,24)}<span><b>${esc(t.name)}</b><small>${rd?"2027 · Round "+rd:"Not in 2027"}${k===next?'<i class="nx">NEXT</i>':""}</small></span></button>`}).join("");
+  pick.innerHTML=Object.entries(TRACK_INFO).sort((a,b)=>at(a[0])-at(b[0])).map(([k,t])=>{const rd=(grids[0]||[]).indexOf(k)+1;return`<button type="button" role="tab" data-track="${k}" aria-selected="false"><svg class="tk-th" viewBox="0 0 240 150" aria-hidden="true"><use href="#cw-${k}"/></svg><span><b>${FLAG(t.flag,20)}${esc(t.name)}</b><small>${rd?"2027 · Round "+rd:"Not in 2027"}${k===next?'<i class="nx">NEXT</i>':""}</small></span></button>`}).join("");
+  TK.order=[...pick.querySelectorAll("[data-track]")].map(b=>b.dataset.track);
+  const hop=k=>{const i=TK.order.indexOf(TK.slug);tkLoad(TK.order[(i+k+TK.order.length)%TK.order.length])};
+  $("#tkPrev").addEventListener("click",()=>hop(-1));$("#tkNext").addEventListener("click",()=>hop(1));
+  $("#tkNight").addEventListener("click",()=>{TK.night=!TK.night;try{localStorage.setItem("pw-tk-day",TK.night?"0":"1")}catch(e){}tkNightBtn();if(TK.three&&TK.data){TK.three.setNight(TK.night);tkFrame(0,true)}});tkNightBtn();
+  $("#tkRide").addEventListener("click",()=>{pwTrack("circuits/ride/"+TK.slug);if(TK.mode!=="3d")tkMode("3d");TK.t=0;TK.playing=true;tkPlayBtn();tkCam("chase");tkFrame(0,true)});
+  const prof=$("#tkProfile"),seek=e=>{const d=TK.data,pr=TK.prof;if(!d||!pr)return;const r=prof.getBoundingClientRect(),s=pr.S(e.clientX-r.left);let i=d.cum.findIndex(c=>c>=s);if(i<0)i=d.n-1;TK.t=Math.min(d.lapTime-.01,Math.max(0,d.T[i]));tkFrame(0,true)};
+  prof.addEventListener("pointerdown",e=>{prof.setPointerCapture(e.pointerId);TK.seek=true;seek(e)});prof.addEventListener("pointermove",e=>{if(TK.seek)seek(e)});["pointerup","pointercancel"].forEach(t=>prof.addEventListener(t,()=>{TK.seek=false}));
   pick.addEventListener("click",e=>{const b=e.target.closest("[data-track]");if(b&&b.dataset.track!==TK.slug)tkLoad(b.dataset.track)});
   $("#tk3dBtn").addEventListener("click",()=>tkMode("3d"));$("#tk2dBtn").addEventListener("click",()=>tkMode("2d"));
   document.querySelectorAll("#tkCamSeg [data-cam]").forEach(b=>b.addEventListener("click",()=>tkCam(b.dataset.cam)));
   document.querySelectorAll("#tkRate [data-rate]").forEach(b=>b.addEventListener("click",()=>{TK.rate=+b.dataset.rate;document.querySelectorAll("#tkRate [data-rate]").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
   $("#tkPlay").addEventListener("click",()=>{TK.playing=!TK.playing;tkPlayBtn()});
   $("#tkScrub").addEventListener("input",e=>{if(!TK.data)return;TK.t=e.target.value/1000*TK.data.lapTime;tkFrame(0,true)});
-  $("#tkSpeedMap").addEventListener("change",e=>{TK.speedMap=e.target.checked;$("#tkLegend").hidden=!TK.speedMap;if(TK.three&&TK.data)tkColour3d();tkFrame(0,true)});
-  $("#tkEx").addEventListener("input",e=>{TK.ex=+e.target.value;$("#tkExV").textContent=TK.ex+"×";if(TK.three&&TK.data)tkBuildTrack3d();tkFrame(0,true)});
+  $("#tkSpeedMap").addEventListener("change",e=>{TK.speedMap=e.target.checked;$("#tkLegend").hidden=!TK.speedMap;if(TK.three)TK.three.setSpeed(TK.speedMap);tkFrame(0,true)});
+  $("#tkEx").addEventListener("input",e=>{TK.ex=+e.target.value;$("#tkExV").textContent=TK.ex+"×";clearTimeout(TK.exT);TK.exT=setTimeout(()=>{if(TK.three&&TK.data){TK.three.setEx(TK.ex);tkFrame(0,true)}},140)});
   $("#tkReset").addEventListener("click",()=>{if(TK.mode==="3d")tkCam("orbit",true);else tkFit2d();tkFrame(0,true)});
   new ResizeObserver(()=>tkResize()).observe($("#tkStage"));
   document.querySelectorAll("#tkDragSeg [data-drag]").forEach(b=>b.addEventListener("click",()=>tkDrag(b.dataset.drag)));
@@ -1974,25 +2011,31 @@ function tkInit(){
 }
 function tkLoad(slug,first){
   TK.slug=slug;TK.loadId=(TK.loadId||0)+1;const id=TK.loadId;
-  document.querySelectorAll("#tkPick [data-track]").forEach(b=>{const on=b.dataset.track===slug;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on)b.scrollIntoView({block:"nearest",inline:"center",behavior:first||reduce?"auto":"smooth"})});
+  document.querySelectorAll("#tkPick [data-track]").forEach(b=>{const on=b.dataset.track===slug;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on){const k=b.parentElement;k.scrollTo({left:b.offsetLeft-k.offsetLeft-(k.clientWidth-b.offsetWidth)/2,behavior:first||reduce?"auto":"smooth"})}});
   if(!first||tkSlugFromHash())history.replaceState(null,"","/tracks/"+slug);
-  $("#tkLoading").hidden=false;$("#tkLoading").textContent="Building the circuit…";
+  $("#tkLoading").hidden=false;$("#tkLoading").innerHTML=`<svg viewBox="0 0 240 150" aria-hidden="true"><use href="#cw-${slug}"/></svg><span>Building the circuit…</span>`;tkTitle(slug);
   fetch(`/data/tracks/${slug}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
     if(id!==TK.loadId)return;
     TK.data=d;TK.t=0;tkPrep(d);tkFacts();
     /* pick a height exaggeration that makes the hills readable without turning them into mountains */
-    TK.ex=Math.max(1,Math.min(25,Math.round(d.span*0.012/Math.max(0.5,d.stats.elev))));$("#tkEx").value=TK.ex;$("#tkExV").textContent=TK.ex+"×";
-    const go3d=()=>{if(TK.three)tkApply3d();else tkSetup3d();tkMode(TK.mode==="2d"&&!first?"2d":"3d")};
+    TK.ex=Math.max(1,Math.min(10,Math.round(d.span*0.022/Math.max(0.5,d.stats.elev))));$("#tkEx").value=TK.ex;$("#tkExV").textContent=TK.ex+"×";
+    const go3d=()=>{TK.three.setSpeed(TK.speedMap);tkApply3d();tkMode(TK.mode==="2d"&&!first?"2d":"3d")};
     const p=TK.three?Promise.resolve(go3d()):tkLoadThree().then(go3d).catch(err=>{console.warn("3D unavailable",err);$("#tk3dBtn").disabled=true;$("#tk3dBtn").title="3D isn't available in this browser";tkMode("2d")});
     return p.then(()=>{tkFit2d();tkDrawProfile();$("#tkLoading").hidden=true;tkFrame(0,true);tkLoop()});
   }).catch(err=>{console.error(err);if(id===TK.loadId)$("#tkLoading").textContent="Couldn't load this circuit. Please try again."});
 }
-function tkLoadThree(){
-  if(window.THREE&&THREE.OrbitControls)return Promise.resolve();
-  const add=src=>new Promise((ok,bad)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>bad(new Error("load "+src));document.head.appendChild(s)});
-  const gl=(()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}})();
-  if(!gl)return Promise.reject(new Error("no webgl"));
-  return add("/assets/vendor/three-r147.min.js").then(()=>add("/assets/vendor/three-r147-OrbitControls.js"));
+function tkLoadThree(){  // the 3D scene lives in assets/circuits/scene.js and loads the first time a circuit is opened
+  if(TK.three)return Promise.resolve();
+  const gl=(()=>{try{return !!document.createElement("canvas").getContext("webgl2")}catch(e){return false}})();
+  if(!gl)return Promise.reject(new Error("no webgl2"));
+  return import("/assets/circuits/scene.js").then(m=>m.create($("#tk3d"),{reduced:reduce})).then(x=>{TK.three=x;x.onTouch(()=>{$("#tkHint").style.opacity=0});if(TK.drag==="move")x.drag(true);tkResize()});
+}
+function tkNightBtn(){const b=$("#tkNight");b.setAttribute("aria-pressed",TK.night);$("#tkStage").classList.toggle("day",!TK.night)}
+function tkTitle(slug){
+  const I=TRACK_INFO[slug],a=$(`#tkWall .cw[href="/tracks/${slug}"]`),n=TK.order?TK.order.indexOf(slug)+1:0,on27=a&&a.closest(".cw-grid")===$("#tkWall .cw-grid");
+  $("#tkKick").innerHTML=`${FLAG(I.flag,28)}<span>${on27?`Round ${n} of 2027`:"Not on the 2027 calendar"} · ${esc(I.city)}</span>`;
+  $("#tkName").textContent=I.name;$("#tkFull").textContent=I.full;
+  $("#tkChips").innerHTML=`<span><b>${I.length.toFixed(3)}</b> km</span><span><b>${I.turns}</b> corners</span>`;
 }
 function tkPrep(d){
   const P=d.pts;d.n=P.length;d.T=P.map(p=>p[3]);
@@ -2001,8 +2044,8 @@ function tkPrep(d){
   /* labels only for the corners drivers brake for */
   d.labelCorners=d.corners.filter(c=>c.v<250);
   const slowest=d.corners.reduce((a,c)=>c.v<a.v?c:a,d.corners[0]);
-  $("#tkLabels").innerHTML=d.labelCorners.map(c=>`<div class="tk-lab${c===slowest?" slow":""}">${c.v} km/h<small>${["","1st","2nd","3rd","4th","5th","6th","7th","8th"][c.gear]||c.gear} gear</small></div>`).join("");
-  TK.labels=[...$("#tkLabels").children];
+  $("#tkLabels").innerHTML=d.labelCorners.map(c=>`<div class="tk-lab${c===slowest?" slow":""}" style="--c:rgb(${tkSpeedCol(c.v).join(",")})"><b>${c.v}</b><small>${["","1st","2nd","3rd","4th","5th","6th","7th","8th"][c.gear]||c.gear}</small></div>`).join("");
+  TK.labels=[...$("#tkLabels").children];TK.labelOrder=d.labelCorners.map((c,j)=>j).sort((a,b)=>d.labelCorners[a].v-d.labelCorners[b].v);
   $("#tkWho").textContent=`${d.source.driver} · ${d.source.year} pole lap`;$("#tkSwatch").style.background=d.source.colour;
 }
 /* car state at time t: position (metres), height, heading, telemetry */
@@ -2018,8 +2061,8 @@ function tkPlayBtn(){const b=$("#tkPlay");b.textContent=TK.playing?"❚❚":"▶
 function tkMode(m){
   if(m==="3d"&&!TK.three)m="2d";
   TK.mode=m;$("#tk3dBtn").setAttribute("aria-pressed",m==="3d");$("#tk2dBtn").setAttribute("aria-pressed",m==="2d");
-  $("#tk3d").hidden=m!=="3d";$("#tk2d").hidden=m!=="2d";$("#tkCamSeg").hidden=m!=="3d";$("#tkExWrap").hidden=m!=="3d";$("#tkDragSeg").hidden=m!=="3d";
-  const touch=matchMedia("(pointer:coarse)").matches;$("#tkHint").textContent=touch?(m==="3d"?(TK.drag==="move"?"Drag to move · Pinch to zoom · Tap Rotate to tilt again":"Drag to rotate · Pinch to zoom · Two fingers or Move to slide"):"Drag to move · Pinch to zoom · Twist to rotate"):(m==="3d"?(TK.drag==="move"?"Drag to move · Scroll to zoom · Shift-drag to rotate":"Drag to rotate · Shift-drag or Move to slide the map · Scroll to zoom"):"Drag to move · Scroll to zoom · Shift-drag to rotate");
+  $("#tk3d").hidden=m!=="3d";$("#tk2d").hidden=m!=="2d";$("#tkCamSeg").hidden=m!=="3d";$("#tkNight").hidden=m!=="3d";$("#tkRide").hidden=m!=="3d";$("#tkStage").classList.toggle("flat",m!=="3d");if(m!=="3d")TK.labels&&TK.labels.forEach(l=>l.style.opacity=1);$("#tkExWrap").hidden=m!=="3d";$("#tkDragSeg").hidden=m!=="3d";
+  const touch=matchMedia("(pointer:coarse)").matches;$("#tkHint").textContent=touch?(m==="3d"?(TK.drag==="move"?"Drag to move · Pinch to zoom · Tap Rotate to tilt again":"Drag to rotate · Pinch to zoom"):"Drag to move · Pinch to zoom · Twist to rotate"):(m==="3d"?(TK.drag==="move"?"Drag to move · Scroll to zoom · Shift-drag to rotate":"Drag to rotate · Scroll to zoom · Shift-drag to slide"):"Drag to move · Scroll to zoom · Shift-drag to rotate");
   $("#tkHint").style.opacity=1;TK.hintT=0;
   tkResize();tkFrame(0,true);
 }
@@ -2051,14 +2094,14 @@ function tkExitFull(){
 }
 function tkRefit(){tkResize();tkDrawProfile();if(!TK.data)return;if(TK.mode==="3d"){if(TK.cam==="orbit")tkCam("orbit",true)}else tkFit2d();tkFrame(0,true)}
 function tkFullBtns(){$("#tkWinBtn").setAttribute("aria-pressed",TK.full==="window");$("#tkFsBtn").setAttribute("aria-pressed",TK.full==="screen");
-  $("#tkWinBtn").lastChild.textContent=TK.full?"Exit full view":"Full window"}
+  const w=$("#tkWinBtn");w.title=TK.full?"Exit full view (Esc)":"Fill this browser window (Esc to exit)";w.setAttribute("aria-label",TK.full?"Exit full view":"Full window")}
 function tkSideTitle(){const d=TK.data;if(!d||typeof TRACK_INFO==="undefined")return;const I=TRACK_INFO[d.slug];if(!I)return;
   $("#tkSideKick").textContent=`${I.city||""}${I.length?" · "+I.length.toFixed(3)+" km":""}`;$("#tkSideName").textContent=I.full||I.name||d.slug}
 function tkResize(){
   const st=$("#tkStage");if(!st)return;const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
   const dpr=Math.min(devicePixelRatio||1,2);
   const c=$("#tk2d");c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);TK.v2.dpr=dpr;
-  if(TK.three){TK.three.r.setPixelRatio(dpr);TK.three.r.setSize(w,h,false);TK.three.cam.aspect=w/h;TK.three.cam.updateProjectionMatrix()}
+  if(TK.three){TK.three.size(w,h);if(TK.three.S.d&&TK.cam==="orbit"&&!TK.three.S.touched&&!TK.three.S.intro)TK.three.setCam("orbit")}
   tkDrawProfile();if(TK.data)tkFrame(0,true);
 }
 function tkLoop(){
@@ -2073,137 +2116,34 @@ function tkFrame(dt,force){
   TK.hintT+=dt||0;if(TK.hintT>6)$("#tkHint").style.opacity=0;
   const c=tkAt(TK.t);
   const m=Math.floor(TK.t/60),s=TK.t-m*60;$("#tkClock").textContent=m+":"+s.toFixed(3).padStart(6,"0");
-  $("#tkSpd").textContent=c.spd;$("#tkGear").textContent=c.gear||"N";$("#tkThr").style.width=Math.round(c.thr)+"%";$("#tkBrk").style.width=c.brk?"100%":"0";
+  $("#tkSpd").textContent=c.spd;$("#tkGear").textContent=c.gear||"N";$("#tkThr").style.width=Math.round(c.thr)+"%";$("#tkBrk").style.width=c.brk?"100%":"0";{const a=$("#tkArc"),v=Math.min(1,c.spd/350);a.style.strokeDasharray=`${(v*100).toFixed(1)} 200`;a.style.stroke=`rgb(${tkSpeedCol(c.spd).join(",")})`}
   if(dt||force)$("#tkScrub").value=Math.round(TK.t/d.lapTime*1000);
   if(TK.mode==="3d")tkRender3d(c,dt);else tkDraw2d(c);
   tkProfileMarker(c);
 }
 
-/* ---------- 3D ---------- */
-function tkSetup3d(){
-  const host=$("#tk3d"),r=new THREE.WebGLRenderer({antialias:true,alpha:false});
-  r.setClearColor(0x131b27);host.appendChild(r.domElement);
-  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x131b27,2000,6000);
-  const cam=new THREE.PerspectiveCamera(45,1,1,20000);
-  scene.add(new THREE.HemisphereLight(0xdfe8ff,0x16301f,0.95));
-  const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(0.6,1,0.35);scene.add(sun);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40000,40000),new THREE.MeshLambertMaterial({color:0x10261a}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=-0.6;scene.add(ground);
-  const grid=new THREE.GridHelper(8000,80,0x1d3d2a,0x163222);grid.position.y=-0.55;scene.add(grid);
-  const ctr=new THREE.OrbitControls(cam,r.domElement);ctr.enableDamping=true;ctr.dampingFactor=0.08;ctr.maxPolarAngle=Math.PI*0.48;ctr.minDistance=15;
-  ctr.screenSpacePanning=false;ctr.panSpeed=1.2;  // move slides the map across the ground, like a map app
-  ctr.addEventListener("start",()=>{$("#tkHint").style.opacity=0});
-  const bc=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,60,8,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.5,depthWrite:false}));
-  scene.add(bc);
-  TK.three={r,scene,cam,ctr,track:null,car:null,beacon:bc};
-  if(TK.drag==="move")setTimeout(()=>tkDrag("move"),0);
-  tkResize();tkApply3d();
-}
-/* everything in the 3D scene that depends on the circuit */
-function tkApply3d(){
-  const g=TK.three,d=TK.data,S=d.span;
-  g.scene.fog.near=S*1.2;g.scene.fog.far=S*3.2;g.cam.far=S*6;g.cam.updateProjectionMatrix();g.ctr.maxDistance=S*2.6;
-  if(g.car)g.scene.remove(g.car);g.car=tkCarModel(d.source.colour);g.scene.add(g.car);
-  g.beacon.material.color.set(d.source.colour);
-  tkBuildTrack3d();tkCam(TK.cam==="chase"||TK.cam==="follow"?TK.cam:"orbit",true);
-}
-function tkY(z){return z*TK.ex}
-function tkBuildTrack3d(){
-  const g=TK.three;if(g.track){g.scene.remove(g.track);g.track.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
-  const d=TK.data,P=d.pts,n=d.n,grp=new THREE.Group();
-  const nrm=i=>{const a=P[(i-1+n)%n],b=P[(i+1)%n];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
-  /* ribbon helper: strip between lateral offsets o1..o2 (metres, + = left) at height lift */
-  const strip=(o1,o2,lift,colFn,idx)=>{
-    const ids=idx||[...Array(n).keys()],pos=[],col=[],ind=[];
-    ids.forEach((i,k)=>{const p=P[i],[nx,ny]=nrm(i),y=tkY(p[2])+lift;
-      for(const o of [o1,o2]){pos.push(p[0]+nx*o,y,-(p[1]+ny*o))}
-      const c=colFn(i,k);col.push(...c,...c);
-      if(k<ids.length-1||!idx){const a=k*2,b=((k+1)%ids.length)*2;ind.push(a,b,a+1,a+1,b,b+1)}});
-    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
-    geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));geo.setIndex(ind);geo.computeVertexNormals();
-    return new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));
-  };
-  const W=TK_W/2;
-  const asphalt=strip(W,-W,0,()=>[0.19,0.2,0.23]);asphalt.name="asphalt";grp.add(asphalt);
-  grp.add(strip(W-0.2,W-0.75,0.03,()=>[0.92,0.92,0.92]));grp.add(strip(-W+0.75,-W+0.2,0.03,()=>[0.92,0.92,0.92]));
-  /* walls down to the ground so the height reads */
-  const wall=(o)=>{const pos=[],ind=[];for(let i=0;i<n;i++){const p=P[i],[nx,ny]=nrm(i);pos.push(p[0]+nx*o,tkY(p[2]),-(p[1]+ny*o),p[0]+nx*o,-0.6,-(p[1]+ny*o));const a=i*2,b=((i+1)%n)*2;ind.push(a,b,a+1,a+1,b,b+1)}
-    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setIndex(ind);geo.computeVertexNormals();
-    return new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x2a2f38,side:THREE.DoubleSide}))};
-  grp.add(wall(W+1.6));grp.add(wall(-W-1.6));
-  /* kerbs on the inside of each corner */
-  for(const c of d.corners){const ids=[];for(let k=-9;k<=9;k++)ids.push((c.i+k+n)%n);
-    const side=c.dir==="L"?1:-1,o1=side*W,o2=side*(W+1.6);
-    grp.add(strip(Math.min(o1,o2),Math.max(o1,o2),0.05,(i,k)=>k%2?[0.88,0.04,0]:[0.95,0.95,0.95],ids))}
-  /* start / finish line */
-  const sf=document.createElement("canvas");sf.width=64;sf.height=8;const sc=sf.getContext("2d");for(let x=0;x<16;x++)for(let y=0;y<2;y++){sc.fillStyle=(x+y)%2?"#111":"#fafafa";sc.fillRect(x*4,y*4,4,4)}
-  const tex=new THREE.CanvasTexture(sf);tex.magFilter=THREE.NearestFilter;
-  const p0=P[0],[nx,ny]=nrm(0),line=new THREE.Mesh(new THREE.PlaneGeometry(TK_W,2.4),new THREE.MeshBasicMaterial({map:tex}));
-  line.rotation.x=-Math.PI/2;line.rotation.z=Math.atan2(ny,nx);line.position.set(p0[0],tkY(p0[2])+0.06,-p0[1]);grp.add(line);
-  const lp=[],lc=[];for(let i=0;i<=n;i++){const p=P[i%n];lp.push(p[0],tkY(p[2])+0.15,-p[1]);lc.push(1,1,1)}
-  const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));lg.setAttribute("color",new THREE.Float32BufferAttribute(lc,3));
-  const line2=new THREE.Line(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.85}));line2.name="line";grp.add(line2);
-  g.track=grp;g.scene.add(grp);tkColour3d();
-}
-function tkColour3d(){
-  const g=TK.three,m=g.track.getObjectByName("asphalt"),col=m.geometry.attributes.color,P=TK.data.pts;
-  for(let i=0;i<TK.data.n;i++){const c=TK.speedMap?tkSpeedCol(P[i][4]).map(v=>0.12+v/255*0.62):[0.19,0.2,0.23];col.setXYZ(i*2,...c);col.setXYZ(i*2+1,...c)}
-  col.needsUpdate=true;
-  const ln=g.track.getObjectByName("line"),lc=ln.geometry.attributes.color;
-  for(let i=0;i<=TK.data.n;i++){const c=TK.speedMap?tkSpeedCol(P[i%TK.data.n][4]).map(v=>v/255):[0.95,0.95,0.95];lc.setXYZ(i,...c)}lc.needsUpdate=true;
-}
-function tkCarModel(hex){
-  const g=new THREE.Group(),team=new THREE.Color(hex),M=c=>new THREE.MeshLambertMaterial({color:c});
-  const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o};
-  const body=M(team),dark=M(0x15171c),black=M(0x0b0b0b);
-  box(5.2,0.08,1.5,0,0.1,0,dark);                       // floor
-  box(3.0,0.42,0.85,0.1,0.42,0,body);                    // tub
-  box(1.7,0.24,0.42,2.3,0.34,0,body);                    // nose
-  box(1.7,0.38,1.5,-0.4,0.38,0,body);                    // sidepods
-  box(1.6,0.5,0.46,-1.3,0.66,0,body);                    // engine cover
-  box(0.5,0.06,1.95,2.95,0.14,0,dark);                   // front wing
-  box(0.4,0.07,1.15,-2.55,0.98,0,body);box(0.12,0.62,0.08,-2.5,0.66,0.35,dark);box(0.12,0.62,0.08,-2.5,0.66,-0.35,dark); // rear wing
-  const wheel=new THREE.CylinderGeometry(0.36,0.36,0.38,14);
-  for(const [x,z] of [[1.75,0.88],[1.75,-0.88],[-1.6,0.9],[-1.6,-0.9]]){const w=new THREE.Mesh(wheel,black);w.rotation.x=Math.PI/2;w.position.set(x,0.36,z);g.add(w)}
-  const halo=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.05,6,14,Math.PI),M(0x2b2f36));halo.rotation.set(-Math.PI/2,0,Math.PI/2);halo.position.set(0.45,0.82,0);g.add(halo);
-  const helm=new THREE.Mesh(new THREE.SphereGeometry(0.19,12,10),M(0xf2f2f2));helm.position.set(0.1,0.8,0);g.add(helm);
-  return g;
-}
+/* ---------- 3D (assets/circuits/scene.js) ---------- */
+function tkApply3d(){TK.three.set(TK.data,{ex:TK.ex,night:TK.night});tkCam(TK.cam,true,true)}
 /* what a one-finger / left-button drag does in 3D: rotate (default) or move the map; the other gesture stays on Shift / right-drag */
 function tkDrag(mode){
   TK.drag=mode;document.querySelectorAll("#tkDragSeg [data-drag]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.drag===mode));
-  const g=TK.three;if(g){const mv=mode==="move";g.ctr.mouseButtons={LEFT:mv?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:mv?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN};
-    g.ctr.touches={ONE:mv?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
-    if(mv&&TK.cam!=="orbit")tkCam("orbit");}  // following the car would pull the view straight back
+  if(TK.three){TK.three.drag(mode==="move");if(mode==="move"&&TK.cam!=="orbit")tkCam("orbit")}  // following the car would pull the view straight back
   if(TK.mode)tkMode(TK.mode);
 }
-function tkCam(mode,reset){
-  const g=TK.three;if(!g)return;TK.cam=mode;
-  document.querySelectorAll("#tkCamSeg [data-cam]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cam===mode));
-  g.ctr.enabled=mode!=="chase";
-  const S=TK.data.span;
-  if(mode==="orbit"){const P=TK.data.pts,hx=Math.max(...P.map(p=>Math.abs(p[0]))),hy=Math.max(...P.map(p=>Math.abs(p[1]))),tv=Math.tan(g.cam.fov*Math.PI/360),fit=Math.max(hy*1.05/tv,hx/(tv*g.cam.aspect))*1.22;g.ctr.target.set(0,0,0);g.cam.position.set(0,fit*0.82,fit*0.57);
-    if(hy>hx*3&&g.cam.aspect>1.2){const f=Math.max(hx*1.05/tv,hy/(tv*g.cam.aspect))*1.22;g.cam.position.set(f*.57,f*.82,0)}  // a long, thin circuit (Jeddah): look from the side, so it fills the width
-    g.ctr.update()}
-  if(mode==="follow"){const c=tkAt(TK.t);g.ctr.target.set(c.x,tkY(c.z),-c.y);g.cam.position.set(c.x-60,tkY(c.z)+45,-c.y+60);g.ctr.update()}
+function tkCam(mode,reset,intro){
+  TK.cam=mode;document.querySelectorAll("#tkCamSeg [data-cam]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cam===mode));
+  $("#tkStage").classList.toggle("riding",mode!=="orbit");
+  if(TK.three&&TK.data){TK.three.S.s=tkAt(TK.t).dist;TK.three.setCam(mode,{intro})}
 }
 function tkRender3d(c,dt){
-  const g=TK.three;if(!g||!g.car||!g.track)return;
-  const car=g.car,yaw=c.h,y=tkY(c.z);
-  car.position.set(c.x,y,-c.y);car.rotation.set(0,yaw,0);
-  /* make the car easier to spot from far away */
-  const camD=g.cam.position.distanceTo(car.position),sc=TK.cam==="chase"?1:Math.max(1,Math.min(5,camD/180));car.scale.setScalar(sc);
-  g.beacon.visible=TK.cam!=="chase"&&camD>500;g.beacon.position.set(c.x,y+30,-c.y);
-  if(TK.cam==="follow"){const tgt=new THREE.Vector3(c.x,y,-c.y),dl=tgt.clone().sub(g.ctr.target);g.ctr.target.add(dl);g.cam.position.add(dl)}
-  if(TK.cam==="chase"){const fx=Math.cos(yaw),fz=-Math.sin(yaw),want=new THREE.Vector3(c.x-fx*16,y+5.5,-c.y-fz*16);
-    if(dt)g.cam.position.lerp(want,Math.min(1,dt*6));else g.cam.position.copy(want);g.cam.lookAt(c.x+fx*14,y+1.5,-c.y+fz*14)}
-  else g.ctr.update();
-  g.r.render(g.scene,g.cam);
-  /* corner labels */
-  const st=$("#tkStage"),W=st.clientWidth,H=st.clientHeight,v=new THREE.Vector3(),P=TK.data.pts;
-  TK.data.labelCorners.forEach((k,j)=>{const p=P[k.i];v.set(p[0],tkY(p[2])+3,-p[1]).project(g.cam);const el=TK.labels[j];
-    const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.1&&TK.cam!=="chase";el.style.display=vis?"":"none";
-    if(vis)el.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*H).toFixed(1)}px) translate(-50%,-100%)`});
+  const g=TK.three;if(!g||!g.S.d)return;g.frame(c,dt);
+  /* corner speeds: the slowest corners first, and only where there is room */
+  const st=$("#tkStage"),W=st.clientWidth,H=st.clientHeight,show=TK.cam==="orbit"||TK.cam==="follow",used=[];
+  if(show&&!TK.full){const o=st.getBoundingClientRect();for(const q of ["#tkTitle","#tkHud"]){const r=$(q).getBoundingClientRect();if(r.width)used.push([r.left-o.left-4,r.top-o.top-4,r.right-o.left+4,r.bottom-o.top+4])}}
+  TK.labelOrder.forEach(j=>{const el=TK.labels[j],v=show&&g.project(TK.data.labelCorners[j].i);let ok=!!v;
+    if(ok){const x=(v[0]+1)/2*W,y=(1-v[1])/2*H,b=[x-29,y-44,x+29,y];ok=x>26&&x<W-26&&y>44&&y<H-6&&!used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]);
+      if(ok){used.push(b);el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`}}
+    el.style.opacity=ok?1:0});
 }
 
 /* ---------- 2D ---------- */
@@ -2235,6 +2175,7 @@ function tkDraw2d(c){
   const S=P.map(p=>tkTo2d(p[0],p[1])),w=Math.max(4,TK_W*v.s);
   ctx.lineJoin="round";ctx.lineCap="round";
   const path=()=>{ctx.beginPath();S.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath()};
+  if(TK.speedMap){ctx.lineCap="butt";ctx.globalAlpha=.16;ctx.lineWidth=w+26;for(let i=0;i<n;i+=3){const a=S[i],b=S[(i+3)%n];ctx.strokeStyle=`rgb(${tkSpeedCol(P[i][4]).join(",")})`;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}ctx.globalAlpha=1;ctx.lineCap="round"}
   path();ctx.strokeStyle="#000";ctx.lineWidth=w+6;ctx.stroke();
   path();ctx.strokeStyle="#e6e6e6";ctx.lineWidth=w+2.5;ctx.stroke();
   if(TK.speedMap){ctx.lineWidth=w;for(let i=0;i<n;i++){const a=S[i],b=S[(i+1)%n];ctx.strokeStyle=`rgb(${tkSpeedCol(P[i][4]).join(",")})`;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}
@@ -2252,24 +2193,26 @@ function tkDraw2d(c){
 }
 
 /* ---------- elevation profile ---------- */
-function tkDrawProfile(){
+function tkDrawProfile(){  // speed on top, height below, both along the lap; drag on it to move the car
   const cv=$("#tkProfile"),d=TK.data;if(!cv||!d)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.setTransform(dpr,0,0,dpr,0,0);
-  const L=d.cum[d.n-1],zs=d.pts.map(p=>p[2]),zmax=Math.max(...zs),pad={l:44,r:12,t:16,b:20};
-  const X=s=>pad.l+s/L*(W-pad.l-pad.r),Y=z=>H-pad.b-(z/Math.max(0.5,zmax))*(H-pad.t-pad.b);
-  ctx.clearRect(0,0,W,H);ctx.font='10px "JetBrains Mono",monospace';ctx.fillStyle="#8C94A6";ctx.textAlign="right";
-  ctx.fillText(zmax.toFixed(1)+" m",pad.l-6,Y(zmax)+3);ctx.fillText("0 m",pad.l-6,Y(0)+3);
-  ctx.textAlign="left";ctx.fillText("HEIGHT ON THE LAP",pad.l,11);ctx.textAlign="right";ctx.fillText((L/1000).toFixed(2)+" km",W-pad.r,H-5);
-  const grd=ctx.createLinearGradient(0,Y(zmax),0,Y(0));grd.addColorStop(0,"rgba(225,6,0,.35)");grd.addColorStop(1,"rgba(225,6,0,.02)");
-  ctx.beginPath();ctx.moveTo(X(0),Y(0));d.pts.forEach((p,i)=>ctx.lineTo(X(d.cum[i]),Y(p[2])));ctx.lineTo(X(L),Y(0));ctx.closePath();ctx.fillStyle=grd;ctx.fill();
-  ctx.beginPath();d.pts.forEach((p,i)=>i?ctx.lineTo(X(d.cum[i]),Y(p[2])):ctx.moveTo(X(0),Y(p[2])));ctx.strokeStyle="#E10600";ctx.lineWidth=1.5;ctx.stroke();
-  TK.prof={X,Y,img:ctx.getImageData(0,0,cv.width,cv.height)};
+  const L=d.cum[d.n-1],zs=d.pts.map(p=>p[2]),V=d.pts.map((p,i)=>{let q=0;for(let k=-3;k<=3;k++)q+=d.pts[(i+k+d.n)%d.n][4];return q/7}),zmax=Math.max(.5,...zs),l=46,r=14,mid=Math.round(H*.64),X=s=>l+s/L*(W-l-r),Y=v=>mid-8-(v-50)/300*(mid-26),Z=z=>H-7-(z/zmax)*(H-mid-22);
+  ctx.clearRect(0,0,W,H);ctx.font='600 10.5px "JetBrains Mono",monospace';
+  [100,200,300].forEach(v=>{ctx.fillStyle="#8C94A6";ctx.textAlign="right";ctx.fillText(v,l-8,Y(v)+4);ctx.fillStyle="rgba(140,150,175,.14)";ctx.fillRect(l,Y(v),W-l-r,1)});
+  ctx.fillStyle="#8C94A6";ctx.textAlign="right";ctx.fillText(zmax.toFixed(0)+" m",l-8,Z(zmax)+7);
+  for(let i=1;i<d.n;i++){const x0=X(d.cum[i-1]),x1=X(d.cum[i])+.6,c=tkSpeedCol(V[i]).join(",");
+    ctx.fillStyle=`rgba(${c},.16)`;ctx.beginPath();ctx.moveTo(x0,mid-8);ctx.lineTo(x0,Y(V[i-1]));ctx.lineTo(x1,Y(V[i]));ctx.lineTo(x1,mid-8);ctx.fill();
+    ctx.strokeStyle=`rgb(${c})`;ctx.lineWidth=2.2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x0,Y(V[i-1]));ctx.lineTo(x1,Y(V[i]));ctx.stroke()}
+  const g=ctx.createLinearGradient(0,Z(zmax),0,H);g.addColorStop(0,"rgba(130,150,190,.5)");g.addColorStop(1,"rgba(130,150,190,.08)");
+  ctx.beginPath();ctx.moveTo(X(0),H);d.pts.forEach((p,i)=>ctx.lineTo(X(d.cum[i]),Z(p[2])));ctx.lineTo(X(L),H);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  ctx.textAlign="left";ctx.fillStyle="#A9B2C3";ctx.font='700 10.5px "JetBrains Mono",monospace';ctx.fillText("SPEED, KM/H",l+2,12);ctx.fillText("HEIGHT",l+2,mid+7);
+  TK.prof={X,Y,Z,S:x=>Math.max(0,Math.min(L,(x-l)/(W-l-r)*L)),img:ctx.getImageData(0,0,cv.width,cv.height)};
 }
 function tkProfileMarker(c){
   const cv=$("#tkProfile"),pr=TK.prof;if(!pr)return;const ctx=cv.getContext("2d");ctx.putImageData(pr.img,0,0);
-  const dpr=cv.width/cv.clientWidth;ctx.setTransform(dpr,0,0,dpr,0,0);const x=pr.X(c.dist),y=pr.Y(c.z);
-  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.moveTo(x,14);ctx.lineTo(x,cv.clientHeight-20);ctx.stroke();
-  ctx.fillStyle=TK.data.source.colour;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();
+  const dpr=cv.width/cv.clientWidth;ctx.setTransform(dpr,0,0,dpr,0,0);const x=pr.X(c.dist);
+  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,16);ctx.lineTo(x,cv.clientHeight);ctx.stroke();
+  [pr.Y(c.spd),pr.Z(c.z)].forEach(y=>{ctx.fillStyle=TK.data.source.colour;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()});
 }
 
 /* ---------- facts ---------- */
@@ -2289,7 +2232,7 @@ function tkFacts(){
   $("#tkLapTitle").textContent=`${d.source.driverName}'s ${d.source.year} pole lap in numbers`;
   $("#tkNums").innerHTML=[[st.vmax+" km/h","top speed"],[st.vmin+" km/h","slowest point"],[avg+" km/h","average speed"],[st.fullThrottle+"%","of the lap at full throttle"],[st.gearChanges,"gear changes"],[st.elev+" m","from lowest to highest point"]]
     .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
-  $("#tkSrc").innerHTML=`Circuit shape, height and telemetry come from ${esc(d.source.driverName)}'s ${d.source.year} qualifying lap in ${d.source.via==="TracingInsights"?'<a href="https://github.com/TracingInsights-Archive" target="_blank" rel="noopener">TracingInsights</a>':'<a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>'} data, so they can differ slightly from the official map${W?`. F1 didn't race here in ${YEAR_NOW}, so this is the pole lap from ${d.source.year}`:d.source.year<YEAR_NOW?`. This circuit hasn't raced in ${YEAR_NOW} yet, so the lap is from ${d.source.year}`:""}. Height in the 3D view is exaggerated. Facts: ${TRACK_SOURCES.filter(([t])=>d.slug==="albert-park"||!t.includes("Albert Park")).concat(W?[["F1DB","https://github.com/f1db/f1db"]]:[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.`;
+  $("#tkSrc").innerHTML=`Circuit shape, height and telemetry come from ${esc(d.source.driverName)}'s ${d.source.year} qualifying lap in ${d.source.via==="TracingInsights"?'<a href="https://github.com/TracingInsights-Archive" target="_blank" rel="noopener">TracingInsights</a>':'<a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>'} data, so they can differ slightly from the official map${W?`. F1 didn't race here in ${YEAR_NOW}, so this is the pole lap from ${d.source.year}`:d.source.year<YEAR_NOW?`. This circuit hasn't raced in ${YEAR_NOW} yet, so the lap is from ${d.source.year}`:""}. Hills in the 3D view are exaggerated, and the scenery around the track is illustrative. Facts: ${TRACK_SOURCES.filter(([t])=>d.slug==="albert-park"||!t.includes("Albert Park")).concat(W?[["F1DB","https://github.com/f1db/f1db"]]:[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.`;
 }
 
 /* ================= LEARN F1: illustrations ================= */
@@ -3123,6 +3066,7 @@ const ROUTES=["news","standings","race-centre","replay","schedule","tracks","tit
 /* each section's title and description: the browser tab here, and each address's own <head> (scripts/build_pages.py reads this line) */
 const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 headlines","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story, updated every five minutes, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"F1 circuits: every track layout, with 3D maps","d":"Every Formula 1 circuit on one page: all 24 tracks of the 2027 calendar and six recent ones, with length and corners. Open a circuit to fly around it in 3D on a real pole lap.","h":"F1 circuits","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
 const HOME_TITLE="Pit Wall F1 · Every F1 Stat, Every Lap, Every Track",HOME_H1="Pit Wall F1: live Formula 1 2026 standings, stats, race replays and 3D tracks";
+if(tf27On())Object.assign(ROUTE_META["title-fight"],{t:"F1 2027 title fight: every driver starts on zero",h:"F1 2027 title fight"});
 function routeMeta(h){const m=ROUTE_META[h];if(m)return m;const t=h.match(/^tracks\/([\w-]+)/);if(t&&typeof TRACK_INFO!=="undefined"&&TRACK_INFO[t[1]]){const I=TRACK_INFO[t[1]];return{t:`${I.full} in 3D: F1 track map and pole lap`,h:`${I.full} in 3D`,c:`/circuits/${t[1]}/`}}if(t&&typeof WALL_FACTS!=="undefined"&&WALL_FACTS[t[1]]){const F=WALL_FACTS[t[1]];return{t:`${F.full}: F1 track layout and facts`,h:F.full,c:"/circuits/"}}return ROUTE_META[h.split("/")[0]]||null}
 function setRouteMeta(h){const m=h?routeMeta(h):null;document.title=m?`${m.t} · Pit Wall F1`:HOME_TITLE;const e=document.querySelector(".pw-h1");if(e)e.textContent=m?m.h:HOME_H1;
   const c=document.querySelector('link[rel="canonical"]');if(c&&!/^(privacy|terms|contact|about)$/.test(h))c.href="https://pitwallf1.in"+(m?(m.c||"/"+h):"/")}
@@ -3228,7 +3172,7 @@ function route(){
   if(r==="standings")renderTower();
   if(r==="replay"){if(!replayDrawn){replayDrawn=true;rd=0;drawReplay();setTimeout(()=>{if(!playing)play()},500)}renderCalendar(true)}
   if(r==="schedule")renderSchedule27(true);
-  if(r==="title-fight"){renderAlive();if(champDecided())renderTitleDecided();else evalScenario(false)}
+  if(r==="title-fight"&&tf27On())renderTitle27();else if(r==="title-fight"){renderAlive();if(champDecided())renderTitleDecided();else evalScenario(false)}
   if(r==="travel"){renderTravel(true);renderChecklist()}
   if(r==="games")gmInit();else gmLeave();
   if(r==="tracks")tkRoute();else if(typeof TK!=="undefined"&&TK.full)tkExitFull();
