@@ -290,12 +290,13 @@
     return ["Happy holidays, race fans", "P1", "COOL DOWN"];
   }
   function tell() { var w = words(), a = document.querySelector(".xm-pb1"), b = document.querySelector(".xm-pb2"), h = document.querySelector(".xm-tx h2"); if (!a) return; a.textContent = w[1]; b.textContent = w[2]; b.setAttribute("font-size", w[2].length > 7 ? 13 : w[2].length > 5 ? 17 : 20); if (h.textContent !== w[0]) h.textContent = w[0]; }
+  document.addEventListener("pw:home", function () { if (!dead && root.contains(document.querySelector("main")) && !document.querySelector(".xm-banner") && document.getElementById("xm-style")) banner(); });
   function banner() {
     try { if (sessionStorage.getItem("pw_xm_closed") === "1") return; } catch (e) {}
     var main = document.querySelector("main"); if (!main || !main.querySelector(".hero") || QUIET.test(location.pathname)) return;
     var b = document.createElement("section"); b.className = "xm-banner"; b.setAttribute("aria-label", "Christmas greeting");
     b.innerHTML = scene() + '<div class="xm-tx"><h2></h2><p>' + (reduce ? "Wishing you a warm garage, full stockings and a fast 2027." : "Five red lights, then Santa is away. Watch the string of lights at the top.") + "</p>" + (reduce ? "" : '<button type="button" class="xm-go">Send Santa for a lap</button>') + '</div><button type="button" class="xm-x" aria-label="Close the Christmas greeting">×</button>';
-    var at = main.querySelector(".hero"); at.parentNode.insertBefore(b, at); tell(); setInterval(tell, 30000);
+    var at = main.querySelector(".xm-slot") || main.querySelector(".hero"); at.parentNode.insertBefore(b, at); if (at.className === "xm-slot") at.remove(); root.classList.remove("xm-hold"); tell(); setInterval(tell, 30000);
     b.querySelector(".xm-x").addEventListener("click", function () { b.remove(); try { sessionStorage.setItem("pw_xm_closed", "1"); } catch (e) {} });
     var g = b.querySelector(".xm-go"); if (g) g.addEventListener("click", function () { if (!on) setOn(true); quiet = false; launch(); });
   }

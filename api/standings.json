@@ -12,7 +12,7 @@
    "name": "Kimi Antonelli",
    "number": 12,
    "team": "Mercedes",
-   "points": 430,
+   "points": 442,
    "wins": 10,
    "url": "https://pitwallf1.in/drivers/kimi-antonelli/"
   },
@@ -22,7 +22,7 @@
    "name": "Max Verstappen",
    "number": 3,
    "team": "Red Bull Racing",
-   "points": 316,
+   "points": 341,
    "wins": 5,
    "url": "https://pitwallf1.in/drivers/max-verstappen/"
   },
@@ -32,29 +32,29 @@
    "name": "George Russell",
    "number": 63,
    "team": "Mercedes",
-   "points": 292,
+   "points": 294,
    "wins": 3,
    "url": "https://pitwallf1.in/drivers/george-russell/"
   },
   {
    "position": 4,
-   "code": "HAM",
-   "name": "Lewis Hamilton",
-   "number": 44,
-   "team": "Ferrari",
-   "points": 277,
-   "wins": 1,
-   "url": "https://pitwallf1.in/drivers/lewis-hamilton/"
-  },
-  {
-   "position": 5,
    "code": "NOR",
    "name": "Lando Norris",
    "number": 1,
    "team": "McLaren",
-   "points": 266,
+   "points": 284,
    "wins": 3,
    "url": "https://pitwallf1.in/drivers/lando-norris/"
+  },
+  {
+   "position": 5,
+   "code": "HAM",
+   "name": "Lewis Hamilton",
+   "number": 44,
+   "team": "Ferrari",
+   "points": 283,
+   "wins": 1,
+   "url": "https://pitwallf1.in/drivers/lewis-hamilton/"
   },
   {
    "position": 6,
@@ -62,7 +62,7 @@
    "name": "Charles Leclerc",
    "number": 16,
    "team": "Ferrari",
-   "points": 261,
+   "points": 262,
    "wins": 1,
    "url": "https://pitwallf1.in/drivers/charles-leclerc/"
   },
@@ -72,7 +72,7 @@
    "name": "Oscar Piastri",
    "number": 81,
    "team": "McLaren",
-   "points": 191,
+   "points": 200,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/oscar-piastri/"
   },
@@ -82,7 +82,7 @@
    "name": "Isack Hadjar",
    "number": 6,
    "team": "Red Bull Racing",
-   "points": 128,
+   "points": 130,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/isack-hadjar/"
   },
@@ -92,7 +92,7 @@
    "name": "Liam Lawson",
    "number": 30,
    "team": "Racing Bulls",
-   "points": 87,
+   "points": 91,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/liam-lawson/"
   },
@@ -102,7 +102,7 @@
    "name": "Pierre Gasly",
    "number": 10,
    "team": "Alpine",
-   "points": 45,
+   "points": 54,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/pierre-gasly/"
   },
@@ -122,7 +122,7 @@
    "name": "Franco Colapinto",
    "number": 43,
    "team": "Alpine",
-   "points": 31,
+   "points": 35,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/franco-colapinto/"
   },
@@ -138,6 +138,16 @@
   },
   {
    "position": 14,
+   "code": "BOR",
+   "name": "Gabriel Bortoleto",
+   "number": 5,
+   "team": "Audi",
+   "points": 15,
+   "wins": 0,
+   "url": "https://pitwallf1.in/drivers/gabriel-bortoleto/"
+  },
+  {
+   "position": 15,
    "code": "HUL",
    "name": "Nico Hülkenberg",
    "number": 27,
@@ -147,17 +157,17 @@
    "url": "https://pitwallf1.in/drivers/nico-hulkenberg/"
   },
   {
-   "position": 15,
-   "code": "BOR",
-   "name": "Gabriel Bortoleto",
-   "number": 5,
-   "team": "Audi",
+   "position": 16,
+   "code": "SAI",
+   "name": "Carlos Sainz",
+   "number": 55,
+   "team": "Williams",
    "points": 11,
    "wins": 0,
-   "url": "https://pitwallf1.in/drivers/gabriel-bortoleto/"
+   "url": "https://pitwallf1.in/drivers/carlos-sainz/"
   },
   {
-   "position": 16,
+   "position": 17,
    "code": "OCO",
    "name": "Esteban Ocon",
    "number": 31,
@@ -167,7 +177,7 @@
    "url": "https://pitwallf1.in/drivers/esteban-ocon/"
   },
   {
-   "position": 17,
+   "position": 18,
    "code": "ALO",
    "name": "Fernando Alonso",
    "number": 14,
@@ -175,16 +185,6 @@
    "points": 7,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/fernando-alonso/"
-  },
-  {
-   "position": 18,
-   "code": "SAI",
-   "name": "Carlos Sainz",
-   "number": 55,
-   "team": "Williams",
-   "points": 7,
-   "wins": 0,
-   "url": "https://pitwallf1.in/drivers/carlos-sainz/"
   },
   {
    "position": 19,
@@ -208,6 +208,16 @@
   },
   {
    "position": 21,
+   "code": "HIR",
+   "name": "Ryo Hirakawa",
+   "number": 50,
+   "team": "Haas F1 Team",
+   "points": 1,
+   "wins": 0,
+   "url": "https://pitwallf1.in/drivers/ryo-hirakawa/"
+  },
+  {
+   "position": 22,
    "code": "STR",
    "name": "Lance Stroll",
    "number": 18,
@@ -217,7 +227,7 @@
    "url": "https://pitwallf1.in/drivers/lance-stroll/"
   },
   {
-   "position": 22,
+   "position": 23,
    "code": "BOT",
    "name": "Valtteri Bottas",
    "number": 77,
@@ -227,7 +237,7 @@
    "url": "https://pitwallf1.in/drivers/valtteri-bottas/"
   },
   {
-   "position": 23,
+   "position": 24,
    "code": "PER",
    "name": "Sergio Pérez",
    "number": 11,
@@ -235,61 +245,71 @@
    "points": 0,
    "wins": 0,
    "url": "https://pitwallf1.in/drivers/sergio-perez/"
+  },
+  {
+   "position": 25,
+   "code": "CAM",
+   "name": "Rafael Câmara",
+   "number": 51,
+   "team": "Haas F1 Team",
+   "points": 0,
+   "wins": 0,
+   "url": "https://pitwallf1.in/drivers/rafael-camara/"
   }
  ],
  "constructors": [
   {
    "position": 1,
    "team": "Mercedes",
-   "points": 722,
+   "points": 736,
    "url": "https://pitwallf1.in/teams/mercedes/"
   },
   {
    "position": 2,
    "team": "Ferrari",
-   "points": 538,
+   "points": 545,
    "url": "https://pitwallf1.in/teams/ferrari/"
   },
   {
    "position": 3,
-   "team": "McLaren",
-   "points": 457,
-   "url": "https://pitwallf1.in/teams/mclaren/"
+   "team": "Red Bull Racing",
+   "points": 485,
+   "url": "https://pitwallf1.in/teams/red-bull-racing/"
   },
   {
    "position": 4,
-   "team": "Red Bull Racing",
-   "points": 444,
-   "url": "https://pitwallf1.in/teams/red-bull-racing/"
+   "team": "McLaren",
+   "points": 484,
+   "url": "https://pitwallf1.in/teams/mclaren/"
   },
   {
    "position": 5,
    "team": "Racing Bulls",
-   "points": 126,
+   "points": 116,
    "url": "https://pitwallf1.in/teams/racing-bulls/"
   },
   {
    "position": 6,
    "team": "Alpine",
-   "points": 76,
+   "points": 89,
    "url": "https://pitwallf1.in/teams/alpine/"
   },
   {
    "position": 7,
    "team": "Haas F1 Team",
-   "points": 31,
+   "points": 32,
    "url": "https://pitwallf1.in/teams/haas/"
   },
   {
    "position": 8,
    "team": "Audi",
-   "points": 25,
+   "points": 29,
    "url": "https://pitwallf1.in/teams/audi/"
   },
   {
    "position": 9,
    "team": "Williams",
-   "points": 12,
+   "points": 16,
    "url": "https://pitwallf1.in/teams/williams/"
   },
   {

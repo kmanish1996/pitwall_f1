@@ -12,6 +12,7 @@ Needs Node.js to read the constants from index.html.
 """
 import hashlib, html, json, math, os, re, subprocess, unicodedata
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import replay_pages as RP
 import data_journey_page as DJ
@@ -206,7 +207,7 @@ def page(path, title, desc, body, crumbs, ld=None, extra_head="", ld_list=None, 
 <header class="top"><div class="w">
 <a class="brand" href="/"><i aria-hidden="true"></i><span>Pit Wall <b>F1</b><small>The unofficial Formula 1 fan hub</small></span></a>
 {THEME_BTN}
-<nav class="main" aria-label="Main"><a href="/next-f1-race/">Next race</a><a href="/formula-1-standings-{YEAR}/">Standings</a><a href="/f1-results-{YEAR}/">Results</a><a href="/f1-stats-{YEAR}/">Stats</a><a href="/f1-calendar-{YEAR}/">Schedule</a><a href="/circuits/">Circuits</a><a href="/learn-f1/">Learn F1</a><a href="/drivers/">Drivers</a><a href="/teams/">Teams</a><a href="/formula-1-world-champions/">Champions</a><a href="/f1-reaction-test/">Reaction test</a></nav>
+<nav class="main" aria-label="Main"><a href="/next-f1-race/">Next race</a><a href="/formula-1-standings-{YEAR}/">Standings</a><a href="/f1-results-{YEAR}/">Results</a><a href="/f1-stats-{YEAR}/">Stats</a><a href="/f1-calendar-{NAV_YEAR}/">Schedule</a><a href="/circuits/">Circuits</a><a href="/learn-f1/">Learn F1</a><a href="/drivers/">Drivers</a><a href="/teams/">Teams</a><a href="/formula-1-world-champions/">Champions</a><a href="/f1-reaction-test/">Reaction test</a></nav>
 </div></header>
 <main class="w">
 <div class="crumbs">{crumb_html}</div>
@@ -232,6 +233,8 @@ def main():
     A = app_data()
     T, D, C, RACES = A["TEAMS"], A["DRIVERS"], A["CONSTRUCTORS"], A["RACES"]
     done = A["COMPLETED"]; total = A["TOTAL"]
+    global NAV_YEAR
+    if done == total and next_season(): NAV_YEAR = YEAR + 1
     by_code = {d["code"]: d for d in D}
     dslug = {d["code"]: slug(f"{d['first']} {d['last']}") for d in D}
     tslug = {t: slug(t.replace(" F1 Team", "")) for t in T}
@@ -462,6 +465,10 @@ def main():
                     avg_fin=sum(f for f, _ in fins) / len(fins) if fins else None, avg_q=sum(qs) / len(qs) if qs else None,
                     poles=sum(1 for q in qs if q == 1))
 
+    def starts(code):
+        """Grands Prix this driver took part in this season."""
+        return sum(1 for r in RACES[:done] if finish(r["rd"], code) is not None)
+
     def h2h(a, b):
         """Qualifying and race head-to-head between two drivers (races where both have a result)."""
         q = [0, 0]; rc = [0, 0]
@@ -469,6 +476,7 @@ def main():
             qa, qb = finish(r["rd"], a, "Qualifying"), finish(r["rd"], b, "Qualifying")
             if isinstance(qa, int) and isinstance(qb, int): q[0 if qa < qb else 1] += 1
             fa, fb = finish(r["rd"], a), finish(r["rd"], b)
+            if fa is None or fb is None: continue  # one of them didn't race that weekend
             if isinstance(fa, int) or isinstance(fb, int):
                 if not isinstance(fb, int) or (isinstance(fa, int) and fa < fb): rc[0] += 1
                 else: rc[1] += 1
@@ -596,14 +604,15 @@ def main():
     # ---------- drivers ----------
     for pos, d in enumerate(D, 1):
         code = d["code"]; full = f'{d["first"]} {d["last"]}'
-        tm = next((x for x in D if x["team"] == d["team"] and x["code"] != code), None)
+        tm = max((x for x in D if x["team"] == d["team"] and x["code"] != code), key=lambda x: starts(x["code"]), default=None)
         rows = []
         for r in RACES[:done]:
             f = finish(r["rd"], code); q = finish(r["rd"], code, "Qualifying")
             pts = A["PER_RACE"].get(code, [None] * done)[r["rd"] - 1] if code in A["PER_RACE"] else None
+            if starts(code) < done / 2 and f is None and q is None: continue  # a substitute: list only the weekends he drove
             rows.append(f'<tr><td class="pos">{r["rd"]}</td><td><a href="{race_url(r["rd"])}">{e(gp_long(r))}</a></td><td class="n">{q if q is not None else "–"}</td><td class="n">{f if f is not None else "–"}</td><td class="n">{"" if pts is None else pts}</td></tr>')
         lead = ((f'{e(full)} is the {YEAR} Formula 1 World Champion. ' if champ_now and pos == 1 else "") + f'{e(full)} drives car number {d["no"]} for {team_link(d["team"])} in the {YEAR} Formula 1 season. '
-                f'After round {done}, {e(d["first"])} is P{pos} in the drivers\' championship with {d["pts"]} points'
+                f'After round {done}, {e(d["first"])} is P{pos} in the drivers\' championship with {d["pts"]} point{"s" if d["pts"] != 1 else ""}'
                 + (f', {wins[code]} Grand Prix win{"s" if wins[code] > 1 else ""}' if wins.get(code) else "")
                 + (f' and {swins[code]} sprint win{"s" if swins[code] > 1 else ""}' if swins.get(code) else "") + ".")
         if tm: lead += f' Teammate {drv(tm["code"])} has {tm["pts"]} points.'
@@ -618,7 +627,7 @@ def main():
         facts = []
         if SS["best"]: facts.append(f'Best result: <b>P{SS["best"][0]}</b> at the <a href="{race_url(SS["best"][1]["rd"])}">{e(gp_long(SS["best"][1]))}</a>')
         if SS["worst"] and SS["worst"] != SS["best"]: facts.append(f'Lowest classified finish: P{SS["worst"][0]} at the {e(gp_long(SS["worst"][1]))}')
-        facts.append(f'{SS["podiums"]} podium{"s" if SS["podiums"] != 1 else ""}, {SS["in_points"]} points finish{"es" if SS["in_points"] != 1 else ""} and {SS["dnfs"]} retirement{"s" if SS["dnfs"] != 1 else ""} in {done} rounds')
+        facts.append(f'{SS["podiums"]} podium{"s" if SS["podiums"] != 1 else ""}, {SS["in_points"]} points finish{"es" if SS["in_points"] != 1 else ""} and {SS["dnfs"]} retirement{"s" if SS["dnfs"] != 1 else ""} in {starts(code)} start{"s" if starts(code) != 1 else ""}')
         if SS["avg_q"]: facts.append(f'Average grid slot P{SS["avg_q"]:.1f}' + (f', average finish P{SS["avg_fin"]:.1f}' if SS["avg_fin"] else "") + (f', {SS["poles"]} pole position{"s" if SS["poles"] != 1 else ""}' if SS["poles"] else ""))
         car_html, CAR = career_html(code, full, champ_now and pos == 1)
         h2h_html = ""
@@ -648,7 +657,7 @@ def main():
               "jobTitle": "Racing driver", "memberOf": {"@type": "SportsTeam", "name": d["team"], "sport": "Formula 1"}, "url": f"{SITE}/drivers/{dslug[code]}/"}
         car_desc = (f" Career: {CAR['starts']} starts, {CAR['wins']} wins, {CAR['podiums']} podiums, {CAR['poles']} poles" + (f", {len(CAR['titles'])} title{'s' if len(CAR['titles']) != 1 else ''}" if CAR["titles"] else "") + ", and his record against every team-mate.") if CAR else " Race-by-race qualifying and finishing positions."
         pages.append(page(f"/drivers/{dslug[code]}/", f"{full}: F1 {YEAR} results and career stats | {BRAND}",
-                          f"{full} in the {YEAR} Formula 1 season: P{pos} with {d['pts']} points for {d['team']}.{car_desc}",
+                          f"{full} in the {YEAR} Formula 1 season: P{pos} with {d['pts']} point{'s' if d['pts'] != 1 else ''} for {d['team']}.{car_desc}",
                           body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")], ld, extra_head=RP.CSS,
                           og=OG.ensure(f"driver-{dslug[code]}", {"kicker": f"Driver · {YEAR} season", "title": [d["first"], d["last"]], "sub": f'{d["team"]} · #{d["no"]}',
                                                                   "number": d["no"], "accent": tc(d["team"]),
@@ -676,10 +685,11 @@ def main():
         if tb: tfacts.append(f'Best result: P{tb[0]} for {drv(tb[2])} at the <a href="{race_url(tb[1]["rd"])}">{e(gp_long(tb[1]))}</a>')
         th_html, TH = team_history_html(t, ds, pos)
         tbattle = ""
-        if len(ds) == 2:
-            (qa, qb), (ra, rb) = h2h(ds[0]["code"], ds[1]["code"])
-            tbattle = f"""<h2>Teammate battle</h2><div class="tbl"><table><thead><tr><th></th><th class="n">{e(ds[0]["code"])}</th><th class="n">{e(ds[1]["code"])}</th></tr></thead><tbody>
-<tr><td>Qualified ahead</td><td class="n">{qa}</td><td class="n">{qb}</td></tr><tr><td>Finished ahead</td><td class="n">{ra}</td><td class="n">{rb}</td></tr><tr><td>Points</td><td class="n">{ds[0]["pts"]}</td><td class="n">{ds[1]["pts"]}</td></tr></tbody></table></div>"""
+        reg = sorted(sorted(ds, key=lambda x: -starts(x["code"]))[:2], key=lambda x: -x["pts"])  # the regular pair, without substitutes
+        if len(reg) == 2:
+            (qa, qb), (ra, rb) = h2h(reg[0]["code"], reg[1]["code"])
+            tbattle = f"""<h2>Teammate battle</h2><div class="tbl"><table><thead><tr><th></th><th class="n">{e(reg[0]["code"])}</th><th class="n">{e(reg[1]["code"])}</th></tr></thead><tbody>
+<tr><td>Qualified ahead</td><td class="n">{qa}</td><td class="n">{qb}</td></tr><tr><td>Finished ahead</td><td class="n">{ra}</td><td class="n">{rb}</td></tr><tr><td>Points</td><td class="n">{reg[0]["pts"]}</td><td class="n">{reg[1]["pts"]}</td></tr></tbody></table></div>"""
         shade = lambda c, k: c if k == 0 else c + "99"
         tchart = points_chart([(shade(tc(t), i), [x[3] for x in tss[x_["code"]]["rows"]]) for i, x_ in enumerate(ds)], f"{t}: points per round, " + " (solid) and ".join(x["last"] for x in ds) + " (light)")
         body = f"""<h1>{e(t)}</h1>
@@ -926,6 +936,35 @@ def dspan(a, b):
     return f"{a.day}–{b.day} {b.strftime('%b')}" if a.month == b.month else f"{a.day} {a.strftime('%b')}–{b.day} {b.strftime('%b')}"
 
 
+NAV_YEAR = YEAR  # set in main(): next year once this season is over
+IST = timezone(timedelta(hours=5, minutes=30))
+SESSION_FULL = {"GP": "Race"}
+
+
+def utc(t):
+    return datetime.fromisoformat(t.replace("Z", "+00:00"))
+
+
+def at_track(r, x):
+    """A 2027-style session's start on the circuit's own clock."""
+    return utc(x["t"]).astimezone(ZoneInfo(r["tz"]))
+
+
+def clock(d, day=True):
+    return (d.strftime("%a ") + f"{d.day} " + d.strftime("%b, ") if day else "") + d.strftime("%H:%M")
+
+
+# fills every <td data-local="ISO time"> in with the visitor's own time (static pages can't know it)
+LOCAL_JS = """<script>(function(){var ist=/^Asia.(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"");if(ist)document.querySelectorAll("[data-yours]").forEach(function(h){h.hidden=true});document.querySelectorAll("[data-local]").forEach(function(el){var d=new Date(el.getAttribute("data-local"));if(isNaN(d))return;if(ist){el.hidden=true;return}
+el.textContent=d.toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(el.dataset.full?" your time":"")})})();</script>"""
+
+
+def session_rows(r):
+    return "".join(f'<tr><td>{"<b>Race</b>" if x["k"] == "GP" else e(x["n"])}</td><td class="n">{clock(utc(x["t"]).astimezone(IST))}</td><td class="n" data-local="{x["t"]}">–</td><td class="n">{clock(at_track(r, x))}</td></tr>' for x in r["sessions"])
+
+
+SESSION_HEAD = '<thead><tr><th>Session</th><th class="n">India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th></tr></thead>'
+
 TYRE_NAME = {"S": "Soft", "M": "Medium", "H": "Hard", "I": "Inter", "W": "Wet"}
 
 
@@ -942,23 +981,32 @@ def build_next_season(tc, team_link, name_link):
     links = f'<p class="note" style="margin-top:16px">More on {Y}: the <a href="/f1-calendar-{Y}/">calendar</a> · the <a href="/f1-{Y}-grid/">driver line-ups</a> · <a href="/f1-{Y}-testing/">pre-season testing</a> · <a href="/travel">plan a trip to a {Y} race</a> · <a href="/subscribe/">add {Y} to your calendar</a>.</p>'
 
     # ---------- calendar ----------
-    tags = lambda r: (' · <span class="tag">Sprint</span>' if r["sprint"] else "") + (f' · <span class="tag new">{e(r["new"])}</span>' if r.get("new") else "")
+    tags = lambda r: (' · <span class="tag">Sprint</span>' if r["sprint"] else "") + (f' · <span class="tag new" title="{e(r["new"])}">Back</span>' if r.get("new") else "")
     rows = "".join(f'<tr><td class="pos">{r["rd"]}</td><td><b>{e(r["gp"])}</b>{tags(r)}</td>'
-                   f'<td>{e(r["circuit"])}, {e(r["place"])}</td><td>{dspan(r["from"], r["race"])}</td></tr>' for r in R)
+                   f'<td class="n">{clock(utc(r["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{r["sessions"][-1]["t"]}">–</td><td class="n">{at_track(r, r["sessions"][-1]).strftime("%H:%M")}</td>'
+                   f'<td>{dspan(r["from"], r["race"])}</td><td>{e(r["circuit"])}, {e(r["place"])}</td></tr>' for r in R)
+    weekends = "".join(f'<details class="wk"{" open" if r["rd"] == 1 else ""}><summary><span class="pos">R{r["rd"]}</span> <b>{e(r["gp"])}</b> <span>{dspan(r["from"], r["race"])}{" · Sprint" if r["sprint"] else ""}</span></summary>'
+                       f'<div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div></details>' for r in R)
+    ist_race = lambda r: utc(r["sessions"][-1]["t"]).astimezone(IST)
+    late = [r for r in R if ist_race(r).hour < 6 or ist_race(r).hour >= 23]
     qa = [(f"When does the {Y} F1 season start?", f'Pre-season testing runs in Bahrain from {dspan(T0["from"], T0["to"])}. The first race is the {e(R[0]["gp"])} on {datetime.fromisoformat(R[0]["race"]).strftime("%d %B %Y").lstrip("0")}, and the season ends at the {e(R[-1]["gp"])} on {datetime.fromisoformat(R[-1]["race"]).strftime("%d %B")}.'),
+          (f"What time do {Y} F1 races start in India?", f'Most European races start at 18:30 IST. The opener in Bahrain starts at {ist_race(R[0]).strftime("%H:%M")} IST. {len(late)} races start between 23:00 and 06:00 IST: ' + ", ".join(f'{e(r["gp"].replace(" Grand Prix", ""))} ({ist_race(r).strftime("%H:%M")})' for r in late) + "."),
           (f"How many races are there in {Y}?", f"{len(R)} Grands Prix, {len(sprints)} of them sprint weekends."),
           (f"Which {Y} races have a sprint?", ", ".join(e(r["gp"].replace(" Grand Prix", "")) for r in sprints) + "."),
           (f"Which races are new or back in {Y}?", " and ".join(f'the {e(r["gp"])} ({e(r["circuit"])})' for r in new) + " return. " + " ".join(f'The {e(x["gp"])} is gone: {e(x["why"])}.' for x in N.get("dropped", [])))]
     body = f"""<h1>F1 calendar {Y}</h1>
 <p class="sub">All {len(R)} rounds of the {Y} Formula 1 season · official calendar, announced {datetime.fromisoformat(N["announced"]).strftime("%d %B %Y").lstrip("0")}</p>
 <p class="lead">The {Y} season starts with pre-season testing in Bahrain ({dspan(T0["from"], T0["to"])}) and the <b>{e(R[0]["gp"])} on {datetime.fromisoformat(R[0]["race"]).strftime("%d %B").lstrip("0")}</b>, and finishes in Abu Dhabi on {datetime.fromisoformat(R[-1]["race"]).strftime("%d %B").lstrip("0")}. There are {len(R)} races and a record {len(sprints)} sprint weekends, including Monaco for the first time. The {" and ".join(e(r["gp"].replace(" Grand Prix", "")) for r in new)} Grands Prix return, at {" and ".join(e(r["circuit"]) for r in new)}; the Dutch GP and the Barcelona race drop off.</p>
-<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Circuit</th><th>Weekend</th></tr></thead><tbody>
-<tr><td class="pos">–</td><td><b>Pre-season testing</b></td><td>{e(T0["place"])}</td><td>{dspan(T0["from"], T0["to"])}</td></tr>{rows}</tbody></table></div>
-<p class="note" style="margin-top:10px">{e(N.get("note", ""))} Session times are published by F1 closer to the season; they will appear here and in the <a href="/subscribe/">calendar feed</a> when they are.</p>
-<p style="margin-top:14px"><a class="btn primary" href="/subscribe/">📅 Add {Y} to your calendar</a></p>
-{qa_html(qa)}{links}"""
-    out.append(page(f"/f1-calendar-{Y}/", f"F1 {Y} calendar: all {len(R)} races, dates and sprint weekends | {BRAND}",
-                    f"The official {Y} Formula 1 calendar: {len(R)} races from Bahrain on {datetime.fromisoformat(R[0]['race']).strftime('%d %B').lstrip('0')} to Abu Dhabi, {len(sprints)} sprint weekends, Portugal and Turkey back, plus testing dates.",
+<div class="tbl"><table class="cal"><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Race in India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th><th>Weekend</th><th>Circuit</th></tr></thead><tbody>
+<tr><td class="pos">–</td><td><b>Pre-season testing</b></td><td></td><td data-yours></td><td></td><td>{dspan(T0["from"], T0["to"])}</td><td>{e(T0["place"])}</td></tr>{rows}</tbody></table></div>
+<p class="note" style="margin-top:10px">Start times are the ones <a href="{e(N["sources"]["times"])}" rel="nofollow">Formula 1 confirmed on 9 December {Y - 1}</a>. {e(N.get("note", ""))}</p>
+<p style="margin-top:14px"><a class="btn primary" href="/subscribe/">📅 Add {Y} to your calendar</a> <a class="btn" href="/next-f1-race/" style="margin-left:6px">Next race countdown</a></p>
+<h2>Every {Y} session: practice, sprint and qualifying times</h2>
+<p>Open a weekend for its full timetable at the track, in India and in your own time zone.</p>
+{weekends}
+{qa_html(qa)}{links}{LOCAL_JS}"""
+    out.append(page(f"/f1-calendar-{Y}/", f"F1 {Y} calendar: all {len(R)} race dates, start times and IST | {BRAND}",
+                    f"The official {Y} Formula 1 calendar: {len(R)} races from Bahrain on {datetime.fromisoformat(R[0]['race']).strftime('%d %B').lstrip('0')} to Abu Dhabi, with start times for every session at the track, in IST and in your time zone.",
                     body, [(f"{Y} calendar", f"/f1-calendar-{Y}/")], ld_list=[faq_ld(qa)], extra_head=NS_CSS))
 
     # ---------- grid ----------
@@ -970,15 +1018,17 @@ def build_next_season(tc, team_link, name_link):
     openseats = [f'{t["team"]}' for t in N["grid"] for _, st in t["drivers"] if st != "confirmed"]
     qa = [(f"Who is new on the {Y} F1 grid?", " ".join(f'{e(m["driver"])} ({e(m["to"])}).' for m in N.get("moves", []) if m["to"]) or "No new drivers have been confirmed yet."),
           (f"Which {Y} F1 seats are still open?", (f'{len(openseats)} seats are not officially confirmed: ' + ", ".join(sorted(set(openseats), key=openseats.index)) + ".") if openseats else "Every seat is confirmed.")]
+    glead = (f'All 22 seats for {Y} are confirmed. ' if not openseats else f'{conf} of the 22 seats for {Y} are confirmed; {", ".join(sorted(set(openseats), key=openseats.index))} still {"has" if len(set(openseats)) == 1 else "have"} an announcement to make. ') + \
+            f'The only new face compared with the start of {Y - 1} is at {e(N["moves"][0]["to"])}, where {e(N["moves"][0]["driver"])} replaces {e(N["moves"][1]["driver"])}.'
     body = f"""<h1>F1 {Y} grid: every driver and team</h1>
 <p class="sub">Driver line-ups for the {Y} Formula 1 season · updated {upd}</p>
-<p class="lead">{conf} of the 22 seats for {Y} are confirmed. {len(openseats)} {"is" if len(openseats) == 1 else "are"} still to be announced ({", ".join(sorted(set(openseats), key=openseats.index))}), though the teams' current drivers are expected to stay. The only driver move so far: {e(N["moves"][0]["driver"])} joins {e(N["moves"][0]["to"])}.</p>
+<p class="lead">{glead}</p>
 <div class="tbl"><table><thead><tr><th>Team</th><th>{Y} drivers</th></tr></thead><tbody>{grows}</tbody></table></div>
 <h2>Driver moves for {Y}</h2><ul>{moves}</ul>
-<p class="note">"Expected" means the driver is widely reported to be staying but the team has not announced it. Sources: team announcements and <a href="{N["sources"]["grid"]}" rel="nofollow">The Race</a>. We update this page as deals are confirmed.</p>
+<p class="note">{'"Expected" means the driver is widely reported to be staying but the team has not announced it. ' if openseats else ""}Sources: team announcements and <a href="{N["sources"]["grid"]}" rel="nofollow">The Race</a>. {"We update this page as deals are confirmed." if openseats else ""}</p>
 {qa_html(qa)}{links}"""
     out.append(page(f"/f1-{Y}-grid/", f"F1 {Y} grid: confirmed drivers, line-ups and moves | {BRAND}",
-                    f"Every confirmed Formula 1 driver for {Y}, team by team: {conf} of 22 seats confirmed, the seats still open and every driver move.",
+                    f"Every confirmed Formula 1 driver for {Y}, team by team: {"all 22 seats are confirmed" if not openseats else f"{conf} of 22 seats confirmed, and the seats still open"}. Plus every driver move.",
                     body, [(f"{Y} grid", f"/f1-{Y}-grid/")], ld_list=[faq_ld(qa)], extra_head=NS_CSS))
 
     # ---------- testing tracker ----------
@@ -1040,7 +1090,10 @@ def build_next_season(tc, team_link, name_link):
     return out
 
 
-NS_CSS = ("<style>.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:3px;background:#FFC93C;color:#111;vertical-align:1px}"
+NS_CSS = ("<style>details.wk{border:1px solid var(--line);border-radius:4px;margin:8px 0;background:var(--panel)}details.wk summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}"
+          "@media (max-width:640px){table.cal td.n,table.cal td.n[data-local],table.cal th.n{white-space:normal;min-width:104px;font-size:12.5px}table.cal td:nth-child(2){min-width:128px}}"
+          "details.wk summary>span:last-child{color:var(--muted);font-size:14px;margin-left:auto}details.wk .tbl{margin:0 14px 14px}td.n[data-local]{white-space:nowrap}"
+          ".tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:3px;background:#FFC93C;color:#111;vertical-align:1px}"
           ".tag.new{background:#2FD480}.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:1px}"
           ".st.ok{background:rgba(47,212,128,.16);color:#2FD480}.st.exp{background:rgba(255,201,60,.16);color:#E0A800}.st.open{background:rgba(225,6,0,.16);color:#E10600}"
           ".bar{display:inline-block;height:10px;border-radius:3px;min-width:2px}</style>")
@@ -1081,7 +1134,7 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
     if not os.path.exists(p) or open(p, encoding="utf-8", newline="").read() != txt:
         open(p, "w", encoding="utf-8", newline="").write(txt)
 
-    # next season: all-day events until F1 publishes session times
+    # next season: every session (testing days stay all-day events)
     N = next_season()
     if N:
         Y2 = N["year"]; d8 = lambda iso: iso.replace("-", "")
@@ -1092,12 +1145,14 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
                     f"SUMMARY:{ics_text(f'F1 {Y2} pre-season testing')}", f"LOCATION:{ics_text(t['place'])}",
                     f"DESCRIPTION:{ics_text(f'Day-by-day results: {SITE}/f1-{Y2}-testing/')}", f"URL:{SITE}/f1-{Y2}-testing/", "TRANSP:TRANSPARENT", "END:VEVENT"]
         for r in N["rounds"]:
-            ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-r{r['rd']}-weekend@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d8(r['from'])}", f"DTEND;VALUE=DATE:{nxt_day(r['race'])}",
-                    f"SUMMARY:{ics_text('🏁 ' + r['gp'] + (' (sprint weekend)' if r['sprint'] else ''))}", f"LOCATION:{ics_text(r['circuit'] + ', ' + r['place'])}",
-                    "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. Session times are added when F1 publishes them."),
-                    f"URL:{SITE}/f1-calendar-{Y2}/", "TRANSP:TRANSPARENT", "END:VEVENT"]
+            for x in r["sessions"]:
+                st = utc(x["t"]); race = x["k"] == "GP"
+                ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-r{r['rd']}-{x['k'].lower()}@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART:{ical(st)}", f"DTEND:{ical(st + timedelta(minutes=x['m']))}",
+                        f"SUMMARY:{ics_text(('🏁 ' + r['gp']) if race else (r['gp'] + ': ' + x['n']))}", f"LOCATION:{ics_text(r['circuit'] + ', ' + r['place'])}",
+                        "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. Full timetable: {SITE}/f1-calendar-{Y2}/"),
+                        f"URL:{SITE}/f1-calendar-{Y2}/", "TRANSP:TRANSPARENT", "END:VEVENT"]
         cal2 = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pit Wall F1//pitwallf1.in//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-                f"X-WR-CALNAME:F1 {Y2} · Pit Wall F1", f"X-WR-CALDESC:Every {Y2} Formula 1 race weekend and pre-season testing (unofficial).",
+                f"X-WR-CALNAME:F1 {Y2} · Pit Wall F1", f"X-WR-CALDESC:Every {Y2} Formula 1 session and pre-season testing (unofficial).",
                 "X-PUBLISHED-TTL:PT12H", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"] + ev2 + ["END:VCALENDAR"]
         txt2 = "\r\n".join(ics_fold(l) for l in cal2) + "\r\n"
         p2 = os.path.join(ROOT, f"f1-{Y2}.ics")
@@ -1119,24 +1174,39 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
     if not os.path.exists(p) or open(p, encoding="utf-8").read() != rss:
         open(p, "w", encoding="utf-8").write(rss)
 
-    ics_url = f"{SITE}/f1-{YEAR}.ics"; webcal = ics_url.replace("https://", "webcal://")
     from urllib.parse import quote
+    over = bool(N) and all(r.get("win") for r in RACES)  # this season is finished: lead with the next one
+    SY = N["year"] if over else YEAR
+    ics_url = f"{SITE}/f1-{SY}.ics"; webcal = ics_url.replace("https://", "webcal://")
     nxt_html = ""
     if N:
-        u2 = f"{SITE}/f1-{N['year']}.ics"; w2 = u2.replace("https://", "webcal://")
-        nxt_html = (f'<h2>The {N["year"]} season</h2><p>A separate calendar for {N["year"]}: testing and all {len(N["rounds"])} race weekends, as all-day events for now. '
-                    f'Session times are added when F1 publishes them.</p>'
-                    f'<div class="sub-btns"><a class="btn primary" href="https://calendar.google.com/calendar/r?cid={quote(w2, safe="")}" rel="nofollow">Google Calendar ({N["year"]})</a>'
-                    f'<a class="btn primary" href="{w2}">Apple Calendar ({N["year"]})</a>'
-                    f'<a class="btn" href="https://outlook.live.com/calendar/0/addfromweb?url={quote(u2, safe="")}&amp;name={quote("F1 " + str(N["year"]))}" rel="nofollow">Outlook ({N["year"]})</a>'
-                    f'<a class="btn" href="/f1-{N["year"]}.ics" download>Download {N["year"]} .ics</a></div><p>Address: <code class="addr">{u2}</code></p>')
-    body = f"""<h1>Get F1 {YEAR} in your calendar</h1>
-<p class="sub">Every Grand Prix and every session of the {YEAR} season, in your own time zone. Free, no sign-up.</p>
-<p class="lead">Subscribe once and every race weekend appears in your phone's calendar: practice, qualifying, sprints and the race. When a weekend's schedule is confirmed or changes, your calendar updates by itself. Each finished race shows the winner and a link to the replay.</p>
+        oy = YEAR if over else N["year"]
+        u2 = f"{SITE}/f1-{oy}.ics"; w2 = u2.replace("https://", "webcal://")
+        nxt_html = (f'<h2>The {oy} season</h2><p>' + (f'The finished {oy} season has its own calendar, with every winner and a link to each replay.' if over else
+                    f'A separate calendar for {oy}: testing and every session of all {len(N["rounds"])} race weekends.') + '</p>'
+                    f'<div class="sub-btns"><a class="btn" href="https://calendar.google.com/calendar/r?cid={quote(w2, safe="")}" rel="nofollow">Google Calendar ({oy})</a>'
+                    f'<a class="btn" href="{w2}">Apple Calendar ({oy})</a>'
+                    f'<a class="btn" href="/f1-{oy}.ics" download>Download {oy} .ics</a></div><p>Address: <code class="addr">{u2}</code></p>')
+    if over:
+        r1 = N["rounds"][0]; gp1 = utc(r1["sessions"][-1]["t"])
+        s_lead = (f'Subscribe once and all {len(N["rounds"])} race weekends of {SY} appear in your phone\'s calendar: practice, qualifying, sprints and the race, plus pre-season testing. '
+                  f'The first is the <b>{e(r1["gp"])}</b>, with lights out on {gp1.astimezone(IST).strftime("%A %d %B").replace(" 0", " ")} at {gp1.astimezone(IST).strftime("%H:%M")} IST ({gp1.strftime("%H:%M")} UTC). If a time changes, your calendar updates by itself.')
+        first_tbl = f'<h2>First up: {e(r1["gp"])}</h2><div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r1)}</tbody></table></div><p class="note" style="margin-top:8px">See <a href="/f1-calendar-{SY}/">every {SY} session time</a>.</p>{LOCAL_JS}'
+        s_desc = f"Free F1 {SY} calendar subscription for Google, Apple and Outlook: all {len(N['rounds'])} races, every practice, sprint and qualifying session, in your own time zone and updated automatically."
+        s_src = f'Session times are the ones Formula 1 confirmed for {SY}.'
+    else:
+        s_lead = "Subscribe once and every race weekend appears in your phone's calendar: practice, qualifying, sprints and the race. When a weekend's schedule is confirmed or changes, your calendar updates by itself. Each finished race shows the winner and a link to the replay."
+        first_tbl = ""
+        s_desc = f"Free F1 {SY} calendar subscription: every Grand Prix, qualifying, sprint and practice session in your own time zone, updated automatically. Plus race-live alerts and an RSS feed of every race story."
+        s_src = f"Session times come from OpenF1 and the published {SY} calendar."
+    body = f"""<h1>Get F1 {SY} in your calendar</h1>
+<p class="sub">Every Grand Prix and every session of the {SY} season, in your own time zone. Free, no sign-up.</p>
+<p class="lead">{s_lead}</p>
 <div class="sub-btns"><a class="btn primary" href="https://calendar.google.com/calendar/r?cid={quote(webcal, safe='')}" rel="nofollow">Google Calendar</a>
 <a class="btn primary" href="{webcal}">Apple Calendar (iPhone, Mac)</a>
-<a class="btn" href="https://outlook.live.com/calendar/0/addfromweb?url={quote(ics_url, safe='')}&amp;name={quote(f'F1 {YEAR}')}" rel="nofollow">Outlook</a>
-<a class="btn" href="/f1-{YEAR}.ics" download>Download .ics</a></div>
+<a class="btn" href="https://outlook.live.com/calendar/0/addfromweb?url={quote(ics_url, safe='')}&amp;name={quote(f'F1 {SY}')}" rel="nofollow">Outlook</a>
+<a class="btn" href="/f1-{SY}.ics" download>Download .ics</a></div>
+{first_tbl}
 <h2>Other calendar apps</h2>
 <p>Copy this address and add it as a calendar from a URL (sometimes called "Subscribe" or "From web"):</p>
 <p><code class="addr">{ics_url}</code></p>
@@ -1150,10 +1220,10 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
 <h2>Race stories by RSS</h2>
 <p>Every race and sprint gets a written story here within about 45 minutes of the chequered flag: how it was won, pit stops, safety cars and tyre strategy. Follow them in any feed reader:</p>
 <div class="sub-btns"><a class="btn" href="/feed.xml">RSS feed</a> <a class="btn" href="https://feedly.com/i/subscription/feed/{quote(SITE + '/feed.xml', safe='')}" rel="nofollow">Follow on Feedly</a></div>
-<p class="note" style="margin-top:18px">Unofficial: Pit Wall F1 is a fan site and is not associated with Formula 1. Session times come from OpenF1 and the published {YEAR} calendar. See the full <a href="/f1-calendar-{YEAR}/">{YEAR} calendar</a> or the <a href="/next-f1-race/">next race</a>.</p>"""
+<p class="note" style="margin-top:18px">Unofficial: Pit Wall F1 is a fan site and is not associated with Formula 1. {s_src} See the full <a href="/f1-calendar-{SY}/">{SY} calendar</a> or the <a href="/next-f1-race/">next race</a>.</p>"""
     css = "<style>.sub-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.sub-btns .btn{font-size:15px;padding:12px 16px}code.addr{display:inline-block;max-width:100%;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:8px 10px;border-radius:4px}</style>"
-    return page("/subscribe/", f"Add the F1 {YEAR} calendar to Google, Apple or Outlook | {BRAND}",
-                f"Free F1 {YEAR} calendar subscription: every Grand Prix, qualifying, sprint and practice session in your own time zone, updated automatically. Plus race-live alerts and an RSS feed of every race story.",
+    return page("/subscribe/", f"Add the F1 {SY} calendar to Google, Apple or Outlook | {BRAND}",
+                s_desc,
                 body, [("Subscribe", "/subscribe/")], extra_head=css)
 
 
@@ -1515,12 +1585,55 @@ def fetch_next_schedule(nxt):
     return [{"name": "Race", "start": nxt["race"]}]
 
 
+def next_season_race(A, N, TI, drv):
+    """/next-f1-race/ during the winter: the opening round of the new season."""
+    Y, r = N["year"], N["rounds"][0]
+    gp = r["gp"]; race = utc(r["sessions"][-1]["t"]); q = next(x for x in r["sessions"] if x["k"] == "Q")
+    ist = race.astimezone(IST); qi = utc(q["t"]).astimezone(IST); T0 = N["testing"][0]
+    full = lambda d: d.strftime("%A %d %B").replace(" 0", " ")
+    by_name = {plain_name(f"{d['first']} {d['last']}"): d["code"] for d in A["DRIVERS"]}
+    who = lambda n: drv(by_name[plain_name(n)]) if plain_name(n) in by_name else e(n)
+    wins_rows = "".join(f'<tr><td>{y}</td><td>{who(n)}</td><td>{e(t)}</td></tr>' for y, n, t in r["winners"])
+    ny, nn, nt = r["winners"][0]
+    coming = "".join(f'<tr><td class="pos">{x["rd"]}</td><td><b>{e(x["gp"])}</b>{" · Sprint" if x["sprint"] else ""}</td>'
+                     f'<td class="n">{clock(utc(x["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{x["sessions"][-1]["t"]}">–</td><td>{dspan(x["from"], x["race"])}</td></tr>' for x in N["rounds"][1:6])
+    dist = f'{r["length"]:.3f} km'
+    body = f"""<h1>Next F1 race: {e(gp)} {Y}</h1>
+<p class="sub">Round 1 of {len(N["rounds"])} · {e(r["circuit"])}, {e(r["place"])} · {dspan(r["from"], r["race"])} {Y}{" · Sprint weekend" if r["sprint"] else ""}</p>
+<p class="lead">The next Formula 1 race is the <b>{e(gp)}</b> on <b>{full(race)} {Y}</b>, the first round of the new season. Lights out is at <b>{ist.strftime("%H:%M")} IST</b> ({at_track(r, r["sessions"][-1]).strftime("%H:%M")} at the track, {race.strftime("%H:%M")} UTC).</p>
+<div class="tiles"><div class="tile"><span>Lights out in</span><b id="cd">–</b></div><div class="tile"><span>Lap</span><b>{dist}</b></div><div class="tile"><span>Race laps</span><b>{r["laps"]}</b></div><div class="tile"><span>Corners</span><b>{r["turns"]}</b></div></div>
+<h2>{e(gp)} {Y} schedule: IST and local times</h2>
+<div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div>
+<p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn primary" href="/subscribe/">📅 Add F1 {Y} to your calendar</a><button type="button" class="btn" data-alerts>🔔 Get race-live alerts</button><a class="btn" href="/travel">Plan a trip</a></p>
+<h2>Before the race: testing</h2><p>The {Y} cars run together for the first time at pre-season testing in Bahrain, {dspan(T0["from"], T0["to"])}. Follow it on the <a href="/f1-{Y}-testing/">testing page</a>, and see who drives where on the <a href="/f1-{Y}-grid/">{Y} grid</a>.</p>
+<h2>Recent winners at {e(r["circuit"])}</h2>
+<p>Formula 1 last raced here in {ny}, when {who(nn)} won for {e(nt)}.</p>
+<div class="tbl"><table><thead><tr><th>Year</th><th>Winner</th><th>Team</th></tr></thead><tbody>{wins_rows}</tbody></table></div>
+<h2>After {e(gp.replace(" Grand Prix", ""))}</h2>
+<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Race in India (IST)</th><th class="n" data-yours>Your time</th><th>Weekend</th></tr></thead><tbody>{coming}</tbody></table></div>
+<p class="note" style="margin-top:10px">{e(N.get("note", ""))} See the <a href="/f1-calendar-{Y}/">full {Y} calendar</a>, or how {YEAR} ended in the <a href="/f1-{YEAR}-season-review/">season review</a>.</p>
+{LOCAL_JS}<script>(function(){{var t=new Date("{race.isoformat()}").getTime(),c=document.getElementById("cd");function f(){{var s=Math.max(0,(t-Date.now())/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);c.textContent=s>0?(d?d+"d ":"")+h+"h "+m+"m":"Race day!"}}f();setInterval(f,30000)}})();</script>"""
+    place = {"@type": "Place", "name": r["circuit"], "address": {"@type": "PostalAddress", "addressLocality": r["place"], "addressCountry": "Bahrain" if r["short"] == "BHR" else COUNTRY.get(r["short"], "")}}
+    ev = lambda nm, x, desc: {"@type": "SportsEvent", "name": nm, "sport": "Formula 1", "startDate": x["t"], "eventStatus": "https://schema.org/EventScheduled",
+                              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place, **event_extras(A, x["t"], x["m"], desc, og_image("/next-f1-race/", "next-race"))}
+    ld = {"@context": "https://schema.org", **ev(f"{Y} {gp}", r["sessions"][-1], f"Round 1 of the {Y} Formula 1 World Championship at {r['circuit']}, {r['place']}."), "url": SITE + "/next-f1-race/",
+          "subEvent": [ev(f'{gp}: {"Race" if x["k"] == "GP" else x["n"]}', x, f"{'Race' if x['k'] == 'GP' else x['n']} at the {Y} {gp}, {r['circuit']}.") for x in r["sessions"]]}
+    qa = [("When is the next F1 race?", f"The {gp} on {full(race)} {Y}, at {r['circuit']} in {r['place']}. It is the first race of the {Y} season."),
+          (f"What time does the {gp} start in India?", f"The race starts at {ist.strftime('%H:%M')} IST on {full(ist)}. Qualifying is at {qi.strftime('%H:%M')} IST on {full(qi)}."),
+          (f"Is the {Y} {gp} a sprint weekend?", ("Yes. The Sprint is at " + utc(next(x for x in r["sessions"] if x["k"] == "SPR")["t"]).astimezone(IST).strftime("%H:%M IST on %A") + ".") if r["sprint"] else "No, it has three practice sessions, qualifying and the race.")]
+    return page("/next-f1-race/", f"Next F1 race: {gp} {Y} time in IST & schedule | {BRAND}",
+                f"The next F1 race is the {gp} on {full(race)} {Y}, lights out {ist.strftime('%H:%M')} IST. Every session in IST and your time zone, a countdown and past winners.",
+                body + qa_html(qa), [("Next F1 race", "/next-f1-race/")], ld, ld_list=[faq_ld(qa)], og="next-race")
+
+
 def build_next_race(A, RACES, done, total, gp_long, race_url, drv):
     nxt = next((r for r in RACES if r["rd"] == done + 1), None)
     TI = A.get("TRACK_INFO") or {}
     last = RACES[done - 1] if done else None
     if not nxt:
-        body = f"<h1>Next F1 race</h1><p class=\"lead\">The {YEAR} season is complete. The {YEAR + 1} calendar will appear here when it's confirmed.</p>"
+        N = next_season()
+        if N: return [next_season_race(A, N, TI, drv)]
+        body = f"<h1>Next F1 race</h1><p class=\"lead\">The {YEAR} season is complete. The first race of {YEAR + 1} will appear here as soon as the calendar is announced.</p>"
         return [page("/next-f1-race/", f"Next F1 race | {BRAND}", f"The {YEAR} Formula 1 season is complete.", body, [("Next F1 race", "/next-f1-race/")], og="next-race")]
     name = gp_long(nxt)
     sess = fetch_next_schedule(nxt)
@@ -1722,7 +1835,47 @@ def section_content(A, key, src):
     css = ('<style>.sec-about{margin:28px 0 8px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}'
            '.sec-about h2{margin:0 0 8px;font-size:26px}.sec-about h3{margin:18px 0 6px;font-size:18px}.sec-about p,.sec-about li{color:var(--muted);line-height:1.55;max-width:80ch}'
            '.sec-about b{color:var(--fg)}.sec-about table{border-collapse:collapse;width:100%;max-width:640px;font-size:14px}.sec-about td,.sec-about th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}'
-           '.sec-about td.n,.sec-about th.n{text-align:right;font-family:var(--f-mono)}</style>')
+           '.sec-about td.n,.sec-about th.n{text-align:right;font-family:var(--f-mono)}.sec-about a{color:var(--fg)}.sec-2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}@media (max-width:800px){.sec-2{grid-template-columns:1fr}}</style>')
+    D, C = A["DRIVERS"], A["CONSTRUCTORS"]
+    by = {d["code"]: d for d in D}; ds = lambda d: slug(f"{d['first']} {d['last']}")
+    dl_ = lambda c: f'<a href="/drivers/{ds(by[c])}/">{e(by[c]["first"])} {e(by[c]["last"])}</a>' if c in by else e(c)
+    gp_ = lambda r: A["LONG_NAMES"].get(str(r["rd"])) or r["name"].replace(" GP", " Grand Prix")
+    ru = lambda r: f"/races/{slug(f'{gp_(r)} {YEAR}')}/"
+    over = done == total; N0 = next_season()
+    if key == "home":
+        top = "".join(f'<tr><td>{i}</td><td>{dl_(d["code"])}</td><td>{e(d["team"])}</td><td class="n">{d["pts"]}</td></tr>' for i, d in enumerate(D[:10], 1))
+        teams = "".join(f'<tr><td>{i}</td><td><a href="/teams/{slug(t.replace(" F1 Team", ""))}/">{e(t)}</a></td><td class="n">{p}</td></tr>' for i, (t, p) in enumerate(C, 1))
+        nx = ""
+        if over and N0:
+            r = N0["rounds"][0]; t = utc(r["sessions"][-1]["t"])
+            nx = f'<p>The next race is the <a href="/next-f1-race/">{e(r["gp"])}</a> on {t.strftime("%A")} {t.day} {t.strftime("%B %Y")}, with lights out at {t.astimezone(IST).strftime("%H:%M")} IST ({t.strftime("%H:%M")} UTC). See the <a href="/f1-calendar-{N0["year"]}/">{N0["year"]} calendar with every session time</a> and the <a href="/f1-{N0["year"]}-grid/">{N0["year"]} driver line-ups</a>.</p>'
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">{"How the " + str(YEAR) + " season finished" if over else "The " + str(YEAR) + " season so far"}</h2>
+<p>{dl_(D[0]["code"])} {"won the " + str(YEAR) + " Formula 1 World Championship" if over else "leads the " + str(YEAR) + " championship"} with {D[0]["pts"]} points, {D[0]["pts"] - D[1]["pts"]} ahead of {dl_(D[1]["code"])}. {e(C[0][0])} {"took the constructors' title" if over else "lead the constructors"} with {C[0][1]} points. {f'Read <a href="/f1-{YEAR}-season-review/">how the title was won</a>.' if over else ""}</p>{nx}
+<div class="sec-2"><div><h3>Drivers' championship, top ten</h3><table><thead><tr><th>Pos</th><th>Driver</th><th>Team</th><th class="n">Points</th></tr></thead><tbody>{top}</tbody></table></div>
+<div><h3>Constructors' championship</h3><table><thead><tr><th>Pos</th><th>Team</th><th class="n">Points</th></tr></thead><tbody>{teams}</tbody></table></div></div>
+<p><a href="/formula-1-standings-{YEAR}/">Full {YEAR} standings</a> · <a href="/f1-results-{YEAR}/">every race result</a> · <a href="/f1-stats-{YEAR}/">season stats</a> · <a href="/circuits/">circuit guides</a> · <a href="/learn-f1/">F1 explained for beginners</a> · <a href="/f1-reaction-test/">reaction test</a></p></section>"""
+    if key == "race-centre":
+        rows = "".join(f'<tr><td>{r["rd"]}</td><td><a href="{ru(r)}">{e(gp_(r))}</a></td><td>{dl_(r["win"])}</td><td><a href="{ru(r)}replay/">Lap-by-lap story</a></td></tr>' for r in RACES if r.get("win"))
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Every {YEAR} race you can replay</h2>
+<p>Pick a session above to watch it again: each car on the track map, the timing tower, gaps, tyres, pit stops, race control messages and team radio, at up to 90 times real speed. Each race also has a written story with its tyre strategies and turning points.</p>
+<table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Winner</th><th>Read</th></tr></thead><tbody>{rows}</tbody></table></section>"""
+    if key == "replay":
+        lead, turns = None, []
+        for i in range(done):
+            t = {c: sum(v[:i + 1]) for c, v in A["PER_RACE"].items()}; best = max(t.values()); c = lead if lead and t[lead] == best else next(k for k in t if t[k] == best)
+            if c != lead: turns.append((RACES[i], c, best)); lead = c
+        li = "".join(f'<li>Round {r["rd"]}, {e(gp_(r))}: {dl_(c)} {"leads first" if k == 0 else "takes the lead"} on {p} points.</li>' for k, (r, c, p) in enumerate(turns))
+        w = {}
+        for r in RACES:
+            if r.get("win"): w[r["win"]] = w.get(r["win"], 0) + 1
+        wt = ", ".join(f"{dl_(c)} {n}" for c, n in sorted(w.items(), key=lambda x: -x[1]))
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">How the {YEAR} lead changed hands</h2>
+<ul>{li}</ul><p>Grand Prix wins: {wt}. The final gap at the top {"was" if over else "is"} {D[0]["pts"] - D[1]["pts"]} points. For the long version, read the <a href="/f1-{YEAR}-season-review/">season review</a>.</p></section>"""
+    if key == "news":
+        tl = " · ".join(f'<a href="/teams/{slug(t.replace(" F1 Team", ""))}/">{e(t)}</a>' for t, _ in C)
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">About this F1 news feed</h2>
+<p>New stories arrive every five minutes from Autosport, Motorsport.com, Sky Sports, BBC Sport, Formula1.com, The Race, PlanetF1, GPFans, RACER, Crash.net and others. When several outlets cover the same story you see it once, with every source listed. Use the filters to follow one team, the biggest stories or only the rumours.</p>
+<p>Background for the headlines: the <a href="/f1-{YEAR + 1}-grid/">{YEAR + 1} driver line-ups</a>, <a href="/f1-calendar-{YEAR + 1}/">{YEAR + 1} race times</a>, <a href="/f1-{YEAR + 1}-testing/">pre-season testing</a> and the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>.</p><p>Teams: {tl}</p></section>"""
     if key == "travel":
         m = re.search(r"const VENUES=(\[.*?\n\]);", src, re.S)
         if not m: raise SystemExit("section_content: VENUES not found in index.html (travel text would be empty)")
@@ -1789,16 +1942,71 @@ def app_assets(src):
             blocks.append((m.group(0), tag, name))
     if len(blocks) != 2:
         raise SystemExit(f"app_assets: expected the app's one big <style> and one big <script>, found {len(blocks)}")
-    keep = {b[2] for b in blocks}
+    # the sections a page leaves out (see page_parts) come from one shared, cached file
+    parts = page_parts(src)
+    body = "window.PW_PANELS=" + json.dumps({k: src[a:b] for k, (a, b) in parts.items()}, ensure_ascii=False).replace("</", "<\\/") + ";"
+    pname = f"{hashlib.sha1(body.encode()).hexdigest()[:12]}.js"
+    if not os.path.exists(os.path.join(out_dir, pname)): open(os.path.join(out_dir, pname), "w", encoding="utf-8").write(body)
+    keep = {b[2] for b in blocks} | {pname}
     for f in os.listdir(out_dir):
         if f not in keep: os.remove(os.path.join(out_dir, f))
 
     def light(h):
         for old, tag, _ in blocks:
             if h.count(old) != 1: raise SystemExit("app_assets: app code block not found once in a page copy")
-            h = h.replace(old, tag)
+            h = h.replace(old, tag if tag.startswith("<link") else f'<script src="/assets/app/{pname}"></script>\n{tag}')
         return h
     return light
+
+
+def page_parts(h):
+    """Where the home hero and each section sit in the app's HTML: {"hero": (start, end), "p-news": (start, end), ...}"""
+    a = h.index('  <div class="hero">'); parts = {"hero": (a, h.index("\n  </div>\n", a) + len("\n  </div>\n"))}
+    for m in re.finditer(r'  <section class="panel[^"]*" id="([\w-]+)"', h):
+        parts[m.group(1)] = (m.start(), h.index("\n  </section>\n", m.start()) + len("\n  </section>\n"))
+    return parts
+
+
+def only_parts(h, wanted):
+    """The app's page with just these parts in it; the script fetches the others when a visitor opens them."""
+    for k, (a, b) in sorted(page_parts(h).items(), key=lambda kv: -kv[1][0]):
+        if k not in wanted: h = h[:a] + h[b:]
+    return h
+
+
+# holds back the lower part of a section until the script has filled in what sits above it
+SECTION_BOOT = ('<script>(function(d){d.classList.add("boot-s");setTimeout(function(){d.classList.remove("boot-s")},6000)})(document.documentElement)</script>\n')
+
+
+def home_page(APP, src):
+    """The homepage: hero and standings. In the winter the off-season card is filled in here, with next season's
+    rounds and the latest highlights inside the page, so nothing moves while it loads."""
+    h = only_parts(src, {"hero", "p-standings"})
+    boot = ('<script>(function(d){d.classList.add("boot");setTimeout(function(){d.classList.remove("boot");d.classList.remove("xm-hold")},6000);'
+            'try{if(location.pathname==="/"&&Date.now()<Date.parse("2026-12-28T00:00:00+05:30")&&!/[?&]xmas=0/.test(location.search)&&sessionStorage.getItem("pw_xm_closed")!=="1"&&!d.classList.contains("embed"))d.classList.add("xm-hold")}catch(e){}})(document.documentElement)</script>\n')
+    h = h.replace("</head>", boot + "</head>", 1).replace('  <div class="hero">', '  <div class="xm-slot" aria-hidden="true"></div>\n  <div class="hero">', 1)
+    about = section_content(APP, "home", src)
+    i = h.index("\n  </section>\n", h.index('id="p-standings"')); h = h[:i] + "\n" + about + h[i:]
+    N = next_season()
+    if APP["COMPLETED"] < APP["TOTAL"] or not N: return h
+    r = N["rounds"][0]; race = utc(r["sessions"][-1]["t"])
+    keys = ("rd", "gp", "short", "circuit", "place", "from", "race", "sprint", "new", "sessions")
+    hp = os.path.join(ROOT, "data", "highlights.json")
+    H = json.load(open(hp, encoding="utf-8")).get("rounds", {}) if os.path.exists(hp) else {}
+    last = sorted((k for k in H if H[k].get("Race")), key=int)[-5:]
+    seed = {"season": {"year": N["year"], "testing": N["testing"], "rounds": [{k: (x[k][-1:] if k == "sessions" else x[k]) for k in keys if k in x} for x in N["rounds"]]},
+            "hl": {k: {"Race": H[k]["Race"]} for k in last}}
+    h = h.replace("<script>\n(function(){\n\"use strict\";", '<script type="application/json" id="homeSeed">' + json.dumps(seed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+                  + "</script>\n<script>\n(function(){\n\"use strict\";", 1)
+    if 'id="homeSeed"' not in h: raise SystemExit("home_page: couldn't find where the app script starts")
+    for a, b in (('<div class="next" id="nextCard">', '<div class="next is-off" id="nextCard">'),
+                 ('id="nxRound">Next up<', f'id="nxRound">Off-season · {YEAR} is in the books<'),
+                 ('id="nxName">Next Grand Prix<', f'id="nxName">See you in {"Bahrain" if r["place"] == "Sakhir" else e(r["place"])}<'),
+                 ('id="nxCircuit"></div>', f'id="nxCircuit">The {N["year"]} season starts {race.day} {race.strftime("%b")} at {e(r["circuit"])}: {len(N["rounds"])} races, {sum(1 for x in N["rounds"] if x["sprint"])} sprints.</div>'),
+                 ('id="nxStatus">Upcoming<', 'id="nxStatus">Off-season<')):
+        if a not in h: raise SystemExit(f"home_page: {a} not found")
+        h = h.replace(a, b, 1)
+    return h
 
 
 def write_app_shells(APP):
@@ -1820,7 +2028,7 @@ def write_app_shells(APP):
     light = app_assets(src)
     keep, sitemap, rules = set(), [], []
     # the homepage itself: "/" is served from app/home.html (a forced rewrite, so it wins over index.html)
-    home = light(src); keep.add("home.html")
+    home = light(home_page(APP, src)); keep.add("home.html")
     hp = os.path.join(ROOT, "app", "home.html")
     if not os.path.exists(hp) or open(hp, encoding="utf-8").read() != home: open(hp, "w", encoding="utf-8").write(home)
     for key, M in meta.items():
@@ -1843,7 +2051,9 @@ def write_app_shells(APP):
         if extra:  # written section at the foot of that panel, so this page is clearly more than the homepage
             i = h.find(f'<section class="panel" id="p-{key}"'); j = h.find("\n  </section>", i)
             if i > 0 and j > i: h = h[:j] + "\n" + extra + h[j:]
-        h = light(h)
+        own = f'p-{key.split("/")[0]}'
+        # this page's section is readable before (and without) the script
+        h = light(re.sub(rf'(<section class="panel[^"]*" id="{own}") hidden>', r"\1>", only_parts(h, {own}), count=1).replace("</head>", SECTION_BOOT + "</head>", 1))
         fname = key.replace("/", "-") + ".html"; keep.add(fname)
         out = os.path.join(ROOT, "app", fname)
         old = open(out, encoding="utf-8").read() if os.path.exists(out) else None

@@ -1,7 +1,8 @@
 name: Update career stats
 
 # Career numbers on the driver and team pages come from F1DB (github.com/f1db/f1db, CC BY 4.0),
-# which publishes a new release a day or two after each race. This picks it up twice a week.
+# which publishes a new release a day or two after each race. This picks it up twice a week, and also
+# corrects any race result the stewards changed after the site imported it.
 on:
   schedule:
     - cron: "23 5 * * 2,4"
@@ -34,13 +35,18 @@ jobs:
 
       - name: Read F1DB and rebuild the pages if anything changed
         run: |
-          python3 scripts/update_history.py
-          if [ -n "$(git status --porcelain data/history.json)" ]; then
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/f1db/f1db "$RUNNER_TEMP/f1db"
+          git -C "$RUNNER_TEMP/f1db" sparse-checkout set src/data/drivers src/data/constructors src/data/seasons src/data/countries src/data/grands-prix
+          python3 scripts/update_history.py "$RUNNER_TEMP/f1db"
+          # penalties given after the race: take the official classification, then recount the championship
+          python3 scripts/official_results.py "$RUNNER_TEMP/f1db"
+          if [ -n "$(git status --porcelain data)" ]; then
+            python3 scripts/update_standings.py
             python3 scripts/build_pages.py
             git config user.name "pitwall-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -q -m "Update career stats from F1DB"
+            git commit -q -m "Update career stats and official results from F1DB"
             for i in 1 2 3; do git push -q && break; git pull -q --rebase || { git rebase --abort; exit 1; }; done
           else
             echo "No new F1DB data"
