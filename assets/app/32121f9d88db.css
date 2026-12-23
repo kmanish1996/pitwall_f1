@@ -1348,5 +1348,8 @@ nav.tabs a:first-child{padding-left:0}
 .s27-test{border-style:dashed}
 .s27-go{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:7px 11px}
 .s27-go::after{content:"→";font:700 15px/1 var(--f-body);color:var(--red);transition:transform .15s}
+.s27-in{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:13px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--fg);text-decoration:none;transition:border-color .15s}
+.s27-in::after{content:"→";margin-left:auto;font:700 20px/1 var(--f-body);color:var(--red);transition:transform .15s}.s27-in:hover{border-color:var(--red)}.s27-in:hover::after{transform:translateX(4px)}
+.s27-in .flag{flex:none;border-radius:3px}.s27-in b{display:block;font:800 18px/1.15 var(--f-display);text-transform:uppercase;letter-spacing:.03em}.s27-in small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
 .s27-go:hover{border-color:var(--muted)}
 .s27-go:hover::after{transform:translateX(3px)}

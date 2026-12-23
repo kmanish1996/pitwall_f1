@@ -45,11 +45,12 @@ def _fit(text, name, size, max_w, min_size=48):
     return _font(name, size)
 
 
-def _track(img, slug, box, colour):
-    p = os.path.join(ROOT, "data", "tracks", f"{slug}.json")
+def _track(img, slug, box, colour, outline=False):
+    """The circuit from pole-lap telemetry, or (outline=True) from data/outlines.json, which has every circuit."""
+    p = os.path.join(ROOT, "data", "outlines.json" if outline else f"tracks/{slug}.json")
     if not slug or not os.path.exists(p):
         return
-    pts = [(q[0], -q[1]) for q in json.load(open(p))["pts"]]
+    pts = json.load(open(p))[slug]["pts"] if outline else [(q[0], -q[1]) for q in json.load(open(p))["pts"]]
     xs, ys = [q[0] for q in pts], [q[1] for q in pts]
     x0, y0, x1, y1 = box
     sc = min((x1 - x0) / (max(xs) - min(xs)), (y1 - y0) / (max(ys) - min(ys)))
@@ -63,6 +64,7 @@ def _track(img, slug, box, colour):
     d = ImageDraw.Draw(img)
     d.line(line, fill=(30, 34, 44), width=16, joint="curve")
     d.line(line, fill=colour, width=7, joint="curve")
+    if outline: return  # these shapes don't know where the start line is
     sx, sy = line[0]
     d.rectangle([sx - 9, sy - 9, sx + 9, sy + 9], fill=FG)
 
@@ -88,7 +90,7 @@ def render(spec, path):
     _italic_text(img, (126, 46), "PIT WALL", bf, FG)
     _italic_text(img, (126 + int(bf.getlength("PIT WALL ")), 46), "F1", bf, RED)
     d = ImageDraw.Draw(img)
-    right = spec.get("track") or spec.get("number")
+    right = spec.get("track") or spec.get("outline") or spec.get("number")
     max_w = 640 if right else 1060
     y = 140
     if spec.get("kicker"):
@@ -117,12 +119,14 @@ def render(spec, path):
         for label, val in spec["stats"][:4]:
             fv = _font("SairaCondensed-ExtraBold.ttf", 54)
             wv = max(fv.getlength(str(val)), _font("Barlow-SemiBold.ttf", 22).getlength(label.upper())) + 44
-            d.rounded_rectangle([x, y + 18, x + wv, y + 118], radius=6, fill=(22, 26, 35))
+            d.rounded_rectangle([x, y + 18, x + wv, y + 128], radius=6, fill=(22, 26, 35))
             d.text((x + 20, y + 28), label.upper(), font=_font("Barlow-SemiBold.ttf", 22), fill=MUTED)
             d.text((x + 20, y + 52), str(val), font=fv, fill=FG)
             x += wv + 14
     if spec.get("track"):
         _track(img, spec["track"], (780, 120, 1140, 520), acc)
+    elif spec.get("outline"):
+        _track(img, spec["outline"], (770, 150, 1130, 500), acc, outline=True)
     elif spec.get("number"):
         f = _font("SairaCondensed-ExtraBold.ttf", 330)
         _italic_text(img, (820, 110), str(spec["number"]), f, acc)

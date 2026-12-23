@@ -102,12 +102,14 @@ def main():
         rd = next((i + 1 for i, x in enumerate(NOW) if x[0] == slug), 0)
         facts[slug] = {"full": FULL.get(slug, c["fullName"]), "place": PLACE[slug], "length": f'{float(last[2]["courseLength"]):.3f}', "turns": int(last[2]["turns"]), "laps": int(last[2]["laps"]),
                        "dir": "Clockwise" if c["direction"] == "CLOCKWISE" else "Anti-clockwise", "first": w[0][0], "races": len(w), "last": [last[0], person(last[1])], "most": [", ".join(names), top], "rd": rd,
-                       **({"weekend": [N[rd]["from"], N[rd]["race"]], "gp": N[rd]["gp"]} if rd else {})}
+                       **({"weekend": [N[rd]["from"], N[rd]["race"]], "gp": N[rd]["gp"], "page": N[rd]["page"]} if rd else {})}
+
+    shapes = {}
 
     def card(i, c):
         slug, name, flag, layout, turn = c
         full, km, turns = info.get(slug) or (facts[slug]["full"], facts[slug]["length"], facts[slug]["turns"])
-        d = outline(base, slug, layout, turn)
+        d = shapes[slug] = outline(base, slug, layout, turn)
         return (f'<a class="cw" href="/tracks/{slug}" style="--i:{i % 4};--lap:{float(km) * 1.25:.1f}s" aria-label="{name}: {full}"><svg viewBox="0 0 {W} {H}" aria-hidden="true"><defs><path id="cw-{slug}" pathLength="1000" d="{d}"/></defs>'
                 f'<use href="#cw-{slug}" class="cw-b"/><use href="#cw-{slug}" class="cw-t"/><use href="#cw-{slug}" class="cw-h"/></svg>'
                 f'<span class="cw-n">{flags[flag]}<b>{name}</b></span><small>{full}<br>{float(km):.3f} km · {turns} corners</small></a>')
@@ -117,6 +119,9 @@ def main():
     a, b = "<!-- WALL:START (scripts/build_circuit_wall.py) -->\n", "      <!-- WALL:END -->"
     i, j = src.index(a) + len(a), src.index(b)
     open(ip, "w", encoding="utf-8").write(src[:i] + "      " + html + src[j:])
+    # the same shapes for the race pages (path) and their share images (points)
+    json.dump({k: {"d": d, "pts": [[round(z.real, 1), round(z.imag, 1)] for z in (parse_path(d).point(t / 240) for t in range(240))]} for k, d in shapes.items()},
+              open(os.path.join(ROOT, "data", "outlines.json"), "w"), separators=(",", ":"))
     print(f"Wall: {len(NOW)} + {len(PAST)} circuits, {len(html) // 1024} KB; facts pages for {', '.join(facts)}")
 
 

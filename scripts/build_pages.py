@@ -12,6 +12,7 @@ Needs Node.js to read the constants from index.html.
 """
 import hashlib, html, json, math, os, re, subprocess, unicodedata
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlencode as _ue, quote as _q
 from zoneinfo import ZoneInfo
 
 import replay_pages as RP
@@ -374,6 +375,10 @@ def main():
 <div class="tiles"><div class="tile"><span>Length</span><b>{I["length"]:.3f} km</b></div><div class="tile"><span>Corners</span><b>{I["turns"]}</b></div><div class="tile"><span>Race laps</span><b>{laps_n}</b></div><div class="tile"><span>Top speed</span><b>{st["vmax"]} km/h</b></div><div class="tile"><span>Full throttle</span><b>{st["fullThrottle"]}%</b></div></div>
 <p>On the {src["year"]} pole lap, {e(src["driverName"])} ({e(src["team"])}) went round in {fmt_lap(TJ["lapTime"])}: a top speed of {st["vmax"]} km/h, flat out for {st["fullThrottle"]}% of the lap, {st["gearChanges"]} gear changes{f', and the slowest corner taken at {slow["v"]} km/h in {slow["gear"]}{"st" if slow["gear"] == 1 else "nd" if slow["gear"] == 2 else "rd" if slow["gear"] == 3 else "th"} gear' if slow else ''}. The lap climbs and falls {st["elev"]:.0f} metres from its lowest to its highest point.</p>"""
         if csl: rec += f'<p class="note">About the track: <a href="/circuits/{csl}/">{e(r["circuit"])} map, facts and pole lap telemetry</a>, or <a href="/tracks/{csl}">explore it in 3D</a>.</p>'
+        SF = os.path.join(ROOT, "data", f"season-{YEAR}.json")
+        SN = json.load(open(SF, encoding="utf-8")) if not r.get("win") and os.path.exists(SF) else None
+        SR = next((x for x in SN["rounds"] if x.get("page") == race_url(rd)), None) if SN and SN.get("india") else None
+        if SR: rec = IN_CSS + india_times(SN, SR)[0] + rec + LOCAL_JS + IN_JS
         rp_links = " ".join(f'<a class="btn" href="{race_url(rd)}{"replay" if k == "Race" else "sprint-replay"}/">{"Race" if k == "Race" else "Sprint"} story &amp; lap chart →</a>' for k in ("Race", "Sprint") if have.get(k))
         if rp_links: rp_links = f'<p style="margin:14px 0">{rp_links}</p>'
         hv = highlights_html(rd, name)
@@ -865,6 +870,7 @@ def main():
     write_robots()
     app_urls = write_app_shells(A)
     pages.extend(build_next_season(tc, team_link, NameLinks({plain_name(f"{d['first']} {d['last']}"): drv(d["code"]) for d in D})))
+    pages.extend(build_india(A, RACES, sess, sdata, drv, race_url, gp_long))
     pages.append(write_feeds(A, RACES, FEED, race_url, gp_long))
 
     # ---------- sitemap: lastmod only moves when a page actually changes ----------
@@ -941,6 +947,10 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SESSION_FULL = {"GP": "Race"}
 
 
+def urlencode(d):
+    return _ue(d, quote_via=_q)
+
+
 def utc(t):
     return datetime.fromisoformat(t.replace("Z", "+00:00"))
 
@@ -968,6 +978,194 @@ SESSION_HEAD = '<thead><tr><th>Session</th><th class="n">India (IST)</th><th cla
 TYRE_NAME = {"S": "Soft", "M": "Medium", "H": "Hard", "I": "Inter", "W": "Wet"}
 
 
+# ---------- race times in India ----------
+def t12(d):
+    """'8:30 pm'"""
+    return f'{d.hour % 12 or 12}:{d.minute:02d} {"am" if d.hour < 12 else "pm"}'
+
+
+def long_day(d, year=False):
+    return f"{d.strftime('%A')} {d.day} {d.strftime('%B')}" + (f" {d.year}" if year else "")
+
+
+def ist_of(x):
+    return utc(x["t"]).astimezone(IST)
+
+
+# (from hour, group, heading on the hub page, what it means for the viewer)
+IN_SLOTS = [(0, "night", "After midnight"), (5, "morning", "In the morning"), (12, "day", "In the afternoon"), (17, "evening", "In the evening"), (21, "late", "Late in the evening")]
+
+
+def slot(d):
+    return next(s for s in reversed(IN_SLOTS) if d.hour >= s[0])
+
+
+def clock_rows(rows, link=False):
+    """An Indian day from midnight to midnight, one line per row: [(label, [(short name, start in IST, minutes, is race)])]"""
+    out = ""
+    for label, items in rows:
+        blocks = "".join(f'<i class="{"gp" if gp else ""}" style="left:{(s.hour * 60 + s.minute) / 14.4:.2f}%;width:{min(m, 1440 - s.hour * 60 - s.minute) / 14.4:.2f}%"><b>{e(n)}</b></i>' for n, s, m, gp in items)
+        out += f'<div class="ic-r"><span>{label}</span><div>{blocks}</div></div>'
+    return f'<div class="ic{" ic-s" if link else ""}"><div class="ic-r ic-h" aria-hidden="true"><span></span><div><em style="left:0">12 am</em><em style="left:25%">6 am</em><em style="left:50%">12 pm</em><em style="left:75%">6 pm</em></div></div>{out}</div>'
+
+
+IN_CSS = ("<style>.ic{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:10px 14px 12px;margin:14px 0}.ic-r{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px}"
+          ".ic-r>span{font:700 14px var(--fd);text-transform:uppercase;letter-spacing:.04em}.ic-r>div{position:relative;height:46px;border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(80,110,200,.17) 0 20.8%,transparent 20.8% 70.8%,rgba(255,201,60,.10) 70.8% 87.5%,rgba(80,110,200,.10) 87.5%)}"
+          ".ic-h>div{height:20px;border:0;background:none}.ic-h em{position:absolute;font:500 11px var(--fm);color:var(--muted);font-style:normal}.ic i{position:absolute;bottom:6px;height:16px;border-radius:3px;background:#6D7A96}.ic i.gp{background:var(--red)}"
+          ".ic i b{position:absolute;left:0;bottom:18px;font:700 11px var(--fd);letter-spacing:.04em;white-space:nowrap;font-style:normal}.ic-s .ic-r{grid-template-columns:150px 1fr}.ic-s .ic-r>div{height:24px}.ic-s i{bottom:4px}.ic-s i b{display:none}.ic-s .ic-h>div{height:20px}"
+          ".io{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center}.io svg{width:100%;height:auto}.io path{fill:none;stroke:var(--fg);stroke-width:4;stroke-linejoin:round}"
+          ".btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.btn.wa{background:#1FA855;color:#fff}tr.nx td{background:rgba(225,6,0,.12)}tr.nx td:first-child::after{content:'Next';margin-left:8px;font:700 10px var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}tr.gone td{opacity:.5}"
+          "td.w{white-space:normal;min-width:190px}main li b{white-space:nowrap}main li b:first-child{white-space:normal}.btns .btn:not(.wa):not(.primary){background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--fg)}"
+          "@media (max-width:640px){.tiles.t3 .tile:last-child{grid-column:1/-1}table.wr :is(td,th){white-space:normal;min-width:0;padding:8px}table.wr td:first-child{width:32%}table.wr td:last-child{width:24%}.io{grid-template-columns:1fr}.io svg{max-width:260px;margin:0 auto;display:block}.ic{padding:10px 10px 12px}.ic-r{grid-template-columns:58px 1fr;gap:8px}.ic-r>span{font-size:12px}.ic-s .ic-r{grid-template-columns:104px 1fr}.ic-s .ic-r>span{font-size:12px}}</style>")
+
+# marks finished sessions and the next one, and runs the countdown to the race
+IN_JS = """<script>(function(){var R=[].slice.call(document.querySelectorAll("tr[data-s]")),c=document.getElementById("cd"),t=c&&+new Date(c.getAttribute("data-t"));
+function f(){var n=Date.now(),done=false;R.forEach(function(r){var s=+new Date(r.getAttribute("data-s")),e=s+r.getAttribute("data-m")*6e4;r.className=e<n?"gone":!done&&(done=true)?"nx":""});
+if(c){var s=(t-n)/1000,d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);c.textContent=s>0?(d?d+"d ":"")+h+"h "+m+"m":s>-7200?"Racing now":"Finished"}}f();setInterval(f,30000)})();</script>"""
+
+
+def watch_in_india(N):
+    """The 'where to watch' paragraph every race page shares."""
+    I = N["india"]; s = I["sources"]
+    return (f'<ul><li><b>Phone, laptop or smart TV:</b> <a href="{e(s["rights"])}" rel="nofollow">{e(I["streaming"])}</a> streams every practice, qualifying, sprint and race. It holds the F1 rights in India until the end of {I["until"]}.</li>'
+            f'<li><b>TV channel:</b> <a href="{e(s["tv"])}" rel="nofollow">{e(I["tv"])}</a>, channel {e(I["channel"])} on Tata Play.</li>'
+            f'<li><b>Cost:</b> in {I["priceYear"]} a FanCode race weekend pass was {e(I["weekend"])} and the <a href="{e(s["prices"])}" rel="nofollow">season pass {e(I["season"])}</a>. Prices for {N["year"]} have not been announced.</li>'
+            f'<li><b>Free:</b> there is no free live coverage in India. F1 posts highlights on its YouTube channel after each session.</li></ul>')
+
+
+def india_times(N, r):
+    """The India sections for one race: timetable, the weekend on an Indian clock and where to watch. Returns (html, facts)."""
+    S = {x["k"]: x for x in r["sessions"]}; G = ist_of(S["GP"]); Q = ist_of(S["Q"]); track = at_track(r, S["GP"])
+    names = {"GP": "Race", "SPR": "Sprint", "SQ": "Sprint Qualifying"}
+    rows = "".join(f'<tr data-s="{x["t"]}" data-m="{x["m"]}"><td>{"<b>Race</b>" if x["k"] == "GP" else e(names.get(x["k"], x["n"]))}</td><td>{ist_of(x).strftime("%a")} {ist_of(x).day} {ist_of(x).strftime("%b")}</td><td class="n">{t12(ist_of(x))}</td>'
+                   f'<td class="n" data-local="{x["t"]}">–</td><td class="n">{at_track(r, x).strftime("%a")} {t12(at_track(r, x))}</td></tr>' for x in r["sessions"])
+    days = {}
+    for x in r["sessions"]: days.setdefault(ist_of(x).date(), []).append(({"SPR": "Sprint", "Q": "Quali", "GP": "Race"}.get(x["k"], x["k"]), ist_of(x), x["m"], x["k"] == "GP"))
+    cl = clock_rows([(f'{d.strftime("%a")} {d.day} {d.strftime("%b")}', v) for d, v in sorted(days.items())])
+    diff = int((IST.utcoffset(None) - track.utcoffset()).total_seconds() // 60); h, m = divmod(abs(diff), 60)
+    gap = f'{h} hour{"s" if h != 1 else ""}' + (f" {m} minutes" if m else "")
+    ahead = f"India is {gap} {'ahead of' if diff > 0 else 'behind'} {r['place']}"
+    end = G + timedelta(minutes=90); prev = G - timedelta(days=1)
+    if G.hour < 5: tip = f'In India that is after midnight on {long_day(G)}, so stay up on {prev.strftime("%A")} night. The flag usually falls about 90 minutes later, near {t12(end)}.'
+    elif G.hour < 12: tip = f'It is a {G.strftime("%A")} morning race in India and should be over by about {t12(end)}.'
+    elif G.hour < 17: tip = f'It is a {G.strftime("%A")} afternoon race in India and should be over by about {t12(end)}.'
+    elif G.hour < 21: tip = f'That is a comfortable {G.strftime("%A")} evening in India, and the race should be over by about {t12(end)}.'
+    else: tip = f'It is a late {G.strftime("%A")} evening in India: expect the flag at about {t12(end)}.'
+    small = [names.get(x["k"], x["n"]) for x in r["sessions"] if ist_of(x).hour < 5 and x["k"] != "GP"]
+    also = f' {" and ".join([", ".join(small[:-1]), small[-1]] if len(small) > 1 else small)} also start{"s" if len(small) == 1 else ""} between midnight and 5 am.' if small else ""
+    share = f'{r["gp"]} {N["year"]}, India times\n' + "\n".join(f'{names.get(x["k"], x["n"])}: {ist_of(x).strftime("%a")} {ist_of(x).day} {ist_of(x).strftime("%b")}, {t12(ist_of(x))}' for x in r["sessions"]) + f'\n{SITE}{r["page"]}'
+    z = lambda d: d.strftime("%Y%m%dT%H%M%SZ")
+    gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&" + urlencode({"text": f'F1: {r["gp"]} {N["year"]}', "dates": f'{z(utc(S["GP"]["t"]))}/{z(utc(S["GP"]["t"]) + timedelta(hours=2))}', "location": f'{r["circuit"]}, {r["place"]}', "details": SITE + r["page"]})
+    html = f"""<h2>{e(r["gp"])} {N["year"]} timetable in IST</h2>
+<div class="tbl"><table><thead><tr><th>Session</th><th>Day in India</th><th class="n">India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="btns"><a class="btn wa" href="https://wa.me/?{urlencode({'text': share})}" target="_blank" rel="noopener">Share times on WhatsApp</a><a class="btn" href="{e(gcal)}" target="_blank" rel="noopener">Add race to Google Calendar</a><a class="btn" href="/subscribe/">Get all {len(N["rounds"])} races in your calendar</a></div>
+<h2>The weekend on an Indian clock</h2>
+<p>{e(ahead)} that weekend. {e(tip)}{e(also)}</p>
+{cl}
+<h2>Where to watch in India</h2>{watch_in_india(N)}<p>More on passes and devices: <a href="/watch-f1-in-india/">how to watch F1 in India</a>.</p>"""
+    return html, {"race": G, "quali": Q, "tip": tip, "ahead": ahead, "track": track, "sprint": ist_of(S["SPR"]) if "SPR" in S else None}
+
+
+def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
+    """One page per race of next season (/races/<gp>-<year>/, the address its results will use) and /watch-f1-in-india/."""
+    N = next_season()
+    if not N or not N.get("india"): return []
+    Y, R = N["year"], N["rounds"]; TI = A.get("TRACK_INFO") or {}; out = []
+    shapes = json.load(open(os.path.join(ROOT, "data", "outlines.json")))
+    by_name = {plain_name(f"{d['first']} {d['last']}"): d["code"] for d in A["DRIVERS"]}
+    who = lambda n: drv(by_name[plain_name(n)]) if plain_name(n) in by_name else e(n)
+    now = {r["rd"]: r for r in RACES}
+    for i, r in enumerate(R):
+        gp = r["gp"]; short = gp.replace(" Grand Prix", " GP"); india, F = india_times(N, r); G, Qd = F["race"], F["quali"]; P = r["page"]
+        other_day = G.date() != F["track"].date()
+        lead = (f'The {Y} {e(gp)} starts at <b>{t12(G)} IST on {long_day(G, True)}</b>' + (f' ({F["track"].strftime("%A")} {t12(F["track"])} at the track)' if other_day else "") +
+                f'. Qualifying is at {t12(Qd)} IST on {long_day(Qd)}' + (f', and the sprint is at {t12(F["sprint"])} {"the same day" if F["sprint"].date() == Qd.date() else "on " + long_day(F["sprint"])}' if F["sprint"] else "") + f'. Watch it live in India on {e(N["india"]["streaming"])}.')
+        # what happened at this circuit last time
+        cur = now.get(TI[r["track"]]["rd"]) if r["track"] in TI else None; story = ""
+        if cur and cur.get("win"):
+            have = sess.get(cur["rd"], {}); d = sdata(have["Race"]) if have.get("Race") else None; pod = pole = ""
+            if d:
+                dm = {x["n"]: x["c"] for x in d["drivers"]}; top = [dm.get(x[1]) for x in d["result"][:3]]
+                if len(top) == 3 and all(top): pod = f', ahead of {drv(top[1])} and {drv(top[2])}'
+            if have.get("Qualifying"):
+                q = sdata(have["Qualifying"]); qm = {x["n"]: x["c"] for x in q["drivers"]}; pc = qm.get(q["result"][0][1])
+                if pc: pole = f' {drv(pc)} had taken pole position.' if pc != cur["win"] else f' {e(next((x["last"] for x in A["DRIVERS"] if x["code"] == pc), pc))} started from pole position.'
+            story = (f'<p>F1 last raced here in {YEAR}, at the <a href="{race_url(cur["rd"])}">{e(gp_long(cur))}</a>. {drv(cur["win"])} won for {e(cur["winTeam"])}{pod}.{pole}'
+                     + (f' Read the <a href="{race_url(cur["rd"])}replay/">lap-by-lap story</a>.' if have.get("Race") else "") + "</p>")
+        elif r["winners"]:
+            y, n, t = r["winners"][0]; story = f'<p>F1 last raced here in {y}, when {who(n)} won for {e(t)}.'
+            same = next((x for x in RACES if gp_long(x) == gp and x["circuit"] != r["circuit"]), None)
+            story += (f' The {YEAR} {e(gp)} was held at {e(same["circuit"])} instead, and {drv(same["win"])} <a href="{race_url(same["rd"])}">won it</a>.' if same and same.get("win") else "") + "</p>"
+        wins = "".join(f'<tr><td>{y}</td><td>{who(n)}</td><td>{e(t)}</td></tr>' for y, n, t in r["winners"])
+        winners = f'<div class="tbl"><table><thead><tr><th>Year</th><th>Winner</th><th>Team</th></tr></thead><tbody>{wins}</tbody></table></div>' if len(r["winners"]) > 1 else ""
+        bits = r.get("bits") or [b for b in TI.get(r["track"], {}).get("bits", []) if "{" not in b][:3]
+        links = (f'<a href="/circuits/{r["track"]}/">Circuit guide</a> · ' if r["track"] in TI else "") + f'<a href="/tracks/{r["track"]}">{"See it in 3D" if r["track"] in TI else "See the full layout"}</a> · <a href="/travel">Plan a trip</a>'
+        caution = f'<p class="note">{e(N["note"])}</p>' if r["short"] in ("BHR", "SAU", "QAT", "ABU") and N.get("note") else ""
+        pv = f'<a href="{R[i-1]["page"]}">← {e(R[i-1]["gp"])}</a>' if i else "<span></span>"
+        nx = f'<a href="{R[i+1]["page"]}">{e(R[i+1]["gp"])} →</a>' if i + 1 < len(R) else "<span></span>"
+        qa = [(f"What time does the {gp} {Y} start in India?", f"The race starts at {t12(G)} IST on {long_day(G, True)}. {F['tip']}"),
+              (f"What time is {gp} {Y} qualifying in India?", f"Qualifying starts at {t12(Qd)} IST on {long_day(Qd, True)}."),
+              (f"Where can I watch the {gp} live in India?", f"On FanCode, which streams every session, or on the {N['india']['tv']} channel on Tata Play."),
+              (f"Is the {Y} {gp} a sprint weekend?", f"Yes. The sprint starts at {t12(F['sprint'])} IST on {long_day(F['sprint'])}." if F["sprint"] else "No. It has three practice sessions, qualifying and the race.")]
+        body = f"""<h1>{e(gp)} {Y}: India time and where to watch</h1>
+<p class="sub">Round {r["rd"]} of {len(R)} · {e(r["circuit"])}, {e(r["place"])} · {dspan(r["from"], r["race"])} {Y}{" · Sprint weekend" if r["sprint"] else ""}</p>
+<p class="lead">{lead}</p>{caution}
+<div class="tiles t3"><div class="tile"><span>Race in India</span><b>{t12(G)}</b><small>{long_day(G)}</small></div><div class="tile"><span>Qualifying in India</span><b>{t12(Qd)}</b><small>{long_day(Qd)}</small></div><div class="tile"><span>Lights out in</span><b id="cd" data-t="{r["sessions"][-1]["t"]}">–</b></div></div>
+{india}
+<h2>{e(r["circuit"])}</h2>
+<div class="io"><div><div class="tiles" style="margin-top:0"><div class="tile"><span>Lap</span><b>{float(TI[r["track"]]["length"] if r["track"] in TI else r["length"]):.3f} km</b></div><div class="tile"><span>Corners</span><b>{TI[r["track"]]["turns"] if r["track"] in TI else r["turns"]}</b></div><div class="tile"><span>Race laps</span><b>{r["laps"]}</b></div></div><ul>{"".join(f"<li>{b}</li>" for b in bits)}</ul><p>{links}</p></div>
+<svg viewBox="0 0 240 150" role="img" aria-label="Outline of {e(r["circuit"])}"><path d="{shapes[r["track"]]["d"]}"/></svg></div>
+<h2>Past winners at this circuit</h2>{story}{winners}
+{qa_html(qa)}
+<p class="note" style="margin-top:16px">Session times are the ones <a href="{e(N["sources"]["times"])}" rel="nofollow">Formula 1 confirmed for {Y}</a>. Broadcast details checked on {datetime.fromisoformat(N["india"]["checked"]).strftime("%d %B %Y").lstrip("0")}. Results will appear on this page after each session.</p>
+<div class="pager">{pv}<a href="/f1-calendar-{Y}/">{Y} calendar</a>{nx}</div>{LOCAL_JS}{IN_JS}"""
+        desc = f"{short} {Y} starts at {t12(G)} IST on {G.strftime('%a')} {G.day} {G.strftime('%b')}. Every session in India time, FanCode and TV details, and past winners."
+        og = OG.ensure(f"india-{slug(gp)}-{Y}", {"kicker": f"Round {r['rd']} · {dspan(r['from'], r['race'])} {Y}", "title": [short, "India time"], "sub": r["circuit"], "outline": r["track"],
+                                                "stats": [["Race, IST", t12(G).upper()], ["Day", f"{G.strftime('%a')} {G.day} {G.strftime('%b')}"]]})
+        img = og_image(P, og)
+        place = {"@type": "Place", "name": r["circuit"], "address": {"@type": "PostalAddress", "addressLocality": r["place"], "addressCountry": {"BHR": "Bahrain", "SAU": "Saudi Arabia", "POR": "Portugal", "TUR": "Turkey"}.get(r["short"]) or COUNTRY.get(r["short"], "")}}
+        ev = lambda nm, x: {"@type": "SportsEvent", "name": nm, "sport": "Formula 1", "startDate": x["t"], "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                            "location": place, **event_extras(A, x["t"], x["m"], f"{'Race' if x['k'] == 'GP' else x['n']} at the {Y} {gp}, {r['circuit']}.", img)}
+        ld = {"@context": "https://schema.org", "@id": SITE + P + "#event", **ev(f"{Y} {gp}", r["sessions"][-1]), "url": SITE + P, "subEvent": [ev(f"{gp}: {x['n']}", x) for x in r["sessions"][:-1]]}
+        out.append(page(P, f"{short} {Y} India time (IST) and where to watch", desc, body, [(f"{Y} calendar", f"/f1-calendar-{Y}/"), (f"{gp} {Y}", P)], ld, ld_list=[faq_ld(qa)], extra_head=IN_CSS, og=og))
+
+    # ---------- the hub ----------
+    I = N["india"]; T = [(r, ist_of(r["sessions"][-1])) for r in R]
+    link = lambda r: f'<a href="{r["page"]}">{e(r["gp"])}</a>'
+    grp = {k: [(r, g) for r, g in T if slot(g)[1] == k] for _, k, _ in IN_SLOTS}
+    intro = {"evening": "The easy ones. Dinner and a race.", "late": "Start before midnight, finish late.", "night": "Set an alarm, or watch the replay the next morning.", "morning": "Races from Asia, Australia and the American west coast land in the Indian morning.", "day": "Starts between lunch and tea."}
+    groups = "".join(f'<h3>{next(h for _, kk, h in IN_SLOTS if kk == k)}: {len(grp[k])} race{"s" if len(grp[k]) != 1 else ""}</h3><p>{intro[k]}</p><ul>' + "".join(f'<li>{link(r)}: {g.strftime("%a")} {g.day} {g.strftime("%b")}, <b>{t12(g)}</b></li>' for r, g in grp[k]) + "</ul>" for k in ("evening", "late", "night", "morning", "day") if grp[k])
+    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r)}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n">{ist_of(next(x for x in r["sessions"] if x["k"] == "Q")).strftime("%a")} {t12(ist_of(next(x for x in r["sessions"] if x["k"] == "Q")))}</td></tr>' for r, g in T)
+    chart = clock_rows([(link(r).replace(" Grand Prix", ""), [("Race", g, 90, True)]) for r, g in T], True)
+    early = len(grp["evening"]) + len(grp["morning"]) + len(grp["day"]); s = I["sources"]
+    qa = [("Which app shows F1 live in India?", f"FanCode. It streams every practice, qualifying, sprint and race, and holds the rights until the end of {I['until']}."),
+          ("Is F1 on Hotstar or Star Sports?", "No. Star's deal, which included Hotstar, ended after the 2022 season."),
+          ("Which TV channel shows F1 in India?", f"{I['tv']}, on channel {I['channel']} of Tata Play."),
+          ("Can I watch F1 for free in India?", "Not live. F1 posts free highlights on its YouTube channel after each session."),
+          (f"How many {Y} races start after midnight in India?", f"{len(grp['night'])}: " + ", ".join(f"{r['gp'].replace(' Grand Prix', '')} ({t12(g)})" for r, g in grp["night"]) + ".")]
+    body = f"""<h1>How to watch F1 in India in {Y}</h1>
+<p class="sub">Streaming, TV and every race time in IST · checked {datetime.fromisoformat(I["checked"]).strftime("%d %B %Y").lstrip("0")}</p>
+<p class="lead"><b>FanCode</b> shows every Formula 1 session live in India, and will until the end of {I["until"]}. On TV, look for <b>{e(I["tv"])}</b>. {early} of the {len(R)} races in {Y} fall in the morning, afternoon or evening in India, and {len(grp["night"])} start after midnight.</p>
+<h2>Where F1 is shown</h2>{watch_in_india(N)}
+<div class="tbl"><table class="wr"><thead><tr><th>Option</th><th>What you get</th><th>Last known price</th></tr></thead><tbody>
+<tr><td><b>FanCode race weekend pass</b></td><td class="w">All sessions of one Grand Prix</td><td>{e(I["weekend"])} ({I["priceYear"]})</td></tr>
+<tr><td><b>FanCode F1 season pass</b></td><td class="w">Every session of the season, F2, F3 and F1 Academy, and full race replays</td><td>{e(I["season"])} ({I["priceYear"]})</td></tr>
+<tr><td><b>Tata Play FanCode Sports</b></td><td class="w">Live races on your TV through a Tata Play connection</td><td class="w">{e(I["tvPrice"])}</td></tr>
+<tr><td><b>F1 TV Pro</b></td><td class="w">Onboard cameras, team radio and live timing alongside the race. Sold through FanCode</td><td>$29.99 a year ({I["priceYear"]})</td></tr></tbody></table></div>
+<p class="note" style="margin-top:10px">Sources: <a href="{e(s["rights"])}" rel="nofollow">Formula 1's rights announcement</a>, <a href="{e(s["list"])}" rel="nofollow">F1's broadcaster list</a>, <a href="{e(s["prices"])}" rel="nofollow">Autocar India's price guide</a> and <a href="{e(s["tv"])}" rel="nofollow">Dream Sports</a>. Check the price in the app before you pay. We earn nothing from any of these links.</p>
+<h2>Every {Y} race on an Indian clock</h2><p>Each red bar is a race, placed on an Indian day from midnight to midnight. Tap a race for its full timetable.</p>{chart}
+<h2>Which races can you watch without losing sleep?</h2>{groups}
+<h2>All {len(R)} race times in IST</h2>
+<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div>
+<div class="btns"><a class="btn primary" href="/subscribe/">📅 Add every race to your calendar</a><a class="btn" href="/f1-calendar-{Y}/">Full {Y} calendar</a></div>
+{qa_html(qa)}"""
+    out.append(page("/watch-f1-in-india/", f"How to watch F1 in India {Y}: FanCode, TV channel and IST times",
+                    f"Where to watch Formula 1 live in India in {Y}: FanCode, the Tata Play TV channel, passes and prices, and all {len(R)} race start times in IST.",
+                    body, [("Watch F1 in India", "/watch-f1-in-india/")], ld_list=[faq_ld(qa)], extra_head=IN_CSS,
+                    og=OG.ensure(f"watch-india-{Y}", {"kicker": f"{Y} season · all times in IST", "title": ["How to watch", "F1 in India"], "sub": f"FanCode, TV and all {len(R)} race times", "outline": R[0]["track"]})))
+    return out
+
+
 def build_next_season(tc, team_link, name_link):
     """Next season: /f1-calendar-<Y>/, /f1-<Y>-grid/ and /f1-<Y>-testing/ from data/season-<Y>.json and data/testing-<Y>.json."""
     N = next_season()
@@ -982,11 +1180,11 @@ def build_next_season(tc, team_link, name_link):
 
     # ---------- calendar ----------
     tags = lambda r: (' · <span class="tag">Sprint</span>' if r["sprint"] else "") + (f' · <span class="tag new" title="{e(r["new"])}">Back</span>' if r.get("new") else "")
-    rows = "".join(f'<tr><td class="pos">{r["rd"]}</td><td><b>{e(r["gp"])}</b>{tags(r)}</td>'
+    rows = "".join(f'<tr><td class="pos">{r["rd"]}</td><td><a href="{r["page"]}">{e(r["gp"])}</a>{tags(r)}</td>'
                    f'<td class="n">{clock(utc(r["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{r["sessions"][-1]["t"]}">–</td><td class="n">{at_track(r, r["sessions"][-1]).strftime("%H:%M")}</td>'
                    f'<td>{dspan(r["from"], r["race"])}</td><td>{e(r["circuit"])}, {e(r["place"])}</td></tr>' for r in R)
     weekends = "".join(f'<details class="wk"{" open" if r["rd"] == 1 else ""}><summary><span class="pos">R{r["rd"]}</span> <b>{e(r["gp"])}</b> <span>{dspan(r["from"], r["race"])}{" · Sprint" if r["sprint"] else ""}</span></summary>'
-                       f'<div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div></details>' for r in R)
+                       f'<div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div><p style="margin:0 14px 14px"><a href="{r["page"]}">{e(r["gp"])}: India guide and past winners</a></p></details>' for r in R)
     ist_race = lambda r: utc(r["sessions"][-1]["t"]).astimezone(IST)
     late = [r for r in R if ist_race(r).hour < 6 or ist_race(r).hour >= 23]
     qa = [(f"When does the {Y} F1 season start?", f'Pre-season testing runs in Bahrain from {dspan(T0["from"], T0["to"])}. The first race is the {e(R[0]["gp"])} on {datetime.fromisoformat(R[0]["race"]).strftime("%d %B %Y").lstrip("0")}, and the season ends at the {e(R[-1]["gp"])} on {datetime.fromisoformat(R[-1]["race"]).strftime("%d %B")}.'),
@@ -1000,7 +1198,7 @@ def build_next_season(tc, team_link, name_link):
 <div class="tbl"><table class="cal"><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Race in India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th><th>Weekend</th><th>Circuit</th></tr></thead><tbody>
 <tr><td class="pos">–</td><td><b>Pre-season testing</b></td><td></td><td data-yours></td><td></td><td>{dspan(T0["from"], T0["to"])}</td><td>{e(T0["place"])}</td></tr>{rows}</tbody></table></div>
 <p class="note" style="margin-top:10px">Start times are the ones <a href="{e(N["sources"]["times"])}" rel="nofollow">Formula 1 confirmed on 9 December {Y - 1}</a>. {e(N.get("note", ""))}</p>
-<p style="margin-top:14px"><a class="btn primary" href="/subscribe/">📅 Add {Y} to your calendar</a> <a class="btn" href="/next-f1-race/" style="margin-left:6px">Next race countdown</a></p>
+<p style="margin-top:14px"><a class="btn primary" href="/subscribe/">📅 Add {Y} to your calendar</a> <a class="btn" href="/watch-f1-in-india/" style="margin-left:6px">How to watch in India</a></p>
 <h2>Every {Y} session: practice, sprint and qualifying times</h2>
 <p>Open a weekend for its full timetable at the track, in India and in your own time zone.</p>
 {weekends}
@@ -1149,8 +1347,8 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
                 st = utc(x["t"]); race = x["k"] == "GP"
                 ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-r{r['rd']}-{x['k'].lower()}@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART:{ical(st)}", f"DTEND:{ical(st + timedelta(minutes=x['m']))}",
                         f"SUMMARY:{ics_text(('🏁 ' + r['gp']) if race else (r['gp'] + ': ' + x['n']))}", f"LOCATION:{ics_text(r['circuit'] + ', ' + r['place'])}",
-                        "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. Full timetable: {SITE}/f1-calendar-{Y2}/"),
-                        f"URL:{SITE}/f1-calendar-{Y2}/", "TRANSP:TRANSPARENT", "END:VEVENT"]
+                        "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. Full timetable: {SITE}{r['page']}"),
+                        f"URL:{SITE}{r['page']}", "TRANSP:TRANSPARENT", "END:VEVENT"]
         cal2 = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pit Wall F1//pitwallf1.in//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
                 f"X-WR-CALNAME:F1 {Y2} · Pit Wall F1", f"X-WR-CALDESC:Every {Y2} Formula 1 session and pre-season testing (unofficial).",
                 "X-PUBLISHED-TTL:PT12H", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"] + ev2 + ["END:VCALENDAR"]
@@ -1595,7 +1793,7 @@ def next_season_race(A, N, TI, drv):
     who = lambda n: drv(by_name[plain_name(n)]) if plain_name(n) in by_name else e(n)
     wins_rows = "".join(f'<tr><td>{y}</td><td>{who(n)}</td><td>{e(t)}</td></tr>' for y, n, t in r["winners"])
     ny, nn, nt = r["winners"][0]
-    coming = "".join(f'<tr><td class="pos">{x["rd"]}</td><td><b>{e(x["gp"])}</b>{" · Sprint" if x["sprint"] else ""}</td>'
+    coming = "".join(f'<tr><td class="pos">{x["rd"]}</td><td><a href="{x["page"]}">{e(x["gp"])}</a>{" · Sprint" if x["sprint"] else ""}</td>'
                      f'<td class="n">{clock(utc(x["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{x["sessions"][-1]["t"]}">–</td><td>{dspan(x["from"], x["race"])}</td></tr>' for x in N["rounds"][1:6])
     dist = f'{r["length"]:.3f} km'
     body = f"""<h1>Next F1 race: {e(gp)} {Y}</h1>
@@ -1605,6 +1803,7 @@ def next_season_race(A, N, TI, drv):
 <h2>{e(gp)} {Y} schedule: IST and local times</h2>
 <div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div>
 <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn primary" href="/subscribe/">📅 Add F1 {Y} to your calendar</a><button type="button" class="btn" data-alerts>🔔 Get race-live alerts</button><a class="btn" href="/travel">Plan a trip</a></p>
+<p>Watching from India? See the <a href="{r["page"]}">{e(gp)} India guide</a> and <a href="/watch-f1-in-india/">where to watch F1 in India</a>.</p>
 <h2>Before the race: testing</h2><p>The {Y} cars run together for the first time at pre-season testing in Bahrain, {dspan(T0["from"], T0["to"])}. Follow it on the <a href="/f1-{Y}-testing/">testing page</a>, and see who drives where on the <a href="/f1-{Y}-grid/">{Y} grid</a>.</p>
 <h2>Recent winners at {e(r["circuit"])}</h2>
 <p>Formula 1 last raced here in {ny}, when {who(nn)} won for {e(nt)}.</p>
@@ -1848,7 +2047,7 @@ def section_content(A, key, src):
         nx = ""
         if over and N0:
             r = N0["rounds"][0]; t = utc(r["sessions"][-1]["t"])
-            nx = f'<p>The next race is the <a href="/next-f1-race/">{e(r["gp"])}</a> on {t.strftime("%A")} {t.day} {t.strftime("%B %Y")}, with lights out at {t.astimezone(IST).strftime("%H:%M")} IST ({t.strftime("%H:%M")} UTC). See the <a href="/f1-calendar-{N0["year"]}/">{N0["year"]} calendar with every session time</a> and the <a href="/f1-{N0["year"]}-grid/">{N0["year"]} driver line-ups</a>.</p>'
+            nx = f'<p>The next race is the <a href="/next-f1-race/">{e(r["gp"])}</a> on {t.strftime("%A")} {t.day} {t.strftime("%B %Y")}, with lights out at {t.astimezone(IST).strftime("%H:%M")} IST ({t.strftime("%H:%M")} UTC). See the <a href="/f1-calendar-{N0["year"]}/">{N0["year"]} calendar with every session time</a> the <a href="/f1-{N0["year"]}-grid/">{N0["year"]} driver line-ups</a> and <a href="/watch-f1-in-india/">how to watch F1 in India</a>.</p>'
         return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">{"How the " + str(YEAR) + " season finished" if over else "The " + str(YEAR) + " season so far"}</h2>
 <p>{dl_(D[0]["code"])} {"won the " + str(YEAR) + " Formula 1 World Championship" if over else "leads the " + str(YEAR) + " championship"} with {D[0]["pts"]} points, {D[0]["pts"] - D[1]["pts"]} ahead of {dl_(D[1]["code"])}. {e(C[0][0])} {"took the constructors' title" if over else "lead the constructors"} with {C[0][1]} points. {f'Read <a href="/f1-{YEAR}-season-review/">how the title was won</a>.' if over else ""}</p>{nx}
 <div class="sec-2"><div><h3>Drivers' championship, top ten</h3><table><thead><tr><th>Pos</th><th>Driver</th><th>Team</th><th class="n">Points</th></tr></thead><tbody>{top}</tbody></table></div>
@@ -2106,6 +2305,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [{YEAR} season review]({SITE}/f1-{YEAR}-season-review/): how the {YEAR} title was won, with the points race round by round
 - [{YEAR} F1 stats]({SITE}/f1-stats-{YEAR}/): wins, podiums, poles, fastest laps, sprint wins and DNFs for every driver and team
 - [{YEAR + 1} calendar]({SITE}/f1-calendar-{YEAR + 1}/), [{YEAR + 1} driver line-ups]({SITE}/f1-{YEAR + 1}-grid/) and [{YEAR + 1} pre-season testing tracker]({SITE}/f1-{YEAR + 1}-testing/)
+- [How to watch F1 in India]({SITE}/watch-f1-in-india/): broadcaster, TV channel, prices and every {YEAR + 1} race time in IST. One page per race, for example {SITE}/races/bahrain-grand-prix-{YEAR + 1}/
 - [Subscribe]({SITE}/subscribe/): the {YEAR} calendar as a live .ics feed ({SITE}/f1-{YEAR}.ics) and race stories by RSS ({SITE}/feed.xml)
 - [How fast is an F1 car?]({SITE}/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
 - [Learn F1]({SITE}/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
