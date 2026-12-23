@@ -663,42 +663,6 @@ function stop(){playing=false;clearInterval(playT);$("#rpPlay").textContent=rd>=
 $("#rpPlay").onclick=()=>{if(!playing)pwTrack("replay/season");play()};$("#rpBack").onclick=()=>{stop();step(-1)};$("#rpFwd").onclick=()=>{stop();step(1)};
 $("#rpRange").oninput=e=>{stop();rd=+e.target.value;drawReplay()};
 
-/* line chart */
-const shown=new Set(TOP.slice(0,6));
-function drawLine(){
-  const svg=$("#lc");const W=900,H=360,ml=44,mr=58,mt=14,mb=34;const iw=W-ml-mr,ih=H-mt-mb;
-  const ymax=400;const x=i=>ml+i/COMPLETED*iw;const y=v=>mt+ih-v/ymax*ih;
-  let g="";
-  for(let v=0;v<=ymax;v+=100){g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${ml-8}" y="${y(v)+4}" fill="var(--muted)" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">${v}</text>`}
-  RACES.slice(0,COMPLETED).forEach((r,i)=>{g+=`<text x="${x(i+1)}" y="${H-12}" fill="var(--muted)" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono,monospace">${r.short}</text>`});
-  const labels=[];
-  TOP.forEach(c=>{if(!shown.has(c))return;const col=tc(byCode[c].team);const dash=TOP.find(t=>byCode[t].team===byCode[c].team)!==c?' stroke-dasharray="5 4"':"";
-    const pts=CUM[c].map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-    g+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4"${dash} stroke-linejoin="round" class="ln"/>`;
-    g+=`<circle cx="${x(COMPLETED)}" cy="${y(CUM[c][COMPLETED])}" r="4" fill="${col}"/>`;
-    labels.push({c,y:y(CUM[c][COMPLETED]),col});
-  });
-  // de-overlap end labels
-  labels.sort((a,b)=>a.y-b.y);for(let i=1;i<labels.length;i++){if(labels[i].y-labels[i-1].y<13)labels[i].y=labels[i-1].y+13}
-  labels.forEach(l=>{g+=`<text x="${x(COMPLETED)+9}" y="${l.y+4}" fill="${l.col}" font-size="12" font-weight="700" font-family="Saira Condensed,sans-serif">${l.c}</text>`});
-  g+=`<line id="lcX" x1="0" x2="0" y1="${mt}" y2="${mt+ih}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>`;
-  g+=`<rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" id="lcHit"/>`;
-  svg.innerHTML=g;
-  if(!reduce)svg.querySelectorAll(".ln").forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1000;if(p.getAttribute("stroke-dasharray"))return;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1)";p.style.strokeDashoffset=0});
-  const hit=$("#lcHit");
-  const move=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)/r.width*W;let i=Math.round((px-ml)/iw*COMPLETED);i=Math.max(0,Math.min(COMPLETED,i));
-    const line=$("#lcX");line.setAttribute("x1",x(i));line.setAttribute("x2",x(i));line.setAttribute("opacity","1");
-    const vals=[...shown].sort((a,b)=>CUM[b][i]-CUM[a][i]).map(c=>`${c} ${CUM[c][i]}`).join("  ·  ");
-    $("#lcTip").textContent=(i===0?"Start":`R${i} ${RACES[i-1].short}`)+"   "+vals};
-  hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);
-  hit.addEventListener("pointerleave",()=>{$("#lcX").setAttribute("opacity","0")});
-}
-function drawLegend(){
-  const lg=$("#lcLegend");lg.innerHTML="";
-  TOP.forEach(c=>{const b=el("button",{type:"button",style:`--team:${tc(byCode[c].team)}`});b.setAttribute("aria-pressed",shown.has(c));b.innerHTML=`<i></i>${c}`;
-    b.onclick=()=>{shown.has(c)?shown.delete(c):shown.add(c);b.setAttribute("aria-pressed",shown.has(c));drawLine()};lg.appendChild(b)});
-}
-
 /* ================= CALENDAR ================= */
 let calFilter="all";
 let calRd=null;
@@ -3126,7 +3090,7 @@ function route(){
   const navHref=r==="standings"?"/":"/"+r;
   document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")===navHref)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(r==="standings")renderTower();
-  if(r==="replay"){if(!replayDrawn){replayDrawn=true;rd=0;drawReplay();setTimeout(()=>{if(!playing)play()},500)}drawLine();renderCalendar(true)}
+  if(r==="replay"){if(!replayDrawn){replayDrawn=true;rd=0;drawReplay();setTimeout(()=>{if(!playing)play()},500)}renderCalendar(true)}
   if(r==="schedule")renderSchedule27(true);
   if(r==="title-fight"){renderAlive();if(champDecided())renderTitleDecided();else evalScenario(false)}
   if(r==="travel"){renderTravel(true);renderChecklist()}
@@ -3212,7 +3176,7 @@ if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")histor
 {const m=(location.hash||"").match(/^#([\w-]+(?:\/[\w-]+)?)$/);if(m&&APP_PATH.test("/"+m[1])&&!document.documentElement.classList.contains("embed"))history.replaceState(null,"","/"+m[1]+location.search)}
 renderFooter();renderPulse();renderPicks();
 try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){RCX.pending=+q;history.replaceState(null,"","/race-centre")}}catch(e){}
-rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawLegend();drawReplay();renderSessions(new Date());
+rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawReplay();renderSessions(new Date());
 route();tickCountdown();document.documentElement.classList.remove("boot","boot-s");if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);setInterval(tickCountdown,1000);
 if(!reduce)setTimeout(()=>runLights(false),400);
 })();
