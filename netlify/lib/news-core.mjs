@@ -237,6 +237,61 @@ export const similarity = (item, story) => match(item, story).score;
 const sameClear = (m) => m.score >= SAME && m.j >= 0.3;
 export const SAME = 0.6, MAYBE = 0.1, WINDOW = 2 * DAY;
 
+/** Joins cards about the same event that the headline score missed, because outlets word headlines so differently
+ *  ("Alpine sets date to reveal Gucci livery" / "Alpine confirms new full name and launch date"). Two cards join when
+ *  they are about a day apart at most, from different outlets, not about different teams, and either
+ *    - share a rare name (Gucci, Cowell, Scheckter …): in both headlines, or in one of them with the same team or driver. A name one outlet keeps writing about
+ *      (Horner, Lambiase, Daytona) is a running saga, not one event, so it doesn't count; or
+ *    - share a good part of their headline words.
+ *  Runs over the whole recent list each time, so cards made before a clue arrived are joined too. */
+export const JOIN_HOURS = 30;
+export function joinStories(stories) {
+  const H = 36e5, info = new Map(), saga = new Map();
+  const look = (s) => {
+    const titles = s.sources.map((x) => x.title), ex = s.sources.map((x) => x.excerpt || "");
+    const inTitle = new Set(titles.flatMap((t) => [...names(t)])), all = new Set([...inTitle, ...ex.flatMap((t) => [...names(t)])]);
+    const e = entities(titles.concat(ex).join(" ")), et = entities(titles.join(" "));
+    const tk = new Set(titles.flatMap((t) => [...tokens(t)]));
+    return { inTitle, all, who: new Set([...e.teams, ...e.drivers]), teams: new Set([...et.teams, ...et.drivers.map((d) => DRIVERS.find((x) => x.id === d).team)]), tk, sids: new Set(s.sources.map((x) => x.sid)) };
+  };
+  for (const s of stories) {
+    info.set(s, look(s));
+    for (const x of s.sources) {
+      const t = names(x.title), all = new Set([...t, ...names(x.excerpt || "")]);
+      for (const n of all) { if (!saga.has(n)) saga.set(n, {}); const c = saga.get(n); c[x.sid] = (c[x.sid] || 0) + (t.has(n) ? 1 : 0.5); }
+    }
+  }
+  // drivers and team bosses are in the news every day, so sharing one proves nothing
+  const daily = new Set([...DRIVERS.flatMap((d) => fold(d.name).split(" ")), ...TEAMS.flatMap((t) => t.words.flatMap((w) => w.split(" "))),
+    "horner", "christian", "steiner", "guenther", "elkann", "domenicali", "marko", "honda", "netflix", "sky",
+    // places, nationalities, holidays and events: two stories can both mention Miami or Christmas and have nothing in common
+    ..."bahrain saudi arabia arabian jeddah australia australian melbourne japan japanese suzuka china chinese shanghai miami canada canadian montreal monaco portugal portuguese portimao britain british london silverstone austria austrian belgium belgian hungary hungarian budapest italy italian monza imola spain spanish madrid barcelona azerbaijan baku turkey turkish istanbul singapore austin texas american america mexico mexican brazil brazilian paulo vegas qatar abu dhabi dutch netherlands zandvoort france french germany german europe european india indian milan paris christmas xmas year years eve winter summer spring autumn world championship champion champions constructors sprint daytona dakar indianapolis motogp indycar nascar concorde agreement talk today review roundup quiz".split(" ")]);
+  const rare = (n) => !daily.has(n) && Math.max(...Object.values(saga.get(n) || { x: 9 })) < 2;
+  const hit = (a, b) => { for (const x of a) if (b.has(x)) return true; return false; };
+  const same = (A, B, a, b) => {
+    if (Math.abs(A.published - B.published) > JOIN_HOURS * H || hit(a.sids, b.sids)) return false;
+    if (a.teams.size && b.teams.size && !hit(a.teams, b.teams)) return false;
+    const shared = [...a.tk].filter((x) => b.tk.has(x)).length;
+    if (shared >= 3 && jac(a.tk, b.tk) >= 0.42) return true;
+    if ([...a.inTitle].some((n) => b.inTitle.has(n) && rare(n))) return true;
+    if (!hit(a.who, b.who)) return false;
+    return [...a.all].some((n) => b.all.has(n) && (a.inTitle.has(n) || b.inTitle.has(n)) && rare(n));
+  };
+  const out = [];
+  for (const s of [...stories].sort((a, b) => a.published - b.published)) {
+    const b = info.get(s), home = out.find((o) => same(o, s, info.get(o), b));
+    if (!home) { out.push(s); continue; }
+    home.sources = home.sources.concat(s.sources).sort((x, y) => x.published - y.published);
+    home.updated = Math.max(home.updated, s.updated);
+    if (!home.image && s.image) home.image = s.image;
+    for (const k of ["teams", "drivers"]) home[k] = [...new Set([...(home[k] || []), ...(s[k] || [])])];
+    if (home.topic === "other") home.topic = s.topic;
+    home.major = home.major || s.major; home.pushedAt = home.pushedAt || s.pushedAt;
+    info.set(home, look(home));
+  }
+  return out.sort((a, b) => b.published - a.published);
+}
+
 // ---------------------------------------------------------------- the Claude step
 export const CLAUDE_MODEL = "claude-haiku-5-5";
 const SYSTEM = `You write the news cards for Pit Wall F1, an unofficial Formula 1 fan site.
@@ -397,6 +452,7 @@ export async function runIngest({ store, fetchFn, card = null, send = null, sour
                      seed: !state.seeded };
       if (item.published && now - item.published > maxAgeMs) continue;
       if (s.f1Only && !isF1(item)) continue;
+      if (s.skip && new RegExp(s.skip, "i").test(item.title)) continue;
       state.queue.push(item); report.fresh++;
     }
   }
@@ -483,7 +539,10 @@ export async function runIngest({ store, fetchFn, card = null, send = null, sour
   }
   state.queue = state.queue.filter((i) => !done.has(i.key));
 
-  // 4. prune, then spot the big stories
+  // 4. join cards about the same event, prune, then spot the big stories
+  const isNew = (s) => now - s.updated < 3 * DAY, before = stories.length;
+  stories = joinStories(stories.filter(isNew)).concat(stories.filter((s) => !isNew(s)));
+  report.joined = before - stories.length;
   stories = stories.filter((s) => now - s.updated < keepMs).sort((a, b) => b.published - a.published).slice(0, 600);
   state.pushes = (state.pushes || []).filter((t) => now - t < DAY);
   const pushes = [];

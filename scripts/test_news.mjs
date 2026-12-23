@@ -3,7 +3,7 @@
 //   node scripts/test_news.mjs --cards F    use the cards in F (JSON: outlet headline -> card) in place of Claude, write the feed to tests/news/feed.json
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { runIngest, parseFeed, canonicalUrl, clampWords, words, similarity, isMajor } from "../netlify/lib/news-core.mjs";
+import { joinStories, runIngest, parseFeed, canonicalUrl, clampWords, words, similarity, isMajor } from "../netlify/lib/news-core.mjs";
 import { SOURCES } from "../netlify/lib/news-sources.mjs";
 
 const FX = new URL("../tests/news/fixtures/", import.meta.url);
@@ -102,5 +102,23 @@ console.log(`\nOK: ${stories.length} stories from ${r1.fresh} articles; feed ${J
   await runIngest({ ...opts, fetchFn: inject, now: NOW + 45 * 60e3 });
   assert.equal(sent.length, 1, "never pushed twice");
   console.log("push check: 1 notification for", JSON.stringify(big.headline), "from", big.sources.map((s) => s.name).join(", "));
+}
+// cards about the same event join; lookalikes don't (real headlines, tests/news/grouping.json)
+{
+  const { items } = JSON.parse(fs.readFileSync(new URL("../tests/news/grouping.json", import.meta.url)));
+  const at = (t) => Date.parse(`2026-12-${t}:00Z`), label = new Map(items.map(([sid, , title, , g]) => [sid + title, g]));
+  const cards = joinStories(items.map(([sid, t, title, excerpt]) => ({ published: at(t), updated: at(t), teams: [], drivers: [], topic: "other", sources: [{ sid, name: sid, title, excerpt, published: at(t) }] })));
+  const joined = cards.filter((c) => c.sources.length > 1);
+  for (const c of joined) { const g = new Set(c.sources.map((x) => label.get(x.sid + x.title))); assert.ok(g.size === 1 && !g.has(undefined), "wrongly joined: " + c.sources.map((x) => x.title).join(" / ")); }
+  const big = (g) => Math.max(...cards.map((c) => c.sources.filter((x) => label.get(x.sid + x.title) === g).length));
+  assert.ok(big("gucci") >= 4 && big("cowell") >= 4 && big("entry") === 2 && big("hornertalks") === 2, "the same news on one card");
+  console.log(`joining check: ${items.length} headlines, ${joined.length} joined cards, none wrong`);
+  // RacingNews365: an Atom feed with full articles; other series and the daily review stay out
+  const entry = (t, x) => `<entry><title type="html"><![CDATA[${t}]]></title><summary type="html"><![CDATA[${x}]]></summary><published>2026-12-23T13:50:00+01:00</published><link rel="alternate" type="text/html" href="https://racingnews365.com/${t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}"/><content type="xhtml"><xhtml:div>Body.</xhtml:div></content></entry>`;
+  const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">${entry("F1 team name change confirmed by official FIA entry list for 2027", "Alpine's new F1 team name has been officially confirmed.")}${entry("MotoGP offer condolences after accident on new track", "Riders react.")}${entry("Horner talks reignite as Leclerc demands action – RacingNews365 Review", "The biggest stories of the day.")}</feed>`;
+  const st = memStore(), only = SOURCES.filter((s) => s.id === "rn365");
+  await runIngest({ store: st, card: null, sources: only, now: Date.parse("2026-12-23T14:00:00Z"), log: () => {}, fetchFn: async (u) => u.endsWith("news.xml") ? new Response(xml) : new Response('<meta property="og:image" content="https://cdn.racingnews365.com/a.jpg">') });
+  const got = st.m.get("stories"); assert.equal(got.length, 1); assert.deepEqual(got[0].teams, ["alpine"]); assert.equal(got[0].image.url, "https://cdn.racingnews365.com/a.jpg");
+  console.log("RacingNews365 check: 1 of 3 items kept, with its picture");
 }
 if (cardsFile) fs.writeFileSync(new URL("../tests/news/feed.json", import.meta.url), JSON.stringify(feed, null, 1));

@@ -1221,11 +1221,16 @@ def build_next_season(tc, team_link, name_link):
           (f"Which {Y} F1 seats are still open?", (f'{len(openseats)} seats are not officially confirmed: ' + ", ".join(sorted(set(openseats), key=openseats.index)) + ".") if openseats else "Every seat is confirmed.")]
     glead = (f'All 22 seats for {Y} are confirmed. ' if not openseats else f'{conf} of the 22 seats for {Y} are confirmed; {", ".join(sorted(set(openseats), key=openseats.index))} still {"has" if len(set(openseats)) == 1 else "have"} an announcement to make. ') + \
             f'The only new face compared with the start of {Y - 1} is at {e(N["moves"][0]["to"])}, where {e(N["moves"][0]["driver"])} replaces {e(N["moves"][1]["driver"])}.'
+    E = N.get("entry"); entry = ""
+    if E:
+        entry = (f'<h2>What the FIA entry list changed</h2><p>The FIA published the official {Y} entry list on {nice_date(E["date"] + "T00:00:00Z")}.</p><ul>' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in E["changes"])
+                 + f'</ul><p class="note">Source: <a href="{e(E["source"])}" rel="nofollow">{e(E["sourceName"])}</a>.</p>')
+        qa.append((f"What is Alpine called in {Y}?", "Gucci Racing Alpine Formula One Team. Gucci is the new title sponsor, in place of BWT.") if Y == 2027 else qa[-1])
     body = f"""<h1>F1 {Y} grid: every driver and team</h1>
 <p class="sub">Driver line-ups for the {Y} Formula 1 season · updated {upd}</p>
 <p class="lead">{glead}</p>
 <div class="tbl"><table><thead><tr><th>Team</th><th>{Y} drivers</th></tr></thead><tbody>{grows}</tbody></table></div>
-<h2>Driver moves for {Y}</h2><ul>{moves}</ul>
+{entry}<h2>Driver moves for {Y}</h2><ul>{moves}</ul>
 <p class="note">{'"Expected" means the driver is widely reported to be staying but the team has not announced it. ' if openseats else ""}Sources: team announcements and <a href="{N["sources"]["grid"]}" rel="nofollow">The Race</a>. {"We update this page as deals are confirmed." if openseats else ""}</p>
 {qa_html(qa)}{links}"""
     out.append(page(f"/f1-{Y}-grid/", f"F1 {Y} grid: confirmed drivers, line-ups and moves | {BRAND}",

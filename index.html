@@ -1484,7 +1484,7 @@ nav.tabs a:first-child{padding-left:0}
   <section class="panel" id="p-news" hidden>
     <div class="p-head nw-head">
       <div><div class="label"><i class="nw-live" aria-hidden="true"></i><span id="nwUpd">Updated every 5 minutes</span></div><h2>F1 News</h2>
-        <p>The latest Formula 1 stories, rumours and paddock news from 13 outlets, one card per story however many of them report it. Tap a card to read it at the source.</p></div>
+        <p>The latest Formula 1 stories, rumours and paddock news from 14 outlets, one card per story however many of them report it. Tap a card to read it at the source.</p></div>
       <button type="button" class="nw-bell" data-alerts="news">🔔 Alert me to big stories</button>
     </div>
     <div class="nw-filters" id="nwFilters" role="toolbar" aria-label="Show stories about"></div>
@@ -2305,7 +2305,7 @@ function offRender(){
   // the last four Grands Prix with official highlights
   const done=RACES.filter(r=>hlFor(r.rd).Race).slice(-5).reverse();
   const hl=done.map(r=>{const v=hlFor(r.rd).Race;return `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="off-r${r.rd}">${FLAG(GP_FLAG[r.short],20)}<span>${esc(offShort(LONG_NAMES[r.rd]||r.name))}</span><i>${HL_ICON} Race</i></a>`}).join("");
-  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 13 outlets, one card per story.</p>';
+  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 14 outlets, one card per story.</p>';
   const tiles=`<div class="off-tiles">
     <div class="off-t" style="--a:#FF0033"><span class="k">Missed a race?</span><h4>Watch the highlights</h4>${hl?`<div class="off-hl">${hl}</div>`:"<p>Official highlights from every Grand Prix weekend.</p>"}<a class="more" href="/replay#rpCal">Every ${YEAR_NOW} weekend's highlights</a></div>
     <div class="off-t"><span class="k">What's new</span><h4>The latest F1 news</h4><div class="off-news">${news}</div><a class="more" href="/news">All F1 news</a></div>
@@ -4217,7 +4217,9 @@ function tkCam(mode,reset){
   document.querySelectorAll("#tkCamSeg [data-cam]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cam===mode));
   g.ctr.enabled=mode!=="chase";
   const S=TK.data.span;
-  if(mode==="orbit"){const P=TK.data.pts,hx=Math.max(...P.map(p=>Math.abs(p[0]))),hy=Math.max(...P.map(p=>Math.abs(p[1]))),tv=Math.tan(g.cam.fov*Math.PI/360),fit=Math.max(hy*1.05/tv,hx/(tv*g.cam.aspect))*1.22;g.ctr.target.set(0,0,0);g.cam.position.set(0,fit*0.82,fit*0.57);g.ctr.update()}
+  if(mode==="orbit"){const P=TK.data.pts,hx=Math.max(...P.map(p=>Math.abs(p[0]))),hy=Math.max(...P.map(p=>Math.abs(p[1]))),tv=Math.tan(g.cam.fov*Math.PI/360),fit=Math.max(hy*1.05/tv,hx/(tv*g.cam.aspect))*1.22;g.ctr.target.set(0,0,0);g.cam.position.set(0,fit*0.82,fit*0.57);
+    if(hy>hx*3&&g.cam.aspect>1.2){const f=Math.max(hx*1.05/tv,hy/(tv*g.cam.aspect))*1.22;g.cam.position.set(f*.57,f*.82,0)}  // a long, thin circuit (Jeddah): look from the side, so it fills the width
+    g.ctr.update()}
   if(mode==="follow"){const c=tkAt(TK.t);g.ctr.target.set(c.x,tkY(c.z),-c.y);g.cam.position.set(c.x-60,tkY(c.z)+45,-c.y+60);g.ctr.update()}
 }
 function tkRender3d(c,dt){
@@ -5193,6 +5195,8 @@ function nwRender(){
   const feed=$("#nwFeed");if(!feed)return;
   if(!NW.data){feed.innerHTML='<div class="nw-sk"></div>'.repeat(6);return}
   const L=NW.data.stories.filter(s=>nwIs(s,NW.f));
+  // the biggest story of the last day and a half (three or more outlets) stays on top, however many small ones came after it
+  if(NW.f==="all"){const top=L.filter(s=>s.src.length>=3&&s.img&&Date.now()-Date.parse(s.t)<36*36e5).sort((a,b)=>b.src.length-a.src.length||Date.parse(b.t)-Date.parse(a.t))[0];if(top){L.splice(L.indexOf(top),1);L.unshift(top)}}
   if(NW.focus){const i=L.findIndex(s=>s.id===NW.focus);if(i>=NW.shown)NW.shown=i+6}
   feed.setAttribute("aria-busy","false");
   const label=(NW_TEAMS.find(t=>t[0]===NW.f)||[0,NW.f==="top"?"top":NW.f==="rumour"?"rumour":""])[1];
