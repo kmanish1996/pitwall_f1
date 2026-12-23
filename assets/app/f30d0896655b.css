@@ -836,6 +836,40 @@ footer a{color:var(--muted)}
 .pw-share button:hover{border-color:var(--fg)}.pw-share button.main{background:var(--red);border-color:var(--red);color:#fff}
 .pw-share .ok{font-size:12.5px;color:var(--green)}
 /* ================= TRACKS ================= */
+/* the wall of circuits */
+.cw-wall{text-align:center;padding:8px 0 10px}
+.cw-title{font-size:clamp(38px,7vw,76px);font-weight:900;font-style:italic;line-height:1;margin:6px 0 0;letter-spacing:.01em}
+.cw-sub{color:var(--muted);margin:10px auto 0;max-width:52ch;text-wrap:balance}
+.cw-g{display:flex;align-items:baseline;gap:12px;margin:38px 0 8px;font:italic 800 20px var(--f-display);text-transform:uppercase;letter-spacing:.03em;text-align:left}
+.cw-g small{font:500 13px var(--f-body,inherit);font-style:normal;text-transform:none;letter-spacing:0;color:var(--muted)}.cw-g::after{content:"";flex:1;height:1px;background:var(--line)}
+.cw-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cw{flex:0 0 calc(25% - 8px);display:flex;flex-direction:column;align-items:center;padding:16px 12px 14px;border-radius:var(--r);color:var(--fg);text-decoration:none;transition:background .25s}
+.cw svg:not(.flag){display:block;width:min(100%,240px);aspect-ratio:240/150;height:auto;overflow:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cw use,.cw-big use{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.cw-b{stroke:var(--fg);stroke-width:4;transition:stroke .25s}
+.cw-t,.cw-h{opacity:0}.cw-t{stroke:var(--red);stroke-width:5;stroke-dasharray:70 930}.cw-h{stroke:#FFC93C;stroke-width:8;stroke-dasharray:1 999}
+.draw .cw-b{stroke-dasharray:1000 1000;stroke-dashoffset:1000}
+.draw.in .cw-b{animation:cwDraw 1.5s cubic-bezier(.45,0,.2,1) calc(var(--i)*110ms) forwards}
+.draw.in :is(.cw-t,.cw-h){animation:cwShow .4s linear calc(1.5s + var(--i)*110ms) forwards,cwLap var(--lap) linear infinite;animation-play-state:running,paused}
+.draw.in.run :is(.cw-t,.cw-h){animation-play-state:running}
+.cw-h{--o:-69}.cw-t{--o:0}
+@keyframes cwDraw{to{stroke-dashoffset:0}}
+@keyframes cwShow{to{opacity:1}}
+@keyframes cwLap{from{stroke-dashoffset:var(--o)}to{stroke-dashoffset:calc(var(--o) - 1000)}}
+.cw-n{display:flex;align-items:center;gap:9px;margin-top:12px;font:800 17px var(--f-display);text-transform:uppercase;letter-spacing:.05em}.cw-n b{font-weight:inherit}
+.cw small{margin-top:5px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.cw:hover,.cw:focus-visible{background:var(--panel)}.cw:hover svg:not(.flag),.cw:focus-visible svg:not(.flag){transform:scale(1.07)}
+.cw-src{color:var(--muted);font-size:13px;margin-top:26px}.cw-src a{color:var(--fg)}
+.cw-back{display:inline-block;margin-bottom:12px;color:var(--fg);font:700 14px var(--f-display);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:8px 12px}.cw-back:hover{border-color:var(--red)}
+.cw-fh h2{font-size:clamp(28px,4.4vw,40px);font-weight:900;font-style:italic;line-height:1.05}.cw-fh p{color:var(--muted);margin-top:8px}
+.cw-big{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 16px;display:grid;place-items:center}.cw-big svg{width:min(100%,720px);height:auto;max-height:58vh;overflow:visible}
+.cw-big .cw-b{stroke-width:3.2}.cw-big .cw-t{stroke-width:3.6}.cw-big .cw-h{stroke-width:6}
+.cw-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cw-facts div{background:var(--panel);padding:13px 15px;display:flex;flex-direction:column;gap:3px}.cw-facts span{color:var(--muted);font-size:12.5px}.cw-facts b{font:700 18px var(--f-display)}.cw-facts small{color:var(--muted)}
+.tk-deep.boot-s #tkWall{display:none}.boot-s .cw-b{opacity:0}
+@media (max-width:980px){.cw{flex-basis:calc(33.33% - 7px)}}
+@media (max-width:640px){.cw-grid{gap:6px}.cw{flex-basis:calc(50% - 3px);padding:12px 6px}.cw-n{font-size:15px;gap:7px}.cw small{font-size:12px}.cw-facts{grid-template-columns:1fr 1fr}.cw-big{padding:18px 10px}}
+@media (hover:none){.cw:hover{background:none}.cw:hover svg:not(.flag){transform:none}.cw:active{background:var(--panel)}}
 .tk-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .tk-hero p{color:var(--muted);max-width:58ch;margin:8px 0 0}
 .tk-hero>div:first-child{flex:1 1 320px}

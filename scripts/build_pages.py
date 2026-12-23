@@ -1975,7 +1975,7 @@ def only_parts(h, wanted):
 
 
 # holds back the lower part of a section until the script has filled in what sits above it
-SECTION_BOOT = ('<script>(function(d){d.classList.add("boot-s");setTimeout(function(){d.classList.remove("boot-s")},6000)})(document.documentElement)</script>\n')
+SECTION_BOOT = ('<script>(function(d){d.classList.add("boot-s");if(/^\\/tracks\\/./.test(location.pathname))d.classList.add("tk-deep");setTimeout(function(){d.classList.remove("boot-s")},6000)})(document.documentElement)</script>\n')
 
 
 def home_page(APP, src):
@@ -2118,7 +2118,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [Race centre]({SITE}/race-centre): every {YEAR} race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
 - [Season replay]({SITE}/replay): the {YEAR} championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
-- [Tracks]({SITE}/tracks): every circuit in 3D, for example {SITE}/tracks/monza
+- [F1 Circuits]({SITE}/tracks): the outline of 30 circuits, and a 3D explorer for the 2026 ones, for example {SITE}/tracks/monza
 - [Title fight]({SITE}/title-fight): championship maths
 - [Race travel]({SITE}/travel): ticket prices and trip planner
 - [Games]({SITE}/games/reaction-test): the F1 reaction test
