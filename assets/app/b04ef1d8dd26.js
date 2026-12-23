@@ -741,7 +741,7 @@ function renderSchedule27(animate){
         <h4>${FLAG(GP_FLAG[r.short],24)}<span>${esc(r.gp.replace(/ Grand Prix$/," GP"))}</span></h4><div class="sc-cir">${esc(r.circuit)}${fold27(r.circuit).includes(fold27(r.place))?"":" · "+esc(r.place)}</div>
         <div class="sc-cd"><b>${dd}</b> days to go<div class="sc-sm">${r.sprint?"Sprint weekend":"Race weekend"}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
         ${r.sessions?`<ul class="s27-ss">${r.sessions.map(x=>{const t=new Date(x.t);return`<li${x.k==="GP"?' class="gp"':""}><span>${esc(x.k==="GP"?"Race":x.k==="SQ"?"Sprint Quali":x.k==="Q"?"Qualifying":x.k==="SPR"?"Sprint":x.n)}</span><time datetime="${x.t}">${fmtDay.format(t)} · ${fmtTime.format(t)}</time></li>`}).join("")}</ul>`:""}
-        <div class="sc-rp"><a class="s27-go" href="/travel">Plan a trip</a>${r.rd===1?'<a class="s27-go" href="/next-f1-race/">Race guide</a>':""}</div></article>`;
+        <div class="sc-rp"><a class="s27-go" href="/travel">Plan a trip</a>${r.page?`<a class="s27-go" href="${r.page}">India times</a>`:""}</div></article>`;
     });
     box.innerHTML=html||'<p class="note">No races match this filter.</p>';
     const n=$("#s27Note");if(n&&d.note&&!n.dataset.on){n.dataset.on=1;n.insertAdjacentHTML("afterbegin",esc(d.note)+" ")}
@@ -1836,7 +1836,7 @@ function cwFlat(s){
     <div class="cw-fh"><h2>${esc(f.full)}</h2><p>${a.querySelector(".flag").outerHTML} ${esc(f.place)}${f.rd?` · Round ${f.rd} of 2027, ${esc(offDate(f.weekend[0],f.weekend[1]))}`:" · not on the 2027 calendar"}</p></div>
     <div class="cw-big" style="${a.getAttribute("style")}">${a.querySelector("svg").outerHTML.replace(/<defs>.*?<\/defs>/s,"")}</div>
     <div class="cw-facts">${cell("Lap",f.length+" km")}${cell("Corners",f.turns)}${cell("Race laps",f.laps)}${cell("Direction",f.dir)}${cell("First race",f.first)}${cell("Races held",f.races)}${cell("Last winner",esc(f.last[1]),f.last[0])}${cell("Most wins",esc(f.most[0]),f.most[1]===1?"1 win each":f.most[1]+" wins")}</div>
-    <p class="cw-src">There's no 3D lap for this circuit yet: the 3D models are built from the pole laps of the 2026 circuits.${f.rd?` See <a href="/f1-calendar-2027/">every ${esc(f.gp)} session time</a>.`:""}</p>`;
+    <p class="cw-src">There's no 3D lap for this circuit yet: the 3D models are built from the pole laps of the 2026 circuits.${f.rd?` See the <a href="${esc(f.page)}">${esc(f.gp)} times in India and past winners</a>.`:""}</p>`;
 }
 function tkDefaultSlug(){const next=RACES.find(r=>r.rd===COMPLETED+1),hit=next&&Object.keys(TRACK_INFO).find(k=>TRACK_INFO[k].rd===next.rd);return hit||"albert-park"}
 function tkInit(){

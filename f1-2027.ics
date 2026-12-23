@@ -26,9 +26,9 @@ DTSTART:20270312T113000Z
 DTEND:20270312T123000Z
 SUMMARY:Bahrain Grand Prix: Practice 1
 LOCATION:Bahrain International Circuit\, Sakhir
-DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -38,9 +38,9 @@ DTSTART:20270312T153000Z
 DTEND:20270312T161500Z
 SUMMARY:Bahrain Grand Prix: Sprint Qualifying
 LOCATION:Bahrain International Circuit\, Sakhir
-DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -50,9 +50,9 @@ DTSTART:20270313T120000Z
 DTEND:20270313T130000Z
 SUMMARY:Bahrain Grand Prix: Sprint
 LOCATION:Bahrain International Circuit\, Sakhir
-DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -62,9 +62,9 @@ DTSTART:20270313T160000Z
 DTEND:20270313T170000Z
 SUMMARY:Bahrain Grand Prix: Qualifying
 LOCATION:Bahrain International Circuit\, Sakhir
-DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -74,9 +74,9 @@ DTSTART:20270314T150000Z
 DTEND:20270314T170000Z
 SUMMARY:🏁 Bahrain Grand Prix
 LOCATION:Bahrain International Circuit\, Sakhir
-DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -86,9 +86,9 @@ DTSTART:20270319T133000Z
 DTEND:20270319T143000Z
 SUMMARY:Saudi Arabian Grand Prix: Practice 1
 LOCATION:Jeddah Corniche Circuit\, Jeddah
-DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/races/saudi
+ -arabian-grand-prix-2027/
+URL:https://pitwallf1.in/races/saudi-arabian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -98,9 +98,9 @@ DTSTART:20270319T170000Z
 DTEND:20270319T180000Z
 SUMMARY:Saudi Arabian Grand Prix: Practice 2
 LOCATION:Jeddah Corniche Circuit\, Jeddah
-DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/races/saudi
+ -arabian-grand-prix-2027/
+URL:https://pitwallf1.in/races/saudi-arabian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -110,9 +110,9 @@ DTSTART:20270320T133000Z
 DTEND:20270320T143000Z
 SUMMARY:Saudi Arabian Grand Prix: Practice 3
 LOCATION:Jeddah Corniche Circuit\, Jeddah
-DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/races/saudi
+ -arabian-grand-prix-2027/
+URL:https://pitwallf1.in/races/saudi-arabian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -122,9 +122,9 @@ DTSTART:20270320T170000Z
 DTEND:20270320T180000Z
 SUMMARY:Saudi Arabian Grand Prix: Qualifying
 LOCATION:Jeddah Corniche Circuit\, Jeddah
-DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/races/saudi
+ -arabian-grand-prix-2027/
+URL:https://pitwallf1.in/races/saudi-arabian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -134,9 +134,9 @@ DTSTART:20270321T180000Z
 DTEND:20270321T200000Z
 SUMMARY:🏁 Saudi Arabian Grand Prix
 LOCATION:Jeddah Corniche Circuit\, Jeddah
-DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 2 of 24. Full timetable: https://pitwallf1.in/races/saudi
+ -arabian-grand-prix-2027/
+URL:https://pitwallf1.in/races/saudi-arabian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -146,9 +146,9 @@ DTSTART:20270402T013000Z
 DTEND:20270402T023000Z
 SUMMARY:Australian Grand Prix: Practice 1
 LOCATION:Albert Park\, Melbourne
-DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -158,9 +158,9 @@ DTSTART:20270402T053000Z
 DTEND:20270402T061500Z
 SUMMARY:Australian Grand Prix: Sprint Qualifying
 LOCATION:Albert Park\, Melbourne
-DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -170,9 +170,9 @@ DTSTART:20270403T010000Z
 DTEND:20270403T020000Z
 SUMMARY:Australian Grand Prix: Sprint
 LOCATION:Albert Park\, Melbourne
-DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -182,9 +182,9 @@ DTSTART:20270403T050000Z
 DTEND:20270403T060000Z
 SUMMARY:Australian Grand Prix: Qualifying
 LOCATION:Albert Park\, Melbourne
-DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -194,9 +194,9 @@ DTSTART:20270404T050000Z
 DTEND:20270404T070000Z
 SUMMARY:🏁 Australian Grand Prix
 LOCATION:Albert Park\, Melbourne
-DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -206,9 +206,9 @@ DTSTART:20270409T023000Z
 DTEND:20270409T033000Z
 SUMMARY:Japanese Grand Prix: Practice 1
 LOCATION:Suzuka\, Suzuka
-DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -218,9 +218,9 @@ DTSTART:20270409T063000Z
 DTEND:20270409T071500Z
 SUMMARY:Japanese Grand Prix: Sprint Qualifying
 LOCATION:Suzuka\, Suzuka
-DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -230,9 +230,9 @@ DTSTART:20270410T020000Z
 DTEND:20270410T030000Z
 SUMMARY:Japanese Grand Prix: Sprint
 LOCATION:Suzuka\, Suzuka
-DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -242,9 +242,9 @@ DTSTART:20270410T060000Z
 DTEND:20270410T070000Z
 SUMMARY:Japanese Grand Prix: Qualifying
 LOCATION:Suzuka\, Suzuka
-DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -254,9 +254,9 @@ DTSTART:20270411T060000Z
 DTEND:20270411T080000Z
 SUMMARY:🏁 Japanese Grand Prix
 LOCATION:Suzuka\, Suzuka
-DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -266,9 +266,9 @@ DTSTART:20270416T053000Z
 DTEND:20270416T063000Z
 SUMMARY:Chinese Grand Prix: Practice 1
 LOCATION:Shanghai International Circuit\, Shanghai
-DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -278,9 +278,9 @@ DTSTART:20270416T090000Z
 DTEND:20270416T100000Z
 SUMMARY:Chinese Grand Prix: Practice 2
 LOCATION:Shanghai International Circuit\, Shanghai
-DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -290,9 +290,9 @@ DTSTART:20270417T043000Z
 DTEND:20270417T053000Z
 SUMMARY:Chinese Grand Prix: Practice 3
 LOCATION:Shanghai International Circuit\, Shanghai
-DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -302,9 +302,9 @@ DTSTART:20270417T080000Z
 DTEND:20270417T090000Z
 SUMMARY:Chinese Grand Prix: Qualifying
 LOCATION:Shanghai International Circuit\, Shanghai
-DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -314,9 +314,9 @@ DTSTART:20270418T070000Z
 DTEND:20270418T090000Z
 SUMMARY:🏁 Chinese Grand Prix
 LOCATION:Shanghai International Circuit\, Shanghai
-DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -326,9 +326,9 @@ DTSTART:20270430T173000Z
 DTEND:20270430T183000Z
 SUMMARY:Miami Grand Prix: Practice 1
 LOCATION:Miami International Autodrome\, Miami
-DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -338,9 +338,9 @@ DTSTART:20270430T210000Z
 DTEND:20270430T220000Z
 SUMMARY:Miami Grand Prix: Practice 2
 LOCATION:Miami International Autodrome\, Miami
-DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -350,9 +350,9 @@ DTSTART:20270501T163000Z
 DTEND:20270501T173000Z
 SUMMARY:Miami Grand Prix: Practice 3
 LOCATION:Miami International Autodrome\, Miami
-DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -362,9 +362,9 @@ DTSTART:20270501T200000Z
 DTEND:20270501T210000Z
 SUMMARY:Miami Grand Prix: Qualifying
 LOCATION:Miami International Autodrome\, Miami
-DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -374,9 +374,9 @@ DTSTART:20270502T200000Z
 DTEND:20270502T220000Z
 SUMMARY:🏁 Miami Grand Prix
 LOCATION:Miami International Autodrome\, Miami
-DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -386,9 +386,9 @@ DTSTART:20270521T163000Z
 DTEND:20270521T173000Z
 SUMMARY:Canadian Grand Prix: Practice 1
 LOCATION:Circuit Gilles Villeneuve\, Montréal
-DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -398,9 +398,9 @@ DTSTART:20270521T203000Z
 DTEND:20270521T211500Z
 SUMMARY:Canadian Grand Prix: Sprint Qualifying
 LOCATION:Circuit Gilles Villeneuve\, Montréal
-DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -410,9 +410,9 @@ DTSTART:20270522T160000Z
 DTEND:20270522T170000Z
 SUMMARY:Canadian Grand Prix: Sprint
 LOCATION:Circuit Gilles Villeneuve\, Montréal
-DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -422,9 +422,9 @@ DTSTART:20270522T200000Z
 DTEND:20270522T210000Z
 SUMMARY:Canadian Grand Prix: Qualifying
 LOCATION:Circuit Gilles Villeneuve\, Montréal
-DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -434,9 +434,9 @@ DTSTART:20270523T190000Z
 DTEND:20270523T210000Z
 SUMMARY:🏁 Canadian Grand Prix
 LOCATION:Circuit Gilles Villeneuve\, Montréal
-DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -446,9 +446,9 @@ DTSTART:20270604T103000Z
 DTEND:20270604T113000Z
 SUMMARY:Monaco Grand Prix: Practice 1
 LOCATION:Circuit de Monaco\, Monte Carlo
-DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -458,9 +458,9 @@ DTSTART:20270604T143000Z
 DTEND:20270604T151500Z
 SUMMARY:Monaco Grand Prix: Sprint Qualifying
 LOCATION:Circuit de Monaco\, Monte Carlo
-DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -470,9 +470,9 @@ DTSTART:20270605T100000Z
 DTEND:20270605T110000Z
 SUMMARY:Monaco Grand Prix: Sprint
 LOCATION:Circuit de Monaco\, Monte Carlo
-DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -482,9 +482,9 @@ DTSTART:20270605T140000Z
 DTEND:20270605T150000Z
 SUMMARY:Monaco Grand Prix: Qualifying
 LOCATION:Circuit de Monaco\, Monte Carlo
-DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -494,9 +494,9 @@ DTSTART:20270606T130000Z
 DTEND:20270606T150000Z
 SUMMARY:🏁 Monaco Grand Prix
 LOCATION:Circuit de Monaco\, Monte Carlo
-DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -506,9 +506,9 @@ DTSTART:20270618T123000Z
 DTEND:20270618T133000Z
 SUMMARY:Portuguese Grand Prix: Practice 1
 LOCATION:Algarve International Circuit\, Portimão
-DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/races/portu
+ guese-grand-prix-2027/
+URL:https://pitwallf1.in/races/portuguese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -518,9 +518,9 @@ DTSTART:20270618T160000Z
 DTEND:20270618T170000Z
 SUMMARY:Portuguese Grand Prix: Practice 2
 LOCATION:Algarve International Circuit\, Portimão
-DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/races/portu
+ guese-grand-prix-2027/
+URL:https://pitwallf1.in/races/portuguese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -530,9 +530,9 @@ DTSTART:20270619T113000Z
 DTEND:20270619T123000Z
 SUMMARY:Portuguese Grand Prix: Practice 3
 LOCATION:Algarve International Circuit\, Portimão
-DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/races/portu
+ guese-grand-prix-2027/
+URL:https://pitwallf1.in/races/portuguese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -542,9 +542,9 @@ DTSTART:20270619T150000Z
 DTEND:20270619T160000Z
 SUMMARY:Portuguese Grand Prix: Qualifying
 LOCATION:Algarve International Circuit\, Portimão
-DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/races/portu
+ guese-grand-prix-2027/
+URL:https://pitwallf1.in/races/portuguese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -554,9 +554,9 @@ DTSTART:20270620T140000Z
 DTEND:20270620T160000Z
 SUMMARY:🏁 Portuguese Grand Prix
 LOCATION:Algarve International Circuit\, Portimão
-DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/f1-calendar
- -2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/races/portu
+ guese-grand-prix-2027/
+URL:https://pitwallf1.in/races/portuguese-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -566,9 +566,9 @@ DTSTART:20270702T113000Z
 DTEND:20270702T123000Z
 SUMMARY:British Grand Prix: Practice 1
 LOCATION:Silverstone\, Silverstone
-DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/races/brit
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/british-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -578,9 +578,9 @@ DTSTART:20270702T153000Z
 DTEND:20270702T161500Z
 SUMMARY:British Grand Prix: Sprint Qualifying
 LOCATION:Silverstone\, Silverstone
-DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/races/brit
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/british-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -590,9 +590,9 @@ DTSTART:20270703T110000Z
 DTEND:20270703T120000Z
 SUMMARY:British Grand Prix: Sprint
 LOCATION:Silverstone\, Silverstone
-DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/races/brit
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/british-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -602,9 +602,9 @@ DTSTART:20270703T150000Z
 DTEND:20270703T160000Z
 SUMMARY:British Grand Prix: Qualifying
 LOCATION:Silverstone\, Silverstone
-DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/races/brit
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/british-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -614,9 +614,9 @@ DTSTART:20270704T140000Z
 DTEND:20270704T160000Z
 SUMMARY:🏁 British Grand Prix
 LOCATION:Silverstone\, Silverstone
-DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 10 of 24. Full timetable: https://pitwallf1.in/races/brit
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/british-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -626,9 +626,9 @@ DTSTART:20270709T113000Z
 DTEND:20270709T123000Z
 SUMMARY:Austrian Grand Prix: Practice 1
 LOCATION:Red Bull Ring\, Spielberg
-DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -638,9 +638,9 @@ DTSTART:20270709T150000Z
 DTEND:20270709T160000Z
 SUMMARY:Austrian Grand Prix: Practice 2
 LOCATION:Red Bull Ring\, Spielberg
-DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -650,9 +650,9 @@ DTSTART:20270710T103000Z
 DTEND:20270710T113000Z
 SUMMARY:Austrian Grand Prix: Practice 3
 LOCATION:Red Bull Ring\, Spielberg
-DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -662,9 +662,9 @@ DTSTART:20270710T140000Z
 DTEND:20270710T150000Z
 SUMMARY:Austrian Grand Prix: Qualifying
 LOCATION:Red Bull Ring\, Spielberg
-DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -674,9 +674,9 @@ DTSTART:20270711T130000Z
 DTEND:20270711T150000Z
 SUMMARY:🏁 Austrian Grand Prix
 LOCATION:Red Bull Ring\, Spielberg
-DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -686,9 +686,9 @@ DTSTART:20270723T113000Z
 DTEND:20270723T123000Z
 SUMMARY:Belgian Grand Prix: Practice 1
 LOCATION:Spa-Francorchamps\, Spa
-DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -698,9 +698,9 @@ DTSTART:20270723T150000Z
 DTEND:20270723T160000Z
 SUMMARY:Belgian Grand Prix: Practice 2
 LOCATION:Spa-Francorchamps\, Spa
-DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -710,9 +710,9 @@ DTSTART:20270724T103000Z
 DTEND:20270724T113000Z
 SUMMARY:Belgian Grand Prix: Practice 3
 LOCATION:Spa-Francorchamps\, Spa
-DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -722,9 +722,9 @@ DTSTART:20270724T140000Z
 DTEND:20270724T150000Z
 SUMMARY:Belgian Grand Prix: Qualifying
 LOCATION:Spa-Francorchamps\, Spa
-DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -734,9 +734,9 @@ DTSTART:20270725T130000Z
 DTEND:20270725T150000Z
 SUMMARY:🏁 Belgian Grand Prix
 LOCATION:Spa-Francorchamps\, Spa
-DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -746,9 +746,9 @@ DTSTART:20270730T113000Z
 DTEND:20270730T123000Z
 SUMMARY:Hungarian Grand Prix: Practice 1
 LOCATION:Hungaroring\, Budapest
-DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/races/hung
+ arian-grand-prix-2027/
+URL:https://pitwallf1.in/races/hungarian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -758,9 +758,9 @@ DTSTART:20270730T150000Z
 DTEND:20270730T160000Z
 SUMMARY:Hungarian Grand Prix: Practice 2
 LOCATION:Hungaroring\, Budapest
-DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/races/hung
+ arian-grand-prix-2027/
+URL:https://pitwallf1.in/races/hungarian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -770,9 +770,9 @@ DTSTART:20270731T103000Z
 DTEND:20270731T113000Z
 SUMMARY:Hungarian Grand Prix: Practice 3
 LOCATION:Hungaroring\, Budapest
-DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/races/hung
+ arian-grand-prix-2027/
+URL:https://pitwallf1.in/races/hungarian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -782,9 +782,9 @@ DTSTART:20270731T140000Z
 DTEND:20270731T150000Z
 SUMMARY:Hungarian Grand Prix: Qualifying
 LOCATION:Hungaroring\, Budapest
-DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/races/hung
+ arian-grand-prix-2027/
+URL:https://pitwallf1.in/races/hungarian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -794,9 +794,9 @@ DTSTART:20270801T130000Z
 DTEND:20270801T150000Z
 SUMMARY:🏁 Hungarian Grand Prix
 LOCATION:Hungaroring\, Budapest
-DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/races/hung
+ arian-grand-prix-2027/
+URL:https://pitwallf1.in/races/hungarian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -806,9 +806,9 @@ DTSTART:20270903T103000Z
 DTEND:20270903T113000Z
 SUMMARY:Italian Grand Prix: Practice 1
 LOCATION:Monza\, Monza
-DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/races/ital
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/italian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -818,9 +818,9 @@ DTSTART:20270903T143000Z
 DTEND:20270903T151500Z
 SUMMARY:Italian Grand Prix: Sprint Qualifying
 LOCATION:Monza\, Monza
-DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/races/ital
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/italian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -830,9 +830,9 @@ DTSTART:20270904T100000Z
 DTEND:20270904T110000Z
 SUMMARY:Italian Grand Prix: Sprint
 LOCATION:Monza\, Monza
-DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/races/ital
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/italian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -842,9 +842,9 @@ DTSTART:20270904T140000Z
 DTEND:20270904T150000Z
 SUMMARY:Italian Grand Prix: Qualifying
 LOCATION:Monza\, Monza
-DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/races/ital
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/italian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -854,9 +854,9 @@ DTSTART:20270905T130000Z
 DTEND:20270905T150000Z
 SUMMARY:🏁 Italian Grand Prix
 LOCATION:Monza\, Monza
-DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 14 of 24. Full timetable: https://pitwallf1.in/races/ital
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/italian-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -866,9 +866,9 @@ DTSTART:20270910T113000Z
 DTEND:20270910T123000Z
 SUMMARY:Spanish Grand Prix: Practice 1
 LOCATION:Madring\, Madrid
-DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/races/span
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/spanish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -878,9 +878,9 @@ DTSTART:20270910T150000Z
 DTEND:20270910T160000Z
 SUMMARY:Spanish Grand Prix: Practice 2
 LOCATION:Madring\, Madrid
-DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/races/span
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/spanish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -890,9 +890,9 @@ DTSTART:20270911T103000Z
 DTEND:20270911T113000Z
 SUMMARY:Spanish Grand Prix: Practice 3
 LOCATION:Madring\, Madrid
-DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/races/span
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/spanish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -902,9 +902,9 @@ DTSTART:20270911T140000Z
 DTEND:20270911T150000Z
 SUMMARY:Spanish Grand Prix: Qualifying
 LOCATION:Madring\, Madrid
-DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/races/span
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/spanish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -914,9 +914,9 @@ DTSTART:20270912T130000Z
 DTEND:20270912T150000Z
 SUMMARY:🏁 Spanish Grand Prix
 LOCATION:Madring\, Madrid
-DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 15 of 24. Full timetable: https://pitwallf1.in/races/span
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/spanish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -926,9 +926,9 @@ DTSTART:20270924T083000Z
 DTEND:20270924T093000Z
 SUMMARY:Azerbaijan Grand Prix: Practice 1
 LOCATION:Baku City Circuit\, Baku
-DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/races/azer
+ baijan-grand-prix-2027/
+URL:https://pitwallf1.in/races/azerbaijan-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -938,9 +938,9 @@ DTSTART:20270924T120000Z
 DTEND:20270924T130000Z
 SUMMARY:Azerbaijan Grand Prix: Practice 2
 LOCATION:Baku City Circuit\, Baku
-DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/races/azer
+ baijan-grand-prix-2027/
+URL:https://pitwallf1.in/races/azerbaijan-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -950,9 +950,9 @@ DTSTART:20270925T083000Z
 DTEND:20270925T093000Z
 SUMMARY:Azerbaijan Grand Prix: Practice 3
 LOCATION:Baku City Circuit\, Baku
-DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/races/azer
+ baijan-grand-prix-2027/
+URL:https://pitwallf1.in/races/azerbaijan-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -962,9 +962,9 @@ DTSTART:20270925T120000Z
 DTEND:20270925T130000Z
 SUMMARY:Azerbaijan Grand Prix: Qualifying
 LOCATION:Baku City Circuit\, Baku
-DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/races/azer
+ baijan-grand-prix-2027/
+URL:https://pitwallf1.in/races/azerbaijan-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -974,9 +974,9 @@ DTSTART:20270926T110000Z
 DTEND:20270926T130000Z
 SUMMARY:🏁 Azerbaijan Grand Prix
 LOCATION:Baku City Circuit\, Baku
-DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/races/azer
+ baijan-grand-prix-2027/
+URL:https://pitwallf1.in/races/azerbaijan-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -986,9 +986,9 @@ DTSTART:20271001T103000Z
 DTEND:20271001T113000Z
 SUMMARY:Turkish Grand Prix: Practice 1
 LOCATION:Istanbul Park\, Istanbul
-DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -998,9 +998,9 @@ DTSTART:20271001T140000Z
 DTEND:20271001T150000Z
 SUMMARY:Turkish Grand Prix: Practice 2
 LOCATION:Istanbul Park\, Istanbul
-DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1010,9 +1010,9 @@ DTSTART:20271002T093000Z
 DTEND:20271002T103000Z
 SUMMARY:Turkish Grand Prix: Practice 3
 LOCATION:Istanbul Park\, Istanbul
-DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1022,9 +1022,9 @@ DTSTART:20271002T130000Z
 DTEND:20271002T140000Z
 SUMMARY:Turkish Grand Prix: Qualifying
 LOCATION:Istanbul Park\, Istanbul
-DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1034,9 +1034,9 @@ DTSTART:20271003T120000Z
 DTEND:20271003T140000Z
 SUMMARY:🏁 Turkish Grand Prix
 LOCATION:Istanbul Park\, Istanbul
-DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1046,9 +1046,9 @@ DTSTART:20271008T093000Z
 DTEND:20271008T103000Z
 SUMMARY:Singapore Grand Prix: Practice 1
 LOCATION:Marina Bay Street Circuit\, Singapore
-DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1058,9 +1058,9 @@ DTSTART:20271008T130000Z
 DTEND:20271008T140000Z
 SUMMARY:Singapore Grand Prix: Practice 2
 LOCATION:Marina Bay Street Circuit\, Singapore
-DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1070,9 +1070,9 @@ DTSTART:20271009T093000Z
 DTEND:20271009T103000Z
 SUMMARY:Singapore Grand Prix: Practice 3
 LOCATION:Marina Bay Street Circuit\, Singapore
-DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1082,9 +1082,9 @@ DTSTART:20271009T130000Z
 DTEND:20271009T140000Z
 SUMMARY:Singapore Grand Prix: Qualifying
 LOCATION:Marina Bay Street Circuit\, Singapore
-DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1094,9 +1094,9 @@ DTSTART:20271010T120000Z
 DTEND:20271010T140000Z
 SUMMARY:🏁 Singapore Grand Prix
 LOCATION:Marina Bay Street Circuit\, Singapore
-DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1106,9 +1106,9 @@ DTSTART:20271022T173000Z
 DTEND:20271022T183000Z
 SUMMARY:United States Grand Prix: Practice 1
 LOCATION:Circuit of the Americas\, Austin
-DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/races/unit
+ ed-states-grand-prix-2027/
+URL:https://pitwallf1.in/races/united-states-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1118,9 +1118,9 @@ DTSTART:20271022T210000Z
 DTEND:20271022T220000Z
 SUMMARY:United States Grand Prix: Practice 2
 LOCATION:Circuit of the Americas\, Austin
-DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/races/unit
+ ed-states-grand-prix-2027/
+URL:https://pitwallf1.in/races/united-states-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1130,9 +1130,9 @@ DTSTART:20271023T173000Z
 DTEND:20271023T183000Z
 SUMMARY:United States Grand Prix: Practice 3
 LOCATION:Circuit of the Americas\, Austin
-DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/races/unit
+ ed-states-grand-prix-2027/
+URL:https://pitwallf1.in/races/united-states-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1142,9 +1142,9 @@ DTSTART:20271023T210000Z
 DTEND:20271023T220000Z
 SUMMARY:United States Grand Prix: Qualifying
 LOCATION:Circuit of the Americas\, Austin
-DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/races/unit
+ ed-states-grand-prix-2027/
+URL:https://pitwallf1.in/races/united-states-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1154,9 +1154,9 @@ DTSTART:20271024T200000Z
 DTEND:20271024T220000Z
 SUMMARY:🏁 United States Grand Prix
 LOCATION:Circuit of the Americas\, Austin
-DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 19 of 24. Full timetable: https://pitwallf1.in/races/unit
+ ed-states-grand-prix-2027/
+URL:https://pitwallf1.in/races/united-states-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1166,9 +1166,9 @@ DTSTART:20271029T173000Z
 DTEND:20271029T183000Z
 SUMMARY:Mexico City Grand Prix: Practice 1
 LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
-DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1178,9 +1178,9 @@ DTSTART:20271029T210000Z
 DTEND:20271029T220000Z
 SUMMARY:Mexico City Grand Prix: Practice 2
 LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
-DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1190,9 +1190,9 @@ DTSTART:20271030T173000Z
 DTEND:20271030T183000Z
 SUMMARY:Mexico City Grand Prix: Practice 3
 LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
-DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1202,9 +1202,9 @@ DTSTART:20271030T210000Z
 DTEND:20271030T220000Z
 SUMMARY:Mexico City Grand Prix: Qualifying
 LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
-DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1214,9 +1214,9 @@ DTSTART:20271031T200000Z
 DTEND:20271031T220000Z
 SUMMARY:🏁 Mexico City Grand Prix
 LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
-DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1226,9 +1226,9 @@ DTSTART:20271105T143000Z
 DTEND:20271105T153000Z
 SUMMARY:São Paulo Grand Prix: Practice 1
 LOCATION:Interlagos\, São Paulo
-DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1238,9 +1238,9 @@ DTSTART:20271105T183000Z
 DTEND:20271105T191500Z
 SUMMARY:São Paulo Grand Prix: Sprint Qualifying
 LOCATION:Interlagos\, São Paulo
-DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1250,9 +1250,9 @@ DTSTART:20271106T140000Z
 DTEND:20271106T150000Z
 SUMMARY:São Paulo Grand Prix: Sprint
 LOCATION:Interlagos\, São Paulo
-DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1262,9 +1262,9 @@ DTSTART:20271106T180000Z
 DTEND:20271106T190000Z
 SUMMARY:São Paulo Grand Prix: Qualifying
 LOCATION:Interlagos\, São Paulo
-DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1274,9 +1274,9 @@ DTSTART:20271107T170000Z
 DTEND:20271107T190000Z
 SUMMARY:🏁 São Paulo Grand Prix
 LOCATION:Interlagos\, São Paulo
-DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1286,9 +1286,9 @@ DTSTART:20271119T003000Z
 DTEND:20271119T013000Z
 SUMMARY:Las Vegas Grand Prix: Practice 1
 LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1298,9 +1298,9 @@ DTSTART:20271119T040000Z
 DTEND:20271119T050000Z
 SUMMARY:Las Vegas Grand Prix: Practice 2
 LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1310,9 +1310,9 @@ DTSTART:20271120T003000Z
 DTEND:20271120T013000Z
 SUMMARY:Las Vegas Grand Prix: Practice 3
 LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1322,9 +1322,9 @@ DTSTART:20271120T040000Z
 DTEND:20271120T050000Z
 SUMMARY:Las Vegas Grand Prix: Qualifying
 LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1334,9 +1334,9 @@ DTSTART:20271121T040000Z
 DTEND:20271121T060000Z
 SUMMARY:🏁 Las Vegas Grand Prix
 LOCATION:Las Vegas Strip Circuit\, Las Vegas
-DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1346,9 +1346,9 @@ DTSTART:20271203T133000Z
 DTEND:20271203T143000Z
 SUMMARY:Qatar Grand Prix: Practice 1
 LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1358,9 +1358,9 @@ DTSTART:20271203T173000Z
 DTEND:20271203T181500Z
 SUMMARY:Qatar Grand Prix: Sprint Qualifying
 LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1370,9 +1370,9 @@ DTSTART:20271204T140000Z
 DTEND:20271204T150000Z
 SUMMARY:Qatar Grand Prix: Sprint
 LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1382,9 +1382,9 @@ DTSTART:20271204T180000Z
 DTEND:20271204T190000Z
 SUMMARY:Qatar Grand Prix: Qualifying
 LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1394,9 +1394,9 @@ DTSTART:20271205T160000Z
 DTEND:20271205T180000Z
 SUMMARY:🏁 Qatar Grand Prix
 LOCATION:Lusail International Circuit\, Lusail
-DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1406,9 +1406,9 @@ DTSTART:20271210T093000Z
 DTEND:20271210T103000Z
 SUMMARY:Abu Dhabi Grand Prix: Practice 1
 LOCATION:Yas Marina Circuit\, Abu Dhabi
-DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/races/abu-
+ dhabi-grand-prix-2027/
+URL:https://pitwallf1.in/races/abu-dhabi-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1418,9 +1418,9 @@ DTSTART:20271210T133000Z
 DTEND:20271210T141500Z
 SUMMARY:Abu Dhabi Grand Prix: Sprint Qualifying
 LOCATION:Yas Marina Circuit\, Abu Dhabi
-DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/races/abu-
+ dhabi-grand-prix-2027/
+URL:https://pitwallf1.in/races/abu-dhabi-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1430,9 +1430,9 @@ DTSTART:20271211T100000Z
 DTEND:20271211T110000Z
 SUMMARY:Abu Dhabi Grand Prix: Sprint
 LOCATION:Yas Marina Circuit\, Abu Dhabi
-DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/races/abu-
+ dhabi-grand-prix-2027/
+URL:https://pitwallf1.in/races/abu-dhabi-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1442,9 +1442,9 @@ DTSTART:20271211T140000Z
 DTEND:20271211T150000Z
 SUMMARY:Abu Dhabi Grand Prix: Qualifying
 LOCATION:Yas Marina Circuit\, Abu Dhabi
-DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/races/abu-
+ dhabi-grand-prix-2027/
+URL:https://pitwallf1.in/races/abu-dhabi-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1454,9 +1454,9 @@ DTSTART:20271212T130000Z
 DTEND:20271212T150000Z
 SUMMARY:🏁 Abu Dhabi Grand Prix
 LOCATION:Yas Marina Circuit\, Abu Dhabi
-DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/f1-calenda
- r-2027/
-URL:https://pitwallf1.in/f1-calendar-2027/
+DESCRIPTION:Round 24 of 24. Full timetable: https://pitwallf1.in/races/abu-
+ dhabi-grand-prix-2027/
+URL:https://pitwallf1.in/races/abu-dhabi-grand-prix-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

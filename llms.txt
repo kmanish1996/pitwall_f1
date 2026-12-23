@@ -19,6 +19,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [2026 season review](https://pitwallf1.in/f1-2026-season-review/): how the 2026 title was won, with the points race round by round
 - [2026 F1 stats](https://pitwallf1.in/f1-stats-2026/): wins, podiums, poles, fastest laps, sprint wins and DNFs for every driver and team
 - [2027 calendar](https://pitwallf1.in/f1-calendar-2027/), [2027 driver line-ups](https://pitwallf1.in/f1-2027-grid/) and [2027 pre-season testing tracker](https://pitwallf1.in/f1-2027-testing/)
+- [How to watch F1 in India](https://pitwallf1.in/watch-f1-in-india/): broadcaster, TV channel, prices and every 2027 race time in IST. One page per race, for example https://pitwallf1.in/races/bahrain-grand-prix-2027/
 - [Subscribe](https://pitwallf1.in/subscribe/): the 2026 calendar as a live .ics feed (https://pitwallf1.in/f1-2026.ics) and race stories by RSS (https://pitwallf1.in/feed.xml)
 - [How fast is an F1 car?](https://pitwallf1.in/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
 - [Learn F1](https://pitwallf1.in/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
