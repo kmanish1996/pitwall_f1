@@ -31,7 +31,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [Race centre](https://pitwallf1.in/race-centre): every 2026 race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
 - [Season replay](https://pitwallf1.in/replay): the 2026 championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule](https://pitwallf1.in/schedule): the 2027 calendar, round by round, with countdowns
-- [Tracks](https://pitwallf1.in/tracks): every circuit in 3D, for example https://pitwallf1.in/tracks/monza
+- [F1 Circuits](https://pitwallf1.in/tracks): the outline of 30 circuits, and a 3D explorer for the 2026 ones, for example https://pitwallf1.in/tracks/monza
 - [Title fight](https://pitwallf1.in/title-fight): championship maths
 - [Race travel](https://pitwallf1.in/travel): ticket prices and trip planner
 - [Games](https://pitwallf1.in/games/reaction-test): the F1 reaction test
