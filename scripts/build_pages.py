@@ -27,6 +27,7 @@ INSTAGRAM = "https://www.instagram.com/pitwall_f1_/"
 NATIONS = {"ITA": "Italy", "GBR": "United Kingdom", "NED": "Netherlands", "MON": "Monaco", "AUS": "Australia", "FRA": "France",
            "NZL": "New Zealand", "ARG": "Argentina", "GER": "Germany", "BRA": "Brazil", "ESP": "Spain", "THA": "Thailand",
            "JPN": "Japan", "CAN": "Canada", "FIN": "Finland", "MEX": "Mexico"}
+CIRCUIT_COUNTRY = {"bahrain": "Bahrain", "jeddah": "Saudi Arabia", "portimao": "Portugal", "istanbul": "Turkey", "imola": "Italy", "paul-ricard": "France", "sochi": "Russia"}
 COUNTRY = {"AUS": "Australia", "CHN": "China", "JPN": "Japan", "MIA": "United States", "CAN": "Canada", "MON": "Monaco",
            "BCN": "Spain", "AUT": "Austria", "GBR": "United Kingdom", "BEL": "Belgium", "HUN": "Hungary", "NED": "Netherlands",
            "ITA": "Italy", "ESP": "Spain", "AZE": "Azerbaijan", "BHR": "Malaysia", "SGP": "Singapore", "USA": "United States",
@@ -47,7 +48,8 @@ const fs=require('fs'),vm=require('vm');const h=fs.readFileSync(process.argv[1],
 const a=h.indexOf('const TEAMS={'),b=h.indexOf('const POINTS=');const c={};vm.createContext(c);
 vm.runInContext(h.slice(a,b)+';this.o={TEAMS,DRIVERS,CONSTRUCTORS,PER_RACE,RACES,SPRINT_WIN,LAP_RECORD,LONG_NAMES,COMPLETED,TOTAL,SESSIONS,CHAMPIONS:typeof CHAMPIONS!=="undefined"?CHAMPIONS:[]};',c);
 const t0=h.indexOf('const TRACK_INFO={'),t1=h.indexOf('const TK={');
-if(t0>0){vm.runInContext(h.slice(t0,t1)+';this.o.TRACK_INFO=TRACK_INFO;this.o.TRACK_SOURCES=TRACK_SOURCES;',c)}
+if(t0>0){vm.runInContext(h.slice(t0,t1)+';this.o.TRACK_INFO=TRACK_INFO;this.o.TRACK_SOURCES=TRACK_SOURCES;',c);
+ const w=h.match(/id="wallData">(.*?)<\/script>/);c.o.WALL=w?JSON.parse(w[1]):{}}
 const l0=h.indexOf('/* ================= LEARN F1: illustrations'),l1=h.indexOf('/* ---------- 3D steering wheel'),l2=h.indexOf('const LW={');
 if(l0>0){vm.runInContext(h.slice(l0,l1)+h.slice(l1,l2)+`;this.o.LEARN={terms:LN_TERMS.map(t=>({id:t.id,name:t.name,short:t.short,body:t.body,svg:t.svg()})),
  tyres:LN_TYRES.map(t=>({...t,svg:lnTyreSvg(t)})),tech:LN_TECH.map(t=>({id:t.id,name:t.name,kick:t.kick,body:t.body,svg:t.svg()})),people:LN_PEOPLE.map(t=>({id:t.id,name:t.name,kick:t.kick,body:t.body,svg:t.svg()})),
@@ -104,8 +106,8 @@ h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;font-style:italic;margin:36p
 h3{font-size:20px;font-weight:800;margin:24px 0 8px}
 .sub{color:var(--muted);margin:0 0 18px}
 .lead{font-size:18px;max-width:72ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:18px 0}
-.tile{background:var(--panel);padding:12px 14px}.tile span{display:block;font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.tiles{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:18px 0}
+.tile{flex:1 1 150px;min-width:0;background:var(--panel);padding:12px 14px}.tile span{display:block;font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .tile b{font:700 24px var(--fm)}.tile small{display:block;color:var(--muted);font-size:12px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -1016,7 +1018,8 @@ IN_CSS = ("<style>.ic{border:1px solid var(--line);border-radius:4px;background:
           ".io{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center}.io svg{width:100%;height:auto}.io path{fill:none;stroke:var(--fg);stroke-width:4;stroke-linejoin:round}"
           ".btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.btn.wa{background:#1FA855;color:#fff}tr.nx td{background:rgba(225,6,0,.12)}tr.nx td:first-child::after{content:'Next';margin-left:8px;font:700 10px var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}tr.gone td{opacity:.5}"
           "td.w{white-space:normal;min-width:190px}main li b{white-space:nowrap}main li b:first-child{white-space:normal}.btns .btn:not(.wa):not(.primary){background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--fg)}"
-          "@media (max-width:640px){.tiles.t3 .tile:last-child{grid-column:1/-1}table.wr :is(td,th){white-space:normal;min-width:0;padding:8px}table.wr td:first-child{width:32%}table.wr td:last-child{width:24%}.io{grid-template-columns:1fr}.io svg{max-width:260px;margin:0 auto;display:block}.ic{padding:10px 10px 12px}.ic-r{grid-template-columns:58px 1fr;gap:8px}.ic-r>span{font-size:12px}.ic-s .ic-r{grid-template-columns:104px 1fr}.ic-s .ic-r>span{font-size:12px}}</style>")
+          "@media (max-width:380px){table.ia{font-size:13px}table.ia :is(td,th):not(:first-child){padding-left:4px!important;padding-right:4px!important}table.ia th{letter-spacing:0!important;font-size:10px}table.ia td.n{font-size:12px!important}}"
+          "@media (max-width:640px){table:is(.ia,.it) :is(td,th){padding:8px 6px;white-space:normal}table:is(.ia,.it) th{letter-spacing:.04em}table:is(.ia,.it) td.n{font-size:13px;white-space:nowrap}.gpx{display:none}.dy{display:block;color:var(--muted);font-weight:400}.t3 .tile b{font-size:21px;white-space:nowrap}table.ia td:nth-child(3){white-space:nowrap}table.it td:nth-child(2){white-space:nowrap}table.ia :is(td,th):first-child{display:none}table:is(.ia,.it) :is(td,th):is(:last-child){padding-right:10px}table.ia :is(td,th):nth-child(2),table.it :is(td,th):first-child{padding-left:10px}table.wr :is(td,th){white-space:normal;min-width:0;padding:8px}table.wr td:first-child{width:32%}table.wr td:last-child{width:24%}.io{grid-template-columns:1fr}.io svg{max-width:260px;margin:0 auto;display:block}.ic{padding:10px 10px 12px}.ic-r{grid-template-columns:58px 1fr;gap:8px}.ic-r>span{font-size:12px}.ic-s .ic-r{grid-template-columns:104px 1fr}.ic-s .ic-r>span{font-size:12px}}</style>")
 
 # marks finished sessions and the next one, and runs the countdown to the race
 IN_JS = """<script>(function(){var R=[].slice.call(document.querySelectorAll("tr[data-s]")),c=document.getElementById("cd"),t=c&&+new Date(c.getAttribute("data-t"));
@@ -1038,7 +1041,7 @@ def india_times(N, r):
     S = {x["k"]: x for x in r["sessions"]}; G = ist_of(S["GP"]); Q = ist_of(S["Q"]); track = at_track(r, S["GP"])
     names = {"GP": "Race", "SPR": "Sprint", "SQ": "Sprint Qualifying"}
     rows = "".join(f'<tr data-s="{x["t"]}" data-m="{x["m"]}"><td>{"<b>Race</b>" if x["k"] == "GP" else e(names.get(x["k"], x["n"]))}</td><td>{ist_of(x).strftime("%a")} {ist_of(x).day} {ist_of(x).strftime("%b")}</td><td class="n">{t12(ist_of(x))}</td>'
-                   f'<td class="n" data-local="{x["t"]}">–</td><td class="n">{at_track(r, x).strftime("%a")} {t12(at_track(r, x))}</td></tr>' for x in r["sessions"])
+                   f'<td class="n" data-local="{x["t"]}">–</td><td class="n"><span class="dy">{at_track(r, x).strftime("%a")}</span> {t12(at_track(r, x))}</td></tr>' for x in r["sessions"])
     days = {}
     for x in r["sessions"]: days.setdefault(ist_of(x).date(), []).append(({"SPR": "Sprint", "Q": "Quali", "GP": "Race"}.get(x["k"], x["k"]), ist_of(x), x["m"], x["k"] == "GP"))
     cl = clock_rows([(f'{d.strftime("%a")} {d.day} {d.strftime("%b")}', v) for d, v in sorted(days.items())])
@@ -1057,7 +1060,7 @@ def india_times(N, r):
     z = lambda d: d.strftime("%Y%m%dT%H%M%SZ")
     gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&" + urlencode({"text": f'F1: {r["gp"]} {N["year"]}', "dates": f'{z(utc(S["GP"]["t"]))}/{z(utc(S["GP"]["t"]) + timedelta(hours=2))}', "location": f'{r["circuit"]}, {r["place"]}', "details": SITE + r["page"]})
     html = f"""<h2>{e(r["gp"])} {N["year"]} timetable in IST</h2>
-<div class="tbl"><table><thead><tr><th>Session</th><th>Day in India</th><th class="n">India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="tbl"><table class="it"><thead><tr><th>Session</th><th>Day in India</th><th class="n">India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="btns"><a class="btn wa" href="https://wa.me/?{urlencode({'text': share})}" target="_blank" rel="noopener">Share times on WhatsApp</a><a class="btn" href="{e(gcal)}" target="_blank" rel="noopener">Add race to Google Calendar</a><a class="btn" href="/subscribe/">Get all {len(N["rounds"])} races in your calendar</a></div>
 <h2>The weekend on an Indian clock</h2>
 <p>{e(ahead)} that weekend. {e(tip)}{e(also)}</p>
@@ -1135,7 +1138,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
     grp = {k: [(r, g) for r, g in T if slot(g)[1] == k] for _, k, _ in IN_SLOTS}
     intro = {"evening": "The easy ones. Dinner and a race.", "late": "Start before midnight, finish late.", "night": "Set an alarm, or watch the replay the next morning.", "morning": "Races from Asia, Australia and the American west coast land in the Indian morning.", "day": "Starts between lunch and tea."}
     groups = "".join(f'<h3>{next(h for _, kk, h in IN_SLOTS if kk == k)}: {len(grp[k])} race{"s" if len(grp[k]) != 1 else ""}</h3><p>{intro[k]}</p><ul>' + "".join(f'<li>{link(r)}: {g.strftime("%a")} {g.day} {g.strftime("%b")}, <b>{t12(g)}</b></li>' for r, g in grp[k]) + "</ul>" for k in ("evening", "late", "night", "morning", "day") if grp[k])
-    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r)}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n">{ist_of(next(x for x in r["sessions"] if x["k"] == "Q")).strftime("%a")} {t12(ist_of(next(x for x in r["sessions"] if x["k"] == "Q")))}</td></tr>' for r, g in T)
+    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r).replace(" Grand Prix", "<span class=gpx> Grand Prix</span>")}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n"><span class="dy">{ist_of(next(x for x in r["sessions"] if x["k"] == "Q")).strftime("%a")}</span> {t12(ist_of(next(x for x in r["sessions"] if x["k"] == "Q")))}</td></tr>' for r, g in T)
     chart = clock_rows([(link(r).replace(" Grand Prix", ""), [("Race", g, 90, True)]) for r, g in T], True)
     early = len(grp["evening"]) + len(grp["morning"]) + len(grp["day"]); s = I["sources"]
     qa = [("Which app shows F1 live in India?", f"FanCode. It streams every practice, qualifying, sprint and race, and holds the rights until the end of {I['until']}."),
@@ -1156,7 +1159,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
 <h2>Every {Y} race on an Indian clock</h2><p>Each red bar is a race, placed on an Indian day from midnight to midnight. Tap a race for its full timetable.</p>{chart}
 <h2>Which races can you watch without losing sleep?</h2>{groups}
 <h2>All {len(R)} race times in IST</h2>
-<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div>
+<div class="tbl"><table class="ia"><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div>
 <div class="btns"><a class="btn primary" href="/subscribe/">📅 Add every race to your calendar</a><a class="btn" href="/f1-calendar-{Y}/">Full {Y} calendar</a></div>
 {qa_html(qa)}"""
     out.append(page("/watch-f1-in-india/", f"How to watch F1 in India {Y}: FanCode, TV channel and IST times",
@@ -1218,11 +1221,16 @@ def build_next_season(tc, team_link, name_link):
           (f"Which {Y} F1 seats are still open?", (f'{len(openseats)} seats are not officially confirmed: ' + ", ".join(sorted(set(openseats), key=openseats.index)) + ".") if openseats else "Every seat is confirmed.")]
     glead = (f'All 22 seats for {Y} are confirmed. ' if not openseats else f'{conf} of the 22 seats for {Y} are confirmed; {", ".join(sorted(set(openseats), key=openseats.index))} still {"has" if len(set(openseats)) == 1 else "have"} an announcement to make. ') + \
             f'The only new face compared with the start of {Y - 1} is at {e(N["moves"][0]["to"])}, where {e(N["moves"][0]["driver"])} replaces {e(N["moves"][1]["driver"])}.'
+    E = N.get("entry"); entry = ""
+    if E:
+        entry = (f'<h2>What the FIA entry list changed</h2><p>The FIA published the official {Y} entry list on {nice_date(E["date"] + "T00:00:00Z")}.</p><ul>' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in E["changes"])
+                 + f'</ul><p class="note">Source: <a href="{e(E["source"])}" rel="nofollow">{e(E["sourceName"])}</a>.</p>')
+        qa.append((f"What is Alpine called in {Y}?", "Gucci Racing Alpine Formula One Team. Gucci is the new title sponsor, in place of BWT.") if Y == 2027 else qa[-1])
     body = f"""<h1>F1 {Y} grid: every driver and team</h1>
 <p class="sub">Driver line-ups for the {Y} Formula 1 season · updated {upd}</p>
 <p class="lead">{glead}</p>
 <div class="tbl"><table><thead><tr><th>Team</th><th>{Y} drivers</th></tr></thead><tbody>{grows}</tbody></table></div>
-<h2>Driver moves for {Y}</h2><ul>{moves}</ul>
+{entry}<h2>Driver moves for {Y}</h2><ul>{moves}</ul>
 <p class="note">{'"Expected" means the driver is widely reported to be staying but the team has not announced it. ' if openseats else ""}Sources: team announcements and <a href="{N["sources"]["grid"]}" rel="nofollow">The Race</a>. {"We update this page as deals are confirmed." if openseats else ""}</p>
 {qa_html(qa)}{links}"""
     out.append(page(f"/f1-{Y}-grid/", f"F1 {Y} grid: confirmed drivers, line-ups and moves | {BRAND}",
@@ -1337,7 +1345,7 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
     if N:
         Y2 = N["year"]; d8 = lambda iso: iso.replace("-", "")
         nxt_day = lambda iso: (datetime.fromisoformat(iso) + timedelta(days=1)).strftime("%Y%m%d")
-        ev2 = []
+        ev2 = []; one = {}
         for t in N["testing"]:
             ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-testing@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d8(t['from'])}", f"DTEND;VALUE=DATE:{nxt_day(t['to'])}",
                     f"SUMMARY:{ics_text(f'F1 {Y2} pre-season testing')}", f"LOCATION:{ics_text(t['place'])}",
@@ -1345,10 +1353,22 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
         for r in N["rounds"]:
             for x in r["sessions"]:
                 st = utc(x["t"]); race = x["k"] == "GP"
+                one.setdefault(r["page"].split("/")[2], []).append(len(ev2))
                 ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-r{r['rd']}-{x['k'].lower()}@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART:{ical(st)}", f"DTEND:{ical(st + timedelta(minutes=x['m']))}",
                         f"SUMMARY:{ics_text(('🏁 ' + r['gp']) if race else (r['gp'] + ': ' + x['n']))}", f"LOCATION:{ics_text(r['circuit'] + ', ' + r['place'])}",
                         "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. Full timetable: {SITE}{r['page']}"),
                         f"URL:{SITE}{r['page']}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+        # one race at a time, for the "Add to calendar" button on the Schedule: /ics/<race>.ics and /ics/<race>-race.ics,
+        # with a reminder half an hour before the race
+        os.makedirs(os.path.join(ROOT, "ics"), exist_ok=True)
+        ends = sorted(i for v in one.values() for i in v) + [len(ev2)]; block = lambda i: ev2[i:ends[ends.index(i) + 1]]
+        alarm = ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Lights out in 30 minutes", "TRIGGER:-PT30M", "END:VALARM"]
+        for slug, at in one.items():
+            race = block(at[-1]); race = race[:-1] + alarm + race[-1:]
+            for name, body in ((slug, [l for i in at[:-1] for l in block(i)] + race), (slug + "-race", race)):
+                t = "\r\n".join(ics_fold(l) for l in ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pit Wall F1//pitwallf1.in//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"] + body + ["END:VCALENDAR"]) + "\r\n"
+                f1 = os.path.join(ROOT, "ics", name + ".ics")
+                if not os.path.exists(f1) or open(f1, encoding="utf-8", newline="").read() != t: open(f1, "w", encoding="utf-8", newline="").write(t)
         cal2 = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pit Wall F1//pitwallf1.in//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
                 f"X-WR-CALNAME:F1 {Y2} · Pit Wall F1", f"X-WR-CALDESC:Every {Y2} Formula 1 session and pre-season testing (unofficial).",
                 "X-PUBLISHED-TTL:PT12H", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"] + ev2 + ["END:VCALENDAR"]
@@ -1460,14 +1480,16 @@ def track_svg(d, w=720, h=480):
 def build_circuits(A, RACES, race_url, gp_long, drv, by_code, total, done):
     TI, SRC = A.get("TRACK_INFO") or {}, A.get("TRACK_SOURCES") or []
     out, rows = [], []
-    order = sorted(TI.items(), key=lambda kv: kv[1]["rd"])
+    WALL = A.get("WALL") or {}; more = []
+    order = sorted(TI.items(), key=lambda kv: (kv[1]["rd"] or 100 + ((WALL.get(kv[0]) or {}).get("rd") or 99)))
     for n, (sl, I) in enumerate(order):
         fp = os.path.join(ROOT, "data", "tracks", f"{sl}.json")
         if not os.path.exists(fp): continue
         d = json.load(open(fp)); st = d["stats"]; src = d["source"]
         r = next((x for x in RACES if x["rd"] == I["rd"]), None)
-        laps = 78 if I["rd"] == 6 else math.ceil(305 / I["length"])
-        L = A["LAP_RECORD"].get(str(I["rd"]))
+        F = None if I["rd"] else WALL.get(sl)  # not raced this season: the facts come from F1DB
+        laps = F["laps"] if F else 78 if I["rd"] == 6 else math.ceil(305 / I["length"])
+        L = F["rec"] if F else A["LAP_RECORD"].get(str(I["rd"]))
         lt = fmt_lap(d["lapTime"]); avg = round(d["length"] / d["lapTime"] * 3.6)
         bits = [fill_bits(b, d) for b in I["bits"]]
         url = f"/circuits/{sl}/"
@@ -1480,6 +1502,11 @@ def build_circuits(A, RACES, race_url, gp_long, drv, by_code, total, done):
             (f"Who was on pole for the {src['year']} {gp}?", f"{src['driverName']} ({src['team']}) took pole with a {lt}. On that lap the car reached {st['vmax']} km/h and averaged {avg} km/h."),
             (f"When was the first Formula 1 race at {I['full']}?", f"{I['firstGP']}."),
         ]
+        if F:
+            faq[0] = (faq[0][0], f"{I['full']} is {I['length']:.3f} km long, with {I['turns']} corners. The last race here was {laps} laps.")
+            faq[2] = (f"Who took pole at {I['full']} in {src['year']}?", f"{src['driverName']} ({src['team']}) took pole with a {lt}. On that lap the car reached {st['vmax']} km/h and averaged {avg} km/h.")
+            faq.append((f"Who has won the most F1 races at {I['full']}?", f"{F['most'][0]}, with {F['most'][1]} wins from the {F['races']} races held here. {F['last'][1]} won the most recent one, in {F['last'][0]}."))
+            if F["rd"]: faq.append((f"When is the 2027 {F['gp']}?", f"Round {F['rd']} of the 2027 season, from {nice_date(F['weekend'][0] + 'T00:00:00Z')} to {nice_date(F['weekend'][1] + 'T00:00:00Z')}."))
         if winner: faq.insert(3, (f"Who won the {YEAR} {gp}?", f"{winner} won the {YEAR} {gp}, in a race time of {r.get('time')}."))
         elif r: faq.insert(3, (f"When is the {YEAR} {gp}?", f"Round {r['rd']} of {total}, on {nice_date(r['race'])} ({r['dates']}). The race starts at {datetime.fromisoformat(r['race'].replace('Z', '+00:00')).strftime('%H:%M')} UTC."))
         tiles = [("Length", f"{I['length']:.3f} km"), ("Corners", I["turns"]), ("Race laps", laps), ("Lap record", L[0] if L else "—"),
@@ -1489,8 +1516,8 @@ def build_circuits(A, RACES, race_url, gp_long, drv, by_code, total, done):
         prev = f'<a href="/circuits/{order[n - 1][0]}/">← {e(order[n - 1][1]["name"])}</a>' if n else "<span></span>"
         nxt = f'<a href="/circuits/{order[n + 1][0]}/">{e(order[n + 1][1]["name"])} →</a>' if n + 1 < len(order) else "<span></span>"
         body = f"""<h1>{e(I['full'])}</h1>
-<p class="sub">{e(I['city'])} · Round {I['rd']} of the {YEAR} season{f' · <a href="{race_url(r["rd"])}">{e(gp)} {YEAR}</a>' if r else ''}</p>
-<p class="lead">{e(I['full'])} is a {I['length']:.3f} km Formula 1 circuit in {e(I['city'])} with {I['turns']} corners, first used for a world championship Grand Prix in {I['firstGP']}. {f"{e(winner)} won the {YEAR} {e(gp)} here." if winner else (f"The {YEAR} {e(gp)} is on {nice_date(r['race'])}." if r else "")} {e(src['driverName'])}'s {src['year']} pole lap of {lt} peaked at {st['vmax']} km/h.</p>
+<p class="sub">{e(I['city'])} · {(f'<a href="{F["page"]}">Round {F["rd"]} of 2027: {e(F["gp"])}</a>' if F["rd"] else "Not on the 2027 calendar") if F else f"Round {I['rd']} of the {YEAR} season"}{f' · <a href="{race_url(r["rd"])}">{e(gp)} {YEAR}</a>' if r else ''}</p>
+<p class="lead">{e(I['full'])} is a {I['length']:.3f} km Formula 1 circuit in {e(I['city'])} with {I['turns']} corners, first used for a world championship Grand Prix in {I['firstGP']}. {f"{e(winner)} won the {YEAR} {e(gp)} here." if winner else (f"The {YEAR} {e(gp)} is on {nice_date(r['race'])}." if r else f"{e(F['last'][1])} won the last race here, in {F['last'][0]}." if F else "")} {e(src['driverName'])}'s {src['year']} pole lap of {lt} peaked at {st['vmax']} km/h.</p>
 <p><a class="btn" href="/tracks/{sl}">Explore {e(I['name'])} in 3D</a></p>
 {track_svg(d)}
 <p class="note">Circuit outline drawn from {e(src['driverName'])}'s {src['year']} pole lap, with the four slowest corners marked.</p>
@@ -1498,26 +1525,27 @@ def build_circuits(A, RACES, race_url, gp_long, drv, by_code, total, done):
 <h2>Interesting facts</h2><ul>{''.join(f'<li>{b}</li>' for b in bits)}</ul>
 <h2>The {src['year']} pole lap in numbers</h2>
 <div class="tiles">{''.join(f'<div class="tile"><span>{k}</span><b>{e(str(v))}</b></div>' for k, v in nums)}</div>
-<p class="note">Telemetry from {e(src['driverName'])} ({e(src['team'])}), {src['year']} {e(src['sessionName'].lower())}, via OpenF1.</p>
+<p class="note">Telemetry from {e(src['driverName'])} ({e(src['team'])}), {src['year']} {e(src['sessionName'].lower())}, via {src.get("via", "OpenF1")}.</p>
 <h2>Questions and answers</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}
-<p class="note">Sources: {', '.join(f'<a href="{u}" rel="noopener">{e(t)}</a>' for t, u in SRC if sl == "albert-park" or "Albert Park" not in t)}, <a href="https://openf1.org" rel="noopener">OpenF1</a>.</p>
+<p class="note">Sources: {', '.join(f'<a href="{u}" rel="noopener">{e(t)}</a>' for t, u in SRC if sl == "albert-park" or "Albert Park" not in t)}, {'<a href="https://github.com/TracingInsights-Archive" rel="noopener">TracingInsights</a>' if src.get("via") else '<a href="https://openf1.org" rel="noopener">OpenF1</a>'}{', <a href="https://github.com/f1db/f1db" rel="noopener">F1DB</a>' if F else ""}.</p>
 <div class="pager">{prev}<a href="/circuits/">All circuits</a>{nxt}</div>"""
         place = {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": I["full"], "url": SITE + url,
-                 "address": {"@type": "PostalAddress", "addressLocality": I["city"], "addressCountry": COUNTRY.get(r["short"], "") if r else ""},
+                 "address": {"@type": "PostalAddress", "addressLocality": I["city"], "addressCountry": COUNTRY.get(r["short"], "") if r else CIRCUIT_COUNTRY.get(sl, "")},
                  "description": strip_tags(bits[0]) if bits else ""}
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
                   "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
         title = f"{I['full']}: F1 track guide & lap record | {BRAND}"
         desc = f"{I['full']}, {I['city']}: {I['length']:.3f} km, {I['turns']} corners, {laps} laps. Lap record {L[0] if L else '—'}, {src['year']} pole {lt} by {src['driverName']}. Explore the track in 3D."
-        og = OG.ensure(f"circuit-{sl}", {"kicker": f"F1 circuit · round {I['rd']}", "title": [I["name"]], "sub": I["city"] + (f" · lap record {L[0]}" if L else ""), "track": sl, "accent": "#2FD480",
+        og = OG.ensure(f"circuit-{sl}", {"kicker": f"F1 circuit · round {I['rd']}" if not F else f"F1 circuit · 2027 round {F['rd']}" if F["rd"] else "F1 circuit", "title": [I["name"]], "sub": I["city"] + (f" · lap record {L[0]}" if L else ""), "track": sl, "accent": "#2FD480",
                                           "stats": [["Length", f"{I['length']:.2f} km"], ["Corners", I["turns"]], ["Top speed", f"{st['vmax']}"]]})
         out.append(page(url, title, desc, body, [("Circuits", "/circuits/"), (I["name"], url)], place, ld_list=[faq_ld], og=og))
-        rows.append(f'<tr><td class="pos">{I["rd"]}</td><td><a href="{url}">{e(I["full"])}</a></td><td>{e(I["city"])}</td><td class="n">{I["length"]:.3f} km</td><td class="n">{I["turns"]}</td><td class="n">{L[0] if L else "—"}</td><td class="n">{I["firstGP"]}</td></tr>')
+        (more if F else rows).append(f'<tr><td class="pos">{I["rd"] or (F["rd"] if F else 0) or "–"}</td><td><a href="{url}">{e(I["full"])}</a></td><td>{e(I["city"])}</td><td class="n">{I["length"]:.3f} km</td><td class="n">{I["turns"]}</td><td class="n">{L[0] if L else "—"}</td><td class="n">{I["firstGP"]}</td></tr>')
     if rows:
         body = f"""<h1>F1 circuits {YEAR}</h1>
 <p class="sub">All {len(rows)} tracks on the {YEAR} Formula 1 calendar, with length, corners, lap records and a 3D model of each.</p>
 <p class="lead">Every circuit is rebuilt from a real pole lap: its shape, its height and the car's speed and gears all the way round. Open any of them in 3D on <a href="/tracks">Pit Wall</a>.</p>
-<div class="tbl"><table><thead><tr><th>Rd</th><th>Circuit</th><th>Location</th><th class="n">Length</th><th class="n">Corners</th><th class="n">Lap record</th><th class="n">First F1 race</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>"""
+<div class="tbl"><table><thead><tr><th>Rd</th><th>Circuit</th><th>Location</th><th class="n">Length</th><th class="n">Corners</th><th class="n">Lap record</th><th class="n">First F1 race</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+{f'''<h2>Returning in 2027, and recent circuits</h2><p>Rebuilt in 3D from the last pole lap F1 set there.</p><div class="tbl"><table><thead><tr><th>2027</th><th>Circuit</th><th>Location</th><th class="n">Length</th><th class="n">Corners</th><th class="n">Lap record</th><th class="n">First F1 race</th></tr></thead><tbody>{"".join(more)}</tbody></table></div>''' if more else ""}"""
         out.append(page("/circuits/", f"F1 circuits {YEAR}: every track, map, length and lap record | {BRAND}",
                         f"All {len(rows)} Formula 1 circuits of {YEAR}: length, corners, lap records, first F1 race and an interactive 3D model of every track.",
                         body, [("Circuits", "/circuits/")],
@@ -1954,6 +1982,7 @@ def build_speed(A):
     TI = A.get("TRACK_INFO") or {}
     rows = []
     for sl, I in TI.items():
+        if not I["rd"]: continue  # only this season's circuits
         fp = os.path.join(ROOT, "data", "tracks", f"{sl}.json")
         if not os.path.exists(fp): continue
         d = json.load(open(fp)); st = d["stats"]
@@ -2015,8 +2044,8 @@ def write_api(A, D, C, RACES, wins, race_url, gp_long, dslug, tslug, done, total
     for sl, I in sorted(TI.items(), key=lambda kv: kv[1]["rd"]):
         fp = os.path.join(ROOT, "data", "tracks", f"{sl}.json")
         if not os.path.exists(fp): continue
-        d = json.load(open(fp)); L = A["LAP_RECORD"].get(str(I["rd"]))
-        circ.append({"slug": sl, "name": I["full"], "city": I["city"], "round": I["rd"], "lengthKm": I["length"], "corners": I["turns"],
+        d = json.load(open(fp)); L = A["LAP_RECORD"].get(str(I["rd"])) or (A["WALL"].get(sl) or {}).get("rec")
+        circ.append({"slug": sl, "name": I["full"], "city": I["city"], "round": I["rd"] or None, "lengthKm": I["length"], "corners": I["turns"],
                      "firstF1Race": I["firstGP"], "lapRecord": {"time": L[0], "driver": L[1], "team": L[2], "year": L[3]} if L else None,
                      "poleLap": {"driver": d["source"]["driverName"], "year": d["source"]["year"], "time": fmt_lap(d["lapTime"]), **d["stats"]},
                      "trackData": f"{SITE}/data/tracks/{sl}.json", "url": f"{SITE}/circuits/{sl}/"})
@@ -2318,7 +2347,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [Race centre]({SITE}/race-centre): every {YEAR} race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
 - [Season replay]({SITE}/replay): the {YEAR} championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
-- [F1 Circuits]({SITE}/tracks): the outline of 30 circuits, and a 3D explorer for the 2026 ones, for example {SITE}/tracks/monza
+- [F1 Circuits]({SITE}/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example {SITE}/tracks/monza
 - [Title fight]({SITE}/title-fight): championship maths
 - [Race travel]({SITE}/travel): ticket prices and trip planner
 - [Games]({SITE}/games/reaction-test): the F1 reaction test
@@ -2327,7 +2356,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 ## Learn F1 topics
 """ + "".join(f"- [{t[3]}]({SITE}/learn-f1/{t[0]}/)\n" for t in LEARN_TOPICS) + f"""
 ## Circuits
-""" + "".join(f"- [{I['full']}]({SITE}/circuits/{sl}/): {I['city']}, round {I['rd']}\n" for sl, I in sorted(TI.items(), key=lambda kv: kv[1]["rd"])) + f"""
+""" + "".join(f"- [{I['full']}]({SITE}/circuits/{sl}/): {I['city']}{f", round {I['rd']}" if I['rd'] else ""}\n" for sl, I in sorted(TI.items(), key=lambda kv: kv[1]["rd"])) + f"""
 ## Data (JSON, CORS enabled, free to use with a link back)
 - {SITE}/api/index.json: list of endpoints
 - {SITE}/api/standings.json: drivers' and constructors' standings

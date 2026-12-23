@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r3-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270404T050000Z
+DTEND:20270404T070000Z
+SUMMARY:🏁 Australian Grand Prix
+LOCATION:Albert Park\, Melbourne
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

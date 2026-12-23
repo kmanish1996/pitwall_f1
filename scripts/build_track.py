@@ -5,11 +5,15 @@ Run from the repo root:
   python3 scripts/build_track.py --session 11230 --slug albert-park            # fastest lap of the session
   python3 scripts/build_track.py --session 11230 --driver 63 --lap 21 --slug albert-park
 
+Circuits F1 last visited before OpenF1 starts (2023) come from a clone of a TracingInsights archive
+(github.com/TracingInsights-Archive/<year>, MIT licence, made with FastF1):
+  python3 scripts/build_track.py --archive ~/ti/2021 --year 2021 --gp "Portuguese Grand Prix" --driver BOT --slug portimao
+
 Writes data/tracks/<slug>.json with the circuit outline, elevation and the lap's telemetry
 (speed, gear, throttle, brake) every few metres, plus detected corners and a few lap stats.
 OpenF1 coordinates are in decimetres; everything written here is in metres.
 """
-import argparse, bisect, json, math, os, time, urllib.parse, urllib.request
+import argparse, bisect, json, math, os, subprocess, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 API = "https://api.openf1.org/v1/"
@@ -44,16 +48,10 @@ def smooth(vals, win):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--session", type=int, required=True)
-    ap.add_argument("--driver", type=int)
-    ap.add_argument("--lap", type=int)
-    ap.add_argument("--slug", required=True)
-    a = ap.parse_args()
-
+def from_openf1(a):
+    """(position samples, telemetry, lap time, source) of the chosen lap; times in seconds from the start line."""
     laps = [l for l in get("laps", session_key=a.session) if l.get("lap_duration")]
-    if a.driver: laps = [l for l in laps if l["driver_number"] == a.driver]
+    if a.driver: laps = [l for l in laps if l["driver_number"] == int(a.driver)]
     if a.lap: laps = [l for l in laps if l["lap_number"] == a.lap]
     lap = min(laps, key=lambda l: l["lap_duration"])
     drv = get("drivers", session_key=a.session, driver_number=lap["driver_number"])[0]
@@ -63,9 +61,47 @@ def main():
     hi = datetime.fromtimestamp(t0 + T + 3, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
     loc = get("location", session_key=a.session, driver_number=lap["driver_number"], **{"date>": lo, "date<": hi})
     car = get("car_data", session_key=a.session, driver_number=lap["driver_number"], **{"date>": lo, "date<": hi})
+    return ([(ts(p["date"]) - t0, p["x"] / 10, p["y"] / 10, p["z"] / 10) for p in loc],
+            sorted(((ts(c["date"]) - t0, c) for c in car), key=lambda x: x[0]), T,
+            {"session": a.session, "meeting": meta.get("meeting_key"), "year": int(meta["date_start"][:4]),
+             "sessionName": meta["session_name"], "driver": drv["name_acronym"],
+             "driverName": f'{drv["first_name"]} {drv["last_name"]}', "team": drv["team_name"],
+             "colour": "#" + (drv.get("team_colour") or "888888"), "lap": lap["lap_number"]})
+
+
+ARCHIVE_DRIVERS = {"BOT": ("Valtteri Bottas", "#00A19B"), "HAM": ("Lewis Hamilton", "#00A19B"), "VER": ("Max Verstappen", "#4781D7")}
+
+
+def from_archive(a):
+    """The same, from a TracingInsights archive clone. Its rows mix real samples with values worked out in between:
+    whole numbers are the real ones."""
+    show = lambda f: json.loads(subprocess.run(["git", "-C", a.archive, "show", f"HEAD:{a.gp}/Qualifying/{a.driver}/{f}"], capture_output=True, check=True).stdout)
+    L = show("laptimes.json")
+    T, n, team = min((t, int(n), tm) for t, n, tm in zip(L["time"], L["lap"], L["team"]) if isinstance(t, (int, float)) and (not a.lap or int(n) == a.lap))
+    d = show(f"{n}_tel.json")["tel"]; whole = lambda *v: all(abs(x - round(x)) < 1e-6 for x in v)
+    pos = [(t, x / 10, y / 10, z / 10) for t, x, y, z in zip(d["time"], d["x"], d["y"], d["z"]) if whole(x, y, z)]
+    pos = [(t - T, *q) for t, *q in pos[-3:]] + pos + [(t + T, *q) for t, *q in pos[:3]]  # the lap is a loop
+    tel = [(t, {"speed": round(v), "n_gear": int(g), "throttle": min(100, round(th)), "brake": bool(b)})
+           for t, v, g, th, b, r in zip(d["time"], d["speed"], d["gear"], d["throttle"], d["brake"], d["rpm"]) if whole(v, r)]
+    name, colour = ARCHIVE_DRIVERS[a.driver]
+    return pos, tel, T, {"via": "TracingInsights", "year": a.year, "sessionName": "Qualifying", "driver": a.driver, "driverName": name,
+                         "team": team, "colour": colour, "lap": n}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--session", type=int)
+    ap.add_argument("--archive")
+    ap.add_argument("--year", type=int)
+    ap.add_argument("--gp")
+    ap.add_argument("--driver")
+    ap.add_argument("--lap", type=int)
+    ap.add_argument("--slug", required=True)
+    a = ap.parse_args()
+    if not a.session and not (a.archive and a.year and a.gp and a.driver): ap.error("give --session, or --archive with --year, --gp and --driver")
+    pts, tel, T, source = from_archive(a) if a.archive else from_openf1(a)
 
     # position samples (time, x, y, z) in metres, smoothed with a Catmull-Rom spline every 0.05 s
-    pts = [(ts(p["date"]) - t0, p["x"] / 10, p["y"] / 10, p["z"] / 10) for p in loc]
     dense = []
     for i in range(1, len(pts) - 2):
         for k in range(10):
@@ -87,7 +123,6 @@ def main():
     zs = smooth([p[3] for p in out], 10)  # elevation arrives in whole decimetres, so smooth over ~100 m
     zmin = min(zs)
 
-    tel = sorted((ts(c["date"]) - t0, c) for c in car)
     tt = [x[0] for x in tel]
     def at(t):
         i = min(len(tel) - 1, bisect.bisect_left(tt, t))
@@ -126,17 +161,14 @@ def main():
     }
     doc = {
         "slug": a.slug, "length": round(length), "lapTime": T,
-        "source": {"session": a.session, "meeting": meta.get("meeting_key"), "year": int(meta["date_start"][:4]),
-                   "sessionName": meta["session_name"], "driver": drv["name_acronym"],
-                   "driverName": f'{drv["first_name"]} {drv["last_name"]}', "team": drv["team_name"],
-                   "colour": "#" + (drv.get("team_colour") or "888888"), "lap": lap["lap_number"]},
+        "source": source,
         "stats": stats, "corners": corners,
         "cols": ["x", "y", "z", "t", "speed", "gear", "throttle", "brake"], "pts": rows,
     }
     os.makedirs(os.path.join(ROOT, "data", "tracks"), exist_ok=True)
     path = os.path.join(ROOT, "data", "tracks", f"{a.slug}.json")
     json.dump(doc, open(path, "w"), separators=(",", ":"))
-    print(f"{path}: {len(rows)} points, {round(length)} m, {len(corners)} corners, lap {T}s by {drv['name_acronym']}, stats {stats}")
+    print(f"{path}: {len(rows)} points, {round(length)} m, {len(corners)} corners, lap {T}s by {source['driver']}, stats {stats}")
 
 
 if __name__ == "__main__":

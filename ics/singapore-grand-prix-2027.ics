@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r18-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271008T093000Z
+DTEND:20271008T103000Z
+SUMMARY:Singapore Grand Prix: Practice 1
+LOCATION:Marina Bay Street Circuit\, Singapore
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r18-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271008T130000Z
+DTEND:20271008T140000Z
+SUMMARY:Singapore Grand Prix: Practice 2
+LOCATION:Marina Bay Street Circuit\, Singapore
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r18-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271009T093000Z
+DTEND:20271009T103000Z
+SUMMARY:Singapore Grand Prix: Practice 3
+LOCATION:Marina Bay Street Circuit\, Singapore
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r18-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271009T130000Z
+DTEND:20271009T140000Z
+SUMMARY:Singapore Grand Prix: Qualifying
+LOCATION:Marina Bay Street Circuit\, Singapore
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r18-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271010T120000Z
+DTEND:20271010T140000Z
+SUMMARY:🏁 Singapore Grand Prix
+LOCATION:Marina Bay Street Circuit\, Singapore
+DESCRIPTION:Round 18 of 24. Full timetable: https://pitwallf1.in/races/sing
+ apore-grand-prix-2027/
+URL:https://pitwallf1.in/races/singapore-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

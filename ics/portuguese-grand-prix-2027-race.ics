@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r9-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270620T140000Z
+DTEND:20270620T160000Z
+SUMMARY:🏁 Portuguese Grand Prix
+LOCATION:Algarve International Circuit\, Portimão
+DESCRIPTION:Round 9 of 24. Full timetable: https://pitwallf1.in/races/portu
+ guese-grand-prix-2027/
+URL:https://pitwallf1.in/races/portuguese-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

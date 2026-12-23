@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r23-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271203T133000Z
+DTEND:20271203T143000Z
+SUMMARY:Qatar Grand Prix: Practice 1
+LOCATION:Lusail International Circuit\, Lusail
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r23-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271203T173000Z
+DTEND:20271203T181500Z
+SUMMARY:Qatar Grand Prix: Sprint Qualifying
+LOCATION:Lusail International Circuit\, Lusail
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r23-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271204T140000Z
+DTEND:20271204T150000Z
+SUMMARY:Qatar Grand Prix: Sprint
+LOCATION:Lusail International Circuit\, Lusail
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r23-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271204T180000Z
+DTEND:20271204T190000Z
+SUMMARY:Qatar Grand Prix: Qualifying
+LOCATION:Lusail International Circuit\, Lusail
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r23-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271205T160000Z
+DTEND:20271205T180000Z
+SUMMARY:🏁 Qatar Grand Prix
+LOCATION:Lusail International Circuit\, Lusail
+DESCRIPTION:Round 23 of 24. Full timetable: https://pitwallf1.in/races/qata
+ r-grand-prix-2027/
+URL:https://pitwallf1.in/races/qatar-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

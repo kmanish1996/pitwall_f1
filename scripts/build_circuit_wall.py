@@ -85,15 +85,25 @@ def main():
     flags = json.loads(subprocess.run(["node", "-e", js + f";console.log(JSON.stringify(Object.fromEntries({json.dumps(codes)}.map(c=>[c,FLAG(c,24)]))))"], capture_output=True, text=True, check=True).stdout)
     if not all(flags.values()): raise SystemExit("missing flag: " + ", ".join(c for c in codes if not flags[c]))
 
-    # results at the circuits that have no 3D lap: they get a page of facts instead
-    need = {c[3].rsplit("-", 1)[0]: c[0] for c in NOW + PAST if c[0] not in info}; wins = collections.defaultdict(list)
+    # results at the circuits that weren't on the 2026 calendar (rd:0 in TRACK_INFO): RACES and LAP_RECORD don't cover them
+    this_year = set(re.findall(r'"([\w-]+)":\{name:[^\n]*?rd:[1-9]', block))
+    layout_of = {c[0]: c[3] for c in NOW + PAST}; laps = collections.defaultdict(list)
+    need = {c[3].rsplit("-", 1)[0]: c[0] for c in NOW + PAST if c[0] not in this_year}; wins = collections.defaultdict(list)
     for d in sorted(glob.glob(os.path.join(base, "src/data/seasons/*/races/*"))):
         rf = os.path.join(d, "race-results.yml")
         if not os.path.exists(rf): continue
         m = load(os.path.join(d, "race.yml"))
         if m["circuitId"] not in need: continue
         w = next((r for r in load(rf) or [] if r["position"] == "1"), None)
-        if w: wins[need[m["circuitId"]]].append((int(re.search(r"seasons/(\d+)", d).group(1)), w["driverId"], m))
+        slug, ff = need[m["circuitId"]], os.path.join(d, "fastest-laps.yml")
+        if os.path.exists(ff) and m["circuitLayoutId"] == layout_of[slug]:  # race lap record on the layout in use
+            for x in load(ff) or []:
+                if x.get("time"):
+                    mi, se = x["time"].split(":")
+                    laps[slug].append((int(mi) * 60 + float(se), x["time"], x["driverId"], x["constructorId"], int(re.search(r"seasons/(\d+)", d).group(1)), float(m["courseLength"])))
+        if w: wins[slug].append((int(re.search(r"seasons/(\d+)", d).group(1)), w["driverId"], m))
+    # Bahrain's Turn 4 was rebuilt after 2004, so its record counts from 2005; F1DB files both under one layout
+    recs = {k: min(x for x in v if abs(x[5] - float(wins[k][-1][2]["courseLength"])) < .003 and x[4] >= {"bahrain": 2005}.get(k, 0)) for k, v in laps.items()}
     person = lambda i: load(os.path.join(base, "src/data/drivers", i + ".yml"))["name"]
     facts = {}
     for cid, slug in need.items():
@@ -102,6 +112,7 @@ def main():
         rd = next((i + 1 for i, x in enumerate(NOW) if x[0] == slug), 0)
         facts[slug] = {"full": FULL.get(slug, c["fullName"]), "place": PLACE[slug], "length": f'{float(last[2]["courseLength"]):.3f}', "turns": int(last[2]["turns"]), "laps": int(last[2]["laps"]),
                        "dir": "Clockwise" if c["direction"] == "CLOCKWISE" else "Anti-clockwise", "first": w[0][0], "races": len(w), "last": [last[0], person(last[1])], "most": [", ".join(names), top], "rd": rd,
+                       "rec": [recs[slug][1], person(recs[slug][2]), load(os.path.join(base, "src/data/constructors", recs[slug][3] + ".yml"))["name"], recs[slug][4]],
                        **({"weekend": [N[rd]["from"], N[rd]["race"]], "gp": N[rd]["gp"], "page": N[rd]["page"]} if rd else {})}
 
     shapes = {}

@@ -270,7 +270,7 @@ function offRender(){
   // the last four Grands Prix with official highlights
   const done=RACES.filter(r=>hlFor(r.rd).Race).slice(-5).reverse();
   const hl=done.map(r=>{const v=hlFor(r.rd).Race;return `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="off-r${r.rd}">${FLAG(GP_FLAG[r.short],20)}<span>${esc(offShort(LONG_NAMES[r.rd]||r.name))}</span><i>${HL_ICON} Race</i></a>`}).join("");
-  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 13 outlets, one card per story.</p>';
+  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 14 outlets, one card per story.</p>';
   const tiles=`<div class="off-tiles">
     <div class="off-t" style="--a:#FF0033"><span class="k">Missed a race?</span><h4>Watch the highlights</h4>${hl?`<div class="off-hl">${hl}</div>`:"<p>Official highlights from every Grand Prix weekend.</p>"}<a class="more" href="/replay#rpCal">Every ${YEAR_NOW} weekend's highlights</a></div>
     <div class="off-t"><span class="k">What's new</span><h4>The latest F1 news</h4><div class="off-news">${news}</div><a class="more" href="/news">All F1 news</a></div>
@@ -738,16 +738,77 @@ function renderSchedule27(animate){
       const dd=offDays(r.race);
       html+=`<article class="sc sc-up${r.rd===1?" sc-next":""}" ${st}>
         <div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${offDate(r.from,r.race)}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${r.new?'<span class="sc-tag s27-back">Back</span>':""}<span class="sc-state${r.rd===1?" nx":""}">${r.rd===1?"Opener":r.rd===R.length?"Finale":dd+" days"}</span></div>
-        <h4>${FLAG(GP_FLAG[r.short],24)}<span>${esc(r.gp.replace(/ Grand Prix$/," GP"))}</span></h4><div class="sc-cir">${esc(r.circuit)}${fold27(r.circuit).includes(fold27(r.place))?"":" · "+esc(r.place)}</div>
+        <h4>${FLAG(GP_FLAG[r.short],24)}${r.page?`<a href="${r.page}">${esc(r.gp.replace(/ Grand Prix$/," GP"))}</a>`:`<span>${esc(r.gp.replace(/ Grand Prix$/," GP"))}</span>`}</h4><div class="sc-cir">${esc(r.circuit)}${fold27(r.circuit).includes(fold27(r.place))?"":" · "+esc(r.place)}</div>
         <div class="sc-cd"><b>${dd}</b> days to go<div class="sc-sm">${r.sprint?"Sprint weekend":"Race weekend"}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
         ${r.sessions?`<ul class="s27-ss">${r.sessions.map(x=>{const t=new Date(x.t);return`<li${x.k==="GP"?' class="gp"':""}><span>${esc(x.k==="GP"?"Race":x.k==="SQ"?"Sprint Quali":x.k==="Q"?"Qualifying":x.k==="SPR"?"Sprint":x.n)}</span><time datetime="${x.t}">${fmtDay.format(t)} · ${fmtTime.format(t)}</time></li>`}).join("")}</ul>`:""}
-        <div class="sc-rp"><a class="s27-go" href="/travel">Plan a trip</a>${r.page?`<a class="s27-go" href="${r.page}">India times</a>`:""}</div></article>`;
+        ${r.sessions&&r.page?`<div class="s27-act"><button type="button" data-act="cal" data-rd="${r.rd}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7M12 12.6v5M9.5 15.1h5"/></svg>Add to calendar</button><button type="button" data-act="share" data-rd="${r.rd}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2l1.2-4.1A8.4 8.4 0 1 1 8 19.1z"/><path class="f" d="M9 7.9c.6-.5 1-.3 1.3.4l.5 1.1c.1.4 0 .6-.6 1.3.8 1.5 1.9 2.4 3.3 3 .6-.8.9-1.1 1.3-.9l1.4.7c.5.3.5.5.3 1-.4 1-1.4 1.6-2.5 1.4-3-.6-5.700-3.200-6.100-6-.1-.9.300-1.500 1.100-2z"/></svg>Share</button></div><div class="s27-pop" hidden></div>`:""}
+        <a class="s27-trip" href="/travel">Plan a trip to this race</a></article>`;
     });
+    S27.R=Object.fromEntries(R.map(r=>[r.rd,r]));S27.y=ny;
     box.innerHTML=html||'<p class="note">No races match this filter.</p>';
     const n=$("#s27Note");if(n&&d.note&&!n.dataset.on){n.dataset.on=1;n.insertAdjacentHTML("afterbegin",esc(d.note)+" ")}
   });
 }
 $("#s27Seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S27.f=b.dataset.f;$("#s27Seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSchedule27(true)});
+
+/* the two buttons on a card: put one race in a calendar, or send the weekend to friends (as a message or a picture) */
+const s27Zone=r=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(/^Asia\/(Kolkata|Calcutta)$/.test(z))return"IST";
+  return(new Intl.DateTimeFormat(undefined,{timeZoneName:"short"}).formatToParts(new Date(r.race)).find(p=>p.type==="timeZoneName")||{}).value||"your time"};
+const s27Time=t=>fmtTime.format(t).replace(/^0(\d.*[ap]\.?m)/i,"$1");
+const s27Name=x=>x.k==="GP"?"Race":x.k==="SQ"?"Sprint Qualifying":x.k==="SPR"?"Sprint":x.n;
+function s27Text(r){
+  const by=[];r.sessions.forEach(x=>{const t=new Date(x.t),d=fmtDay.format(t);let g=by.find(b=>b[0]===d);if(!g)by.push(g=[d,[]]);g[1].push(`${x.k==="GP"?"🏁 *Race":s27Name(x)}: ${s27Time(t)}${x.k==="GP"?"*":""}`)});
+  return`🏎️ *F1 ${r.gp} ${S27.y}*: get ready for race weekend!\n\n${by.map(([d,l])=>`${d}\n${l.join("\n")}`).join("\n\n")}\n\nTimes in ${s27Zone(r)}. Countdown and where to watch:\n${location.origin}${r.page}`;
+}
+function s27Google(r){
+  const g=r.sessions.find(x=>x.k==="GP"),z=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d+/g,""),t=+new Date(g.t);
+  return"https://calendar.google.com/calendar/render?action=TEMPLATE&"+new URLSearchParams({text:`F1: ${r.gp} ${S27.y}`,dates:`${z(t)}/${z(t+g.m*6e4)}`,location:`${r.circuit}, ${r.place}`,details:location.origin+r.page});
+}
+/* the card as a 1080×1350 picture, for WhatsApp Status and Instagram stories */
+async function s27Picture(r){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const css=getComputedStyle(document.documentElement),D=css.getPropertyValue("--f-display").trim()||"sans-serif",B=css.getPropertyValue("--f-body").trim()||"sans-serif";
+  await Promise.all([`italic 900 100px ${D}`,`800 40px ${D}`,`700 40px ${B}`,`500 34px ${B}`].map(f=>document.fonts.load(f).catch(()=>{})));
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#1A0608");bg.addColorStop(.45,"#0B0E15");bg.addColorStop(1,"#0A0C12");x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.fillStyle="#E10600";x.fillRect(0,0,W,12);
+  const O=await fetch("/data/outlines.json").then(q=>q.json()).catch(()=>({}));
+  if(O[r.track]){x.save();x.translate(560,70);x.scale(2.05,2.05);const p=new Path2D(O[r.track].d);x.lineJoin="round";x.strokeStyle="rgba(225,6,0,.22)";x.lineWidth=9;x.stroke(p);x.strokeStyle="#fff";x.lineWidth=2.6;x.stroke(p);x.restore()}
+  const T=(t,X,Y,f,col,al)=>{x.font=f;x.fillStyle=col;x.textAlign=al||"left";x.fillText(t,X,Y)};
+  T("PIT WALL",64,112,`italic 900 44px ${D}`,"#fff");const pw=x.measureText("PIT WALL ").width;T("F1",64+pw,112,`italic 900 44px ${D}`,"#E10600");
+  T(`ROUND ${r.rd} · ${offDate(r.from,r.race)} ${S27.y}`.toUpperCase(),64,300,`800 36px ${D}`,"#FFC93C");
+  if(r.sprint)T("SPRINT WEEKEND",64,346,`800 30px ${D}`,"#A9B2C3");
+  const L=r.gp.replace(/ Grand Prix$/,"").toUpperCase();let fs=138;do{x.font=`italic 900 ${fs}px ${D}`;fs-=4}while(x.measureText(L).width>W-128&&fs>60);
+  T(L,64,496,x.font,"#fff");T("GRAND PRIX",64,590,`italic 900 84px ${D}`,"#E10600");
+  const n=r.sessions.length,h=104,y0=652;
+  r.sessions.forEach((q,i)=>{const t=new Date(q.t),y=y0+i*h,gp=q.k==="GP";x.fillStyle=gp?"#E10600":i%2?"rgba(255,255,255,.035)":"rgba(255,255,255,.07)";x.fillRect(64,y,W-128,h-8);
+    T(s27Name(q),92,y+62,`700 40px ${B}`,"#fff");T(fmtDay.format(t),W-330,y+62,`500 34px ${B}`,gp?"#fff":"#A9B2C3","right");T(s27Time(t),W-92,y+62,`700 40px ${B}`,"#fff","right")});
+  T(`Times in ${s27Zone(r)}`,64,y0+n*h+52,`500 32px ${B}`,"#A9B2C3");T("pitwallf1.in",W-64,y0+n*h+52,`800 40px ${D}`,"#fff","right");
+  return new Promise(ok=>c.toBlob(b=>ok(new File([b],`f1-${r.page.split("/")[2]}.jpg`,{type:"image/jpeg"})),"image/jpeg",.9));
+}
+$("#cal27").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const r=S27.R[b.dataset.rd],act=b.dataset.act,box=b.closest(".sc"),pop=box.querySelector(".s27-pop"),slug=r.page.split("/")[2];
+  const shut=()=>{pop.hidden=true;pop.dataset.on="";box.querySelectorAll("[data-act]").forEach(q=>q.setAttribute("aria-expanded","false"))};
+  if(pop.dataset.on===act&&!pop.hidden){shut();return}
+  document.querySelectorAll("#cal27 .s27-pop:not([hidden])").forEach(q=>{q.hidden=true;q.closest(".sc").querySelectorAll("[data-act]").forEach(z=>z.setAttribute("aria-expanded","false"))});
+  pop.dataset.on=act;pop.hidden=false;b.setAttribute("aria-expanded","true");
+  if(act==="cal"){
+    const g=`<a href="${esc(s27Google(r))}" target="_blank" rel="noopener" data-k="google"><b>Google Calendar</b><small>Just the race</small></a>`,
+      i=`<a href="/ics/${slug}-race.ics" data-k="ics-race"><b>Apple or Outlook</b><small>Just the race</small></a><a href="/ics/${slug}.ics" data-k="ics-weekend"><b>Apple or Outlook</b><small>All ${r.sessions.length} sessions</small></a>`;
+    pop.innerHTML=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?i+g:g+i;
+    pop.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>pwTrack(`calendar/${a.dataset.k}/${slug}`)));
+    return;
+  }
+  const text=s27Text(r);let pic=null;
+  pop.innerHTML=`<a class="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><b>Send on WhatsApp</b><small>Every session time, with a link</small></a><button type="button" data-k="pic"><b>Share as a picture</b><small>For Status or stories</small></button><button type="button" data-k="copy"><b>Copy the times</b><small>Paste them anywhere</small></button>`;
+  const make=s27Picture(r).then(f=>pic=f).catch(()=>null);  // drawn now, so the phone's share sheet opens straight from the tap
+  pop.querySelector(".wa").addEventListener("click",()=>pwTrack(`share/race-whatsapp/${slug}`));
+  pop.querySelector('[data-k="copy"]').addEventListener("click",ev=>{const q=ev.currentTarget.querySelector("b");pwTrack(`share/race-copy/${slug}`);(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>{q.textContent="Copied!";setTimeout(()=>q.textContent="Copy the times",1600)}).catch(()=>prompt("Copy this:",text))});
+  pop.querySelector('[data-k="pic"]').addEventListener("click",async()=>{
+    pwTrack(`share/race-picture/${slug}`);const f=pic||await make;if(!f)return;
+    if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia("(pointer:coarse)").matches){navigator.share({files:[f],text:`F1 ${r.gp} ${S27.y}: ${location.origin}${r.page}`}).catch(()=>{});return}
+    const a=document.createElement("a"),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
+  });
+});
 
 /* ================= TITLE FIGHT ================= */
 function renderTitleDecided(){
@@ -1799,7 +1860,50 @@ const TRACK_INFO={
     "<b>Day into night.</b> The race starts in daylight and finishes under floodlights.",
     "<b>A tunnel for the pit lane.</b> The pit exit dives under the track before rejoining.",
     "<b>The finale.</b> It has hosted the last race of the season most years, including the 2021 title decider between Max Verstappen and Lewis Hamilton.",
-    "<b>Redesigned in 2021</b> to remove slow corners and give more chances to overtake."]}
+    "<b>Redesigned in 2021</b> to remove slow corners and give more chances to overtake."]},
+  /* rd:0 = not on the 2026 calendar: returning in 2027, or a recent circuit. The rest of their facts are in #wallData. */
+  "bahrain":{name:"Bahrain",full:"Bahrain International Circuit",city:"Sakhir",flag:"bh",rd:0,length:5.412,turns:15,firstGP:2004,bits:[
+    "<b>First in the Middle East.</b> Bahrain hosted the region's first Grand Prix in 2004, and Michael Schumacher won it.",
+    "<b>A race under lights since 2014.</b> It starts around sunset, so the track cools as the race goes on.",
+    "<b>Hard on tyres and brakes.</b> The rough surface wears the rear tyres, desert sand blows onto the track, and long straights end in heavy braking zones.",
+    "<b>A second, much shorter F1 lap.</b> The 2020 Sakhir Grand Prix used the 3.543 km outer circuit. Sergio Pérez won it, his first F1 victory.",
+    "<b>Not as flat as it looks.</b> The pole lap rises and falls {ELEV} m."]},
+  "jeddah":{name:"Jeddah",full:"Jeddah Corniche Circuit",city:"Jeddah",flag:"sa",rd:0,length:6.174,turns:27,firstGP:2021,bits:[
+    "<b>27 corners,</b> more than any other circuit on the calendar.",
+    "<b>A street circuit at racetrack speed.</b> {DRV}'s {YEAR} pole lap topped out at {VMAX} km/h and never dropped below {VMIN} km/h.",
+    "<b>Flat out between the walls.</b> The car was at full throttle for {FT}% of the lap, through long runs of fast, blind bends.",
+    "<b>Beside the Red Sea.</b> The track follows Jeddah's waterfront, the Corniche, and climbs only {ELEV} m from its lowest to its highest point.",
+    "<b>First raced in December 2021,</b> when Lewis Hamilton beat Max Verstappen to arrive at the final round level on points."]},
+  "portimao":{name:"Portimão",full:"Algarve International Circuit",city:"Portimão",flag:"pt",rd:0,length:4.653,turns:15,firstGP:2020,bits:[
+    "<b>The rollercoaster.</b> The lap rises and falls {ELEV} m over crests and blind drops, all the way round.",
+    "<b>Record breaker.</b> Lewis Hamilton won here in 2020 for his 92nd victory, passing Michael Schumacher's record of 91.",
+    "<b>It joined F1 in the pandemic.</b> Portugal had been off the calendar since 1996 when Portimão stepped in for 2020 and 2021.",
+    "<b>Back in 2027,</b> as round 9 of the season.",
+    "<b>A plunge onto the straight.</b> The last corner is a long, fast right-hander that drops downhill towards the finish line."]},
+  "istanbul":{name:"Istanbul",full:"Istanbul Park",city:"Istanbul",flag:"tr",rd:0,length:5.338,turns:14,firstGP:2005,bits:[
+    "<b>Turn 8.</b> One long left-hander with four apexes, taken at high speed. It's one of the most famous corners of modern F1.",
+    "<b>Felipe Massa's track.</b> He won here three years in a row, from 2006 to 2008.",
+    "<b>Where Hamilton matched Schumacher.</b> His 2020 win in the wet sealed a seventh world title.",
+    "<b>Anti-clockwise and hilly.</b> The lap turns the opposite way to most circuits and covers {ELEV} m from lowest to highest point.",
+    "<b>Back in 2027,</b> for the first time since 2021."]},
+  "imola":{name:"Imola",full:"Autodromo Enzo e Dino Ferrari",city:"Imola",flag:"it",rd:0,length:4.909,turns:19,firstGP:1980,bits:[
+    "<b>Named after Enzo Ferrari and his son Dino.</b> Ferrari's home, Maranello, is under 100 km away.",
+    "<b>Three different Grands Prix.</b> It hosted the Italian Grand Prix in 1980, the San Marino Grand Prix from 1981 to 2006, and the Emilia Romagna Grand Prix from 2020.",
+    "<b>The weekend that changed F1.</b> Roland Ratzenberger and Ayrton Senna lost their lives here in 1994. The Tamburello corner was rebuilt as a chicane, and safety rules changed across the sport.",
+    "<b>Schumacher's seven.</b> Michael Schumacher won here seven times, more than anyone else.",
+    "<b>Up into the hills.</b> The lap climbs and drops {ELEV} m."]},
+  "paul-ricard":{name:"Paul Ricard",full:"Circuit Paul Ricard",city:"Le Castellet",flag:"fr",rd:0,length:5.842,turns:15,firstGP:1971,bits:[
+    "<b>The stripes have a job.</b> The blue and red bands beside the track are abrasive, to slow down cars that run wide.",
+    "<b>The Mistral straight.</b> Named after the strong local wind, it's split by a chicane in the F1 layout.",
+    "<b>Built by a drinks maker.</b> Paul Ricard, who made his name with pastis, opened the circuit in 1970.",
+    "<b>Alain Prost's home win record.</b> He won here four times.",
+    "<b>Last raced in 2022,</b> when Max Verstappen won the French Grand Prix."]},
+  "sochi":{name:"Sochi",full:"Sochi Autodrom",city:"Sochi",flag:"ru",rd:0,length:5.848,turns:18,firstGP:2014,bits:[
+    "<b>An Olympic park with a race track.</b> The lap winds around the venues of the 2014 Winter Olympics.",
+    "<b>Mercedes won every race here,</b> eight out of eight from 2014 to 2021.",
+    "<b>Hamilton's 100th.</b> Lewis Hamilton took his 100th Grand Prix win here in 2021, after late rain caught out leader Lando Norris.",
+    "<b>Pancake flat.</b> The lap changes height by only {ELEV} m.",
+    "<b>Off the calendar.</b> F1 cancelled the 2022 race and ended its contract with Russia's promoter."]}
 };
 const TRACK_SOURCES=[["Wikipedia: List of Formula One circuits","https://en.wikipedia.org/wiki/List_of_Formula_One_circuits"],["Sky Sports Albert Park guide","https://www.skysports.com/f1/grandprix/australia/circuit-guide"],["Autosport on Albert Park's 2022 changes","https://www.autosport.com/f1/news/f1-australian-gp-track-changes-albert-park/9517500/"]];
 const TK={ready:false,slug:"albert-park",data:null,mode:"3d",cam:"orbit",t:0,rate:1,playing:!reduce,speedMap:false,ex:10,raf:0,last:0,
@@ -1836,14 +1940,16 @@ function cwFlat(s){
     <div class="cw-fh"><h2>${esc(f.full)}</h2><p>${a.querySelector(".flag").outerHTML} ${esc(f.place)}${f.rd?` · Round ${f.rd} of 2027, ${esc(offDate(f.weekend[0],f.weekend[1]))}`:" · not on the 2027 calendar"}</p></div>
     <div class="cw-big" style="${a.getAttribute("style")}">${a.querySelector("svg").outerHTML.replace(/<defs>.*?<\/defs>/s,"")}</div>
     <div class="cw-facts">${cell("Lap",f.length+" km")}${cell("Corners",f.turns)}${cell("Race laps",f.laps)}${cell("Direction",f.dir)}${cell("First race",f.first)}${cell("Races held",f.races)}${cell("Last winner",esc(f.last[1]),f.last[0])}${cell("Most wins",esc(f.most[0]),f.most[1]===1?"1 win each":f.most[1]+" wins")}</div>
-    <p class="cw-src">There's no 3D lap for this circuit yet: the 3D models are built from the pole laps of the 2026 circuits.${f.rd?` See the <a href="${esc(f.page)}">${esc(f.gp)} times in India and past winners</a>.`:""}</p>`;
+    <p class="cw-src">There's no 3D lap for this circuit yet.${f.rd?` See the <a href="${esc(f.page)}">${esc(f.gp)} times in India and past winners</a>.`:""}</p>`;
 }
 function tkDefaultSlug(){const next=RACES.find(r=>r.rd===COMPLETED+1),hit=next&&Object.keys(TRACK_INFO).find(k=>TRACK_INFO[k].rd===next.rd);return hit||"albert-park"}
 function tkInit(){
   if(TK.ready){const want=tkSlugFromHash();if(want&&want!==TK.slug)tkLoad(want);else{tkResize();tkLoop()}return}
   TK.ready=true;
   const pick=$("#tkPick");
-  pick.innerHTML=Object.entries(TRACK_INFO).sort((a,b)=>a[1].rd-b[1].rd).map(([k,t])=>`<button type="button" role="tab" data-track="${k}" aria-selected="false">${FLAG(t.flag,24)}<span><b>${esc(t.name)}</b><small>Round ${t.rd}${t.rd===COMPLETED+1?'<i class="nx">NEXT</i>':""}</small></span></button>`).join("");
+  const grids=[...document.querySelectorAll("#tkWall .cw-grid")].map(g=>[...g.querySelectorAll(".cw")].map(a=>a.getAttribute("href").split("/").pop()));
+  const order=[...(grids[0]||[]),...(grids[1]||[])],at=k=>{const i=order.indexOf(k);return i<0?99:i},next=(RACES.find(r=>r.rd===COMPLETED+1)?tkDefaultSlug():order[0]);
+  pick.innerHTML=Object.entries(TRACK_INFO).sort((a,b)=>at(a[0])-at(b[0])).map(([k,t])=>{const rd=(grids[0]||[]).indexOf(k)+1;return`<button type="button" role="tab" data-track="${k}" aria-selected="false">${FLAG(t.flag,24)}<span><b>${esc(t.name)}</b><small>${rd?"2027 · Round "+rd:"Not in 2027"}${k===next?'<i class="nx">NEXT</i>':""}</small></span></button>`}).join("");
   pick.addEventListener("click",e=>{const b=e.target.closest("[data-track]");if(b&&b.dataset.track!==TK.slug)tkLoad(b.dataset.track)});
   $("#tk3dBtn").addEventListener("click",()=>tkMode("3d"));$("#tk2dBtn").addEventListener("click",()=>tkMode("2d"));
   document.querySelectorAll("#tkCamSeg [data-cam]").forEach(b=>b.addEventListener("click",()=>tkCam(b.dataset.cam)));
@@ -2076,7 +2182,9 @@ function tkCam(mode,reset){
   document.querySelectorAll("#tkCamSeg [data-cam]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cam===mode));
   g.ctr.enabled=mode!=="chase";
   const S=TK.data.span;
-  if(mode==="orbit"){const P=TK.data.pts,hx=Math.max(...P.map(p=>Math.abs(p[0]))),hy=Math.max(...P.map(p=>Math.abs(p[1]))),tv=Math.tan(g.cam.fov*Math.PI/360),fit=Math.max(hy*1.05/tv,hx/(tv*g.cam.aspect))*1.22;g.ctr.target.set(0,0,0);g.cam.position.set(0,fit*0.82,fit*0.57);g.ctr.update()}
+  if(mode==="orbit"){const P=TK.data.pts,hx=Math.max(...P.map(p=>Math.abs(p[0]))),hy=Math.max(...P.map(p=>Math.abs(p[1]))),tv=Math.tan(g.cam.fov*Math.PI/360),fit=Math.max(hy*1.05/tv,hx/(tv*g.cam.aspect))*1.22;g.ctr.target.set(0,0,0);g.cam.position.set(0,fit*0.82,fit*0.57);
+    if(hy>hx*3&&g.cam.aspect>1.2){const f=Math.max(hx*1.05/tv,hy/(tv*g.cam.aspect))*1.22;g.cam.position.set(f*.57,f*.82,0)}  // a long, thin circuit (Jeddah): look from the side, so it fills the width
+    g.ctr.update()}
   if(mode==="follow"){const c=tkAt(TK.t);g.ctr.target.set(c.x,tkY(c.z),-c.y);g.cam.position.set(c.x-60,tkY(c.z)+45,-c.y+60);g.ctr.update()}
 }
 function tkRender3d(c,dt){
@@ -2166,12 +2274,12 @@ function tkProfileMarker(c){
 
 /* ---------- facts ---------- */
 function tkFacts(){
-  const d=TK.data,I=TRACK_INFO[d.slug],race=RACES.find(r=>r.rd===I.rd),rec=LAP_RECORD[I.rd],st=d.stats;
+  const d=TK.data,I=TRACK_INFO[d.slug],W=WALL_FACTS[d.slug],race=RACES.find(r=>r.rd===I.rd),rec=LAP_RECORD[I.rd]||(W&&W.rec),st=d.stats;
   const lt=d.lapTime,lm=Math.floor(lt/60),lts=lm+":"+(lt-lm*60).toFixed(3).padStart(6,"0");
   const win=race&&race.win?DRIVERS.find(x=>x.code===race.win):null;
-  const laps=I.rd===6?78:Math.ceil(305/I.length);
+  const laps=W?W.laps:I.rd===6?78:Math.ceil(305/I.length);
   const avg=Math.round(d.cum[d.n-1]/d.lapTime*3.6);
-  const raceCard=win?[`${YEAR_NOW} winner`,`${win.first[0]}. ${win.last}`,race.time||""]:race?[`${YEAR_NOW} race`,race.race.toLocaleDateString(undefined,{day:"numeric",month:"short"}),race.rd===COMPLETED+1?"Next race":"Coming up"]:["Race","–",""];
+  const raceCard=win?[`${YEAR_NOW} winner`,`${win.first[0]}. ${win.last}`,race.time||""]:race?[`${YEAR_NOW} race`,race.race.toLocaleDateString(undefined,{day:"numeric",month:"short"}),race.rd===COMPLETED+1?"Next race":"Coming up"]:W?["Last winner",W.last[1],`${W.last[0]} · ${W.races} F1 race${W.races>1?"s":""} held here`]:["Race","–",""];
   const cards=[["Length",I.length.toFixed(3)+" km",`${laps} laps · ${(I.length*laps).toFixed(3)} km race`],["Corners",I.turns,I.full],
     ["Race lap record",rec?rec[0]:"–",rec?`${rec[1]}, ${rec[3]}`:""],[`${d.source.year} pole`,lts,d.source.driverName],raceCard,["First F1 race here",I.firstGP,I.city]];
   if(TK.full)tkSideTitle();
@@ -2181,7 +2289,7 @@ function tkFacts(){
   $("#tkLapTitle").textContent=`${d.source.driverName}'s ${d.source.year} pole lap in numbers`;
   $("#tkNums").innerHTML=[[st.vmax+" km/h","top speed"],[st.vmin+" km/h","slowest point"],[avg+" km/h","average speed"],[st.fullThrottle+"%","of the lap at full throttle"],[st.gearChanges,"gear changes"],[st.elev+" m","from lowest to highest point"]]
     .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
-  $("#tkSrc").innerHTML=`Circuit shape, height and telemetry come from ${esc(d.source.driverName)}'s ${d.source.year} qualifying lap in <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a> data, so they can differ slightly from the official map${d.source.year<YEAR_NOW?`. This circuit hasn't raced in ${YEAR_NOW} yet, so the lap is from ${d.source.year}`:""}. Height in the 3D view is exaggerated. Facts: ${TRACK_SOURCES.filter(([t])=>d.slug==="albert-park"||!t.includes("Albert Park")).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.`;
+  $("#tkSrc").innerHTML=`Circuit shape, height and telemetry come from ${esc(d.source.driverName)}'s ${d.source.year} qualifying lap in ${d.source.via==="TracingInsights"?'<a href="https://github.com/TracingInsights-Archive" target="_blank" rel="noopener">TracingInsights</a>':'<a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>'} data, so they can differ slightly from the official map${W?`. F1 didn't race here in ${YEAR_NOW}, so this is the pole lap from ${d.source.year}`:d.source.year<YEAR_NOW?`. This circuit hasn't raced in ${YEAR_NOW} yet, so the lap is from ${d.source.year}`:""}. Height in the 3D view is exaggerated. Facts: ${TRACK_SOURCES.filter(([t])=>d.slug==="albert-park"||!t.includes("Albert Park")).concat(W?[["F1DB","https://github.com/f1db/f1db"]]:[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.`;
 }
 
 /* ================= LEARN F1: illustrations ================= */
@@ -3052,6 +3160,8 @@ function nwRender(){
   const feed=$("#nwFeed");if(!feed)return;
   if(!NW.data){feed.innerHTML='<div class="nw-sk"></div>'.repeat(6);return}
   const L=NW.data.stories.filter(s=>nwIs(s,NW.f));
+  // the biggest story of the last day and a half (three or more outlets) stays on top, however many small ones came after it
+  if(NW.f==="all"){const top=L.filter(s=>s.src.length>=3&&s.img&&Date.now()-Date.parse(s.t)<36*36e5).sort((a,b)=>b.src.length-a.src.length||Date.parse(b.t)-Date.parse(a.t))[0];if(top){L.splice(L.indexOf(top),1);L.unshift(top)}}
   if(NW.focus){const i=L.findIndex(s=>s.id===NW.focus);if(i>=NW.shown)NW.shown=i+6}
   feed.setAttribute("aria-busy","false");
   const label=(NW_TEAMS.find(t=>t[0]===NW.f)||[0,NW.f==="top"?"top":NW.f==="rumour"?"rumour":""])[1];

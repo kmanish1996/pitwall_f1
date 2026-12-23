@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r7-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270521T163000Z
+DTEND:20270521T173000Z
+SUMMARY:Canadian Grand Prix: Practice 1
+LOCATION:Circuit Gilles Villeneuve\, Montréal
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r7-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270521T203000Z
+DTEND:20270521T211500Z
+SUMMARY:Canadian Grand Prix: Sprint Qualifying
+LOCATION:Circuit Gilles Villeneuve\, Montréal
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r7-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270522T160000Z
+DTEND:20270522T170000Z
+SUMMARY:Canadian Grand Prix: Sprint
+LOCATION:Circuit Gilles Villeneuve\, Montréal
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r7-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270522T200000Z
+DTEND:20270522T210000Z
+SUMMARY:Canadian Grand Prix: Qualifying
+LOCATION:Circuit Gilles Villeneuve\, Montréal
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r7-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270523T190000Z
+DTEND:20270523T210000Z
+SUMMARY:🏁 Canadian Grand Prix
+LOCATION:Circuit Gilles Villeneuve\, Montréal
+DESCRIPTION:Round 7 of 24. Full timetable: https://pitwallf1.in/races/canad
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/canadian-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

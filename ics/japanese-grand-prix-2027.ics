@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r4-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270409T023000Z
+DTEND:20270409T033000Z
+SUMMARY:Japanese Grand Prix: Practice 1
+LOCATION:Suzuka\, Suzuka
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r4-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270409T063000Z
+DTEND:20270409T071500Z
+SUMMARY:Japanese Grand Prix: Sprint Qualifying
+LOCATION:Suzuka\, Suzuka
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r4-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270410T020000Z
+DTEND:20270410T030000Z
+SUMMARY:Japanese Grand Prix: Sprint
+LOCATION:Suzuka\, Suzuka
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r4-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270410T060000Z
+DTEND:20270410T070000Z
+SUMMARY:Japanese Grand Prix: Qualifying
+LOCATION:Suzuka\, Suzuka
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r4-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270411T060000Z
+DTEND:20270411T080000Z
+SUMMARY:🏁 Japanese Grand Prix
+LOCATION:Suzuka\, Suzuka
+DESCRIPTION:Round 4 of 24. Full timetable: https://pitwallf1.in/races/japan
+ ese-grand-prix-2027/
+URL:https://pitwallf1.in/races/japanese-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

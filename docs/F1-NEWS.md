@@ -14,7 +14,7 @@ Tapping a card opens the original article.
 
 ```
 every 5 min   netlify/functions/news-ingest.mjs   (Netlify scheduled function)
-                │  read 13 outlets in parallel (RSS / Atom; PlanetF1 by its news sitemap or news page)
+                │  read 14 outlets in parallel (RSS / Atom; PlanetF1 by its news sitemap or news page)
                 │  skip addresses already seen (10-day memory); keep F1 items only from mixed feeds
                 │  fill missing images and dates from the article's og: tags (Formula1.com, PlanetF1)
                 │  group: clear matches merge on their own; possible matches go to Claude with the 5 closest stories
@@ -51,6 +51,7 @@ Add `--cards tests/news/cards-preview.json` to run the Claude path with recorded
 | Crash.net | `https://www.crash.net/rss/f1` (backup `/rss`) | used by BoxBox |
 | RaceFans | `https://www.racefans.net/feed/` | standard WordPress feed, F1 items only |
 | BBC Sport | `https://feeds.bbci.co.uk/sport/formula1/rss.xml` | confirmed |
+| RacingNews365 | `https://racingnews365.com/feed/news.xml` | confirmed 24 Dec 2026 (Atom, no images: read from the article page), F1 items only, daily review left out |
 | Sky Sports | `https://www.skysports.com/rss/12433` | confirmed; images in `<enclosure>` |
 | GPFans, RACER, Motorsport Week, The Checkered Flag | see `netlify/lib/news-sources.mjs` | the extra feeds BoxBox reads |
 

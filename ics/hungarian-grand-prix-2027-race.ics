@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r13-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270801T130000Z
+DTEND:20270801T150000Z
+SUMMARY:🏁 Hungarian Grand Prix
+LOCATION:Hungaroring\, Budapest
+DESCRIPTION:Round 13 of 24. Full timetable: https://pitwallf1.in/races/hung
+ arian-grand-prix-2027/
+URL:https://pitwallf1.in/races/hungarian-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

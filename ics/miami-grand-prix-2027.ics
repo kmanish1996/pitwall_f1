@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r6-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270430T173000Z
+DTEND:20270430T183000Z
+SUMMARY:Miami Grand Prix: Practice 1
+LOCATION:Miami International Autodrome\, Miami
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r6-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270430T210000Z
+DTEND:20270430T220000Z
+SUMMARY:Miami Grand Prix: Practice 2
+LOCATION:Miami International Autodrome\, Miami
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r6-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270501T163000Z
+DTEND:20270501T173000Z
+SUMMARY:Miami Grand Prix: Practice 3
+LOCATION:Miami International Autodrome\, Miami
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r6-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270501T200000Z
+DTEND:20270501T210000Z
+SUMMARY:Miami Grand Prix: Qualifying
+LOCATION:Miami International Autodrome\, Miami
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r6-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270502T200000Z
+DTEND:20270502T220000Z
+SUMMARY:🏁 Miami Grand Prix
+LOCATION:Miami International Autodrome\, Miami
+DESCRIPTION:Round 6 of 24. Full timetable: https://pitwallf1.in/races/miami
+ -grand-prix-2027/
+URL:https://pitwallf1.in/races/miami-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

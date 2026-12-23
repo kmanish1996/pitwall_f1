@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r21-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271105T143000Z
+DTEND:20271105T153000Z
+SUMMARY:São Paulo Grand Prix: Practice 1
+LOCATION:Interlagos\, São Paulo
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r21-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271105T183000Z
+DTEND:20271105T191500Z
+SUMMARY:São Paulo Grand Prix: Sprint Qualifying
+LOCATION:Interlagos\, São Paulo
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r21-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271106T140000Z
+DTEND:20271106T150000Z
+SUMMARY:São Paulo Grand Prix: Sprint
+LOCATION:Interlagos\, São Paulo
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r21-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271106T180000Z
+DTEND:20271106T190000Z
+SUMMARY:São Paulo Grand Prix: Qualifying
+LOCATION:Interlagos\, São Paulo
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r21-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271107T170000Z
+DTEND:20271107T190000Z
+SUMMARY:🏁 São Paulo Grand Prix
+LOCATION:Interlagos\, São Paulo
+DESCRIPTION:Round 21 of 24. Full timetable: https://pitwallf1.in/races/sao-
+ paulo-grand-prix-2027/
+URL:https://pitwallf1.in/races/sao-paulo-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

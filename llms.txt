@@ -32,7 +32,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [Race centre](https://pitwallf1.in/race-centre): every 2026 race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
 - [Season replay](https://pitwallf1.in/replay): the 2026 championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule](https://pitwallf1.in/schedule): the 2027 calendar, round by round, with countdowns
-- [F1 Circuits](https://pitwallf1.in/tracks): the outline of 30 circuits, and a 3D explorer for the 2026 ones, for example https://pitwallf1.in/tracks/monza
+- [F1 Circuits](https://pitwallf1.in/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example https://pitwallf1.in/tracks/monza
 - [Title fight](https://pitwallf1.in/title-fight): championship maths
 - [Race travel](https://pitwallf1.in/travel): ticket prices and trip planner
 - [Games](https://pitwallf1.in/games/reaction-test): the F1 reaction test
@@ -49,6 +49,13 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [Who's who in F1: drivers, race engineers, strategists, pit crews, marshals and stewards](https://pitwallf1.in/learn-f1/people-of-f1/)
 
 ## Circuits
+- [Bahrain International Circuit](https://pitwallf1.in/circuits/bahrain/): Sakhir
+- [Jeddah Corniche Circuit](https://pitwallf1.in/circuits/jeddah/): Jeddah
+- [Algarve International Circuit](https://pitwallf1.in/circuits/portimao/): Portimão
+- [Istanbul Park](https://pitwallf1.in/circuits/istanbul/): Istanbul
+- [Autodromo Enzo e Dino Ferrari](https://pitwallf1.in/circuits/imola/): Imola
+- [Circuit Paul Ricard](https://pitwallf1.in/circuits/paul-ricard/): Le Castellet
+- [Sochi Autodrom](https://pitwallf1.in/circuits/sochi/): Sochi
 - [Albert Park Circuit](https://pitwallf1.in/circuits/albert-park/): Melbourne, round 1
 - [Shanghai International Circuit](https://pitwallf1.in/circuits/shanghai/): Shanghai, round 2
 - [Suzuka International Racing Course](https://pitwallf1.in/circuits/suzuka/): Suzuka, round 3
