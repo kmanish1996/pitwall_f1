@@ -104,8 +104,8 @@ h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;font-style:italic;margin:36p
 h3{font-size:20px;font-weight:800;margin:24px 0 8px}
 .sub{color:var(--muted);margin:0 0 18px}
 .lead{font-size:18px;max-width:72ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:18px 0}
-.tile{background:var(--panel);padding:12px 14px}.tile span{display:block;font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.tiles{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:18px 0}
+.tile{flex:1 1 150px;min-width:0;background:var(--panel);padding:12px 14px}.tile span{display:block;font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .tile b{font:700 24px var(--fm)}.tile small{display:block;color:var(--muted);font-size:12px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -1016,7 +1016,8 @@ IN_CSS = ("<style>.ic{border:1px solid var(--line);border-radius:4px;background:
           ".io{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center}.io svg{width:100%;height:auto}.io path{fill:none;stroke:var(--fg);stroke-width:4;stroke-linejoin:round}"
           ".btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.btn.wa{background:#1FA855;color:#fff}tr.nx td{background:rgba(225,6,0,.12)}tr.nx td:first-child::after{content:'Next';margin-left:8px;font:700 10px var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}tr.gone td{opacity:.5}"
           "td.w{white-space:normal;min-width:190px}main li b{white-space:nowrap}main li b:first-child{white-space:normal}.btns .btn:not(.wa):not(.primary){background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--fg)}"
-          "@media (max-width:640px){.tiles.t3 .tile:last-child{grid-column:1/-1}table.wr :is(td,th){white-space:normal;min-width:0;padding:8px}table.wr td:first-child{width:32%}table.wr td:last-child{width:24%}.io{grid-template-columns:1fr}.io svg{max-width:260px;margin:0 auto;display:block}.ic{padding:10px 10px 12px}.ic-r{grid-template-columns:58px 1fr;gap:8px}.ic-r>span{font-size:12px}.ic-s .ic-r{grid-template-columns:104px 1fr}.ic-s .ic-r>span{font-size:12px}}</style>")
+          "@media (max-width:380px){table.ia{font-size:13px}table.ia :is(td,th):not(:first-child){padding-left:4px!important;padding-right:4px!important}table.ia th{letter-spacing:0!important;font-size:10px}table.ia td.n{font-size:12px!important}}"
+          "@media (max-width:640px){table:is(.ia,.it) :is(td,th){padding:8px 6px;white-space:normal}table:is(.ia,.it) th{letter-spacing:.04em}table:is(.ia,.it) td.n{font-size:13px;white-space:nowrap}.gpx{display:none}.dy{display:block;color:var(--muted);font-weight:400}.t3 .tile b{font-size:21px;white-space:nowrap}table.ia td:nth-child(3){white-space:nowrap}table.it td:nth-child(2){white-space:nowrap}table.ia :is(td,th):first-child{display:none}table:is(.ia,.it) :is(td,th):is(:last-child){padding-right:10px}table.ia :is(td,th):nth-child(2),table.it :is(td,th):first-child{padding-left:10px}table.wr :is(td,th){white-space:normal;min-width:0;padding:8px}table.wr td:first-child{width:32%}table.wr td:last-child{width:24%}.io{grid-template-columns:1fr}.io svg{max-width:260px;margin:0 auto;display:block}.ic{padding:10px 10px 12px}.ic-r{grid-template-columns:58px 1fr;gap:8px}.ic-r>span{font-size:12px}.ic-s .ic-r{grid-template-columns:104px 1fr}.ic-s .ic-r>span{font-size:12px}}</style>")
 
 # marks finished sessions and the next one, and runs the countdown to the race
 IN_JS = """<script>(function(){var R=[].slice.call(document.querySelectorAll("tr[data-s]")),c=document.getElementById("cd"),t=c&&+new Date(c.getAttribute("data-t"));
@@ -1038,7 +1039,7 @@ def india_times(N, r):
     S = {x["k"]: x for x in r["sessions"]}; G = ist_of(S["GP"]); Q = ist_of(S["Q"]); track = at_track(r, S["GP"])
     names = {"GP": "Race", "SPR": "Sprint", "SQ": "Sprint Qualifying"}
     rows = "".join(f'<tr data-s="{x["t"]}" data-m="{x["m"]}"><td>{"<b>Race</b>" if x["k"] == "GP" else e(names.get(x["k"], x["n"]))}</td><td>{ist_of(x).strftime("%a")} {ist_of(x).day} {ist_of(x).strftime("%b")}</td><td class="n">{t12(ist_of(x))}</td>'
-                   f'<td class="n" data-local="{x["t"]}">–</td><td class="n">{at_track(r, x).strftime("%a")} {t12(at_track(r, x))}</td></tr>' for x in r["sessions"])
+                   f'<td class="n" data-local="{x["t"]}">–</td><td class="n"><span class="dy">{at_track(r, x).strftime("%a")}</span> {t12(at_track(r, x))}</td></tr>' for x in r["sessions"])
     days = {}
     for x in r["sessions"]: days.setdefault(ist_of(x).date(), []).append(({"SPR": "Sprint", "Q": "Quali", "GP": "Race"}.get(x["k"], x["k"]), ist_of(x), x["m"], x["k"] == "GP"))
     cl = clock_rows([(f'{d.strftime("%a")} {d.day} {d.strftime("%b")}', v) for d, v in sorted(days.items())])
@@ -1057,7 +1058,7 @@ def india_times(N, r):
     z = lambda d: d.strftime("%Y%m%dT%H%M%SZ")
     gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&" + urlencode({"text": f'F1: {r["gp"]} {N["year"]}', "dates": f'{z(utc(S["GP"]["t"]))}/{z(utc(S["GP"]["t"]) + timedelta(hours=2))}', "location": f'{r["circuit"]}, {r["place"]}', "details": SITE + r["page"]})
     html = f"""<h2>{e(r["gp"])} {N["year"]} timetable in IST</h2>
-<div class="tbl"><table><thead><tr><th>Session</th><th>Day in India</th><th class="n">India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="tbl"><table class="it"><thead><tr><th>Session</th><th>Day in India</th><th class="n">India (IST)</th><th class="n" data-yours>Your time</th><th class="n">At the track</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="btns"><a class="btn wa" href="https://wa.me/?{urlencode({'text': share})}" target="_blank" rel="noopener">Share times on WhatsApp</a><a class="btn" href="{e(gcal)}" target="_blank" rel="noopener">Add race to Google Calendar</a><a class="btn" href="/subscribe/">Get all {len(N["rounds"])} races in your calendar</a></div>
 <h2>The weekend on an Indian clock</h2>
 <p>{e(ahead)} that weekend. {e(tip)}{e(also)}</p>
@@ -1135,7 +1136,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
     grp = {k: [(r, g) for r, g in T if slot(g)[1] == k] for _, k, _ in IN_SLOTS}
     intro = {"evening": "The easy ones. Dinner and a race.", "late": "Start before midnight, finish late.", "night": "Set an alarm, or watch the replay the next morning.", "morning": "Races from Asia, Australia and the American west coast land in the Indian morning.", "day": "Starts between lunch and tea."}
     groups = "".join(f'<h3>{next(h for _, kk, h in IN_SLOTS if kk == k)}: {len(grp[k])} race{"s" if len(grp[k]) != 1 else ""}</h3><p>{intro[k]}</p><ul>' + "".join(f'<li>{link(r)}: {g.strftime("%a")} {g.day} {g.strftime("%b")}, <b>{t12(g)}</b></li>' for r, g in grp[k]) + "</ul>" for k in ("evening", "late", "night", "morning", "day") if grp[k])
-    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r)}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n">{ist_of(next(x for x in r["sessions"] if x["k"] == "Q")).strftime("%a")} {t12(ist_of(next(x for x in r["sessions"] if x["k"] == "Q")))}</td></tr>' for r, g in T)
+    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r).replace(" Grand Prix", "<span class=gpx> Grand Prix</span>")}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n"><span class="dy">{ist_of(next(x for x in r["sessions"] if x["k"] == "Q")).strftime("%a")}</span> {t12(ist_of(next(x for x in r["sessions"] if x["k"] == "Q")))}</td></tr>' for r, g in T)
     chart = clock_rows([(link(r).replace(" Grand Prix", ""), [("Race", g, 90, True)]) for r, g in T], True)
     early = len(grp["evening"]) + len(grp["morning"]) + len(grp["day"]); s = I["sources"]
     qa = [("Which app shows F1 live in India?", f"FanCode. It streams every practice, qualifying, sprint and race, and holds the rights until the end of {I['until']}."),
@@ -1156,7 +1157,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
 <h2>Every {Y} race on an Indian clock</h2><p>Each red bar is a race, placed on an Indian day from midnight to midnight. Tap a race for its full timetable.</p>{chart}
 <h2>Which races can you watch without losing sleep?</h2>{groups}
 <h2>All {len(R)} race times in IST</h2>
-<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div>
+<div class="tbl"><table class="ia"><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div>
 <div class="btns"><a class="btn primary" href="/subscribe/">📅 Add every race to your calendar</a><a class="btn" href="/f1-calendar-{Y}/">Full {Y} calendar</a></div>
 {qa_html(qa)}"""
     out.append(page("/watch-f1-in-india/", f"How to watch F1 in India {Y}: FanCode, TV channel and IST times",
