@@ -17,58 +17,62 @@ const TEAMS={
 };
 // code, first, last, number, nationality, team, points
 const DRIVERS=[
- ["ANT","Kimi","Antonelli",12,"ITA","Mercedes",430],
- ["VER","Max","Verstappen",3,"NED","Red Bull Racing",316],
- ["RUS","George","Russell",63,"GBR","Mercedes",292],
- ["HAM","Lewis","Hamilton",44,"GBR","Ferrari",277],
- ["NOR","Lando","Norris",1,"GBR","McLaren",266],
- ["LEC","Charles","Leclerc",16,"MON","Ferrari",261],
- ["PIA","Oscar","Piastri",81,"AUS","McLaren",191],
- ["HAD","Isack","Hadjar",6,"FRA","Red Bull Racing",128],
- ["LAW","Liam","Lawson",30,"NZL","Racing Bulls",87],
- ["GAS","Pierre","Gasly",10,"FRA","Alpine",45],
+ ["ANT","Kimi","Antonelli",12,"ITA","Mercedes",442],
+ ["VER","Max","Verstappen",3,"NED","Red Bull Racing",341],
+ ["RUS","George","Russell",63,"GBR","Mercedes",294],
+ ["NOR","Lando","Norris",1,"GBR","McLaren",284],
+ ["HAM","Lewis","Hamilton",44,"GBR","Ferrari",283],
+ ["LEC","Charles","Leclerc",16,"MON","Ferrari",262],
+ ["PIA","Oscar","Piastri",81,"AUS","McLaren",200],
+ ["HAD","Isack","Hadjar",6,"FRA","Red Bull Racing",130],
+ ["LAW","Liam","Lawson",30,"NZL","Racing Bulls",91],
+ ["GAS","Pierre","Gasly",10,"FRA","Alpine",54],
  ["LIN","Arvid","Lindblad",41,"GBR","Racing Bulls",38],
- ["COL","Franco","Colapinto",43,"ARG","Alpine",31],
+ ["COL","Franco","Colapinto",43,"ARG","Alpine",35],
  ["BEA","Oliver","Bearman",87,"GBR","Haas F1 Team",24],
+ ["BOR","Gabriel","Bortoleto",5,"BRA","Audi",15],
  ["HUL","Nico","Hülkenberg",27,"GER","Audi",14],
- ["BOR","Gabriel","Bortoleto",5,"BRA","Audi",11],
+ ["SAI","Carlos","Sainz",55,"ESP","Williams",11],
  ["OCO","Esteban","Ocon",31,"FRA","Haas F1 Team",7],
  ["ALO","Fernando","Alonso",14,"ESP","Aston Martin",7],
- ["SAI","Carlos","Sainz",55,"ESP","Williams",7],
  ["ALB","Alexander","Albon",23,"THA","Williams",5],
  ["TSU","Yuki","Tsunoda",22,"JPN","Racing Bulls",1],
+ ["HIR","Ryo","Hirakawa",50,"JPN","Haas F1 Team",1],
  ["STR","Lance","Stroll",18,"CAN","Aston Martin",0],
  ["BOT","Valtteri","Bottas",77,"FIN","Cadillac",0],
- ["PER","Sergio","Pérez",11,"MEX","Cadillac",0]
+ ["PER","Sergio","Pérez",11,"MEX","Cadillac",0],
+ ["CAM","Rafael","Câmara",51,"BRA","Haas F1 Team",0]
 ].map(d=>({code:d[0],first:d[1],last:d[2],no:d[3],nat:d[4],team:d[5],pts:d[6]}));
 
-const CONSTRUCTORS=[["Mercedes", 722], ["Ferrari", 538], ["McLaren", 457], ["Red Bull Racing", 444], ["Racing Bulls", 126], ["Alpine", 76], ["Haas F1 Team", 31], ["Audi", 25], ["Williams", 12], ["Aston Martin", 7], ["Cadillac", 0]];
+const CONSTRUCTORS=[["Mercedes", 736], ["Ferrari", 545], ["Red Bull Racing", 485], ["McLaren", 484], ["Racing Bulls", 116], ["Alpine", 89], ["Haas F1 Team", 32], ["Audi", 29], ["Williams", 16], ["Aston Martin", 7], ["Cadillac", 0]];
 
 // points per round (sprint points included) for the current top 10
 const PER_RACE={
- ANT:[18, 29, 25, 28, 31, 25, 0, 15, 8, 25, 15, 23, 25, 25, 10, 18, 20, 25, 15, 10, 0, 25, 15],
- VER:[8, 0, 4, 14, 17, 0, 12, 18, 3, 15, 18, 3, 15, 18, 18, 25, 33, 15, 25, 18, 0, 12, 25],
- RUS:[25, 26, 12, 17, 8, 0, 18, 25, 23, 0, 6, 23, 18, 10, 25, 0, 2, 4, 8, 12, 0, 18, 12],
- HAM:[12, 21, 8, 10, 21, 18, 25, 10, 22, 12, 10, 14, 8, 0, 8, 15, 15, 12, 18, 2, 0, 8, 8],
- NOR:[10, 5, 10, 26, 7, 0, 15, 6, 18, 6, 25, 31, 12, 15, 0, 2, 13, 10, 10, 25, 0, 10, 10],
- LEC:[15, 19, 15, 10, 16, 0, 0, 4, 29, 18, 12, 17, 0, 12, 12, 12, 24, 18, 12, 4, 0, 6, 6],
- PIA:[0, 3, 18, 22, 5, 12, 10, 12, 2, 10, 0, 12, 10, 4, 0, 8, 10, 6, 6, 8, 0, 15, 18],
- HAD:[0, 4, 0, 0, 10, 15, 8, 8, 10, 8, 8, 0, 0, 0, 15, 10, 1, 8, 0, 15, 0, 4, 4],
- LAW:[0, 8, 2, 0, 6, 10, 4, 2, 9, 0, 4, 6, 0, 8, 0, 6, 10, 2, 2, 6, 0, 2, 0],
- GAS:[1, 8, 6, 1, 4, 6, 6, 0, 1, 0, 0, 2, 6, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2],
+ ANT:[18, 29, 25, 28, 31, 25, 0, 15, 8, 25, 15, 23, 25, 25, 10, 18, 20, 25, 15, 10, 12, 25, 15],
+ VER:[8, 0, 4, 14, 17, 0, 12, 18, 3, 15, 18, 3, 15, 18, 18, 25, 33, 15, 25, 18, 25, 12, 25],
+ RUS:[25, 26, 12, 17, 8, 0, 18, 25, 23, 0, 6, 23, 18, 10, 25, 0, 2, 4, 8, 12, 2, 18, 12],
+ NOR:[10, 5, 10, 26, 7, 0, 15, 6, 18, 6, 25, 31, 12, 15, 0, 2, 13, 10, 10, 25, 18, 10, 10],
+ HAM:[12, 21, 8, 10, 21, 18, 25, 10, 22, 12, 10, 14, 8, 0, 8, 15, 15, 12, 18, 2, 6, 8, 8],
+ LEC:[15, 19, 15, 10, 16, 0, 0, 4, 29, 18, 12, 17, 0, 12, 12, 12, 24, 18, 12, 4, 1, 6, 6],
+ PIA:[0, 3, 18, 22, 5, 12, 10, 12, 2, 10, 0, 12, 10, 4, 0, 8, 10, 6, 0, 8, 15, 15, 18],
+ HAD:[0, 4, 0, 0, 10, 15, 8, 8, 10, 8, 8, 0, 0, 0, 15, 10, 1, 8, 2, 15, 0, 4, 4],
+ LAW:[0, 8, 2, 0, 6, 10, 4, 2, 9, 0, 4, 6, 0, 8, 0, 6, 10, 2, 6, 6, 0, 2, 0],
+ GAS:[1, 8, 6, 1, 4, 6, 6, 0, 1, 0, 0, 2, 6, 0, 0, 0, 0, 1, 0, 0, 10, 0, 2],
  LIN:[4, 0, 0, 0, 1, 8, 2, 1, 6, 2, 1, 0, 4, 2, 6, 1, 0, 0, 0, 0, 0, 0, 0],
- COL:[0, 1, 0, 6, 8, 0, 1, 0, 2, 1, 0, 0, 2, 6, 0, 0, 0, 0, 4, 0, 0, 0, 0],
+ COL:[0, 1, 0, 6, 8, 0, 1, 0, 2, 1, 0, 0, 2, 6, 0, 0, 0, 0, 0, 0, 8, 0, 0],
  BEA:[6, 11, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0, 0, 0, 1],
+ BOR:[2, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 1, 0],
  HUL:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 0, 1, 0, 0, 6, 0, 0, 1, 0, 0, 0],
- BOR:[2, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+ SAI:[0, 2, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0],
  OCO:[0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0],
  ALO:[0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0],
- SAI:[0, 2, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
  ALB:[0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
  TSU:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+ HIR:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
  STR:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
  BOT:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- PER:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ PER:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+ CAM:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 };
 
 // round, name, short, circuit, place, dates label, sprint, raceUTC, winner code, winner team, race time
@@ -135,6 +139,18 @@ const byCode=Object.fromEntries(DRIVERS.map(d=>[d.code,d]));
 const wins={};RACES.forEach(r=>{if(r.win)wins[r.win]=(wins[r.win]||0)+1});
 const tc=t=>(TEAMS[t]||{c:"#888"}).c;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Only the section on screen stays in the page; the others (and the home hero) wait in PARK, so every address shows,
+   and gives search engines, just its own content. The copies in app/*.html leave the other sections out altogether:
+   they arrive in PW_PANELS (see app_assets in scripts/build_pages.py). Lookups search the page first, then PARK. */
+const PARK=document.createElement("div");
+(function(){
+  const P=window.PW_PANELS||{},q=document.querySelector.bind(document),qa=document.querySelectorAll.bind(document),id=document.getElementById.bind(document);
+  const has=k=>k==="hero"?q("main > .hero"):id(k);
+  PARK.innerHTML=Object.keys(P).filter(k=>!has(k)).map(k=>P[k]).join("");
+  document.querySelector=s=>q(s)||PARK.querySelector(s);
+  document.getElementById=k=>id(k)||PARK.querySelector("#"+CSS.escape(k));
+  document.querySelectorAll=s=>{const a=qa(s),b=PARK.querySelectorAll(s);return b.length?[...a,...b]:a};
+})();
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="style")e.setAttribute("style",attrs[k]);else if(k in e&&k!=="list")e[k]=attrs[k];else e.setAttribute(k,attrs[k])}if(html)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -232,7 +248,9 @@ function cdShort(ms){
 /* ---------- Off-season hero: when the season is over, the next-race card becomes a hub for the break:
    countdown to next year's testing and opener, highlights of the last races, the latest news, the reaction test
    and next year's whole calendar (data/season-<next year>.json). ---------- */
-const OFF={season:null,news:null,asked:false};
+/* the home page carries next season's rounds and the latest highlights inside it (#homeSeed), so the card is complete at first paint */
+const SEED=(()=>{try{return JSON.parse($("#homeSeed").textContent)}catch(e){return{}}})();
+const OFF={season:SEED.season||null,news:null,asked:false};
 const offDays=iso=>{const t=new Date(iso+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.round((t-n)/864e5))};
 const offDate=(a,b)=>{const f=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}),A=new Date(a+"T12:00:00"),B=new Date(b+"T12:00:00");
   if(a===b)return f.format(A);try{return f.formatRange(A,B)}catch(e){return `${f.format(A)} – ${f.format(B)}`}};
@@ -252,7 +270,7 @@ function offRender(){
   // the last four Grands Prix with official highlights
   const done=RACES.filter(r=>hlFor(r.rd).Race).slice(-5).reverse();
   const hl=done.map(r=>{const v=hlFor(r.rd).Race;return `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="off-r${r.rd}">${FLAG(GP_FLAG[r.short],20)}<span>${esc(offShort(LONG_NAMES[r.rd]||r.name))}</span><i>${HL_ICON} Race</i></a>`}).join("");
-  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 13 outlets, one card per story in 60 words.</p>';
+  const news=OFF.news===null?'<p>Loading the latest stories…</p>':OFF.news.length?OFF.news.slice(0,3).map(s=>`<a href="/news?s=${encodeURIComponent(s.id)}">${esc(s.h)}<small>${esc(s.src.map(x=>x.n).slice(0,2).join(" · "))} · ${nwAgo(s.t)}</small></a>`).join(""):'<p>Transfers, rumours and team news from 13 outlets, one card per story.</p>';
   const tiles=`<div class="off-tiles">
     <div class="off-t" style="--a:#FF0033"><span class="k">Missed a race?</span><h4>Watch the highlights</h4>${hl?`<div class="off-hl">${hl}</div>`:"<p>Official highlights from every Grand Prix weekend.</p>"}<a class="more" href="/replay#rpCal">Every ${YEAR_NOW} weekend's highlights</a></div>
     <div class="off-t"><span class="k">What's new</span><h4>The latest F1 news</h4><div class="off-news">${news}</div><a class="more" href="/news">All F1 news</a></div>
@@ -260,7 +278,7 @@ function offRender(){
   </div>`;
   const count=first?`<div class="off-count">
     ${T?`<div class="off-c"><b>${offDays(T.from)}</b><div><span>days to testing</span><small>${offDate(T.from,T.to)} · ${esc(T.place.split(",").pop().trim())}</small></div></div>`:""}
-    <div class="off-c go"><b>${offDays(first.race)}</b><div><span>days to lights out</span><small>${esc(first.gp)} · ${offDate(first.race,first.race)}</small></div></div></div>`:"";
+    <div class="off-c go"><b>${offDays(first.race)}</b><div><span>days to lights out</span><small>${esc(first.gp)} · ${first.sessions?`${fmtDate.format(new Date(first.sessions[first.sessions.length-1].t))}, ${fmtTime.format(new Date(first.sessions[first.sessions.length-1].t))}`:offDate(first.race,first.race)}</small></div></div></div>`:"";
   const ex=$("#offExplore");
   if(ex&&!ex.dataset.on){ex.dataset.on=1;
     const T=[["/learn","#E10600","Learn F1","Wanna learn about F1?","Tyres, flags, points and the car, explained with animations."],
@@ -757,8 +775,9 @@ function renderSchedule27(animate){
       html+=`<article class="sc sc-up${r.rd===1?" sc-next":""}" ${st}>
         <div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${offDate(r.from,r.race)}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${r.new?'<span class="sc-tag s27-back">Back</span>':""}<span class="sc-state${r.rd===1?" nx":""}">${r.rd===1?"Opener":r.rd===R.length?"Finale":dd+" days"}</span></div>
         <h4>${FLAG(GP_FLAG[r.short],24)}<span>${esc(r.gp.replace(/ Grand Prix$/," GP"))}</span></h4><div class="sc-cir">${esc(r.circuit)}${fold27(r.circuit).includes(fold27(r.place))?"":" · "+esc(r.place)}</div>
-        <div class="sc-cd"><b>${dd}</b> days to go<div class="sc-sm">Race day ${day.format(new Date(r.race+"T12:00:00"))}${r.sprint?" · sprint weekend":""}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
-        <div class="sc-rp"><a class="s27-go" href="/travel">Plan a trip</a><span class="sc-more">Session times to follow</span></div></article>`;
+        <div class="sc-cd"><b>${dd}</b> days to go<div class="sc-sm">${r.sprint?"Sprint weekend":"Race weekend"}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
+        ${r.sessions?`<ul class="s27-ss">${r.sessions.map(x=>{const t=new Date(x.t);return`<li${x.k==="GP"?' class="gp"':""}><span>${esc(x.k==="GP"?"Race":x.k==="SQ"?"Sprint Quali":x.k==="Q"?"Qualifying":x.k==="SPR"?"Sprint":x.n)}</span><time datetime="${x.t}">${fmtDay.format(t)} · ${fmtTime.format(t)}</time></li>`}).join("")}</ul>`:""}
+        <div class="sc-rp"><a class="s27-go" href="/travel">Plan a trip</a>${r.rd===1?'<a class="s27-go" href="/next-f1-race/">Race guide</a>':""}</div></article>`;
     });
     box.innerHTML=html||'<p class="note">No races match this filter.</p>';
     const n=$("#s27Note");if(n&&d.note&&!n.dataset.on){n.dataset.on=1;n.insertAdjacentHTML("afterbegin",esc(d.note)+" ")}
@@ -1381,7 +1400,7 @@ async function rcOpen(sk){
     const meta=RCX.idx.find(s=>s.sk==sk);const R=meta.round;
     $("#rcTitle").innerHTML=`${FLAG(GP_FLAG[R.short],30)}<span>${esc((LONG_NAMES[R.rd]||R.name).replace(/ GP$/," Grand Prix"))}${meta.type!=="Race"?` <em class="spr">${esc(meta.type)}</em>`:""}</span>`;
     $("#rcSub").textContent=`Round ${R.rd} · ${R.circuit} · ${d.timed?`${Math.round(((d.end||0)-(d.start||0))/60)} min session`:`${d.total} laps`} · ${new Date(meta.date).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`;
-    rcStopRadio();rcBuildShell(d);RCX.t=d.tMin;rcRender(true);$("#rcLoading").hidden=true;
+    $("#p-race-centre").classList.remove("rc-first");rcStopRadio();rcBuildShell(d);RCX.t=d.tMin;rcRender(true);$("#rcLoading").hidden=true;
     const w=d.result&&d.result[0]&&d.dm[d.result[0][1]];
     $("#rcResult").innerHTML=(d.result||[]).slice(0,10).map(r=>{const x=d.dm[r[1]];if(!x)return "";const best=Array.isArray(r[6])?r[6].filter(v=>v!=null).pop():d.timed?r[6]:null;return `<span class="rr-chip" style="--team:${x.col}"><b>${r[0]??"–"}</b>${x.c}${best?` <span class="mono rr-t">${fmtLap(best)}</span>`:""}</span>`}).join("");
     $("#rcResH").textContent=d.note?"No times set":d.timed?"Classification · top 10":"Final classification · top 10";
@@ -3004,7 +3023,7 @@ function themeApply(t,save){
 /* ================= ROUTING ================= */
 const ROUTES=["news","standings","race-centre","replay","schedule","tracks","title-fight","travel","games","learn"];
 /* each section's title and description: the browser tab here, and each address's own <head> (scripts/build_pages.py reads this line) */
-const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 stories in 60 words","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story in 60 words, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"Every F1 circuit in 3D: explore all 2026 tracks","d":"Spin, zoom and fly around every 2026 Formula 1 circuit in 3D, built from real pole-lap telemetry: speed, gears, elevation and corner names.","h":"Every F1 circuit in 3D","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
+const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 headlines","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story, updated every five minutes, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"Every F1 circuit in 3D: explore all 2026 tracks","d":"Spin, zoom and fly around every 2026 Formula 1 circuit in 3D, built from real pole-lap telemetry: speed, gears, elevation and corner names.","h":"Every F1 circuit in 3D","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
 const HOME_TITLE="Pit Wall F1 · Every F1 Stat, Every Lap, Every Track",HOME_H1="Pit Wall F1: live Formula 1 2026 standings, stats, race replays and 3D tracks";
 function routeMeta(h){const m=ROUTE_META[h];if(m)return m;const t=h.match(/^tracks\/([\w-]+)/);if(t&&typeof TRACK_INFO!=="undefined"&&TRACK_INFO[t[1]]){const I=TRACK_INFO[t[1]];return{t:`${I.full} in 3D: F1 track map and pole lap`,h:`${I.full} in 3D`,c:`/circuits/${t[1]}/`}}return ROUTE_META[h.split("/")[0]]||null}
 function setRouteMeta(h){const m=h?routeMeta(h):null;document.title=m?`${m.t} · Pit Wall F1`:HOME_TITLE;const e=document.querySelector(".pw-h1");if(e)e.textContent=m?m.h:HOME_H1;
@@ -3086,14 +3105,22 @@ function nwInit(){
 function nwLeave(){clearInterval(NW.timer);NW.timer=0;const b=$("#nwNew");if(b)b.hidden=true}
 
 let replayDrawn=false;
+function showOnly(id,home){  // put this section in the page and park the rest
+  const main=$("main"),end=$("#panelEnd"),hero=$(".hero"),p=$("#"+id);
+  if(home){if(hero.parentNode!==main)main.insertBefore(hero,main.querySelector(".pw-h1").nextSibling)}else if(hero.parentNode!==PARK)PARK.appendChild(hero);
+  if(p.parentNode!==main)main.insertBefore(p,end);
+  main.querySelectorAll(":scope > section.panel").forEach(x=>{if(x!==p)PARK.appendChild(x)});
+  document.documentElement.classList.toggle("is-home",home);if(home)document.dispatchEvent(new Event("pw:home"));
+}
 function route(){
   const h=location.pathname.split("/").filter(Boolean).join("/");
   setRouteMeta(h);
   const isLegal=Object.prototype.hasOwnProperty.call(LEGAL_ROUTES,h);
-  $(".hero").hidden=isLegal;$("#p-legal").hidden=!isLegal;
-  if(isLegal){ROUTES.forEach(x=>{$("#p-"+x).hidden=true});document.querySelectorAll("nav.tabs a").forEach(a=>a.removeAttribute("aria-current"));renderLegal(h);gmLeave();if(typeof rcPause==="function"&&RCX.playing)rcPause();scrollTo(0,0);return}
+  $("#p-legal").hidden=!isLegal;
+  if(isLegal){showOnly("p-legal",false);ROUTES.forEach(x=>{$("#p-"+x).hidden=true});document.querySelectorAll("nav.tabs a").forEach(a=>a.removeAttribute("aria-current"));renderLegal(h);gmLeave();if(typeof rcPause==="function"&&RCX.playing)rcPause();scrollTo(0,0);return}
   const hb=h.split("/")[0],r=ROUTES.includes(hb)?hb:"standings";
   ROUTES.forEach(x=>{$("#p-"+x).hidden=x!==r});
+  showOnly("p-"+r,h==="");
   {const cta=$("#learnCta");if(cta){if(r==="learn")cta.setAttribute("aria-current","page");else cta.removeAttribute("aria-current")}}
   navCenter(r);
   const navHref=r==="standings"?"/":"/"+r;
@@ -3118,8 +3145,7 @@ function go(path,opt){
   history[opt.replace?"replaceState":"pushState"](null,"",path);route();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname})}catch(e){}
   if(opt.hash&&hashTo(opt.hash))return;
-  if(opt.top){scrollTo({top:0,behavior:"auto"});return}
-  if(opt.scroll!==false){const p=document.querySelector("section.panel:not([hidden])");if(p)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+  if(opt.top||opt.scroll!==false)scrollTo({top:0,behavior:"auto"});  // a section starts at the top of its own page
 }
 document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -3150,7 +3176,7 @@ function renderLastRace(){
    YouTube in privacy-enhanced mode and only loads when someone opens it. */
 const HL_ORDER=["Practice 1","Practice 2","Practice 3","Sprint Qualifying","Sprint","Qualifying","Race"];
 const HL_SHORT={"Practice 1":"FP1","Practice 2":"FP2","Practice 3":"FP3","Sprint Qualifying":"Sprint Quali","Sprint":"Sprint","Qualifying":"Qualifying","Race":"Race"};
-let HL={};
+let HL=SEED.hl||{};
 const hlFor=rd=>HL[String(rd)]||{};
 const hlBest=rd=>{const h=hlFor(rd);return ["Race","Sprint","Qualifying","Sprint Qualifying","Practice 3","Practice 2","Practice 1"].find(k=>h[k])};
 const HL_ICON='<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="currentColor"/><path d="M8 4v6l5-3z" fill="#fff"/></svg>';
@@ -3187,6 +3213,6 @@ if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")histor
 renderFooter();renderPulse();renderPicks();
 try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){RCX.pending=+q;history.replaceState(null,"","/race-centre")}}catch(e){}
 rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawLegend();drawReplay();renderSessions(new Date());
-route();if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);tickCountdown();setInterval(tickCountdown,1000);
+route();tickCountdown();document.documentElement.classList.remove("boot","boot-s");if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);setInterval(tickCountdown,1000);
 if(!reduce)setTimeout(()=>runLights(false),400);
 })();

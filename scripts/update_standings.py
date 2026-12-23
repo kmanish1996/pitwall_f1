@@ -45,13 +45,21 @@ def compute(A):
     completed = 0
     while completed + 1 in by_round and "Race" in by_round[completed + 1]: completed += 1
     pts = {d["code"]: [0] * completed for d in drivers}
+    team_pts = {t: 0 for t in dict.fromkeys(d["team"] for d in drivers)}
     results, sprint = {}, {}
     for rd in range(1, completed + 1):
         for kind, sk in by_round[rd].items():
             d = json.load(open(os.path.join(ROOT, "data", f"{sk}.json")))
-            code = {x["n"]: x["c"] for x in d["drivers"]}
+            code = {x["n"]: x["c"] for x in d["drivers"]}; car = {x["n"]: x["t"] for x in d["drivers"]}
+            if not any(r[5] for r in d["result"]):
+                raise SystemExit(f"Round {rd} {kind} ({sk}) has no points for anyone, so the championship would be wrong. "
+                                 "Fix data/%s.json (scripts/official_results.py) before updating the standings." % sk)
             for r in d["result"]:
                 c = code.get(r[1])
+                # a team scores with whoever drives its car, so a substitute's points go to that day's team
+                t = car.get(r[1]) or team_of.get(c)
+                if r[5] and t not in team_pts: raise SystemExit(f"Round {rd}: unknown team {t!r} for {c}")
+                if r[5]: team_pts[t] += int(r[5])
                 if c not in pts:
                     if c and r[5]: print(f"  note: {c} scored {r[5]} in round {rd} but isn't in DRIVERS; add them to the page to count it")
                     continue
@@ -66,9 +74,7 @@ def compute(A):
     for v in results.values(): wins[v[0]] = wins.get(v[0], 0) + 1
     total = {c: sum(v) for c, v in pts.items()}
     order = sorted(drivers, key=lambda d: (-total[d["code"]], -wins.get(d["code"], 0)))
-    teams = {}
-    for d in drivers: teams[d["team"]] = teams.get(d["team"], 0) + total[d["code"]]
-    cons = sorted(teams.items(), key=lambda x: -x[1])
+    cons = sorted(team_pts.items(), key=lambda x: -x[1])
     return completed, order, total, pts, cons, results, sprint
 
 

@@ -3,8 +3,8 @@
 > Pit Wall F1 (pitwallf1.in) is an unofficial Formula 1 fan hub for the 2026 season: championship standings, every race result, lap-by-lap replays with team radio, an interactive 3D model of every circuit built from real pole-lap telemetry, the calendar with lap records, race travel planning, and F1 games. Data comes from OpenF1 and updates automatically after every session.
 
 Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
-- World champion: Kimi Antonelli (Mercedes), 430 points; P2 Max Verstappen 316; P3 George Russell 292.
-- Constructors: Mercedes 722, Ferrari 538, McLaren 457.
+- World champion: Kimi Antonelli (Mercedes), 442 points; P2 Max Verstappen 341; P3 George Russell 294.
+- Constructors: Mercedes 736, Ferrari 545, Red Bull Racing 485.
 - Last race: Abu Dhabi Grand Prix, won by Max Verstappen.
 - The season is complete.
 

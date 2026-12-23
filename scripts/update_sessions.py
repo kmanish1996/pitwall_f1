@@ -204,6 +204,12 @@ def pack(sk, meta, raw, track):
         dur = [r3(num(x)) for x in dur] if isinstance(dur, list) else r3(num(dur))
         gap = [r3(num(x)) if num(x) is not None else x for x in gap] if isinstance(gap, list) else (r3(gap) if num(gap) is not None else gap)
         R.append([r.get("position") if isinstance(r.get("position"), int) else None, r["driver_number"], r.get("number_of_laps"), gap, st, r.get("points") or 0, dur])
+    if kind == "race" and R and not any(r[5] for r in R):
+        # OpenF1 sometimes lists the finishing order without points (Las Vegas 2026): score it from the points table
+        table = [8, 7, 6, 5, 4, 3, 2, 1] if "Sprint" in meta["session_name"] else [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+        for r in R:
+            if r[0] and r[0] <= len(table) and r[4] not in ("DSQ", "DNS"): r[5] = table[r[0] - 1]
+        print("  OpenF1 gave no points for this race; scored it from the finishing order")
     if kind == "race":
         for n, rows in L.items():
             if rows and rows[-1][2] is None:

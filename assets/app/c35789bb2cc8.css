@@ -204,6 +204,17 @@ button.sess{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 .winbar span{font-family:var(--f-display);font-weight:800;font-size:12px;font-style:normal;color:#0A0C11;white-space:nowrap}
 
 /* ---------- panels ---------- */
+.s27-ss{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font-size:13px}
+.s27-ss li{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}.s27-ss time{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}.s27-ss .gp{color:var(--fg);font-weight:700}
+html{scrollbar-gutter:stable}
+.boot-s :is(.sec-about,.tv-sec,.nw-note,.p-sub,.cal-note,.tr-grid,.controls,footer,.site-foot){visibility:hidden}#nwFeed:empty{min-height:100vh}
+section.panel{min-height:calc(100vh - 100px)}#p-standings{min-height:0}#cal27:empty{min-height:100vh}
+/* before the first replay is in, show only the picker, the loading line and the list of races */
+.rc-first :is(.rc-bar,.rc-ctl,.rc-legend,.rc-grid,.rc-note){display:none}.rc-first .rc-loading{min-height:60vh}.rc-first .sec-about{visibility:hidden}
+/* until the app has drawn the page, hold back what would otherwise move (the class is set in the head, home page only) */
+.boot :is(.hero-side,.hero-subs,.tzline,.off-calw,section.panel,footer,.site-foot){visibility:hidden}
+.xm-slot{display:none}.xm-hold .xm-slot{display:block;margin:30px 0 4px;height:240px}@media (max-width:980px){.xm-hold .xm-slot{height:390px;margin-top:34px}}
+html:not(.is-home):not(.boot) .xm-banner{display:none}
 section.panel{padding-top:28px;scroll-margin-top:60px}
 section.panel[hidden]{display:none!important}
 .p-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
@@ -1264,9 +1275,10 @@ nav.tabs a:first-child{padding-left:0}
 .off-hl a:hover{border-color:#FF0033}
 .off-hl a i{font-style:normal;font:800 11px var(--f-display);letter-spacing:.08em;color:#FF4D6A;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px}
 .off-hl svg.flag{border-radius:2px}
-.off-news{display:grid;gap:7px;margin:2px 0}
+.off-news{display:grid;gap:7px;margin:2px 0;min-height:172px;align-content:start}
 .off-news a{display:block;color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.3;padding-left:10px;border-left:2px solid var(--line)}
 .off-news a:hover{border-left-color:var(--red);color:var(--fg)}
+.off-news a{overflow:hidden;max-height:53px}
 .off-news a small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
 .off-rx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .off-rx b{font:700 40px/1 var(--f-mono);color:var(--amber);letter-spacing:-.02em}
