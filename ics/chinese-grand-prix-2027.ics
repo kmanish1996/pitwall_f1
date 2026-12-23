@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r5-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270416T053000Z
+DTEND:20270416T063000Z
+SUMMARY:Chinese Grand Prix: Practice 1
+LOCATION:Shanghai International Circuit\, Shanghai
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r5-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270416T090000Z
+DTEND:20270416T100000Z
+SUMMARY:Chinese Grand Prix: Practice 2
+LOCATION:Shanghai International Circuit\, Shanghai
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r5-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270417T043000Z
+DTEND:20270417T053000Z
+SUMMARY:Chinese Grand Prix: Practice 3
+LOCATION:Shanghai International Circuit\, Shanghai
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r5-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270417T080000Z
+DTEND:20270417T090000Z
+SUMMARY:Chinese Grand Prix: Qualifying
+LOCATION:Shanghai International Circuit\, Shanghai
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r5-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270418T070000Z
+DTEND:20270418T090000Z
+SUMMARY:🏁 Chinese Grand Prix
+LOCATION:Shanghai International Circuit\, Shanghai
+DESCRIPTION:Round 5 of 24. Full timetable: https://pitwallf1.in/races/chine
+ se-grand-prix-2027/
+URL:https://pitwallf1.in/races/chinese-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

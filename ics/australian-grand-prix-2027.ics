@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r3-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270402T013000Z
+DTEND:20270402T023000Z
+SUMMARY:Australian Grand Prix: Practice 1
+LOCATION:Albert Park\, Melbourne
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r3-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270402T053000Z
+DTEND:20270402T061500Z
+SUMMARY:Australian Grand Prix: Sprint Qualifying
+LOCATION:Albert Park\, Melbourne
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r3-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270403T010000Z
+DTEND:20270403T020000Z
+SUMMARY:Australian Grand Prix: Sprint
+LOCATION:Albert Park\, Melbourne
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r3-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270403T050000Z
+DTEND:20270403T060000Z
+SUMMARY:Australian Grand Prix: Qualifying
+LOCATION:Albert Park\, Melbourne
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r3-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270404T050000Z
+DTEND:20270404T070000Z
+SUMMARY:🏁 Australian Grand Prix
+LOCATION:Albert Park\, Melbourne
+DESCRIPTION:Round 3 of 24. Full timetable: https://pitwallf1.in/races/austr
+ alian-grand-prix-2027/
+URL:https://pitwallf1.in/races/australian-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

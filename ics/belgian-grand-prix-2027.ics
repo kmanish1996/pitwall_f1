@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r12-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270723T113000Z
+DTEND:20270723T123000Z
+SUMMARY:Belgian Grand Prix: Practice 1
+LOCATION:Spa-Francorchamps\, Spa
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r12-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270723T150000Z
+DTEND:20270723T160000Z
+SUMMARY:Belgian Grand Prix: Practice 2
+LOCATION:Spa-Francorchamps\, Spa
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r12-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270724T103000Z
+DTEND:20270724T113000Z
+SUMMARY:Belgian Grand Prix: Practice 3
+LOCATION:Spa-Francorchamps\, Spa
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r12-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270724T140000Z
+DTEND:20270724T150000Z
+SUMMARY:Belgian Grand Prix: Qualifying
+LOCATION:Spa-Francorchamps\, Spa
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r12-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270725T130000Z
+DTEND:20270725T150000Z
+SUMMARY:🏁 Belgian Grand Prix
+LOCATION:Spa-Francorchamps\, Spa
+DESCRIPTION:Round 12 of 24. Full timetable: https://pitwallf1.in/races/belg
+ ian-grand-prix-2027/
+URL:https://pitwallf1.in/races/belgian-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

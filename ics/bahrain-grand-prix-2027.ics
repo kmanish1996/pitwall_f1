@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r1-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270312T113000Z
+DTEND:20270312T123000Z
+SUMMARY:Bahrain Grand Prix: Practice 1
+LOCATION:Bahrain International Circuit\, Sakhir
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r1-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270312T153000Z
+DTEND:20270312T161500Z
+SUMMARY:Bahrain Grand Prix: Sprint Qualifying
+LOCATION:Bahrain International Circuit\, Sakhir
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r1-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270313T120000Z
+DTEND:20270313T130000Z
+SUMMARY:Bahrain Grand Prix: Sprint
+LOCATION:Bahrain International Circuit\, Sakhir
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r1-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270313T160000Z
+DTEND:20270313T170000Z
+SUMMARY:Bahrain Grand Prix: Qualifying
+LOCATION:Bahrain International Circuit\, Sakhir
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r1-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270314T150000Z
+DTEND:20270314T170000Z
+SUMMARY:🏁 Bahrain Grand Prix
+LOCATION:Bahrain International Circuit\, Sakhir
+DESCRIPTION:Round 1 of 24. Full timetable: https://pitwallf1.in/races/bahra
+ in-grand-prix-2027/
+URL:https://pitwallf1.in/races/bahrain-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r17-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271001T103000Z
+DTEND:20271001T113000Z
+SUMMARY:Turkish Grand Prix: Practice 1
+LOCATION:Istanbul Park\, Istanbul
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r17-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271001T140000Z
+DTEND:20271001T150000Z
+SUMMARY:Turkish Grand Prix: Practice 2
+LOCATION:Istanbul Park\, Istanbul
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r17-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271002T093000Z
+DTEND:20271002T103000Z
+SUMMARY:Turkish Grand Prix: Practice 3
+LOCATION:Istanbul Park\, Istanbul
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r17-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271002T130000Z
+DTEND:20271002T140000Z
+SUMMARY:Turkish Grand Prix: Qualifying
+LOCATION:Istanbul Park\, Istanbul
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r17-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271003T120000Z
+DTEND:20271003T140000Z
+SUMMARY:🏁 Turkish Grand Prix
+LOCATION:Istanbul Park\, Istanbul
+DESCRIPTION:Round 17 of 24. Full timetable: https://pitwallf1.in/races/turk
+ ish-grand-prix-2027/
+URL:https://pitwallf1.in/races/turkish-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

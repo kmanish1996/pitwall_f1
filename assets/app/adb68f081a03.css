@@ -1352,4 +1352,11 @@ nav.tabs a:first-child{padding-left:0}
 .s27-in::after{content:"→";margin-left:auto;font:700 20px/1 var(--f-body);color:var(--red);transition:transform .15s}.s27-in:hover{border-color:var(--red)}.s27-in:hover::after{transform:translateX(4px)}
 .s27-in .flag{flex:none;border-radius:3px}.s27-in b{display:block;font:800 18px/1.15 var(--f-display);text-transform:uppercase;letter-spacing:.03em}.s27-in small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
 .s27-go:hover{border-color:var(--muted)}
+.sc h4 a{color:inherit;text-decoration:none}.sc h4 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.s27-act{display:flex;gap:8px;margin-top:auto;padding-top:4px}.s27-act button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 10px;font:800 13px var(--f-display);letter-spacing:.07em;text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer;white-space:nowrap}
+@media (max-width:380px){.s27-act button{font-size:12px;letter-spacing:.03em;padding:8px 7px;gap:6px}}.s27-act button:hover{border-color:var(--muted)}.s27-act button[aria-expanded="true"]{border-color:var(--red)}
+.s27-act svg{width:18px;height:18px;fill:none;stroke:var(--red);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.s27-act [data-act="share"] svg{stroke:#25D366}.s27-act svg .f{fill:#25D366;stroke:none}
+.s27-pop:not([hidden]){display:grid;border:1px solid var(--line);border-radius:6px;overflow:hidden}.s27-pop :is(a,button){display:block;width:100%;text-align:left;padding:10px 13px;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;cursor:pointer;font:inherit}
+.s27-pop>:first-child{border-top:0}.s27-pop :is(a,button):hover{background:color-mix(in srgb,var(--fg) 6%,transparent)}.s27-pop b{display:block;font:700 15px/1.25 var(--f-body)}.s27-pop small{color:var(--muted);font-size:13px}
+.s27-trip{align-self:flex-start;font-size:13px;color:var(--muted);text-underline-offset:3px}.s27-trip:hover{color:var(--fg)}
 .s27-go:hover::after{transform:translateX(3px)}

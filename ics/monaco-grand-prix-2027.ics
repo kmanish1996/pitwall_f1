@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r8-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270604T103000Z
+DTEND:20270604T113000Z
+SUMMARY:Monaco Grand Prix: Practice 1
+LOCATION:Circuit de Monaco\, Monte Carlo
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r8-sq@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270604T143000Z
+DTEND:20270604T151500Z
+SUMMARY:Monaco Grand Prix: Sprint Qualifying
+LOCATION:Circuit de Monaco\, Monte Carlo
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r8-spr@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270605T100000Z
+DTEND:20270605T110000Z
+SUMMARY:Monaco Grand Prix: Sprint
+LOCATION:Circuit de Monaco\, Monte Carlo
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r8-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270605T140000Z
+DTEND:20270605T150000Z
+SUMMARY:Monaco Grand Prix: Qualifying
+LOCATION:Circuit de Monaco\, Monte Carlo
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r8-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270606T130000Z
+DTEND:20270606T150000Z
+SUMMARY:🏁 Monaco Grand Prix
+LOCATION:Circuit de Monaco\, Monte Carlo
+DESCRIPTION:Round 8 of 24. Full timetable: https://pitwallf1.in/races/monac
+ o-grand-prix-2027/
+URL:https://pitwallf1.in/races/monaco-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r11-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270709T113000Z
+DTEND:20270709T123000Z
+SUMMARY:Austrian Grand Prix: Practice 1
+LOCATION:Red Bull Ring\, Spielberg
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r11-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270709T150000Z
+DTEND:20270709T160000Z
+SUMMARY:Austrian Grand Prix: Practice 2
+LOCATION:Red Bull Ring\, Spielberg
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r11-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270710T103000Z
+DTEND:20270710T113000Z
+SUMMARY:Austrian Grand Prix: Practice 3
+LOCATION:Red Bull Ring\, Spielberg
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r11-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270710T140000Z
+DTEND:20270710T150000Z
+SUMMARY:Austrian Grand Prix: Qualifying
+LOCATION:Red Bull Ring\, Spielberg
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r11-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270711T130000Z
+DTEND:20270711T150000Z
+SUMMARY:🏁 Austrian Grand Prix
+LOCATION:Red Bull Ring\, Spielberg
+DESCRIPTION:Round 11 of 24. Full timetable: https://pitwallf1.in/races/aust
+ rian-grand-prix-2027/
+URL:https://pitwallf1.in/races/austrian-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

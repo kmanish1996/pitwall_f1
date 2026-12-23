@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r22-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271119T003000Z
+DTEND:20271119T013000Z
+SUMMARY:Las Vegas Grand Prix: Practice 1
+LOCATION:Las Vegas Strip Circuit\, Las Vegas
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r22-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271119T040000Z
+DTEND:20271119T050000Z
+SUMMARY:Las Vegas Grand Prix: Practice 2
+LOCATION:Las Vegas Strip Circuit\, Las Vegas
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r22-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271120T003000Z
+DTEND:20271120T013000Z
+SUMMARY:Las Vegas Grand Prix: Practice 3
+LOCATION:Las Vegas Strip Circuit\, Las Vegas
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r22-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271120T040000Z
+DTEND:20271120T050000Z
+SUMMARY:Las Vegas Grand Prix: Qualifying
+LOCATION:Las Vegas Strip Circuit\, Las Vegas
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r22-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271121T040000Z
+DTEND:20271121T060000Z
+SUMMARY:🏁 Las Vegas Grand Prix
+LOCATION:Las Vegas Strip Circuit\, Las Vegas
+DESCRIPTION:Round 22 of 24. Full timetable: https://pitwallf1.in/races/las-
+ vegas-grand-prix-2027/
+URL:https://pitwallf1.in/races/las-vegas-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r16-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20270926T110000Z
+DTEND:20270926T130000Z
+SUMMARY:🏁 Azerbaijan Grand Prix
+LOCATION:Baku City Circuit\, Baku
+DESCRIPTION:Round 16 of 24. Full timetable: https://pitwallf1.in/races/azer
+ baijan-grand-prix-2027/
+URL:https://pitwallf1.in/races/azerbaijan-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

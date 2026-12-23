@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pit Wall F1//pitwallf1.in//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-r20-fp1@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271029T173000Z
+DTEND:20271029T183000Z
+SUMMARY:Mexico City Grand Prix: Practice 1
+LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r20-fp2@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271029T210000Z
+DTEND:20271029T220000Z
+SUMMARY:Mexico City Grand Prix: Practice 2
+LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r20-fp3@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271030T173000Z
+DTEND:20271030T183000Z
+SUMMARY:Mexico City Grand Prix: Practice 3
+LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r20-q@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271030T210000Z
+DTEND:20271030T220000Z
+SUMMARY:Mexico City Grand Prix: Qualifying
+LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-r20-gp@pitwallf1.in
+DTSTAMP:20260101T000000Z
+DTSTART:20271031T200000Z
+DTEND:20271031T220000Z
+SUMMARY:🏁 Mexico City Grand Prix
+LOCATION:Autódromo Hermanos Rodríguez\, Mexico City
+DESCRIPTION:Round 20 of 24. Full timetable: https://pitwallf1.in/races/mexi
+ co-city-grand-prix-2027/
+URL:https://pitwallf1.in/races/mexico-city-grand-prix-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -6,6 +6,202 @@
  "rounds": 23,
  "circuits": [
   {
+   "slug": "bahrain",
+   "name": "Bahrain International Circuit",
+   "city": "Sakhir",
+   "round": null,
+   "lengthKm": 5.412,
+   "corners": 15,
+   "firstF1Race": 2004,
+   "lapRecord": {
+    "time": "1:31.447",
+    "driver": "Pedro de la Rosa",
+    "team": "McLaren",
+    "year": 2005
+   },
+   "poleLap": {
+    "driver": "Oscar Piastri",
+    "year": 2025,
+    "time": "1:29.841",
+    "vmax": 315,
+    "vmin": 67,
+    "fullThrottle": 60,
+    "braking": 18,
+    "gearChanges": 48,
+    "elev": 16.2
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/bahrain.json",
+   "url": "https://pitwallf1.in/circuits/bahrain/"
+  },
+  {
+   "slug": "jeddah",
+   "name": "Jeddah Corniche Circuit",
+   "city": "Jeddah",
+   "round": null,
+   "lengthKm": 6.174,
+   "corners": 27,
+   "firstF1Race": 2021,
+   "lapRecord": {
+    "time": "1:30.734",
+    "driver": "Lewis Hamilton",
+    "team": "Mercedes",
+    "year": 2021
+   },
+   "poleLap": {
+    "driver": "Max Verstappen",
+    "year": 2025,
+    "time": "1:27.294",
+    "vmax": 338,
+    "vmin": 88,
+    "fullThrottle": 76,
+    "braking": 11,
+    "gearChanges": 33,
+    "elev": 2.2
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/jeddah.json",
+   "url": "https://pitwallf1.in/circuits/jeddah/"
+  },
+  {
+   "slug": "portimao",
+   "name": "Algarve International Circuit",
+   "city": "Portimão",
+   "round": null,
+   "lengthKm": 4.653,
+   "corners": 15,
+   "firstF1Race": 2020,
+   "lapRecord": {
+    "time": "1:18.750",
+    "driver": "Lewis Hamilton",
+    "team": "Mercedes",
+    "year": 2020
+   },
+   "poleLap": {
+    "driver": "Valtteri Bottas",
+    "year": 2021,
+    "time": "1:18.348",
+    "vmax": 314,
+    "vmin": 77,
+    "fullThrottle": 61,
+    "braking": 18,
+    "gearChanges": 36,
+    "elev": 28.0
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/portimao.json",
+   "url": "https://pitwallf1.in/circuits/portimao/"
+  },
+  {
+   "slug": "istanbul",
+   "name": "Istanbul Park",
+   "city": "Istanbul",
+   "round": null,
+   "lengthKm": 5.338,
+   "corners": 14,
+   "firstF1Race": 2005,
+   "lapRecord": {
+    "time": "1:24.770",
+    "driver": "Juan Pablo Montoya",
+    "team": "McLaren",
+    "year": 2005
+   },
+   "poleLap": {
+    "driver": "Valtteri Bottas",
+    "year": 2021,
+    "time": "1:22.998",
+    "vmax": 324,
+    "vmin": 85,
+    "fullThrottle": 67,
+    "braking": 16,
+    "gearChanges": 32,
+    "elev": 40.2
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/istanbul.json",
+   "url": "https://pitwallf1.in/circuits/istanbul/"
+  },
+  {
+   "slug": "imola",
+   "name": "Autodromo Enzo e Dino Ferrari",
+   "city": "Imola",
+   "round": null,
+   "lengthKm": 4.909,
+   "corners": 19,
+   "firstF1Race": 1980,
+   "lapRecord": {
+    "time": "1:15.484",
+    "driver": "Lewis Hamilton",
+    "team": "Mercedes",
+    "year": 2020
+   },
+   "poleLap": {
+    "driver": "Oscar Piastri",
+    "year": 2025,
+    "time": "1:14.670",
+    "vmax": 323,
+    "vmin": 104,
+    "fullThrottle": 68,
+    "braking": 13,
+    "gearChanges": 35,
+    "elev": 34.2
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/imola.json",
+   "url": "https://pitwallf1.in/circuits/imola/"
+  },
+  {
+   "slug": "paul-ricard",
+   "name": "Circuit Paul Ricard",
+   "city": "Le Castellet",
+   "round": null,
+   "lengthKm": 5.842,
+   "corners": 15,
+   "firstF1Race": 1971,
+   "lapRecord": {
+    "time": "1:32.740",
+    "driver": "Sebastian Vettel",
+    "team": "Ferrari",
+    "year": 2019
+   },
+   "poleLap": {
+    "driver": "Max Verstappen",
+    "year": 2021,
+    "time": "1:29.990",
+    "vmax": 329,
+    "vmin": 83,
+    "fullThrottle": 61,
+    "braking": 17,
+    "gearChanges": 40,
+    "elev": 29.9
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/paul-ricard.json",
+   "url": "https://pitwallf1.in/circuits/paul-ricard/"
+  },
+  {
+   "slug": "sochi",
+   "name": "Sochi Autodrom",
+   "city": "Sochi",
+   "round": null,
+   "lengthKm": 5.848,
+   "corners": 18,
+   "firstF1Race": 2014,
+   "lapRecord": {
+    "time": "1:35.761",
+    "driver": "Lewis Hamilton",
+    "team": "Mercedes",
+    "year": 2019
+   },
+   "poleLap": {
+    "driver": "Lewis Hamilton",
+    "year": 2020,
+    "time": "1:31.304",
+    "vmax": 333,
+    "vmin": 105,
+    "fullThrottle": 66,
+    "braking": 15,
+    "gearChanges": 50,
+    "elev": 2.0
+   },
+   "trackData": "https://pitwallf1.in/data/tracks/sochi.json",
+   "url": "https://pitwallf1.in/circuits/sochi/"
+  },
+  {
    "slug": "albert-park",
    "name": "Albert Park Circuit",
    "city": "Melbourne",
