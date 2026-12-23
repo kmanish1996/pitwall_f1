@@ -315,14 +315,6 @@ button.t-row:hover{background:color-mix(in srgb,var(--team) 12%,var(--panel))}
 .ticks span{font-family:var(--f-mono);font-size:9px;color:var(--muted);text-align:center}
 @media (max-width:560px){.ticks{display:none}}
 
-.linechart{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.lc-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.lc-legend button{display:inline-flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:2px;padding:4px 9px;font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.05em}
-.lc-legend button i{width:10px;height:3px;background:var(--team)}
-.lc-legend button[aria-pressed="false"]{opacity:.4}
-.svgbox{overflow-x:auto}
-.svgbox svg{display:block;min-width:560px;width:100%;height:auto}
-.lc-tip{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-height:18px;margin-top:6px}
 
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
