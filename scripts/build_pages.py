@@ -1091,7 +1091,7 @@ def build_next_season(tc, team_link, name_link):
 
 
 NS_CSS = ("<style>details.wk{border:1px solid var(--line);border-radius:4px;margin:8px 0;background:var(--panel)}details.wk summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}"
-          "@media (max-width:640px){table.cal td.n,table.cal td.n[data-local],table.cal th.n{white-space:normal;min-width:104px;font-size:12.5px}table.cal td:nth-child(2){min-width:128px}}"
+          "@media (max-width:640px){table.cal td.n,table.cal td.n[data-local],table.cal th.n{white-space:normal;min-width:94px;font-size:12.5px}table.cal :is(td,th){padding-left:6px;padding-right:6px}table.cal td:nth-child(2){min-width:128px}}"
           "details.wk summary>span:last-child{color:var(--muted);font-size:14px;margin-left:auto}details.wk .tbl{margin:0 14px 14px}td.n[data-local]{white-space:nowrap}"
           ".tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:3px;background:#FFC93C;color:#111;vertical-align:1px}"
           ".tag.new{background:#2FD480}.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:1px}"
