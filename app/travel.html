@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>F1 2027 travel planner: race dates, ticket prices and trip costs · Pit Wall F1</title>
-<meta name="description" content="Plan a trip to a 2027 Formula 1 race: every race weekend&#x27;s dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.">
+<title>F1 2027 trip planner: find a race for your budget · Pit Wall F1</title>
+<meta name="description" content="Which 2027 Formula 1 race can you afford? Set a budget and see all 24 races light up, with ticket prices, flights, hotels, the best seats and how to get there.">
 <link rel="canonical" href="https://pitwallf1.in/travel">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="keywords" content="Pit Wall F1, pitwallf1, F1 stats, F1, Formula 1, F1 2026, F1 standings, F1 results, next F1 race, F1 schedule, F1 live, Grand Prix, F1 for beginners, F1 explained, F1 games, fast cars, motorsport">
@@ -13,16 +13,16 @@
 <meta property="og:site_name" content="Pit Wall F1">
 <meta name="application-name" content="Pit Wall F1">
 <meta name="apple-mobile-web-app-title" content="Pit Wall F1">
-<meta property="og:title" content="F1 2027 travel planner: race dates, ticket prices and trip costs · Pit Wall F1">
-<meta property="og:description" content="Plan a trip to a 2027 Formula 1 race: every race weekend&#x27;s dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.">
+<meta property="og:title" content="F1 2027 trip planner: find a race for your budget · Pit Wall F1">
+<meta property="og:description" content="Which 2027 Formula 1 race can you afford? Set a budget and see all 24 races light up, with ticket prices, flights, hotels, the best seats and how to get there.">
 <meta property="og:url" content="https://pitwallf1.in/travel">
-<meta property="og:image" content="https://pitwallf1.in/assets/og/calendar.jpg">
+<meta property="og:image" content="https://pitwallf1.in/assets/og/travel.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="F1 2027 travel planner: race dates, ticket prices and trip costs · Pit Wall F1">
-<meta name="twitter:description" content="Plan a trip to a 2027 Formula 1 race: every race weekend&#x27;s dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.">
-<meta name="twitter:image" content="https://pitwallf1.in/assets/og/calendar.jpg">
+<meta name="twitter:title" content="F1 2027 trip planner: find a race for your budget · Pit Wall F1">
+<meta name="twitter:description" content="Which 2027 Formula 1 race can you afford? Set a budget and see all 24 races light up, with ticket prices, flights, hotels, the best seats and how to get there.">
+<meta name="twitter:image" content="https://pitwallf1.in/assets/og/travel.jpg">
 <meta name="theme-color" content="#0A0C11">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem("pw_theme");if(t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/app/23eca698310b.css">
+<link rel="stylesheet" href="/assets/app/126610001380.css">
 
 <header class="strip">
   <div class="strip-in">
@@ -90,91 +90,27 @@
 
   <!-- RACE CENTRE -->
 
-  <!-- TRAVEL -->
-  <section class="panel" id="p-travel">
-    <div class="tv-hero">
-      <div><div class="label">Plan your 2027 race weekend</div><h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:900;font-style:italic">Race travel 2027</h2>
-        <p>Every 2027 race weekend with its dates: compare ticket prices across the circuits, cost a trip from your country, and learn how to get close to the drivers. See the full <a href="/f1-calendar-2027/">2027 calendar</a>.</p></div>
-      <div class="home"><span id="homeFlag"></span><label for="homeSel"><span class="label">Prices for fans in</span><select id="homeSel"></select></label></div>
+  <!-- TRAVEL (assets/travel/: travel.js, travel.css, scenes.js; races and prices in data/travel.json) -->
+  <section class="panel tx" id="p-travel">
+    <link rel="stylesheet" href="/assets/travel/travel.css">
+    <div class="tx-cabin">
+      <div class="tx-hi"><h2>Pick your window seat</h2><p>24 races, 24 places to fall for in 2027. Tell us your budget and we'll show you how far it goes.</p></div>
+      <div class="tx-wins" data-t="win"></div>
+      <div class="tx-plan" data-t="plan"></div>
     </div>
-    <div class="answers" id="answers"></div>
-
-    <div class="tv-sec" id="t-prices">
-      <h3>Ticket prices by circuit</h3>
-      <div class="tv-sub"><p>Official 3-day prices, cheapest first, with each race's 2027 dates. Prices are the published 2026 rates until 2027 tickets go on sale. Select a race to cost a trip.</p>
-        <div class="seg" role="group" aria-label="Ticket type" id="tierSeg">
-          <button type="button" data-t="ga" aria-pressed="false">General admission</button>
-          <button type="button" data-t="cheap" aria-pressed="true">Grandstand</button>
-          <button type="button" data-t="main" aria-pressed="false">Main grandstand</button>
-        </div></div>
-      <div class="pricebars" id="priceBars"></div>
-      <p class="est" id="priciestNote" style="margin-top:8px"></p>
-      <p class="est" style="margin-top:4px">New for 2027: the Portuguese GP (Portimão, 18–20 Jun) and the Turkish GP (Istanbul Park, 1–3 Oct). Their ticket prices are not published yet.</p>
-    </div>
-
-    <div class="tv-sec" id="t-plan">
-      <h3>Trip cost planner</h3>
-      <div class="tv-sub"><p>Tickets, flights, hotel and spending for a race weekend.</p></div>
-      <div class="planner">
-        <div class="box pl-form">
-          <div class="fld"><label class="label" for="plVenue">Grand Prix</label><select id="plVenue"></select></div>
-          <div class="fld"><label class="label" for="plTier">Ticket</label><select id="plTier"></select></div>
-          <div class="two">
-            <div class="fld"><div class="fld-row"><label class="label" for="plPeople">Travellers</label><output id="plPeopleOut">2</output></div><input type="range" id="plPeople" min="1" max="6" value="2"></div>
-            <div class="fld"><div class="fld-row"><label class="label" for="plNights">Nights</label><output id="plNightsOut">3</output></div><input type="range" id="plNights" min="1" max="7" value="3"></div>
-          </div>
-          <div class="fld"><span class="label">Hotel</span>
-            <div class="seg" role="group" aria-label="Hotel level" id="plHotel">
-              <button type="button" data-h="budget" aria-pressed="false">Budget</button>
-              <button type="button" data-h="mid" aria-pressed="true">Mid-range</button>
-              <button type="button" data-h="premium" aria-pressed="false">Premium</button>
-            </div></div>
-          <div class="fld"><label class="label" for="plFlight">Return flight per person</label>
-            <div class="flight"><input type="number" id="plFlight" min="0" step="10" inputmode="numeric"><span class="cur" id="plFlightCur">USD</span><button type="button" class="linkbtn" id="plFlightReset">Use estimate</button></div>
-            <span class="est" id="plFlightNote"></span></div>
-          <div class="fld"><div class="fld-row"><label class="label" for="plMerch">Merch per person</label><output id="plMerchOut"></output></div><input type="range" id="plMerch" min="0" max="400" step="10" value="80"></div>
-          <div class="total">
-            <span class="label">Estimated trip total</span>
-            <div class="total-v" id="plTotal">0</div>
-            <span class="est" id="plPer"></span>
-            <div class="stack" id="plStack"></div>
-            <div id="plLines"></div>
-          </div>
-        </div>
-        <div class="box" id="guide"></div>
-      </div>
-    </div>
-
-    <div class="tv-sec" id="t-meet">
-      <h3>Meet the drivers and live the weekend</h3>
-      <div class="tv-sub"><p>Where fans actually get close to the stars.</p></div>
-      <div class="meet">
-        <div class="mt"><span class="when">Thursday</span><h4>Autograph sessions</h4><p>Most circuits hold a driver signing on Thursday, often at the Fan Zone stage. Places are limited and are often handed out by wristband, so check the circuit app and arrive early.</p></div>
-        <div class="mt"><span class="when">Thursday · Friday</span><h4>Pit lane walk</h4><p>Walk past the garages and watch crews practise pit stops. Some circuits include it with weekend tickets. Official F1 Experiences packages run quieter walks while the track is closed to the public.</p></div>
-        <div class="mt"><span class="when">Friday · Saturday</span><h4>Fan Zone stage</h4><p>Drivers and team bosses appear for interviews and fan forums, often straight after qualifying. Arrive early for a spot near the stage.</p></div>
-        <div class="mt"><span class="when">Sunday</span><h4>Drivers' parade</h4><p>Before the race, drivers ride a lap of the circuit and wave to every stand. Seats at the front of a grandstand get the closest look.</p></div>
-        <div class="mt"><span class="when">After the race</span><h4>Track invasion</h4><p>At several circuits, including Monza, marshals open the track after the chequered flag so fans can gather under the podium.</p></div>
-        <div class="mt"><span class="when">Any day</span><h4>Packages and hospitality</h4><p>F1 Experiences packages add guided track tours, pit lane walks and trophy photos. Paddock Club and team hospitality cost thousands per person and put you above the pit lane.</p></div>
-      </div>
-    </div>
-
-    <div class="tv-sec" id="t-check">
-      <h3>First-timer checklist</h3>
-      <div class="tv-sub"><p>Tick items off as you pack. Your list stays in this browser.</p></div>
-      <div class="ck-wrap">
-        <div class="ck-prog"><span class="bar"><i id="ckBar" style="width:0"></i></span><span class="label" id="ckCount"></span></div>
-        <div class="checklist" id="checklist"></div>
-      </div>
-    </div>
-    <p class="tv-foot">Ticket prices are official 2026 circuit prices compiled by GP Destinations (May 2026, before fees). Currency conversion uses late-October 2026 rates. Hotel, food and flight figures are planning estimates, not quotes: race weekends often push hotel prices far above normal, so book early.</p>
-<style>.sec-about{margin:28px 0 8px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}.sec-about h2{margin:0 0 8px;font-size:26px}.sec-about h3{margin:18px 0 6px;font-size:18px}.sec-about p,.sec-about li{color:var(--muted);line-height:1.55;max-width:80ch}.sec-about b{color:var(--fg)}.sec-about table{border-collapse:collapse;width:100%;max-width:640px;font-size:14px}.sec-about td,.sec-about th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.sec-about td.n,.sec-about th.n{text-align:right;font-family:var(--f-mono)}.sec-about a{color:var(--fg)}.sec-2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}@media (max-width:800px){.sec-2{grid-template-columns:1fr}}</style><section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Planning a trip to a 2027 F1 race</h2>
-<p>The 2027 season has 24 races, from Bahrain in March to Abu Dhabi in December, with the Portuguese Grand Prix (18–20 Jun) and the Turkish Grand Prix (1–3 Oct) back on the calendar. Ticket prices below are the published 2026 rates, the best guide until each race puts 2027 tickets on sale.</p>
-<p>Three-day tickets range from <b>$68 for general admission at the Chinese GP</b> to <b>$2,051 for a main grandstand seat at the Las Vegas GP</b>. A typical main grandstand ticket costs about $800. 2 races sell no general admission at all, so a grandstand seat is the only way in.</p>
-<h3>Cheapest races to go to (3-day general admission)</h3><table><thead><tr><th>Grand Prix</th><th>City</th><th class="n">From</th></tr></thead><tbody><tr><td>Chinese GP</td><td>Shanghai</td><td class="n">$68</td></tr><tr><td>Japanese GP</td><td>Suzuka</td><td class="n">$122</td></tr><tr><td>Italian GP</td><td>Monza</td><td class="n">$140</td></tr><tr><td>Azerbaijan GP</td><td>Baku</td><td class="n">$140</td></tr><tr><td>Saudi Arabian GP</td><td>Jeddah</td><td class="n">$140</td></tr></tbody></table>
-<h3>Most expensive main grandstands</h3><table><thead><tr><th>Grand Prix</th><th>City</th><th class="n">3 days</th></tr></thead><tbody><tr><td>Las Vegas GP</td><td>Las Vegas</td><td class="n">$2,051</td></tr><tr><td>Mexico City GP</td><td>Mexico City</td><td class="n">$1,678</td></tr><tr><td>Singapore GP</td><td>Singapore</td><td class="n">$1,384</td></tr><tr><td>Spanish GP</td><td>Madrid</td><td class="n">$1,360</td></tr><tr><td>United States GP</td><td>Austin</td><td class="n">$1,310</td></tr></tbody></table>
-<h3>Planning tips</h3><ul><li><b>Book early:</b> the cheapest general admission tickets usually sell out first.</li><li><b>Hotels matter more than tickets</b> at expensive cities: the planner above adds hotels, food and flights for your home city.</li><li><b>Go for Friday too:</b> practice day is quieter, and you can explore the circuit on foot.</li></ul>
-<h3>Every 2027 race weekend and its cheapest ticket</h3><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>2027 dates</th><th class="n">From</th></tr></thead><tbody><tr><td>1</td><td>Bahrain GP</td><td>12–14 Mar</td><td class="n">$186</td></tr><tr><td>2</td><td>Saudi Arabian GP</td><td>19–21 Mar</td><td class="n">$140</td></tr><tr><td>3</td><td>Australian GP</td><td>2–4 Apr</td><td class="n">$258</td></tr><tr><td>4</td><td>Japanese GP</td><td>9–11 Apr</td><td class="n">$122</td></tr><tr><td>5</td><td>Chinese GP</td><td>16–18 Apr</td><td class="n">$68</td></tr><tr><td>6</td><td>Miami GP</td><td>30 Apr–2 May</td><td class="n">$650</td></tr><tr><td>7</td><td>Canadian GP</td><td>21–23 May</td><td class="n">$299</td></tr><tr><td>8</td><td>Monaco GP</td><td>4–6 Jun</td><td class="n">$293</td></tr><tr><td>10</td><td>British GP</td><td>2–4 Jul</td><td class="n">$431</td></tr><tr><td>11</td><td>Austrian GP</td><td>9–11 Jul</td><td class="n">$184</td></tr><tr><td>12</td><td>Belgian GP</td><td>23–25 Jul</td><td class="n">$240</td></tr><tr><td>13</td><td>Hungarian GP</td><td>30 Jul–1 Aug</td><td class="n">$187</td></tr><tr><td>14</td><td>Italian GP</td><td>3–5 Sep</td><td class="n">$140</td></tr><tr><td>15</td><td>Spanish GP</td><td>10–12 Sep</td><td class="n">$325</td></tr><tr><td>16</td><td>Azerbaijan GP</td><td>24–26 Sep</td><td class="n">$140</td></tr><tr><td>18</td><td>Singapore GP</td><td>8–10 Oct</td><td class="n">$422</td></tr><tr><td>19</td><td>United States GP</td><td>22–24 Oct</td><td class="n">$355</td></tr><tr><td>20</td><td>Mexico City GP</td><td>29–31 Oct</td><td class="n">$215</td></tr><tr><td>21</td><td>São Paulo GP</td><td>5–7 Nov</td><td class="n">$182</td></tr><tr><td>22</td><td>Las Vegas GP</td><td>18–20 Nov</td><td class="n">$492</td></tr><tr><td>23</td><td>Qatar GP</td><td>3–5 Dec</td><td class="n">$165</td></tr><tr><td>24</td><td>Abu Dhabi GP</td><td>10–12 Dec</td><td class="n">$461</td></tr></tbody></table>
-<p>Prices are official circuit prices in US dollars before fees, compiled by GP Destinations (May 2026). Prices for the Portuguese Grand Prix and the Turkish Grand Prix are not published yet. See every track in our <a href="/circuits/">circuit guides</a> and the full <a href="/f1-calendar-2026/">2026 calendar</a>.</p></section>
+    <div class="tx-sec" id="txRaces"><h3>Where will you go?</h3><p>Bright posters fit your budget. Tap one to see the seats, the way there and what the trip costs.</p>
+      <div class="tx-ctl"><div class="tx-moods" data-t="moods" role="group" aria-label="Kind of race"></div><label class="tx-sort">Sort by <select id="txSort"><option value="date">Race date</option><option value="cost">Lowest cost</option><option value="near">Closest to me</option></select></label></div>
+      <ul class="tx-wall" data-t="wall"></ul></div>
+    <div class="tx-sec"><h3>Four days you won't forget</h3><p>A race weekend is much more than Sunday's race.</p><ol class="tx-week" data-t="week"></ol></div>
+    <div class="tx-sec"><div class="tx-ph"><h3>Before you go</h3><span data-t="count" role="status"></span></div><div class="tx-pack" data-t="pack"></div></div>
+<section class="tx-guide" aria-labelledby="secAboutT"><h2 id="secAboutT">Good questions</h2>
+<details open><summary>What's the cheapest F1 race to go to in 2027?</summary><p>The <a href="/races/chinese-grand-prix-2027/">Chinese Grand Prix</a>, where general admission starts at about <b>$68</b> for three days (2026 price). The <a href="/races/saudi-arabian-grand-prix-2027/">Saudi Arabian Grand Prix</a> ($132), <a href="/races/japanese-grand-prix-2027/">Japanese Grand Prix</a> ($139) and <a href="/races/italian-grand-prix-2027/">Italian Grand Prix</a> ($141) come next. For a reserved seat, the <a href="/races/japanese-grand-prix-2027/">Japanese Grand Prix</a> is lowest at about $150. Flights and hotels often cost more than the ticket, so try your own city in the planner above.</p></details>
+<details><summary>Where should I sit at my first Grand Prix?</summary><p>The first corner after a long straight is a safe choice. You see the start, the fight for position and plenty of overtaking, and there's usually a big screen for the rest. Open any poster above for a stand to look at.</p></details>
+<details><summary>When should I book?</summary><p>As soon as tickets come out. They usually go on sale six to nine months ahead, and popular races sell out quickly: Portugal's first two batches for 2027 are already gone. Book a hotel you can cancel at the same time.</p></details>
+<details><summary>Can I meet the drivers?</summary><p>You have a good chance if you go early in the weekend. Many circuits hold autograph sessions and pit lane walks on Thursday, and drivers appear on the Fan Zone stage from Friday. Places are limited, so check the circuit's app.</p></details>
+<details><summary>Are the races in the Middle East certain?</summary><p>Not completely. F1 has said that Bahrain, Jeddah, Lusail and Abu Dhabi depend on the situation in the region. In 2026 the Saudi Arabian race was cancelled and the Bahrain race moved to Malaysia. If you plan one of these, book flights and hotels you can cancel.</p></details>
+<details><summary>Ticket prices for all 24 races</summary><p>Lowest official price for the weekend in US dollars, before fees, checked on 24 December 2026. An asterisk marks a 2026 price, used where the 2027 one isn't confirmed.</p><div class="tx-tw"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>2027 dates</th><th class="n">General admission</th><th class="n">Grandstand</th><th class="n">Main grandstand</th><th>2027 tickets</th></tr></thead><tbody><tr><td>1</td><td><a href="/races/bahrain-grand-prix-2027/">Bahrain Grand Prix</a></td><td>12–14 Mar</td><td class="n">Not sold</td><td class="n">$186</td><td class="n">$517*</td><td>On sale</td></tr><tr><td>2</td><td><a href="/races/saudi-arabian-grand-prix-2027/">Saudi Arabian Grand Prix</a></td><td>19–21 Mar</td><td class="n">$132</td><td class="n">$270*</td><td class="n">$778*</td><td>On sale</td></tr><tr><td>3</td><td><a href="/races/australian-grand-prix-2027/">Australian Grand Prix</a></td><td>2–4 Apr</td><td class="n">$300</td><td class="n">$435</td><td class="n">$549*</td><td>First batches sold out</td></tr><tr><td>4</td><td><a href="/races/japanese-grand-prix-2027/">Japanese Grand Prix</a></td><td>9–11 Apr</td><td class="n">$139</td><td class="n">$150</td><td class="n">$639*</td><td>On sale</td></tr><tr><td>5</td><td><a href="/races/chinese-grand-prix-2027/">Chinese Grand Prix</a></td><td>16–18 Apr</td><td class="n">$68*</td><td class="n">$226*</td><td class="n">$367*</td><td>Not on sale yet</td></tr><tr><td>6</td><td><a href="/races/miami-grand-prix-2027/">Miami Grand Prix</a></td><td>30 Apr–2 May</td><td class="n">$650*</td><td class="n">$685</td><td class="n">$1,175*</td><td>On sale</td></tr><tr><td>7</td><td><a href="/races/canadian-grand-prix-2027/">Canadian Grand Prix</a></td><td>21–23 May</td><td class="n">$299*</td><td class="n">$319*</td><td class="n">$777*</td><td>Not on sale yet</td></tr><tr><td>8</td><td><a href="/races/monaco-grand-prix-2027/">Monaco Grand Prix</a></td><td>4–6 Jun</td><td class="n">$391</td><td class="n">$1,608</td><td class="n">–</td><td>Some sold out</td></tr><tr><td>9</td><td><a href="/races/portuguese-grand-prix-2027/">Portuguese Grand Prix</a></td><td>18–20 Jun</td><td class="n">$335</td><td class="n">$447</td><td class="n">$782</td><td>First batches sold out</td></tr><tr><td>10</td><td><a href="/races/british-grand-prix-2027/">British Grand Prix</a></td><td>2–4 Jul</td><td class="n">$467</td><td class="n">$660</td><td class="n">$959*</td><td>On sale</td></tr><tr><td>11</td><td><a href="/races/austrian-grand-prix-2027/">Austrian Grand Prix</a></td><td>9–11 Jul</td><td class="n">$190</td><td class="n">$325</td><td class="n">$796*</td><td>On sale</td></tr><tr><td>12</td><td><a href="/races/belgian-grand-prix-2027/">Belgian Grand Prix</a></td><td>23–25 Jul</td><td class="n">$240</td><td class="n">$420*</td><td class="n">$731*</td><td>On sale</td></tr><tr><td>13</td><td><a href="/races/hungarian-grand-prix-2027/">Hungarian Grand Prix</a></td><td>30 Jul–1 Aug</td><td class="n">$190</td><td class="n">$270</td><td class="n">$737*</td><td>On sale</td></tr><tr><td>14</td><td><a href="/races/italian-grand-prix-2027/">Italian Grand Prix</a></td><td>3–5 Sep</td><td class="n">$141</td><td class="n">$395</td><td class="n">$800*</td><td>On sale</td></tr><tr><td>15</td><td><a href="/races/spanish-grand-prix-2027/">Spanish Grand Prix</a></td><td>10–12 Sep</td><td class="n">$340*</td><td class="n">$486</td><td class="n">$1,360*</td><td>On sale</td></tr><tr><td>16</td><td><a href="/races/azerbaijan-grand-prix-2027/">Azerbaijan Grand Prix</a></td><td>24–26 Sep</td><td class="n">$180*</td><td class="n">$490</td><td class="n">$1,150*</td><td>On sale</td></tr><tr><td>17</td><td><a href="/races/turkish-grand-prix-2027/">Turkish Grand Prix</a></td><td>1–3 Oct</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>Waitlist</td></tr><tr><td>18</td><td><a href="/races/singapore-grand-prix-2027/">Singapore Grand Prix</a></td><td>8–10 Oct</td><td class="n">$467</td><td class="n">$475*</td><td class="n">$1,384*</td><td>On sale</td></tr><tr><td>19</td><td><a href="/races/united-states-grand-prix-2027/">United States Grand Prix</a></td><td>22–24 Oct</td><td class="n">$450*</td><td class="n">$605*</td><td class="n">$1,310*</td><td>On sale</td></tr><tr><td>20</td><td><a href="/races/mexico-city-grand-prix-2027/">Mexico City Grand Prix</a></td><td>29–31 Oct</td><td class="n">$298</td><td class="n">$389*</td><td class="n">$1,678*</td><td>On sale</td></tr><tr><td>21</td><td><a href="/races/sao-paulo-grand-prix-2027/">São Paulo Grand Prix</a></td><td>5–7 Nov</td><td class="n">Not sold</td><td class="n">$182*</td><td class="n">$636*</td><td>Not on sale yet</td></tr><tr><td>22</td><td><a href="/races/las-vegas-grand-prix-2027/">Las Vegas Grand Prix</a></td><td>18–20 Nov</td><td class="n">$492*</td><td class="n">$925*</td><td class="n">$2,051*</td><td>Not on sale yet</td></tr><tr><td>23</td><td><a href="/races/qatar-grand-prix-2027/">Qatar Grand Prix</a></td><td>3–5 Dec</td><td class="n">$165*</td><td class="n">$275*</td><td class="n">$549*</td><td>Not on sale yet</td></tr><tr><td>24</td><td><a href="/races/abu-dhabi-grand-prix-2027/">Abu Dhabi Grand Prix</a></td><td>10–12 Dec</td><td class="n">$461*</td><td class="n">$516*</td><td class="n">$951*</td><td>Not on sale yet</td></tr></tbody></table></div></details>
+<p>Prices come from official circuit price lists, as compiled by GP Destinations, Behind the Paddock, Lotso Travel and PlanetF1. Hotel, food and flight figures are planning estimates. Read more in our <a href="/circuits/">circuit guides</a>, the <a href="/f1-calendar-2027/">2027 calendar</a> and <a href="/watch-f1-in-india/">how to watch F1 in India</a>.</p></section>
   </section>
 
 
@@ -201,8 +137,8 @@
   <div id="drBody"></div>
 </aside>
 
-<script src="/assets/app/ab9e54eadf89.js"></script>
-<script src="/assets/app/5b973fb5f6e7.js"></script>
+<script src="/assets/app/9e435de1f8bd.js"></script>
+<script src="/assets/app/aa67dc76a325.js"></script>
 
 </body>
 </html>

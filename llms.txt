@@ -34,7 +34,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [Schedule](https://pitwallf1.in/schedule): the 2027 calendar, round by round, with countdowns
 - [F1 Circuits](https://pitwallf1.in/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example https://pitwallf1.in/tracks/monza
 - [Title fight](https://pitwallf1.in/title-fight): championship maths
-- [Race travel](https://pitwallf1.in/travel): ticket prices and trip planner
+- [Race travel](https://pitwallf1.in/travel): every 2027 race by budget and mood, 2027 ticket prices and a trip cost planner
 - [Games](https://pitwallf1.in/games/reaction-test): the F1 reaction test
 - [Learn F1](https://pitwallf1.in/learn): interactive guides, for example https://pitwallf1.in/learn/wheel (3D steering wheel)
 

@@ -260,7 +260,7 @@ button.sess{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 .s27-ss{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font-size:13px}
 .s27-ss li{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}.s27-ss time{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}.s27-ss .gp{color:var(--fg);font-weight:700}
 html{scrollbar-gutter:stable}
-.boot-s :is(.sec-about,.tv-sec,.nw-note,.p-sub,.cal-note,.tr-grid,.controls,footer,.site-foot){visibility:hidden}#nwFeed:empty{min-height:100vh}
+.boot-s :is(.sec-about,.tx-guide,.nw-note,.p-sub,.cal-note,.tr-grid,.controls,footer,.site-foot){visibility:hidden}#nwFeed:empty{min-height:100vh}
 section.panel{min-height:calc(100vh - 100px)}#p-standings{min-height:0}#cal27:empty{min-height:100vh}
 /* before the first replay is in, show only the picker, the loading line and the list of races */
 .rc-first :is(.rc-bar,.rc-ctl,.rc-legend,.rc-grid,.rc-note){display:none}.rc-first .rc-loading{min-height:60vh}.rc-first .sec-about{visibility:hidden}
@@ -272,6 +272,12 @@ section.panel{padding-top:28px;scroll-margin-top:60px}
 section.panel[hidden]{display:none!important}
 .p-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .p-head h2{font-size:clamp(28px,4.4vw,40px);font-weight:900;font-style:italic}
+.fld{display:grid;gap:6px}
+.fld select,.fld input[type=number]{background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:8px 10px;width:100%;min-width:0}
+.fld input[type=range]{accent-color:var(--red);width:100%}
+.fld-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fld-row output{font-family:var(--f-mono);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .seg button{background:var(--panel);border:0;padding:8px 14px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted)}
 .seg button+button{border-left:1px solid var(--line)}
@@ -492,90 +498,6 @@ button.t-row:hover{background:color-mix(in srgb,var(--team) 12%,var(--panel))}
 @media (max-width:760px){.t-row .drv .flag{display:none}}
 
 /* travel */
-.tv-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:16px}
-@media (max-width:700px){.tv-hero{grid-template-columns:1fr}}
-.tv-hero p{margin:8px 0 0;color:var(--muted);max-width:60ch}
-.home{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
-.home label{display:grid;gap:2px}
-.home select{background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:7px 8px;min-width:0;max-width:100%}
-.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:980px){.answers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.answers{grid-template-columns:1fr}}
-.ans{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start;transition:border-color .2s,transform .2s;color:var(--fg)}
-.ans:hover{border-color:var(--red);transform:translateY(-2px)}
-.ans b{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:32px;line-height:1;text-transform:uppercase}
-.ans span:not(.label){font-size:14px;line-height:1.45}
-.ans .ans-more{color:var(--muted);font-size:13px!important;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
-.tv-sec{margin-top:28px;scroll-margin-top:60px}
-.tv-sec>h3{font-size:26px;font-weight:900;font-style:italic;margin-bottom:4px}
-.tv-sub{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
-.tv-sub p{margin:0;color:var(--muted);font-size:14px}
-.pricebars{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px}
-.pb{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 100px;gap:12px;align-items:center;width:100%;background:none;border:0;border-radius:3px;padding:6px 8px;text-align:left;color:var(--fg);animation:pop .4s cubic-bezier(.2,.8,.2,1) backwards}
-.pb:hover{background:var(--panel-2)}
-.pb.sel{background:color-mix(in srgb,var(--red) 14%,var(--panel))}
-.pb-name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;min-width:0}
-.pb-name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pb-date{font-size:11px;color:var(--muted);font-weight:600;margin-left:6px;white-space:nowrap}
-.pb-tag{font-size:10px;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--amber);font-weight:700}
-.pb-track{height:10px;background:var(--panel-2);border-radius:1px;overflow:hidden}
-.pb-track i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 40%,transparent),var(--red));transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:inherit}
-.pb-val{text-align:right;font-size:13px;font-weight:700}
-@media (max-width:640px){.pb{grid-template-columns:minmax(0,1fr) 92px}.pb-track{grid-column:1/-1;order:3}}
-.planner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
-@media (max-width:900px){.planner{grid-template-columns:1fr}}
-.pl-form{display:grid;gap:14px}
-.fld{display:grid;gap:6px}
-.fld select,.fld input[type=number]{background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:8px 10px;width:100%;min-width:0}
-.fld input[type=range]{accent-color:var(--red);width:100%}
-.fld-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.fld-row output{font-family:var(--f-mono);font-weight:700}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.flight{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
-.flight .cur{font-family:var(--f-mono);color:var(--muted);font-size:13px}
-.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:4px}
-.total{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
-.total-v{font-family:var(--f-mono);font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1}
-.total-v.bump{animation:bump .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes bump{30%{transform:scale(1.05);color:var(--red)}}
-.stack{display:flex;height:12px;border-radius:2px;overflow:hidden;gap:2px}
-.stack i{transition:flex .5s cubic-bezier(.3,.7,.2,1);min-width:2px}
-.pl-line{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
-.pl-line span:first-child{display:flex;align-items:center;gap:8px}
-.pl-line i{width:10px;height:10px;border-radius:2px;display:inline-block}
-.est{font-size:12px;color:var(--muted)}
-.g-head{display:flex;gap:12px;align-items:center}
-.g-head h3{font-size:28px;font-weight:900;font-style:italic}
-.g-note{margin:10px 0 0;font-size:13px;color:var(--amber)}
-.g-dl{display:grid;gap:12px;margin:14px 0 0}
-.g-dl div{display:grid;gap:3px}
-.g-dl dd{margin:0;font-size:14px}
-.g-prices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.g-prices span{background:var(--panel-2);padding:8px 10px;display:grid;gap:2px}
-.g-prices small{color:var(--muted);font-size:11px}
-.g-prices b{font-size:15px}
-.meet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:900px){.meet{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.meet{grid-template-columns:1fr}}
-.mt{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start}
-.mt .when{font-family:var(--f-mono);font-size:11px;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
-.mt h4{margin:0;font-family:var(--f-display);font-weight:800;font-size:20px;text-transform:uppercase}
-.mt p{margin:0;font-size:14px;color:color-mix(in srgb,var(--fg) 86%,var(--muted))}
-.ck-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.ck-prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.ck-prog .bar{flex:1;height:8px}
-.ck-prog .bar i{background:var(--green);animation:none;transition:width .4s}
-.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (max-width:640px){.checklist{grid-template-columns:1fr}}
-.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;background:var(--panel-2);border-radius:3px;padding:10px 12px;cursor:pointer;position:relative}
-.ck input{position:absolute;opacity:0;width:1px;height:1px}
-.ck-box{width:20px;height:20px;border:2px solid var(--muted);border-radius:3px;display:grid;place-items:center;transition:background .2s,border-color .2s}
-.ck.on .ck-box{background:var(--green);border-color:var(--green)}
-.ck.on .ck-box::after{content:"";width:6px;height:11px;border:solid #0A0C11;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.ck input:focus-visible+.ck-box{outline:2px solid var(--amber);outline-offset:2px}
-.ck b{display:block;font-weight:600;font-size:14px}
-.ck small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
-.ck.on b{text-decoration:line-through;text-decoration-color:var(--green)}
 .tv-foot{margin-top:16px;font-size:12px;color:var(--muted);max-width:90ch}
 
 .winner.res{display:grid;gap:8px}
@@ -1585,83 +1507,19 @@ nav.tabs a:first-child{padding-left:0}
     <p class="rc-note">Built from Formula 1 live timing data published by OpenF1. Australia has no team radio in the data. Cars move along a reference lap using each driver's real lap and sector times, so positions between timing lines are interpolated. Team radio is the official audio published during each session, played directly from Formula 1's servers.</p>
   </section>
 
-  <!-- TRAVEL -->
-  <section class="panel" id="p-travel" hidden>
-    <div class="tv-hero">
-      <div><div class="label">Plan your 2027 race weekend</div><h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:900;font-style:italic">Race travel 2027</h2>
-        <p>Every 2027 race weekend with its dates: compare ticket prices across the circuits, cost a trip from your country, and learn how to get close to the drivers. See the full <a href="/f1-calendar-2027/">2027 calendar</a>.</p></div>
-      <div class="home"><span id="homeFlag"></span><label for="homeSel"><span class="label">Prices for fans in</span><select id="homeSel"></select></label></div>
+  <!-- TRAVEL (assets/travel/: travel.js, travel.css, scenes.js; races and prices in data/travel.json) -->
+  <section class="panel tx" id="p-travel" hidden>
+    <link rel="stylesheet" href="/assets/travel/travel.css">
+    <div class="tx-cabin">
+      <div class="tx-hi"><h2>Pick your window seat</h2><p>24 races, 24 places to fall for in 2027. Tell us your budget and we'll show you how far it goes.</p></div>
+      <div class="tx-wins" data-t="win"></div>
+      <div class="tx-plan" data-t="plan"></div>
     </div>
-    <div class="answers" id="answers"></div>
-
-    <div class="tv-sec" id="t-prices">
-      <h3>Ticket prices by circuit</h3>
-      <div class="tv-sub"><p>Official 3-day prices, cheapest first, with each race's 2027 dates. Prices are the published 2026 rates until 2027 tickets go on sale. Select a race to cost a trip.</p>
-        <div class="seg" role="group" aria-label="Ticket type" id="tierSeg">
-          <button type="button" data-t="ga" aria-pressed="false">General admission</button>
-          <button type="button" data-t="cheap" aria-pressed="true">Grandstand</button>
-          <button type="button" data-t="main" aria-pressed="false">Main grandstand</button>
-        </div></div>
-      <div class="pricebars" id="priceBars"></div>
-      <p class="est" id="priciestNote" style="margin-top:8px"></p>
-      <p class="est" style="margin-top:4px">New for 2027: the Portuguese GP (Portimão, 18–20 Jun) and the Turkish GP (Istanbul Park, 1–3 Oct). Their ticket prices are not published yet.</p>
-    </div>
-
-    <div class="tv-sec" id="t-plan">
-      <h3>Trip cost planner</h3>
-      <div class="tv-sub"><p>Tickets, flights, hotel and spending for a race weekend.</p></div>
-      <div class="planner">
-        <div class="box pl-form">
-          <div class="fld"><label class="label" for="plVenue">Grand Prix</label><select id="plVenue"></select></div>
-          <div class="fld"><label class="label" for="plTier">Ticket</label><select id="plTier"></select></div>
-          <div class="two">
-            <div class="fld"><div class="fld-row"><label class="label" for="plPeople">Travellers</label><output id="plPeopleOut">2</output></div><input type="range" id="plPeople" min="1" max="6" value="2"></div>
-            <div class="fld"><div class="fld-row"><label class="label" for="plNights">Nights</label><output id="plNightsOut">3</output></div><input type="range" id="plNights" min="1" max="7" value="3"></div>
-          </div>
-          <div class="fld"><span class="label">Hotel</span>
-            <div class="seg" role="group" aria-label="Hotel level" id="plHotel">
-              <button type="button" data-h="budget" aria-pressed="false">Budget</button>
-              <button type="button" data-h="mid" aria-pressed="true">Mid-range</button>
-              <button type="button" data-h="premium" aria-pressed="false">Premium</button>
-            </div></div>
-          <div class="fld"><label class="label" for="plFlight">Return flight per person</label>
-            <div class="flight"><input type="number" id="plFlight" min="0" step="10" inputmode="numeric"><span class="cur" id="plFlightCur">USD</span><button type="button" class="linkbtn" id="plFlightReset">Use estimate</button></div>
-            <span class="est" id="plFlightNote"></span></div>
-          <div class="fld"><div class="fld-row"><label class="label" for="plMerch">Merch per person</label><output id="plMerchOut"></output></div><input type="range" id="plMerch" min="0" max="400" step="10" value="80"></div>
-          <div class="total">
-            <span class="label">Estimated trip total</span>
-            <div class="total-v" id="plTotal">0</div>
-            <span class="est" id="plPer"></span>
-            <div class="stack" id="plStack"></div>
-            <div id="plLines"></div>
-          </div>
-        </div>
-        <div class="box" id="guide"></div>
-      </div>
-    </div>
-
-    <div class="tv-sec" id="t-meet">
-      <h3>Meet the drivers and live the weekend</h3>
-      <div class="tv-sub"><p>Where fans actually get close to the stars.</p></div>
-      <div class="meet">
-        <div class="mt"><span class="when">Thursday</span><h4>Autograph sessions</h4><p>Most circuits hold a driver signing on Thursday, often at the Fan Zone stage. Places are limited and are often handed out by wristband, so check the circuit app and arrive early.</p></div>
-        <div class="mt"><span class="when">Thursday · Friday</span><h4>Pit lane walk</h4><p>Walk past the garages and watch crews practise pit stops. Some circuits include it with weekend tickets. Official F1 Experiences packages run quieter walks while the track is closed to the public.</p></div>
-        <div class="mt"><span class="when">Friday · Saturday</span><h4>Fan Zone stage</h4><p>Drivers and team bosses appear for interviews and fan forums, often straight after qualifying. Arrive early for a spot near the stage.</p></div>
-        <div class="mt"><span class="when">Sunday</span><h4>Drivers' parade</h4><p>Before the race, drivers ride a lap of the circuit and wave to every stand. Seats at the front of a grandstand get the closest look.</p></div>
-        <div class="mt"><span class="when">After the race</span><h4>Track invasion</h4><p>At several circuits, including Monza, marshals open the track after the chequered flag so fans can gather under the podium.</p></div>
-        <div class="mt"><span class="when">Any day</span><h4>Packages and hospitality</h4><p>F1 Experiences packages add guided track tours, pit lane walks and trophy photos. Paddock Club and team hospitality cost thousands per person and put you above the pit lane.</p></div>
-      </div>
-    </div>
-
-    <div class="tv-sec" id="t-check">
-      <h3>First-timer checklist</h3>
-      <div class="tv-sub"><p>Tick items off as you pack. Your list stays in this browser.</p></div>
-      <div class="ck-wrap">
-        <div class="ck-prog"><span class="bar"><i id="ckBar" style="width:0"></i></span><span class="label" id="ckCount"></span></div>
-        <div class="checklist" id="checklist"></div>
-      </div>
-    </div>
-    <p class="tv-foot">Ticket prices are official 2026 circuit prices compiled by GP Destinations (May 2026, before fees). Currency conversion uses late-October 2026 rates. Hotel, food and flight figures are planning estimates, not quotes: race weekends often push hotel prices far above normal, so book early.</p>
+    <div class="tx-sec" id="txRaces"><h3>Where will you go?</h3><p>Bright posters fit your budget. Tap one to see the seats, the way there and what the trip costs.</p>
+      <div class="tx-ctl"><div class="tx-moods" data-t="moods" role="group" aria-label="Kind of race"></div><label class="tx-sort">Sort by <select id="txSort"><option value="date">Race date</option><option value="cost">Lowest cost</option><option value="near">Closest to me</option></select></label></div>
+      <ul class="tx-wall" data-t="wall"></ul></div>
+    <div class="tx-sec"><h3>Four days you won't forget</h3><p>A race weekend is much more than Sunday's race.</p><ol class="tx-week" data-t="week"></ol></div>
+    <div class="tx-sec"><div class="tx-ph"><h3>Before you go</h3><span data-t="count" role="status"></span></div><div class="tx-pack" data-t="pack"></div></div>
   </section>
 
 
@@ -2241,7 +2099,7 @@ function offRender(){
       ["/tracks","#00D7B6","F1 Circuits","30 circuits, drawn live","Every track on one wall. Open one to fly around it in 3D."],
       ["/learn-f1/data-journey/","#4781D7","New · 3D","The journey of data","Follow one lap of telemetry from the car to the factory."],
       ["/race-centre","#F47600","Race centre",`Replay any ${YEAR_NOW} race`,"Lap by lap, with the timing tower, tyres and team radio."],
-      ["/travel","#D4B26A","Race travel",`Plan a ${YEAR_NOW+1} race trip`,"Ticket prices for every circuit and a trip cost planner."],
+      ["/travel","#D4B26A","Race travel",`Plan a ${YEAR_NOW+1} race trip`,"Set a budget and see which of the 24 races you can get to."],
       ["/replay","#9B7BFF",`Season replay ${YEAR_NOW}`,"Relive it race by race","The title fight animated, then every round's winner, highlights and replays."]];
     ex.innerHTML=`<span class="label">Off-season</span><h2 id="offExT">Explore Pit Wall</h2>
       <div class="off-exg">${T.map(([h,c,k,t,d])=>`<a class="off-x" href="${h}" style="--a:${c}"><span class="k">${esc(k)}</span><b>${esc(t)}</b><small>${esc(d)}</small><i aria-hidden="true">→</i></a>`).join("")}</div>`;}
@@ -2841,234 +2699,13 @@ function flagFall(){
 }
 
 /* ================= RACE TRAVEL ================= */
-// 1 USD in each currency, late October 2026 (x-rates.com; EUR cross-checked against poundsterlinglive 27 Oct close 1.1170)
-const FX={USD:1,EUR:0.8953,GBP:0.7477,BRL:5.419,CNY:6.662,AUD:1.4207,CAD:1.3969,MXN:18.81,INR:95.17};
-const HOMES=[
- {cc:"it",name:"Italy",cur:"EUR",loc:"it-IT",hub:"Rome",ll:[41.80,12.25]},
- {cc:"gb",name:"United Kingdom",cur:"GBP",loc:"en-GB",hub:"London",ll:[51.47,-0.45]},
- {cc:"de",name:"Germany",cur:"EUR",loc:"de-DE",hub:"Frankfurt",ll:[50.03,8.57]},
- {cc:"us",name:"United States",cur:"USD",loc:"en-US",hub:"New York",ll:[40.64,-73.78]},
- {cc:"br",name:"Brazil",cur:"BRL",loc:"pt-BR",hub:"São Paulo",ll:[-23.43,-46.47]},
- {cc:"cn",name:"China",cur:"CNY",loc:"zh-CN",hub:"Shanghai",ll:[31.14,121.80]},
- {cc:"au",name:"Australia",cur:"AUD",loc:"en-AU",hub:"Sydney",ll:[-33.94,151.18]},
- {cc:"fr",name:"France",cur:"EUR",loc:"fr-FR",hub:"Paris",ll:[49.01,2.55]},
- {cc:"ca",name:"Canada",cur:"CAD",loc:"en-CA",hub:"Toronto",ll:[43.68,-79.63]},
- {cc:"mx",name:"Mexico",cur:"MXN",loc:"es-MX",hub:"Mexico City",ll:[19.44,-99.07]},
- {cc:"in",name:"India",cur:"INR",loc:"en-IN",hub:"Delhi",ll:[28.56,77.10]}
-];
-// Official 3-day prices in USD (GP Destinations, May 2026 rates). ga:null = no general admission sold.
-// idx = local cost level for hotels and daily spend (1 low – 4 extreme)
-const VENUES=[
- {k:"AUS",gp:"Australian GP",city:"Melbourne",mon:"April",d27:"2–4 Apr",rd27:3,ll:[-37.85,144.97],ga:258,cheap:377,main:549,idx:3,days4:1,
-  pick:"Turn 1–2 stands see the start and the heavy braking into the first corner. General admission lets you roam the lakeside.",
-  go:"Trams run from the city centre to the park gates.",tip:"Four days of support races and air displays make Thursday great value."},
- {k:"CHN",gp:"Chinese GP",city:"Shanghai",mon:"April",d27:"16–18 Apr",rd27:5,ll:[31.34,121.22],ga:68,cheap:226,main:367,idx:1,
-  pick:"Stands at the Turn 14 hairpin, at the end of the 1.2 km back straight. It is the circuit's best overtaking spot.",
-  go:"Metro Line 11 runs to Shanghai Circuit station.",tip:"The cheapest race to attend. Stay near Line 11 to skip traffic."},
- {k:"JPN",gp:"Japanese GP",city:"Suzuka",mon:"April",d27:"9–11 Apr",rd27:4,ll:[34.84,136.54],ga:122,cheap:140,main:639,idx:2,
-  pick:"S-Curves stands give a view of the cars flowing through the esses, one of F1's great sights.",
-  go:"Kintetsu train to Shiroko, then a shuttle bus. Most fans stay in Nagoya.",tip:"Japanese fans bring incredible costumes and banners. Pack for spring rain."},
- {k:"MIA",gp:"Miami GP",city:"Miami",mon:"May",d27:"30 Apr–2 May",rd27:6,ll:[25.96,-80.24],ga:650,cheap:670,main:1175,idx:3,
-  pick:"Turn 1 stands for the start, or the Marina zone if you want the party.",
-  go:"Official shuttles and rideshare lots. Driving in is slow.",tip:"Hot and humid. Plan for sun, water and shade."},
- {k:"CAN",gp:"Canadian GP",city:"Montréal",mon:"May",d27:"21–23 May",rd27:7,ll:[45.50,-73.52],ga:299,cheap:319,main:777,idx:3,
-  pick:"Hairpin stands at Turn 10 put you close to late braking and overtakes.",
-  go:"Metro Yellow Line to Jean-Drapeau. There is no public parking on the island.",tip:"Downtown turns into a street festival on race weekend."},
- {k:"MON",gp:"Monaco GP",city:"Monte Carlo",mon:"June",d27:"4–6 Jun",rd27:8,ll:[43.73,7.42],ga:293,cheap:1080,main:1289,idx:4,
-  pick:"Grandstand K on the harbour faces the yachts and the Tabac corner.",
-  go:"Trains from Nice take about 25 minutes. Staying in Nice saves a lot.",tip:"General admission is the Rocher hillside. Arrive very early for a spot."},
- {k:"AUT",gp:"Austrian GP",city:"Spielberg",mon:"July",d27:"9–11 Jul",rd27:11,ll:[47.22,14.76],ga:184,cheap:321,main:796,idx:2,
-  pick:"Stands at the Turn 3 hairpin, a classic overtaking spot. The hillsides show most of the lap.",
-  go:"Shuttle buses from nearby stations. Many fans camp.",tip:"Mountain weather changes fast. Bring a rain layer."},
- {k:"GBR",gp:"British GP",city:"Silverstone",mon:"July",d27:"2–4 Jul",rd27:10,ll:[52.07,-1.02],ga:431,cheap:618,main:959,idx:3,
-  pick:"Club corner stands sit near the finish line and podium. Luffield is good for overtakes.",
-  go:"Shuttle buses from Milton Keynes and Northampton stations. Sunday roads jam.",tip:"Expect four seasons in a day. Bring layers and waterproofs."},
- {k:"BEL",gp:"Belgian GP",city:"Spa-Francorchamps",mon:"July",d27:"23–25 Jul",rd27:12,ll:[50.44,5.97],ga:240,cheap:368,main:731,idx:2,
-  pick:"Stands around Eau Rouge and Raidillon, where the cars climb the hill flat out.",
-  go:"Park-and-ride shuttles. Many fans stay in Liège or camp.",tip:"Rain and mud are likely. Waterproof shoes are essential."},
- {k:"HUN",gp:"Hungarian GP",city:"Budapest",mon:"July",d27:"30 Jul–1 Aug",rd27:13,ll:[47.58,19.25],ga:187,cheap:234,main:737,idx:1,
-  pick:"Turn 1 stands at the end of the main straight. General admission hills give wide views.",
-  go:"Shuttle buses run from central Budapest.",tip:"July heat is intense. Budapest makes a great city break."},
- {k:"ITA",gp:"Italian GP",city:"Monza",mon:"September",d27:"3–5 Sep",rd27:14,ll:[45.62,9.28],ga:140,cheap:246,main:800,idx:2,
-  pick:"Turn 1 stands for the start, or the Parabolica for the final corner.",
-  go:"Train from Milano Centrale to Monza, then walk or shuttle.",tip:"After the race, fans flood the track to stand under the podium."},
- {k:"ESP",gp:"Spanish GP",city:"Madrid",mon:"September",d27:"10–12 Sep",rd27:15,ll:[40.46,-3.62],ga:325,cheap:518,main:1360,idx:2,
-  pick:"Stands at La Monumental, the circuit's banked corner.",
-  go:"Metro to IFEMA. The circuit is close to Madrid's airport.",tip:"A new venue for 2026. Madrid's evenings are made for late dinners."},
- {k:"AZE",gp:"Azerbaijan GP",city:"Baku",mon:"September",d27:"24–26 Sep",rd27:16,ll:[40.37,49.85],ga:140,cheap:380,main:1150,idx:1,
-  pick:"Main-straight stands see top speeds and the Turn 1 lunge.",
-  go:"Walk or take the metro. The track runs through the city centre.",tip:"The castle section beneath the old city walls is unforgettable."},
- {k:"BHR",gp:"Bahrain GP",city:"Sakhir",mon:"March",d27:"12–14 Mar",rd27:1,ll:[26.03,50.51],ga:null,cheap:186,main:517,idx:2,
-  pick:"Turn 1 stands for the start and the first big braking zone.",
-  go:"Shuttle buses from Manama.",tip:"A desert night race, cool after sunset."},
- {k:"SAU",gp:"Saudi Arabian GP",city:"Jeddah",mon:"March",d27:"19–21 Mar",rd27:2,ll:[21.63,39.10],ga:140,cheap:270,main:778,idx:2,
-  pick:"Main grandstand on the seafront section.",
-  go:"Taxi or rideshare. Plan your exit after the race.",tip:"Very fast street circuit under lights, on the Red Sea shore."},
- {k:"SGP",gp:"Singapore GP",city:"Singapore",mon:"October",d27:"8–10 Oct",rd27:18,ll:[1.29,103.86],ga:422,cheap:473,main:1384,idx:3,
-  pick:"Bay grandstand for the Marina Bay skyline at night.",
-  go:"MRT stations sit right by the gates.",tip:"Sessions run late into the night, with concerts inside the circuit."},
- {k:"USA",gp:"United States GP",city:"Austin",mon:"October",d27:"22–24 Oct",rd27:19,ll:[30.13,-97.64],ga:355,cheap:662,main:1310,idx:3,
-  pick:"The Turn 1 grandstand at the top of the steep climb after the start.",
-  go:"Shuttles from downtown Austin.",tip:"A big concert line-up runs alongside the racing."},
- {k:"MEX",gp:"Mexico City GP",city:"Mexico City",mon:"October",d27:"29–31 Oct",rd27:20,ll:[19.40,-99.09],ga:215,cheap:389,main:1678,idx:2,
-  pick:"The Foro Sol stadium section. It has the loudest crowd in F1, and the podium is there.",
-  go:"Metro Line 9 to Ciudad Deportiva.",tip:"The circuit sits at 2,200 m. Take it easy and stay hydrated."},
- {k:"BRA",gp:"São Paulo GP",city:"São Paulo",mon:"November",d27:"5–7 Nov",rd27:21,ll:[-23.70,-46.70],ga:null,cheap:182,main:636,idx:2,
-  pick:"Stands at the Senna S, the first corner after the start.",
-  go:"CPTM train Line 9 to Autódromo station.",tip:"Afternoon rain is common, and the fans are passionate."},
- {k:"LVG",gp:"Las Vegas GP",city:"Las Vegas",mon:"November",d27:"18–20 Nov",rd27:22,ll:[36.11,-115.17],ga:492,cheap:925,main:2051,idx:3,
-  pick:"Zones along the Strip straight, where cars pass the hotels flat out.",
-  go:"Walk or take the monorail from Strip hotels.",tip:"A November night race gets cold. Bring a warm jacket."},
- {k:"QAT",gp:"Qatar GP",city:"Lusail",mon:"December",d27:"3–5 Dec",rd27:23,ll:[25.49,51.45],ga:165,cheap:275,main:549,idx:2,
-  pick:"Main grandstand opposite the pits, or general admission on Lusail Hill.",
-  go:"Doha Metro, then circuit shuttles.",tip:"A night race with warm, comfortable evenings."},
- {k:"ABU",gp:"Abu Dhabi GP",city:"Yas Marina",mon:"December",d27:"10–12 Dec",rd27:24,ll:[24.47,54.60],ga:461,cheap:516,main:951,idx:3,
-  pick:"Stands at the hairpin after the first long straight, the main overtaking spot.",
-  go:"Shuttle buses from Abu Dhabi and Dubai.",tip:"The season finale races from sunset into the night, with big concerts after."}
-];
-const HOTEL_MID=[0,120,190,300,550], DAILY=[0,45,65,90,130];
-const HOTEL_MULT={budget:.55,mid:1,premium:2.2};
-const TIER_LABEL={ga:"General admission",cheap:"Cheapest grandstand",main:"Main grandstand"};
-
-function km([a,b],[c,d]){const R=6371,r=Math.PI/180;const x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-function flightUSD(home,v){const d=km(home.ll,v.ll);if(d<500)return 120;if(d<3000)return Math.round(60+0.11*d);return Math.round(300+0.065*d)}
-
-let home=HOMES[3];
-(function pickDefaultHome(){
-  try{const saved=localStorage.getItem("pw-home");const h=HOMES.find(x=>x.cc===saved);if(h){home=h;return}}catch(e){}
-  const tzMap={"Europe/Rome":"it","Europe/London":"gb","Europe/Berlin":"de","America/Sao_Paulo":"br","Asia/Shanghai":"cn","Australia/Sydney":"au","Australia/Melbourne":"au","Europe/Paris":"fr","America/Toronto":"ca","America/Vancouver":"ca","America/Mexico_City":"mx","Asia/Kolkata":"in","Asia/Calcutta":"in"};
-  const cc=tzMap[tz]||(tz.startsWith("America/")?"us":null);const h=HOMES.find(x=>x.cc===cc);if(h)home=h;
-})();
-function money(usd,opts={}){
-  const v=usd*FX[home.cur];const step=v>=10000?50:v>=1000?10:v>=100?5:1;const r=Math.round(v/step)*step;
-  try{return new Intl.NumberFormat(home.loc,{style:"currency",currency:home.cur,maximumFractionDigits:0,...opts}).format(r)}catch(e){return home.cur+" "+r.toLocaleString()}
+/* the page lives in assets/travel/ and is loaded when the section opens */
+let txOn=false;
+function txInit(){
+  txOn=true;const go=()=>{if(txOn&&window.PWTravel&&window.PWScene)PWTravel.mount($("#p-travel"))};if(window.PWTravel&&window.PWScene)return go();if(document.getElementById("txJs"))return;
+  [["txSc","scenes"],["txJs","travel"]].forEach(([id,f])=>{const j=document.createElement("script");j.id=id;j.src="/assets/travel/"+f+".js";j.onload=go;j.onerror=()=>j.remove();document.head.appendChild(j)});
 }
-const vFlag=v=>FLAG(GP_FLAG[v.k],22);
-
-let tier="cheap";
-const plan={v:"ITA",tier:"cheap",people:2,nights:3,hotel:"mid",merch:80,flightOverride:null};
-try{const s=JSON.parse(localStorage.getItem("pw-plan")||"null");if(s&&VENUES.find(v=>v.k===s.v))Object.assign(plan,s,{flightOverride:null})}catch(e){}
-function savePlan(){try{localStorage.setItem("pw-plan",JSON.stringify({...plan,flightOverride:null}))}catch(e){}}
-
-function ticketUSD(v,t){if(t==="ga")return v.ga??v.cheap;return v[t]}
-function tripCost(v,p){
-  const people=p.people;const rooms=Math.ceil(people/2);
-  const tickets=ticketUSD(v,p.tier)*people;
-  const flights=(p.flightOverride!=null?p.flightOverride/FX[home.cur]:flightUSD(home,v))*people;
-  const hotel=HOTEL_MID[v.idx]*HOTEL_MULT[p.hotel]*p.nights*rooms;
-  const daily=DAILY[v.idx]*(p.nights+1)*people;
-  const merch=p.merch*people;
-  return {tickets,flights,hotel,daily,merch,total:tickets+flights+hotel+daily+merch};
-}
-
-function renderHomePicker(){
-  const sel=$("#homeSel");sel.innerHTML=HOMES.map(h=>`<option value="${h.cc}"${h===home?" selected":""}>${h.name} · ${h.cur}</option>`).join("");
-  $("#homeFlag").innerHTML=FLAG(home.cc,30);
-}
-$("#homeSel").addEventListener("change",e=>{home=HOMES.find(h=>h.cc===e.target.value);try{localStorage.setItem("pw-home",home.cc)}catch(err){}plan.flightOverride=null;renderTravel(true)});
-
-function renderAnswers(){
-  const sorted=t=>VENUES.map(v=>ticketUSD(v,t)).sort((a,b)=>a-b);
-  const med=a=>a[Math.floor(a.length/2)];
-  const cheapest=[...VENUES].sort((a,b)=>(a.ga??a.cheap)-(b.ga??b.cheap))[0];
-  const priciest=[...VENUES].sort((a,b)=>b.main-a.main)[0];
-  const trips=VENUES.map(v=>({v,c:tripCost(v,{people:1,nights:3,hotel:"mid",merch:60,tier:"cheap",flightOverride:null}).total})).sort((a,b)=>a.c-b.c);
-  $("#answers").innerHTML=`
-   <button type="button" class="ans" data-go="t-prices"><span class="label">How much does an F1 race cost?</span>
-     <b>${money(cheapest.ga??cheapest.cheap)}</b><span>is the cheapest 3-day ticket (${esc(cheapest.gp)} general admission). A typical grandstand weekend costs ${money(med(sorted("cheap")))}, and main grandstands average ${money(med(sorted("main")))}.</span>
-     <span class="ans-more">A 3-night solo trip from ${esc(home.name)} runs ${money(trips[0].c)} (${esc(trips[0].v.gp)}) to ${money(trips[trips.length-1].c)} (${esc(trips[trips.length-1].v.gp)}).</span></button>
-   <button type="button" class="ans" data-go="t-plan"><span class="label">Best grandstand for a first GP?</span>
-     <b>Turn 1</b><span>Most first-timers are happiest at the first corner after a long straight. You see the start, the scramble for position and the most overtakes, with a big screen for the rest.</span>
-     <span class="ans-more">Pick a race below for a circuit-specific suggestion.</span></button>
-   <button type="button" class="ans" data-go="t-meet"><span class="label">How can I meet the drivers?</span>
-     <b>Thursday</b><span>Fan day at most circuits brings autograph sessions, pit lane walks and driver appearances on the Fan Zone stage.</span>
-     <span class="ans-more">Six ways to get close, below.</span></button>
-   <button type="button" class="ans" data-go="t-check"><span class="label">What should I know before going?</span>
-     <b>15,000+ steps</b><span>A race day means a lot of walking, queues and changing weather. Ear protection, a power bank and a rain layer are must-haves.</span>
-     <span class="ans-more">Use the first-timer checklist.</span></button>`;
-  $("#answers").querySelectorAll(".ans").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}));
-  $("#priciestNote").textContent=`Main grandstand prices range up to ${money(priciest.main)} at the ${priciest.gp}.`;
-}
-
-function renderPriceBars(animate){
-  const box=$("#priceBars");
-  const list=[...VENUES].map(v=>({v,p:tier==="ga"?v.ga:v[tier]})).sort((a,b)=>(a.p??1e9)-(b.p??1e9));
-  const max=Math.max(...list.map(x=>x.p||0));
-  box.innerHTML=list.map((x,i)=>`<button type="button" class="pb${x.v.k===plan.v?" sel":""}" data-k="${x.v.k}" style="animation-delay:${animate?i*22:0}ms">
-      <span class="pb-name">${vFlag(x.v)}<span>${esc(x.v.gp)}${x.v.d27?' <span class="pb-date">'+esc(x.v.d27)+"</span>":""}</span></span>
-      <span class="pb-track">${x.p?`<i style="width:${x.p/max*100}%;${animate?"":"animation:none"}"></i>`:""}</span>
-      <span class="pb-val mono">${x.p?money(x.p):"No GA"}</span></button>`).join("");
-  box.querySelectorAll(".pb").forEach(b=>b.onclick=()=>{plan.v=b.dataset.k;plan.flightOverride=null;if(tier!=="ga"||VENUES.find(v=>v.k===plan.v).ga)plan.tier=tier;savePlan();renderPriceBars(false);renderPlanner(true);document.getElementById("t-plan").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
-}
-$("#tierSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tier=b.dataset.t;$("#tierSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPriceBars(true)});
-
-function renderPlanner(fresh){
-  const v=VENUES.find(x=>x.k===plan.v);
-  $("#plVenue").innerHTML=VENUES.map(x=>`<option value="${x.k}"${x.k===plan.v?" selected":""}>${x.gp} · ${x.city}</option>`).join("");
-  $("#plTier").innerHTML=["ga","cheap","main"].map(t=>`<option value="${t}"${t===plan.tier?" selected":""}${t==="ga"&&!v.ga?" disabled":""}>${TIER_LABEL[t]}${t==="ga"&&!v.ga?" (not sold)":""} · ${money(ticketUSD(v,t))}</option>`).join("");
-  if(plan.tier==="ga"&&!v.ga){plan.tier="cheap";$("#plTier").value="cheap"}
-  $("#plPeople").value=plan.people;$("#plPeopleOut").textContent=plan.people;
-  $("#plNights").value=plan.nights;$("#plNightsOut").textContent=plan.nights;
-  $("#plHotel").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===plan.hotel));
-  $("#plMerch").value=plan.merch;$("#plMerchOut").textContent=money(plan.merch);
-  const fl=plan.flightOverride!=null?plan.flightOverride:Math.round(flightUSD(home,v)*FX[home.cur]);
-  const fi=$("#plFlight");if(document.activeElement!==fi)fi.value=fl;
-  $("#plFlightCur").textContent=home.cur;
-  const d=Math.round(km(home.ll,v.ll));
-  $("#plFlightNote").textContent=d<500?`Home race: estimate covers local travel.`:`Return economy estimate, ${home.hub} to ${v.city}, about ${d.toLocaleString()} km each way. Type your own fare to replace it.`;
-  const c=tripCost(v,plan);
-  const parts=[["tickets","Race tickets","#E10600"],["flights","Flights",tc("Red Bull Racing")],["hotel","Hotel",tc("Mercedes")],["daily","Food & local travel",tc("McLaren")],["merch","Merch",tc("Cadillac")]];
-  $("#plTotal").textContent=money(c.total);
-  $("#plPer").textContent=plan.people>1?`${money(c.total/plan.people)} per person · ${plan.people} people, ${Math.ceil(plan.people/2)} room${plan.people>2?"s":""}`:`Solo trip · ${plan.nights} night${plan.nights>1?"s":""}`;
-  if(fresh&&!reduce){const t=$("#plTotal");t.classList.remove("bump");void t.offsetWidth;t.classList.add("bump")}
-  $("#plStack").innerHTML=parts.map(([k,,col])=>`<i style="flex:${Math.max(c[k],0.0001)};background:${col}" title="${k}"></i>`).join("");
-  $("#plLines").innerHTML=parts.map(([k,l,col])=>`<div class="pl-line"><span><i style="background:${col}"></i>${l}</span><span class="mono">${money(c[k])}</span></div>`).join("");
-  $("#guide").innerHTML=`
-    <div class="g-head">${FLAG(GP_FLAG[v.k],40)}<div><div class="label">${esc(v.city)} · 2027: ${esc(v.d27||v.mon)}${v.rd27?" · round "+v.rd27:""}</div><h3>${esc(v.gp)}</h3></div></div>
-    ${v.note?`<p class="g-note">${esc(v.note)}</p>`:""}
-    <dl class="g-dl">
-      <div><dt class="label">First-timer seat</dt><dd>${esc(v.pick)}</dd></div>
-      <div><dt class="label">Getting there</dt><dd>${esc(v.go)}</dd></div>
-      <div><dt class="label">Insider tip</dt><dd>${esc(v.tip)}</dd></div>
-      <div><dt class="label">Ticket prices · 3 days${v.days4?" (4-day pass)":""}</dt><dd class="g-prices">
-        <span><small>General admission</small><b class="mono">${v.ga?money(v.ga):"Not sold"}</b></span>
-        <span><small>Cheapest grandstand</small><b class="mono">${money(v.cheap)}</b></span>
-        <span><small>Main grandstand</small><b class="mono">${money(v.main)}</b></span></dd></div>
-    </dl>`;
-}
-$("#plVenue").onchange=e=>{plan.v=e.target.value;plan.flightOverride=null;savePlan();renderPlanner(true);renderPriceBars(false)};
-$("#plTier").onchange=e=>{plan.tier=e.target.value;savePlan();renderPlanner(true)};
-$("#plPeople").oninput=e=>{plan.people=+e.target.value;savePlan();renderPlanner(false)};
-$("#plNights").oninput=e=>{plan.nights=+e.target.value;savePlan();renderPlanner(false)};
-$("#plMerch").oninput=e=>{plan.merch=+e.target.value;savePlan();renderPlanner(false)};
-$("#plHotel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;plan.hotel=b.dataset.h;savePlan();renderPlanner(true)});
-$("#plFlight").addEventListener("input",e=>{const n=parseFloat(e.target.value);plan.flightOverride=isFinite(n)&&n>=0?n:null;renderPlanner(false)});
-$("#plFlightReset").onclick=()=>{plan.flightOverride=null;$("#plFlight").value="";renderPlanner(true)};
-
-const CHECK=[
- ["Ear protection","Foam plugs or defenders, essential for kids. Support races are louder than F1."],
- ["Sun and rain kit","Sunscreen, a hat and a packable rain jacket. Umbrellas block views and are banned in some stands."],
- ["Comfortable shoes","Expect 15,000 steps or more a day, often on grass or gravel."],
- ["Power bank","Tickets, maps and live timing all live on your phone."],
- ["Check the bag rules","Many circuits limit bag size and ban glass, drones and large cameras."],
- ["Download the circuit app","Maps, entry gates, shuttle times and schedules."],
- ["Follow live timing","Use the official F1 app so you know what is happening beyond your corner."],
- ["Bring a card","Most circuits are now cashless."],
- ["Refillable bottle","Most circuits have free water points."],
- ["Plan your exit","Leaving after the race can take hours. Stay for the podium, the track walk or a concert."],
- ["Pack a marker and something flat","For autographs: a cap, a programme or a flag."],
- ["Book early","Hotels near popular races sell out months ahead, and prices rise."]
-];
-let checked={};try{checked=JSON.parse(localStorage.getItem("pw-check")||"{}")||{}}catch(e){}
-function renderChecklist(){
-  const box=$("#checklist");
-  box.innerHTML=CHECK.map(([t,d],i)=>`<label class="ck${checked[i]?" on":""}"><input type="checkbox" id="ck-${i}"${checked[i]?" checked":""}><span class="ck-box" aria-hidden="true"></span><span><b>${t}</b><small>${d}</small></span></label>`).join("");
-  box.querySelectorAll("input").forEach((inp,i)=>inp.onchange=()=>{checked[i]=inp.checked;inp.closest(".ck").classList.toggle("on",inp.checked);try{localStorage.setItem("pw-check",JSON.stringify(checked))}catch(e){}renderCkCount()});
-  renderCkCount();
-}
-function renderCkCount(){const n=CHECK.filter((_,i)=>checked[i]).length;$("#ckCount").textContent=`${n} of ${CHECK.length} packed`;$("#ckBar").style.width=(n/CHECK.length*100)+"%"}
-
-function renderTravel(animate){renderHomePicker();renderAnswers();renderPriceBars(animate);renderPlanner(animate)}
+function txLeave(){txOn=false;if(window.PWTravel)PWTravel.leave()}
 
 /* ================= RACE CENTRE (replay from OpenF1 timing data) ================= */
 const RCX={idx:null,cache:{},d:null,t:0,playing:false,speed:8,lastTs:0,pending:null,radioAuto:false,feed:"rc",lastFeedKey:"",lastTowerTs:0,audioOK:true,playingRadio:null};
@@ -3558,7 +3195,7 @@ LEGAL.about=()=>`
 <li><b>Standings and title fight.</b> Live championship tables, season replays and a calculator showing who can still win it.</li>
 <li><b>Race centre.</b> Every 2026 race and sprint replayed lap by lap, with a timing tower, track map, race control messages and team radio.</li>
 <li><b>Calendar.</b> Every round with results, sprint winners, lap records and countdowns in your time zone.</li>
-<li><b>Race travel.</b> Ticket prices for every circuit in 11 currencies (circuit price lists compiled by GP Destinations), a trip cost planner and first-timer tips.</li>
+<li><b>Race travel.</b> Find a race by budget and mood, with ticket prices from official circuit price lists (compiled by GP Destinations, Behind the Paddock, Lotso Travel and PlanetF1). Flight, hotel and food costs are planning estimates.</li>
 </ul>
 <p><b>No ads, no affiliate links, no paywall.</b> Pit Wall F1 earns nothing from what it shows you or where it sends you.</p>
 <h2>Who runs it</h2>
@@ -3568,7 +3205,7 @@ LEGAL.about=()=>`
 <li>Timing, positions, tyres, pit stops, race control and team radio: <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, an open-source project that publishes Formula 1 live timing data</li>
 <li>Standings and results: formula1.com</li>
 <li>Lap records: <a href="https://www.lightsoutblog.com/f1-lap-records/" target="_blank" rel="noopener">Lights Out</a></li>
-<li>Ticket prices: official circuit price lists compiled by <a href="https://gpdestinations.com/the-definitive-ranking-of-2026-formula-1-ticket-prices/" target="_blank" rel="noopener">GP Destinations</a></li>
+<li>Ticket prices: official circuit price lists compiled by <a href="https://gpdestinations.com/the-definitive-ranking-of-2026-formula-1-ticket-prices/" target="_blank" rel="noopener">GP Destinations</a>, <a href="https://behindthepaddock.com/articles/cheapest-f1-races-to-attend-2027/" target="_blank" rel="noopener">Behind the Paddock</a>, <a href="https://lotsotravel.com/blog/cheapest-f1-tickets-2027" target="_blank" rel="noopener">Lotso Travel</a> and <a href="https://www.planetf1.com/features/f1-ticket-prices-cheapest-grand-prix-ranked" target="_blank" rel="noopener">PlanetF1</a></li>
 <li>Exchange rates: <a href="https://www.x-rates.com" target="_blank" rel="noopener">X-Rates</a></li>
 </ul>
 <h2>Get in touch</h2>
@@ -4937,7 +4574,7 @@ function themeApply(t,save){
 /* ================= ROUTING ================= */
 const ROUTES=["news","standings","race-centre","replay","schedule","tracks","title-fight","travel","games","learn"];
 /* each section's title and description: the browser tab here, and each address's own <head> (scripts/build_pages.py reads this line) */
-const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 headlines","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story, updated every five minutes, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"F1 circuits: every track layout, with 3D maps","d":"Every Formula 1 circuit on one page: all 24 tracks of the 2027 calendar and six recent ones, with length and corners. Open a circuit to fly around it in 3D on a real pole lap.","h":"F1 circuits","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 travel planner: race dates, ticket prices and trip costs","d":"Plan a trip to a 2027 Formula 1 race: every race weekend's dates, ticket prices for each circuit in 11 currencies, a trip cost planner and first-timer tips.","h":"F1 2027 race travel planner","og":"calendar","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
+const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 headlines","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story, updated every five minutes, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"F1 circuits: every track layout, with 3D maps","d":"Every Formula 1 circuit on one page: all 24 tracks of the 2027 calendar and six recent ones, with length and corners. Open a circuit to fly around it in 3D on a real pole lap.","h":"F1 circuits","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 trip planner: find a race for your budget","d":"Which 2027 Formula 1 race can you afford? Set a budget and see all 24 races light up, with ticket prices, flights, hotels, the best seats and how to get there.","h":"F1 2027 race travel planner","og":"travel","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
 const HOME_TITLE="Pit Wall F1 · Every F1 Stat, Every Lap, Every Track",HOME_H1="Pit Wall F1: live Formula 1 2026 standings, stats, race replays and 3D tracks";
 if(tf27On())Object.assign(ROUTE_META["title-fight"],{t:"F1 2027 title fight: every driver starts on zero",h:"F1 2027 title fight"});
 function routeMeta(h){const m=ROUTE_META[h];if(m)return m;const t=h.match(/^tracks\/([\w-]+)/);if(t&&typeof TRACK_INFO!=="undefined"&&TRACK_INFO[t[1]]){const I=TRACK_INFO[t[1]];return{t:`${I.full} in 3D: F1 track map and pole lap`,h:`${I.full} in 3D`,c:`/circuits/${t[1]}/`}}if(t&&typeof WALL_FACTS!=="undefined"&&WALL_FACTS[t[1]]){const F=WALL_FACTS[t[1]];return{t:`${F.full}: F1 track layout and facts`,h:F.full,c:"/circuits/"}}return ROUTE_META[h.split("/")[0]]||null}
@@ -5046,7 +4683,7 @@ function route(){
   if(r==="replay"){if(!replayDrawn){replayDrawn=true;rd=0;drawReplay();setTimeout(()=>{if(!playing)play()},500)}renderCalendar(true)}
   if(r==="schedule")renderSchedule27(true);
   if(r==="title-fight"&&tf27On())renderTitle27();else if(r==="title-fight"){renderAlive();if(champDecided())renderTitleDecided();else evalScenario(false)}
-  if(r==="travel"){renderTravel(true);renderChecklist()}
+  if(r==="travel")txInit();else txLeave();
   if(r==="games")gmInit();else gmLeave();
   if(r==="tracks")tkRoute();else if(typeof TK!=="undefined"&&TK.full)tkExitFull();
   if(r==="learn")lnInit();
