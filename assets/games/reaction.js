@@ -48,12 +48,12 @@
 .rxg-main{display:grid;gap:16px;min-width:0}.rxg-info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .rxg-card{background:#10141D;border:1px solid var(--ln);border-radius:12px;padding:18px 20px}.rxg-card h3{margin:0 0 10px;font:800 22px/1.1 var(--fdx);color:#fff}.rxg-card p{margin:0;font-size:15px;line-height:1.55;color:#C5CCD9}.rxg-card p+p{margin-top:8px;font-size:13.5px;color:var(--dim)}
 .rxg-me{display:flex;gap:26px;margin-bottom:12px}.rxg-me b{display:block;font:800 30px/1 var(--fdx);font-variant-numeric:tabular-nums}.rxg-me span{font-size:13.5px;color:var(--dim)}
-.rxg-hist{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.rxg-hist li{padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.07);font-size:14px;font-variant-numeric:tabular-nums}.rxg-hist .bad{color:#FF9A92}.rxg-hist .pb{color:#2FE08A}
+.rxg-hist{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.rxg-hist li{flex:none;width:auto;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.07);font-size:14px;font-variant-numeric:tabular-nums}.rxg-hist .bad{color:#FF9A92}.rxg-hist .rxg-pb{color:#2FE08A}
 .rxg-lb{padding:0;overflow:hidden}.rxg-lb header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 20px 12px}.rxg-lb h3{margin:0;font-size:26px}.rxg-lb header span{font-size:13.5px;color:var(--dim)}
 .rxg-lb ol{list-style:none;margin:0;padding:0 10px 12px}.rxg-lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:38px;padding:4px 10px;border-radius:7px;font-size:16px}
 .rxg-lb li+li{margin-top:2px}.rxg-lb li>i{font:800 17px var(--fdx);color:var(--dim)}.rxg-lb li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.rxg-lb li>b{font:700 18px var(--fdx);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .rxg-lb .first{min-height:74px;margin-bottom:8px;color:#2B1D00;background:linear-gradient(110deg,#FFE28A,#F5B921 45%,#FFD95E 70%,#D99A0B);grid-template-columns:46px minmax(0,1fr) auto}.rxg-lb .first>i{color:#2B1D00}.rxg-lb .first svg{display:block;width:36px;height:36px;fill:#2B1D00}.rxg-lb .first>span{font:800 26px/1.1 var(--fdx)}.rxg-lb .first>b{font-size:30px;font-weight:900}
-.rxg-lb .me:not(.first){background:rgba(225,6,0,.22);box-shadow:inset 0 0 0 1px rgba(255,80,70,.6)}.rxg-lb .you{font:700 12px var(--fbx);padding:1px 7px;border-radius:4px;background:#fff;color:#111;margin-left:7px;vertical-align:2px}
+.rxg-lb .me:not(.first){background:rgba(225,6,0,.22);box-shadow:inset 0 0 0 1px rgba(255,80,70,.6)}.rxg-lb em{font:700 12px var(--fbx);padding:1px 7px;border-radius:4px;margin-left:7px;vertical-align:2px}.rxg-lb .you{background:#fff;color:#111}.rxg-lb .cpu{font-size:11px;padding:0 5px;border:1px solid rgba(255,255,255,.3);color:var(--dim)}.rxg-lb .first .cpu{border-color:rgba(43,29,0,.5);color:#2B1D00}
 .rxg-lb .bot{min-height:32px;margin:3px 0;border-radius:0;border-block:1px dashed rgba(255,201,60,.45);color:var(--gold);font-size:14px}.rxg-lb .bot>b{font-size:16px}.rxg-lb .open{color:var(--dim);display:block;padding:10px;font-size:15px;line-height:1.5}
 @keyframes rxgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.rxg-res{animation:rxgIn .3s ease-out}
 @media (prefers-reduced-motion:reduce){.rxg-res{animation:none}}
@@ -82,7 +82,8 @@
     clear(); S.res = S.claim = S.pic = null; S.n++; S.began = performance.now(); var n = S.n;
     S.ticket = post({ a: "start" }).then(function (r) { return r.k || null; }).catch(function () { return null; });
     stage("arm", lamps(0) + '<div class="rxg-big" role="status">Wait</div><div class="rxg-sub">Don\'t tap yet. When all the red lights go out, tap anywhere.</div>');
-    var st = $(".rxg-stage"), r = st.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) st.scrollIntoView({ block: r.height > innerHeight ? "start" : "center" });
+    var st = $(".rxg-stage"), r = st.getBoundingClientRect(); var hd = document.querySelector("header,.strip"), top = 14 + (hd && /sticky|fixed/.test(getComputedStyle(hd).position) ? hd.offsetHeight + 24 : 0);
+    if (r.top < top || r.bottom > innerHeight) scrollTo(0, scrollY + r.top - top); // the whole box, just below the menu
     for (var i = 1; i <= 5; i++) (function (i) { S.timers.push(setTimeout(function () { lit(i); if (i === 5) { S.hold = 200 + Math.random() * 2800; S.timers.push(setTimeout(function () { requestAnimationFrame(function () { if (S.st !== "arm" || S.n !== n) return; go(); }); }, S.hold)); } }, i * 1000)); })(i);
   }
   function go() {
@@ -106,13 +107,13 @@
       if (r.error) throw 0; S.board = r.board; boardDraw(); if (S.n !== n || S.st !== "done") return; S.res = r; S.claim = r.claim || null; result(pb); }).catch(function () { if (S.n === n && S.st === "done") { S.res = { off: 1 }; result(pb); } });
   }
   function words(pb) { // [headline, text, class]
-    var ms = S.last, r = S.res, gap = Math.abs(ms - BOTTAS), beat = ms <= BOTTAS, vs = beat ? (gap < 0.5 ? "exactly as fast as" : "<b>" + sec(gap) + " seconds quicker</b> than") + " Bottas's famous start" : "<b>" + sec(gap) + " seconds</b> slower than Bottas's famous start", rank = "";
+    var ms = Math.round(S.last), r = S.res, gap = Math.abs(ms - BOTTAS), beat = ms <= BOTTAS, vs = beat ? (gap < 0.5 ? "exactly as fast as" : "<b>" + sec(gap) + " seconds quicker</b> than") + " Bottas's famous start" : "<b>" + sec(gap) + " seconds</b> slower than Bottas's famous start", rank = "";
     if (r && r.players) {
       if (r.players >= PCT_FROM) rank = r.pct <= 50 ? "You're in the <b>top " + r.pct.toFixed(2) + "%</b> of everyone in the world who has taken this test (" + r.players.toLocaleString() + " people)." : "You're quicker than " + Math.max(0, 100 - r.pct).toFixed(0) + "% of the " + r.players.toLocaleString() + " people who have taken this test.";
       else if (r.players > 1) rank = "That's the <b>" + (r.rank === 1 ? "fastest" : nth(r.rank) + " fastest") + "</b> of the " + r.players + " people who have taken this test so far.";
     }
-    if (r && r.pos === 1) return ["You're number 1!", "The fastest reaction on the leaderboard, " + vs + ".", "gold"];
-    if (r && r.pos) return ["You're in the top 20!", "Your time is " + nth(r.pos) + " on the leaderboard, " + vs + ".", "gold"];
+    if (r && r.pos === 1) return [beat ? "Number 1, and you beat Bottas!" : "You're number 1!", "The fastest reaction on the leaderboard, " + vs + ".", "gold"];
+    if (r && r.pos) return [beat ? "Top 20, and you beat Bottas!" : "You're in the top 20!", "Your time is " + nth(r.pos) + " on the leaderboard, " + vs + ".", "gold"];
     if (beat) return ["That's amazing! You beat Bottas.", (gap < 0.5 ? "You matched" : "You were " + sec(gap) + " seconds quicker than") + " his famous 0.201. " + rank, "quick"];
     if (ms < 230) return ["F1 driver pace", "You're " + vs + ". " + rank, "quick"];
     if (ms < 260) return ["Quick!", "You're " + vs + ". " + rank, "quick"];
@@ -130,7 +131,7 @@
     post({ a: "name", claim: S.claim, name: name }).then(function (r) {
       if (S.n !== n || S.st !== "done") { if (r.board) { S.board = r.board; boardDraw(); } return; }
       if (r.error) { er.textContent = ERR[r.error] || "That didn't save. Please try again."; er.hidden = false; b.disabled = false; i.focus(); return; }
-      LS.set("pw_rx_name", r.name); LS.set("pw_rx_row", r.name); S.board = r.board; S.claim = null; S.saved = r.pos; S.pic = null; track("leaderboard/saved"); boardDraw();
+      LS.set("pw_rx_name", r.name); LS.set("pw_rx_row", r.name); S.board = r.board; S.claim = null; S.saved = r.pos; if (S.res) S.res.pos = r.pos; S.pic = null; track("leaderboard/saved"); boardDraw();
       var d = document.createElement("p"); d.innerHTML = "<b>Saved.</b> " + esc(r.name) + " is " + (r.pos === 1 ? "number 1" : nth(r.pos)) + " on the leaderboard. Dare your friends to beat it."; d.setAttribute("role", "status"); $(".rxg-form").replaceWith(d); share(true);
       var row = $(".rxg-lb .me"); if (row && innerWidth > 1020) row.scrollIntoView({ block: "nearest" });
     }).catch(function () { er.textContent = "No connection. Please try again."; er.hidden = false; b.disabled = false; });
@@ -138,7 +139,7 @@
 
   // ------------------------------------------------ share
   var IC = { chat: '<path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.8z"/>', cam: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><path d="M16.8 7.3v.01"/>', people: '<circle cx="9" cy="8.5" r="3.3"/><path d="M3 19c.4-3.3 2.7-5 6-5s5.6 1.7 6 5M16 5.5a3.3 3.3 0 0 1 0 6M18 14.3c1.8.7 2.8 2.3 3 4.7"/>', x: '<path d="M5 5l14 14M19 5L5 19"/>', send: '<path d="M21 4L3 11l6 2.5L11.5 20z"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' };
-  function text() { var p = S.saved && S.res && S.res.pos ? " I'm " + (S.saved === 1 ? "number 1" : nth(S.saved)) + " on the leaderboard." : ""; return (S.last <= BOTTAS ? "I beat Bottas! My F1 start reaction: " + sec(S.last) + "s, quicker than his famous 0.201s." : "My F1 start reaction: " + sec(S.last) + "s. Bottas did 0.201s.") + p + " Can you beat me? 🏁"; }
+  function text() { var p = S.saved && S.res && S.res.pos ? " I'm " + (S.saved === 1 ? "number 1" : nth(S.saved)) + " on the leaderboard." : ""; return (Math.round(S.last) < BOTTAS ? "I beat Bottas! My F1 start reaction: " + sec(S.last) + "s, quicker than his famous 0.201s." : "My F1 start reaction: " + sec(S.last) + "s. Bottas did 0.201s.") + p + " Can you beat me? 🏁"; }
   function share(on) {
     var b = $('[data-r="share"]'); if (!b) return; if (!on && !b.hidden) { b.hidden = true; return; } b.hidden = false;
     var it = [["wa", "WhatsApp", "#1FAF54", "chat"], ["ig", "Instagram", "#C13584", "cam"], ["fb", "Facebook", "#1877F2", "people"], ["x", "X", "#222831", "x"], ["tg", "Telegram", "#229ED9", "send"], ["cp", "Copy link", "#5A6478", "link"]];
@@ -173,13 +174,14 @@
   // ------------------------------------------------ side panels
   function mine() {
     var ok = S.hist.filter(function (h) { return !h.js; }), av = ok.slice(0, 5).reduce(function (a, h) { return a + h.ms; }, 0) / Math.min(5, ok.length || 1);
-    $('[data-r="me"]').innerHTML = '<h3>Your times</h3><div class="rxg-me"><div><b>' + (S.best === null ? "–" : sec(S.best)) + "</b><span>Your best</span></div><div><b>" + (ok.length ? sec(av) : "–") + '</b><span>Average of last 5</span></div></div><ul class="rxg-hist">' + (S.hist.length ? S.hist.map(function (h) { return h.js ? '<li class="bad">Too early</li>' : "<li" + (h.pb ? ' class="pb"' : "") + ">" + sec(h.ms) + "</li>"; }).join("") : '<li style="background:none;padding-left:0;color:#AEB7C8">Your goes will show up here.</li>') + "</ul>";
+    $('[data-r="me"]').innerHTML = '<h3>Your times</h3><div class="rxg-me"><div><b>' + (S.best === null ? "–" : sec(S.best)) + "</b><span>Your best</span></div><div><b>" + (ok.length ? sec(av) : "–") + '</b><span>Average of last 5</span></div></div><ul class="rxg-hist">' + (S.hist.length ? S.hist.map(function (h) { return h.js ? '<li class="bad">Too early</li>' : "<li" + (h.pb ? ' class="rxg-pb"' : "") + ">" + sec(h.ms) + "</li>"; }).join("") : '<li style="background:none;padding-left:0;color:#AEB7C8">Your goes will show up here.</li>') + "</ul>";
   }
   function boardDraw() {
     var b = S.board, h = $(".rxg-lb"), mineName = LS.get("pw_rx_row"), rows = "", bot = false, B = '<li class="bot"><i></i><span>Bottas, Austria 2017</span><b>0.201</b></li>';
     if (!b) { h.innerHTML = "<header><h3>Top 20</h3></header><ol><li class=\"open\">" + (S.boardErr ? "The leaderboard can't be reached right now. You can still play." : "Loading the fastest times…") + "</li></ol>"; return; }
-    b.top.forEach(function (r, i) { if (!bot && r.ms > BOTTAS) { rows += B; bot = true; } var me = mineName && r.name === mineName; rows += '<li class="' + (i ? "" : "first") + (me ? " me" : "") + '"><i>' + (i ? i + 1 : CUP) + "</i><span>" + esc(r.name) + (me ? '<em class="you" style="font-style:normal">You</em>' : "") + "</span><b>" + sec(r.ms) + "</b></li>"; });
+    b.top.forEach(function (r, i) { if (!bot && r.ms > BOTTAS) { rows += B; bot = true; } var me = mineName && r.name === mineName; rows += '<li class="' + (i ? "" : "first") + (me ? " me" : "") + '"><i>' + (i ? i + 1 : CUP) + "</i><span>" + esc(r.name) + (me ? '<em class="you">You</em>' : r.cpu ? '<em class="cpu">CPU</em>' : "") + "</span><b>" + sec(r.ms) + "</b></li>"; });
     if (!bot) rows += B; var left = 20 - b.top.length; if (left) rows += '<li class="open">' + (b.top.length ? left + (left === 1 ? " place is" : " places are") + " still open." : "Nobody is on the list yet. Play now and you could be number 1.") + "</li>";
+    if (b.top.some(function (r) { return r.cpu; })) rows += '<li class="open">CPU rivals are computer drivers. Beat their times to take their places.</li>';
     h.innerHTML = "<header><h3>Top 20</h3><span>" + (b.players ? b.players.toLocaleString() + (b.players === 1 ? " player" : " players") : "") + "</span></header><ol>" + rows + "</ol>";
   }
   function refresh() { fetch(API, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { if (!b || !b.top) throw 0; S.board = b; if (el) boardDraw(); }).catch(function () { S.boardErr = 1; if (el && !S.board) boardDraw(); }); }
