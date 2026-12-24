@@ -804,30 +804,8 @@ footer a{color:var(--muted)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 /* ================= GAMES ================= */
-.gm-hero p{color:var(--muted);max-width:60ch;margin:8px 0 0}
-.gm-tabs{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
-.gm-tabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:9px 14px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;cursor:pointer}
-.gm-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--red);background:rgba(225,6,0,.14)}
-.gm-card{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;margin-top:16px}
-.gm-card[hidden]{display:none}
-@media (max-width:820px){.gm-card{grid-template-columns:1fr}}
-.rx-side{display:grid;gap:12px;align-content:start}
-.rx-stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.rx-stat b{display:block;font-size:26px;margin-top:2px}
-.rx-note{color:var(--muted);font-size:13px;margin:0}
-.rx-hist{margin:6px 0 0;padding-left:22px;font-size:14px;display:grid;gap:2px}
-.rx-hist li.pb{color:var(--purple)}.rx-hist li.js{color:var(--red)}
+.gm-hero h2{font:italic 900 clamp(34px,5vw,54px)/1 var(--f-display);text-transform:uppercase}.gm-hero p{color:var(--muted);max-width:60ch;margin:6px 0 0;font-size:17px}.gm-mount{min-height:640px}
 
-.rx-stage{position:relative;background:radial-gradient(120% 90% at 50% 0%,#1a1f2a,#07090d 70%);border:1px solid var(--line);border-radius:var(--r);min-height:380px;display:grid;place-items:center;align-content:center;gap:22px;padding:28px 16px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;outline:none}
-.rx-stage:focus-visible{box-shadow:0 0 0 2px var(--red)}
-.rx-gantry{display:flex;gap:clamp(8px,2vw,16px);background:#05070a;border:1px solid #1d2230;border-radius:8px;padding:clamp(10px,2vw,16px);box-shadow:0 18px 40px -20px #000}
-.rx-col{display:grid;gap:clamp(6px,1.4vw,10px);background:#0c0f15;border-radius:6px;padding:clamp(6px,1.2vw,9px)}
-.rx-col i{width:clamp(34px,8vw,58px);aspect-ratio:1;border-radius:50%;background:#2a0a0a;box-shadow:inset 0 -4px 8px rgba(0,0,0,.6);transition:background .05s,box-shadow .05s}
-.rx-col.on i{background:radial-gradient(circle at 40% 35%,#ff6a5e,#e10600 55%,#8a0300);box-shadow:0 0 22px 4px var(--red-glow),inset 0 -3px 6px rgba(0,0,0,.35)}
-.rx-big{font-size:clamp(44px,9vw,76px);font-weight:700;line-height:1;min-height:1em;letter-spacing:-.02em}
-.rx-big.good{color:var(--green)}.rx-big.pb{color:var(--purple)}.rx-big.bad{color:var(--red)}
-.rx-msg{color:var(--muted);text-align:center;max-width:44ch;font-size:15px}
-.rx-msg b{color:var(--fg)}
 
 .dash-wrap{position:relative;background:#0b2a12;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;max-width:560px;width:100%;justify-self:center}
 #dashCv{display:block;width:100%;height:auto}
@@ -871,26 +849,10 @@ footer a{color:var(--muted)}
 .q-sheet{list-style:none;margin:8px 0 0;padding:0;font-size:12px;display:grid;gap:1px;max-height:470px;overflow:auto}
 .q-sheet li:nth-child(10){border-bottom:1px dashed var(--line)}.q-sheet li:nth-child(16){border-bottom:1px dashed var(--line)}
 .q-pos{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.rx-ladder{position:relative;width:min(440px,88%);height:64px;margin-top:2px}
-.rx-ladder .track{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--green) 30%,var(--amber) 60%,#ff5a52)}
-.rx-ladder .mk{position:absolute;top:0;transform:translateX(-50%);font-size:10px;line-height:1.15;font-family:var(--f-mono);color:var(--muted);white-space:nowrap;text-align:center}
-.rx-ladder .mk::after{content:"";display:block;width:2px;height:6px;margin:1px auto 0;background:currentColor}
-.rx-ladder .mk.bot{color:#E9C46A}.rx-ladder .mk.you{top:30px;color:#fff;font-weight:700}
-.rx-ladder .mk.you::before{content:"";display:block;width:2px;height:10px;margin:0 auto 2px;background:#fff}.rx-ladder .mk.you::after{display:none}
-.rx-hook{border-color:rgba(233,196,106,.45)!important;background:linear-gradient(180deg,rgba(233,196,106,.08),transparent 70%),var(--panel)!important}
-.rx-hook b{color:#E9C46A}
-.rx-hook p{margin:6px 0 0;font-size:13px;color:var(--fg)}
-.rx-hook small{display:block;margin-top:6px;color:var(--muted);font-size:11.5px;line-height:1.4}
 .q-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .dash-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.gm-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}.rx-stage .gm-actions{margin-top:2px}
-.gm-actions .btn{min-width:132px}.dash-team-link{display:block;margin:10px auto 0;font-size:13px}
-.pw-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;flex-wrap:nowrap!important;z-index:5;display:flex;gap:6px;padding:8px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap}
-.pw-share{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pw-share button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);
+.dash-team-link{display:block;margin:10px auto 0;font-size:13px}
   font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.pw-share button:hover{border-color:var(--fg)}.pw-share button.main{background:var(--red);border-color:var(--red);color:#fff}
-.pw-share .ok{font-size:12.5px;color:var(--green)}
 /* ================= TRACKS ================= */
 /* the wall of circuits */
 .cw-wall{text-align:center;padding:8px 0 10px}
@@ -1219,7 +1181,7 @@ nav.tabs a:first-child{padding-left:0}
   --carbon:#F3F4F7;--panel:#FFFFFF;--panel-2:#EEF0F4;--line:#DCE0E7;--fg:#12151C;--muted:#5A6272;
   --red:#D70500;--red-glow:rgba(215,5,0,.28);--purple:#8A32CF;--green:#0E9A57;--amber:#B26A00;color-scheme:light}
 /* parts that are always a dark "screen": start lights, games, 3D viewer, overlays */
-:root[data-theme="light"] :is(.rx-stage,.dash-wrap,.tk-stage,.gantry,.celebr ){
+:root[data-theme="light"] :is(.rxg-stage,.dash-wrap,.tk-stage,.gantry,.celebr ){
   --carbon:#0A0C11;--panel:#12161E;--panel-2:#1A1F2A;--line:#262C39;--fg:#F1F3F7;--muted:#8C94A6;
   --red:#E10600;--purple:#B54BE8;--green:#2FD480;--amber:#FFC93C;color:var(--fg)}
 :root[data-theme="light"] .champ-btn{color:#8A6A12;border-color:rgba(160,120,20,.5)}
@@ -1229,9 +1191,7 @@ nav.tabs a:first-child{padding-left:0}
 :root[data-theme="light"] .champ-badge,
 :root[data-theme="light"] .linkish,
 :root[data-theme="light"] .ch-t b,
-:root[data-theme="light"] .tap-hint,
-:root[data-theme="light"] .rx-hook b{color:#8A6A12}
-:root[data-theme="light"] .rx-hook b{color:#8A6A12}:root[data-theme="light"] .rx-hook{border-color:rgba(160,120,20,.45)!important;background:linear-gradient(180deg,rgba(233,196,106,.16),transparent 70%),var(--panel)!important}
+:root[data-theme="light"] .tap-hint{color:#8A6A12}
 .theme-btn{display:inline-grid;place-items:center;width:34px;height:32px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;flex:none}
 .theme-btn:hover{border-color:var(--muted)}
 .theme-btn svg{width:17px;height:17px}
@@ -1820,32 +1780,10 @@ nav.tabs a:first-child{padding-left:0}
   <!-- GAMES -->
   <section class="panel" id="p-games" hidden>
     <div class="gm-hero">
-      <div class="label">Pit Wall arcade</div>
-      <h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:900;font-style:italic">Games</h2>
-      <p>The lights-out reaction test: five red lights, then go. Your best times are saved on this device.</p>
+      <h2>F1 reaction test</h2>
+      <p>Five red lights. When they go out, tap as fast as you can.</p>
     </div>
-
-    <!-- Reaction test -->
-    <div class="gm-card" id="gmRx">
-      <div class="rx-stage" id="rxStage" tabindex="0" aria-describedby="rxMsg">
-        <div class="rx-gantry" aria-hidden="true">
-          <div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div>
-        </div>
-        <div class="rx-big mono" id="rxTime" aria-live="polite"></div>
-        <div class="rx-ladder" id="rxLadder" aria-hidden="true"><div class="track"></div></div>
-        <div class="rx-msg" id="rxMsg">Can you beat Bottas's 0.201s? Tap here, or press Space, to start. When all five lights go out, tap as fast as you can.</div>
-        <div class="gm-actions" id="rxActions" hidden><button type="button" class="btn" id="rxShareBtn">Share result</button><button type="button" class="btn primary" id="rxRetry">Retry</button></div>
-      </div>
-      <div class="rx-side">
-        <div class="rx-stat"><span class="label">Your best</span><b class="mono" id="rxBest">–</b></div>
-        <div class="rx-stat"><span class="label">Average (last 5)</span><b class="mono" id="rxAvg">–</b></div>
-        <div class="rx-stat"><span class="label">Attempts</span><ol class="rx-hist mono" id="rxHist"></ol></div>
-        <div class="rx-stat rx-hook"><span class="label">The time to beat</span><b class="mono" style="font-size:26px">0.201s</b>
-          <p><b>Valtteri Bottas, 2017 Austrian GP.</b> His getaway was so quick that rivals called it a jump start. The FIA checked the data, found he reacted in 0.201s, and let his win stand.</p>
-          <small>Bottas's time was measured from lights out to the car moving. Yours is lights out to your tap. The average human reaction is about 0.25s.</small></div>
-      </div>
-    </div>
-
+    <div id="gmRx" class="gm-mount"></div>
   </section>
 
 
@@ -3545,6 +3483,8 @@ LEGAL.privacy=()=>`
 <li>the items you tick on the first-timer checklist</li>
 </ul>
 <p>You can clear it at any time through your browser's settings (clear site data). The site works normally without it.</p>
+<h3>The reaction test and its leaderboard</h3>
+<p>When you finish a go, your browser sends us your reaction time and a random number it made up for itself, so we can count each player once and tell you how you compare. We store the time with a scrambled copy of that number. If your time makes the top 20 and you choose to add a name, we store the name, your time and the date, and show them to everyone on the leaderboard until 20 quicker players push you off. Please use a nickname. To have a name removed, email us at ${ph(SITE.email)}. The scores are kept with our host, Netlify. Your personal best and the name you typed also stay in your own browser.</p>
 <h3>Race and news alerts (only if you turn them on)</h3>
 <p>If you turn on race or big-story alerts, your browser gives us a push subscription: an anonymous web address at your browser's push service (Google, Mozilla, Apple or Microsoft) plus encryption keys, and we store it with the alerts you picked. It contains no name, email or location. We use it only to send the alerts you chose, and delete it when you turn alerts off or when the push service tells us it no longer works. It is stored with our host, Netlify.</p>
 <h3>F1 News</h3>
@@ -3691,100 +3631,15 @@ function renderFooter(){
 }
 
 /* ================= GAMES ================= */
-const GM_STORE={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let gmReady=false,gmTab="rx";
-const GM_PATH={rx:"reaction-test"};
+/* the reaction test and its leaderboard live in assets/games/reaction.js (also used by /f1-reaction-test/); loaded when the section opens */
+let gmOn=false;
 function gmInit(){
-  if(!gmReady){gmReady=true;rxSetup()}
-  gmUrl();
+  gmOn=true;
+  if(!document.documentElement.classList.contains("embed")&&/^\/games(\/|$)/.test(location.pathname)&&location.pathname!=="/games/reaction-test")history.replaceState(null,"","/games/reaction-test"+location.search);
+  const go=()=>{if(gmOn&&window.PWReaction)PWReaction.mount($("#gmRx"))};if(window.PWReaction)return go();
+  if(document.getElementById("rxJs"))return;const j=document.createElement("script");j.id="rxJs";j.src="/assets/games/reaction.js";j.onload=go;j.onerror=()=>{j.remove();$("#gmRx").innerHTML='<p class="note">The game didn\'t load. Check your connection and refresh the page.</p>'};document.head.appendChild(j);
 }
-/* the game has its own address: /games/reaction-test */
-function gmUrl(){if(document.documentElement.classList.contains("embed")||!/^\/games(\/|$)/.test(location.pathname))return;
-  const want="/games/"+GM_PATH[gmTab];if(location.pathname!==want)history.replaceState(null,"",want+location.search)}
-function gmLeave(){if(!gmReady)return;rxCancel()}
-const gmVisible=()=>!$("#p-games").hidden;
-
-/* ---------- Lights out reaction test ---------- */
-const RX={state:"idle",timers:[],t0:0,hist:[],best:null};
-function rxSetup(){
-  const b=parseFloat(GM_STORE.get("pw_rx_best"));RX.best=isFinite(b)?b:null;rxStats();
-  const st=$("#rxStage");
-  st.addEventListener("pointerdown",e=>{if(e.button>0)return;if(e.target.closest(".gm-actions"))return;e.preventDefault();rxPress()});
-  $("#rxRetry").addEventListener("click",e=>{e.stopPropagation();pwTrack("retry/reaction-test");rxActions(false);rxStart()});
-  $("#rxShareBtn").addEventListener("click",e=>{e.stopPropagation();pwShare(e.currentTarget,rxShareText(RX.last),"https://pitwallf1.in/f1-reaction-test/")});
-  document.addEventListener("keydown",e=>{
-    if(!gmVisible()||gmTab!=="rx"||e.repeat)return;
-    if(e.key!==" "&&e.key!=="Enter")return;
-    if(e.target!==st&&e.target.closest&&e.target.closest("button,a,input,select,textarea,[contenteditable]"))return;
-    e.preventDefault();rxPress();
-  });
-}
-function rxCols(n){document.querySelectorAll("#rxStage .rx-col").forEach((c,i)=>c.classList.toggle("on",i<n))}
-function rxCancel(){rxActions(false);RX.timers.forEach(clearTimeout);RX.timers=[];if(RX.state==="arming"||RX.state==="waiting"||RX.state==="go"){RX.state="idle";rxCols(0);rxMsg("Tap here, or press Space, to start.")}}
-function rxMsg(h){$("#rxMsg").innerHTML=h}
-/* Share + Retry under the result; Retry only after a jump start */
-function rxActions(show,share){const a=$("#rxActions");if(!a)return;a.hidden=!show;$("#rxShareBtn").hidden=!share;const m=a.querySelector(".pw-menu");if(m)m.remove()}
-function rxBig(t,cls){const b=$("#rxTime");b.textContent=t;b.className="rx-big mono"+(cls?" "+cls:"")}
-function rxPress(){
-  const now=performance.now();
-  if(RX.state==="idle"||RX.state==="done"){rxStart();return}
-  if(RX.state==="arming"||RX.state==="waiting"){
-    RX.timers.forEach(clearTimeout);RX.timers=[];RX.state="done";rxCols(0);
-    rxBig("JUMP START","bad");rxMsg("You went before the lights went out. That's a <b>drive-through penalty</b>.");rxActions(true,false);
-    RX.hist.unshift({js:true});RX.hist=RX.hist.slice(0,5);rxStats();return}
-  if(RX.state==="go"){
-    const ms=Math.max(0,now-RX.t0);RX.state="done";
-    if(ms<100){rxBig((ms/1000).toFixed(3),"bad");rxMsg("Under 0.1 s is a guess, not a reaction, so it doesn't count.");rxActions(true,false);
-      RX.hist.unshift({js:true});RX.hist=RX.hist.slice(0,5);rxStats();return}
-    const pb=RX.best===null||ms<RX.best;
-    if(pb){RX.best=ms;GM_STORE.set("pw_rx_best",ms.toFixed(1))}
-    RX.hist.unshift({ms,pb});RX.hist=RX.hist.slice(0,5);
-    rxBig((ms/1000).toFixed(3)+"s",pb?"pb":ms<250?"good":"");
-    RX.last=ms;rxMsg((pb?"<b>New personal best!</b> ":"")+rxVerdict(ms));rxActions(true,true);rxStats();
-  }
-}
-function rxVerdict(ms){
-  const gap=(ms-201)/1000;
-  if(ms<=201)return`<b>You beat Bottas!</b> ${(-gap).toFixed(3)}s quicker than his famous 0.201s start in Austria 2017.`;
-  if(ms<230)return`<b>F1 driver pace.</b> Just ${gap.toFixed(3)}s off Bottas's 0.201s.`;
-  if(ms<260)return`<b>Quick.</b> ${gap.toFixed(3)}s off Bottas, and faster than the average human.`;
-  if(ms<330)return`<b>Solid.</b> ${gap.toFixed(3)}s off Bottas. Right where most fans land.`;
-  return`<b>Bogged down off the line.</b> ${gap.toFixed(3)}s off Bottas. Watch the last light, not the first.`;
-}
-function rxLadder(){
-  const el=$("#rxLadder");if(!el)return;const pos=ms=>Math.max(0,Math.min(100,(ms-150)/(400-150)*100));
-  const mk=(ms,cls,txt)=>`<span class="mk ${cls}" style="left:${pos(ms)}%">${txt}</span>`;
-  el.innerHTML='<div class="track"></div>'+mk(201,"bot","BOTTAS<br>0.201")+mk(250,"","HUMAN<br>0.250")+(RX.best!=null?mk(RX.best,"you","YOU "+(RX.best/1000).toFixed(3)):"");
-}
-function rxStart(){
-  rxActions(false);
-  RX.state="arming";rxBig("");rxCols(0);rxMsg("Wait for it…");
-  for(let i=1;i<=5;i++)RX.timers.push(setTimeout(()=>{rxCols(i);if(i===5){RX.state="waiting";
-    RX.timers.push(setTimeout(()=>requestAnimationFrame(()=>{if(RX.state!=="waiting")return;rxCols(0);RX.t0=performance.now();RX.state="go";rxMsg("<b>GO!</b>")}),200+Math.random()*2800))}},i*1000));
-}
-function rxStats(){
-  rxLadder();
-  $("#rxBest").textContent=RX.best===null?"–":(RX.best/1000).toFixed(3)+"s";
-  const ok=RX.hist.filter(h=>!h.js);$("#rxAvg").textContent=ok.length?(ok.reduce((a,h)=>a+h.ms,0)/ok.length/1000).toFixed(3)+"s":"–";
-  $("#rxHist").innerHTML=RX.hist.length?RX.hist.map(h=>h.js?'<li class="js">Jump start</li>':`<li${h.pb?' class="pb"':""}>${(h.ms/1000).toFixed(3)}s${h.pb?" PB":""}</li>`).join(""):'<li style="list-style:none;margin-left:-22px;color:var(--muted)">No attempts yet</li>';
-}
-
-/* ---------- share a game result: the phone's share sheet, or a WhatsApp / X / Copy menu ---------- */
-function pwShare(btn,text,url){
-  const msg=text+" 🏁",full=msg+" "+url,game=/qualifying/.test(url)?"qualifying":"reaction-test";
-  if(navigator.share){pwTrack(`share/${game}/phone`);navigator.share({title:"Pit Wall F1",text:msg,url}).catch(()=>{});return}
-  const box=btn.parentElement,old=box.querySelector(".pw-menu");if(old){old.remove();return}
-  const m=document.createElement("div");m.className="pw-menu pw-share";
-  m.innerHTML='<button type="button" class="main" data-k="wa">WhatsApp</button><button type="button" data-k="x">Post on X</button><button type="button" data-k="cp">Copy</button><span class="ok" hidden>Copied!</span>';
-  m.addEventListener("pointerdown",e=>e.stopPropagation());
-  m.onclick=e=>{const k=(e.target.closest("button")||{}).dataset;if(!k||!k.k)return;e.stopPropagation();pwTrack(`share/${game}/${{wa:"whatsapp",x:"x",cp:"copy"}[k.k]}`);
-    if(k.k==="wa")open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener");
-    else if(k.k==="x")open("https://x.com/intent/post?text="+encodeURIComponent(msg)+"&url="+encodeURIComponent(url),"_blank","noopener");
-    else{const ok=m.querySelector(".ok");(navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(()=>{ok.hidden=false;setTimeout(()=>m.remove(),1400)}).catch(()=>{prompt("Copy this:",full)});return}
-    m.remove()};
-  box.appendChild(m);
-}
-const rxShareText=ms=>{const t=(ms/1000).toFixed(3);return ms<=201?`I beat Bottas! My F1 start reaction: ${t}s, quicker than his famous 0.201s. Can you beat me?`:`My F1 start reaction: ${t}s. Bottas did 0.201s. Can you beat me?`};
+function gmLeave(){gmOn=false;if(window.PWReaction)PWReaction.stop()}
 
 /* ================= TRACKS: 3D / 2D circuit explorer ================= */
 /* circuit facts; shape, height and telemetry come from data/tracks/<slug>.json (scripts/build_track.py).

@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/app/314b37f21fb0.css">
+<link rel="stylesheet" href="/assets/app/23eca698310b.css">
 
 <header class="strip">
   <div class="strip-in">
@@ -98,32 +98,10 @@
   <!-- GAMES -->
   <section class="panel" id="p-games">
     <div class="gm-hero">
-      <div class="label">Pit Wall arcade</div>
-      <h2 style="font-size:clamp(28px,4.4vw,40px);font-weight:900;font-style:italic">Games</h2>
-      <p>The lights-out reaction test: five red lights, then go. Your best times are saved on this device.</p>
+      <h2>F1 reaction test</h2>
+      <p>Five red lights. When they go out, tap as fast as you can.</p>
     </div>
-
-    <!-- Reaction test -->
-    <div class="gm-card" id="gmRx">
-      <div class="rx-stage" id="rxStage" tabindex="0" aria-describedby="rxMsg">
-        <div class="rx-gantry" aria-hidden="true">
-          <div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div><div class="rx-col"><i></i><i></i></div>
-        </div>
-        <div class="rx-big mono" id="rxTime" aria-live="polite"></div>
-        <div class="rx-ladder" id="rxLadder" aria-hidden="true"><div class="track"></div></div>
-        <div class="rx-msg" id="rxMsg">Can you beat Bottas's 0.201s? Tap here, or press Space, to start. When all five lights go out, tap as fast as you can.</div>
-        <div class="gm-actions" id="rxActions" hidden><button type="button" class="btn" id="rxShareBtn">Share result</button><button type="button" class="btn primary" id="rxRetry">Retry</button></div>
-      </div>
-      <div class="rx-side">
-        <div class="rx-stat"><span class="label">Your best</span><b class="mono" id="rxBest">–</b></div>
-        <div class="rx-stat"><span class="label">Average (last 5)</span><b class="mono" id="rxAvg">–</b></div>
-        <div class="rx-stat"><span class="label">Attempts</span><ol class="rx-hist mono" id="rxHist"></ol></div>
-        <div class="rx-stat rx-hook"><span class="label">The time to beat</span><b class="mono" style="font-size:26px">0.201s</b>
-          <p><b>Valtteri Bottas, 2017 Austrian GP.</b> His getaway was so quick that rivals called it a jump start. The FIA checked the data, found he reacted in 0.201s, and let his win stand.</p>
-          <small>Bottas's time was measured from lights out to the car moving. Yours is lights out to your tap. The average human reaction is about 0.25s.</small></div>
-      </div>
-    </div>
-
+    <div id="gmRx" class="gm-mount"></div>
   </section>
 
 
@@ -145,8 +123,8 @@
   <div id="drBody"></div>
 </aside>
 
-<script src="/assets/app/69100246b795.js"></script>
-<script src="/assets/app/127643515ed4.js"></script>
+<script src="/assets/app/ab9e54eadf89.js"></script>
+<script src="/assets/app/5b973fb5f6e7.js"></script>
 
 </body>
 </html>
