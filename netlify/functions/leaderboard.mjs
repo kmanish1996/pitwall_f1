@@ -6,9 +6,10 @@
 // "blobs-v10" is @netlify/blobs 10: it can save only if nobody else saved first. The other functions stay on version 8.
 import { getStore } from "blobs-v10";
 import { handle } from "../lib/leaderboard-core.mjs";
+import { RIVALS } from "../lib/rivals.mjs";
 
 export default async (req) => {
-  try { return await handle(req, getStore({ name: "leaderboard", consistency: "strong" })); }
+  try { return await handle(req, getStore({ name: "leaderboard", consistency: "strong" }), Date.now(), RIVALS); }
   catch (e) { console.error("leaderboard", e); return new Response('{"error":"unavailable"}', { status: 503, headers: { "content-type": "application/json", "cache-control": "no-store" } }); }
 };
 

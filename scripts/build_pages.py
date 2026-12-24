@@ -1562,6 +1562,7 @@ RX_PAGE = """<h1>F1 reaction test</h1>
 <h2>How to play</h2>
 <ol><li><b>Press Start.</b> Five red lights come on, one by one, a second apart.</li><li><b>Wait.</b> If you tap while the lights are red, it's a jump start and the go doesn't count.</li><li><b>Tap when all the lights go out.</b> Tap anywhere on the screen, or press Space on a keyboard. The box turns green at the same moment.</li></ol>
 <p>A time under 0.150 seconds doesn't count, because nobody can react to a light that quickly. It means the tap was a guess.</p>
+<p>Names marked CPU on the leaderboard are computer drivers. They hold the places until real players beat their times, and they don't count in any of the percentages.</p>
 <h2>How the F1 start works</h2>
 <p>At the start of a Grand Prix, five pairs of red lights come on one after another, a second apart. After all five are lit there's a short, random pause, then they all go out together. That's the signal to go. React too early and it's a jump start; the stewards hand out a penalty.</p>
 <h2>What is a good reaction time?</h2>

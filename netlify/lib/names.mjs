@@ -1,6 +1,6 @@
 // What may appear as a name on the public leaderboard.
 // To take a name off the board, add it to REMOVED: it disappears within seconds of the next deploy and can't come back.
-export const REMOVED = [];
+export const REMOVED = ["Site Check 1"];
 
 const rot = (s) => s.replace(/[a-z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 84) % 26) + 97)).split(" ");
 // insults and slurs in several languages, stored scrambled (ROT13): anywhere in a name, or only as a whole word
