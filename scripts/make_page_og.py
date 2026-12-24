@@ -81,14 +81,11 @@ def render(spec, path):
         d.line([(x, H), (x + 170, 0)], fill=(16, 19, 26), width=2)
     d.rectangle([0, 0, 13, H], fill=acc)
     # brand
-    for i in range(4):
-        for j in range(4):
-            if (i + j) % 2 == 0:
-                d.rectangle([72 + i * 9, 58 + j * 9, 80 + i * 9, 66 + j * 9], fill=FG)
-    d.rectangle([71, 57, 108, 94], outline=FG, width=2)
+    logo = Image.open(os.path.join(ROOT, "assets", "icon-192.png")).convert("RGBA").resize((56, 56), Image.LANCZOS)
+    img.paste(logo, (70, 53), logo)
     bf = _font("SairaCondensed-ExtraBold.ttf", 46)
-    _italic_text(img, (126, 46), "PIT WALL", bf, FG)
-    _italic_text(img, (126 + int(bf.getlength("PIT WALL ")), 46), "F1", bf, RED)
+    _italic_text(img, (142, 46), "PIT WALL", bf, FG)
+    _italic_text(img, (142 + int(bf.getlength("PIT WALL ")), 46), "F1", bf, RED)
     d = ImageDraw.Draw(img)
     right = spec.get("track") or spec.get("outline") or spec.get("number")
     max_w = 640 if right else 1060
@@ -151,7 +148,7 @@ def build(specs):
     font_ver = sum(os.path.getsize(os.path.join(FONTS, f)) for f in os.listdir(FONTS))
     new, drawn = {}, 0
     for key, spec in specs.items():
-        hsh = hashlib.sha1((json.dumps(spec, sort_keys=True) + str(font_ver) + "v1").encode()).hexdigest()[:12]
+        hsh = hashlib.sha1((json.dumps(spec, sort_keys=True) + str(font_ver) + "v4").encode()).hexdigest()[:12]
         out = os.path.join(OUT, f"{key}.jpg")
         if old.get(key) != hsh or not os.path.exists(out):
             render(spec, out); drawn += 1
@@ -178,7 +175,7 @@ def ensure(key, spec):
         mf = os.path.join(OUT, "manifest.json")
         _STATE["old"] = json.load(open(mf)) if os.path.exists(mf) else {}
     font_ver = sum(os.path.getsize(os.path.join(FONTS, f)) for f in os.listdir(FONTS))
-    hsh = hashlib.sha1((json.dumps(spec, sort_keys=True) + str(font_ver) + "v2").encode()).hexdigest()[:12]
+    hsh = hashlib.sha1((json.dumps(spec, sort_keys=True) + str(font_ver) + "v4").encode()).hexdigest()[:12]
     out = os.path.join(OUT, f"{key}.jpg")
     if _STATE["old"].get(key) != hsh or not os.path.exists(out):
         render(spec, out); _STATE["drawn"] += 1

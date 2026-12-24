@@ -40,14 +40,14 @@ h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;margin:0;text-wra
   border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .strip-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.02em;text-transform:uppercase;font-style:italic;color:var(--fg);text-decoration:none}
-.brand:hover i{transform:skewX(-12deg) rotate(-8deg)}
+.brand:hover i{transform:rotate(-6deg)}
 .brand i{transition:transform .2s;flex:none}
 /* flag sits level with the top of PIT WALL F1, not centred on both lines */
-.strip-in>.brand{align-items:flex-start}.strip-in>.brand i{margin-top:var(--flag-top,.12em)}
+
 .brand-txt{display:grid;line-height:1}
 .brand-tag{font-family:var(--f-body);font-style:normal;font-weight:500;text-transform:none;letter-spacing:.02em;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}
 @media (max-width:360px){.brand-tag{font-size:10px}}
-.brand i{display:block;width:22px;height:22px;background:conic-gradient(var(--fg) 25%,var(--carbon) 0 50%,var(--fg) 0 75%,var(--carbon) 0) 0 0/11px 11px;border:1px solid var(--fg);transform:skewX(-12deg)}
+.brand i{display:block;width:38px;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='120 130 820 820'%3E%3Crect x='120' y='130' width='820' height='820' rx='180' fill='%23E10600'/%3E%3Cg transform='translate(540 540) skewX(-13)'%3E%3Cpath fill='%23fff' d='M-262-330H146A120 120 0 0 1 266-210V-66A120 120 0 0 1 146 54H-117V330H-262Z'/%3E%3Cpath fill='%230B0D14' d='M10-330H138V-202H10ZM-118-202H10V-74H-118ZM138-202H266V-74H138ZM10-74H138V54H10Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .brand b{color:var(--red)}
 nav.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav.tabs a{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--muted);text-decoration:none;
@@ -941,8 +941,9 @@ nav.tabs a:first-child{padding-left:0}
 .learn-cta .short{display:none}
 @media (max-width:720px){.learn-cta .full{display:none}.learn-cta .short{display:inline}.learn-cta{padding:0 10px;font-size:12px}}
 @media (max-width:520px){nav.tabs a:first-child{padding-left:12px}}
-@media (max-width:440px){.strip-in{gap:6px}.brand{font-size:19px;gap:8px;--flag-top:.09em}.brand-tag{font-size:9.5px}.champ-btn{padding:5px 6px}.theme-btn{width:30px;height:30px}.learn-cta{height:30px;padding:0 8px;font-size:11.5px;letter-spacing:.04em}.learn-cta i{display:none}}
-@media (max-width:380px){.brand{font-size:17px;gap:6px}.brand i{width:22px;height:22px}.brand-tag{font-size:8.5px}.learn-cta{padding:0 7px;font-size:11px}.champ-btn{padding:4px 5px}}
+@media (max-width:440px){.strip-in{gap:6px}.brand{font-size:19px;gap:8px}.brand i{width:33px;height:33px}.brand-tag{font-size:9.5px}.champ-btn{padding:5px 6px}.theme-btn{width:30px;height:30px}.learn-cta{height:30px;padding:0 8px;font-size:11.5px;letter-spacing:.04em}.learn-cta i{display:none}}
+@media (max-width:380px){.brand{font-size:17px;gap:6px}.brand i{width:28px;height:28px}.brand-tag{font-size:8.5px}.learn-cta{padding:0 7px;font-size:11px}.champ-btn{padding:4px 5px}}
+@media (max-width:350px){.brand-tag{display:none}.brand i{width:24px;height:24px}}
 @media (prefers-reduced-motion:reduce){.learn-cta i{animation:none}}
 .ln-intro{color:var(--muted);max-width:70ch;margin:0 0 14px}
 /* ===== What is F1? ===== */

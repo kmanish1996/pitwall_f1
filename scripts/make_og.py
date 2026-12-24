@@ -5,7 +5,7 @@ Run from the repo root when a section is added or renamed:  python3 scripts/make
 Needs Python Playwright with Chromium. Writes assets/og/<key>.jpg; build_pages.py picks them up.
 Images avoid numbers that change week to week, so they don't go stale.
 """
-import os
+import base64, os
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,20 +32,33 @@ CARDS = {
     "drivers": ("F1 drivers 2026", "Every driver, number, team and points", "🧑‍🚀", "#3C8DFF"),
     "teams": ("F1 teams 2026", "Every team, its drivers and results", "🏭", "#F47600"),
 }
-TPL = """<html><head><style>
-*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:630px;background:#0A0C11;color:#F1F3F7;font-family:'TeX Gyre Heros Cn','Arial Narrow',sans-serif;position:relative;overflow:hidden}}
+_b = lambda *p: base64.b64encode(open(os.path.join(ROOT, *p), "rb").read()).decode()
+LOGO = "data:image/svg+xml;base64," + _b("favicon.svg")
+FONTS = "".join("@font-face{font-family:'%s';font-weight:%s;src:url(data:font/ttf;base64,%s)}" % (f, w, _b("scripts", "fonts", n + ".ttf")) for f, w, n in (
+    ("Saira Condensed", 700, "SairaCondensed-Bold"), ("Saira Condensed", 800, "SairaCondensed-ExtraBold"), ("Barlow", 500, "Barlow-Medium"), ("Barlow", 600, "Barlow-SemiBold")))
+# the picture for the home page and anything without its own
+HOME = """<html><head><style>{fonts}
+*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:630px;background:#0A0C11;color:#F1F3F7;position:relative;overflow:hidden;font-family:'Saira Condensed'}}
+.bg{{position:absolute;inset:0;background:radial-gradient(circle at 84% 50%,rgba(225,6,0,.42),transparent 52%),repeating-linear-gradient(105deg,transparent 0 58px,rgba(255,255,255,.028) 58px 60px)}}
+i{{position:absolute;right:70px;top:135px;width:360px;height:360px;background:url({logo}) center/contain no-repeat}}
+h1{{position:absolute;left:70px;top:92px;margin:0;font:italic 800 158px/.88 'Saira Condensed';text-transform:uppercase}}h1 b{{color:#E10600;font-weight:800}}
+p{{position:absolute;left:74px;top:392px;margin:0;font:600 35px/1.35 Barlow;color:#C3CAD8;width:640px}}
+u{{position:absolute;left:74px;bottom:58px;font:600 38px Barlow;text-decoration:none}}u b{{color:#FF2A1C;font-weight:600}}
+</style></head><body><div class="bg"></div><i></i><h1>Pit Wall<br><b>F1</b></h1><p>The unofficial F1 fan hub: news, standings, 3D circuits and race travel.</p><u>pitwallf1<b>.in</b></u></body></html>"""
+TPL = """<html><head><style>{fonts}
+*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:630px;background:#0A0C11;color:#F1F3F7;font-family:'Saira Condensed','Arial Narrow',sans-serif;position:relative;overflow:hidden}}
 .bg{{position:absolute;inset:0;background:radial-gradient(circle at 82% 50%,{c}55,transparent 46%),repeating-linear-gradient(105deg,transparent 0 58px,rgba(255,255,255,.025) 58px 60px)}}
 .bar{{position:absolute;left:0;top:0;bottom:0;width:14px;background:{c}}}
-.brand{{position:absolute;left:70px;top:56px;display:flex;align-items:center;gap:16px;font-weight:700;font-style:italic;font-size:40px;text-transform:uppercase}}
-.brand i{{width:36px;height:36px;background:conic-gradient(#F1F3F7 25%,#0A0C11 0 50%,#F1F3F7 0 75%,#0A0C11 0) 0 0/18px 18px;border:2px solid #F1F3F7;transform:skewX(-12deg)}}
+.brand{{position:absolute;left:70px;top:48px;display:flex;align-items:center;gap:16px;font-weight:800;font-style:italic;font-size:46px;text-transform:uppercase}}
+.brand i{{width:56px;height:56px;background:url({logo}) center/contain no-repeat}}
 .brand b{{color:#E10600}}
-h1{{position:absolute;left:70px;top:180px;width:760px;margin:0;font-size:92px;line-height:.92;font-style:italic;font-weight:700;text-transform:uppercase}}
-p{{position:absolute;left:72px;top:0;width:760px;margin:0;font-family:Inter,sans-serif;font-size:32px;color:#B9C0CF}}
+h1{{position:absolute;left:70px;top:180px;width:760px;margin:0;font-size:104px;line-height:.92;font-style:italic;font-weight:800;text-transform:uppercase}}
+p{{position:absolute;left:72px;top:0;width:760px;margin:0;font-family:Barlow,sans-serif;font-weight:500;font-size:34px;color:#B9C0CF}}
 .emo{{position:absolute;right:90px;top:150px;font-family:'Noto Color Emoji';font-size:230px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}}
-.url{{position:absolute;left:72px;bottom:52px;font-family:'DejaVu Sans Mono';font-weight:700;font-size:30px}}.url span{{color:#E10600}}
-.tag{{position:absolute;right:70px;bottom:52px;font-family:Inter,sans-serif;font-size:20px;color:#8C94A6}}
+.url{{position:absolute;left:72px;bottom:52px;font-family:Barlow,sans-serif;font-weight:600;font-size:34px}}.url span{{color:#E10600}}
+.tag{{position:absolute;right:70px;bottom:52px;font-family:Barlow,sans-serif;font-weight:500;font-size:22px;color:#8C94A6}}
 </style></head><body><div class="bg"></div><div class="bar"></div>
-<div class="brand"><i></i>Pit Wall <b>26</b></div><h1>{t}</h1><p>{s}</p><div class="emo">{emo}</div>
+<div class="brand"><i></i>Pit Wall <b>F1</b></div><h1>{t}</h1><p>{s}</p><div class="emo">{emo}</div>
 <div class="url">pitwallf1<span>.in</span></div><div class="tag">The unofficial Formula 1 fan hub</div>
 <script>var h=document.querySelector("h1");document.querySelector("p").style.top=(h.offsetTop+h.offsetHeight+22)+"px"</script></body></html>"""
 
@@ -55,9 +68,11 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
         for key, (t, s, emo, c) in CARDS.items():
-            pg.set_content(TPL.format(t=t, s=s, emo=emo, c=c))
+            pg.set_content(TPL.format(fonts=FONTS, logo=LOGO, t=t, s=s, emo=emo, c=c))
             pg.wait_for_timeout(150)
             pg.screenshot(path=os.path.join(out, f"{key}.jpg"), type="jpeg", quality=84)
+        pg.set_content(HOME.format(fonts=FONTS, logo=LOGO)); pg.wait_for_timeout(200)
+        pg.screenshot(path=os.path.join(ROOT, "assets", "og-image.png"))
         b.close()
     print(f"{len(CARDS)} share images in assets/og/")
 

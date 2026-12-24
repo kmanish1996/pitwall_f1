@@ -141,7 +141,7 @@
     ".xm-l.arm .b{animation:none!important;opacity:.22}.xm-l.arm .b.lit{opacity:1;color:#FF1E12}.xm-l.arm .b.lit .g{opacity:.85}" +
     "header.top{position:relative}" +
     // hat and snow on cards
-    ".brand{position:relative}.xm-hat{position:absolute;left:-7px;top:-11px;width:31px;transform:rotate(-13deg);pointer-events:none;z-index:2}.xm-hat svg{display:block}header.strip .xm-hat{top:-13px}@media (max-width:440px){.xm-hat{width:27px;left:-6px}}" +
+    ".brand{position:relative}.xm-hat{position:absolute;left:-11px;top:-10px;width:25px;transform:rotate(-34deg);filter:drop-shadow(0 0 1px #fff);pointer-events:none;z-index:2}.xm-hat svg{display:block}@media (max-width:440px){.xm-hat{width:22px;left:-9px;top:-8px}}" +
     ".pulse-card,.off-ex,.off-calw,.last-race{position:relative}" +
     ".next::before,.pulse-card::after,.off-ex::after,.off-calw::after,.last-race::after{content:\"\";position:absolute;left:0;right:0;top:0;height:22px;background:" + CAP + " repeat-x 0 0;pointer-events:none;z-index:2;border-radius:3px 3px 0 0}" +
     "html[data-theme=light] .next::before,html[data-theme=light] .pulse-card::after,html[data-theme=light] .off-ex::after,html[data-theme=light] .off-calw::after,html[data-theme=light] .last-race::after{background-image:" + CAPL + "}" +
