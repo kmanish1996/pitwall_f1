@@ -1102,7 +1102,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
         wins = "".join(f'<tr><td>{y}</td><td>{who(n)}</td><td>{e(t)}</td></tr>' for y, n, t in r["winners"])
         winners = f'<div class="tbl"><table><thead><tr><th>Year</th><th>Winner</th><th>Team</th></tr></thead><tbody>{wins}</tbody></table></div>' if len(r["winners"]) > 1 else ""
         bits = r.get("bits") or [b for b in TI.get(r["track"], {}).get("bits", []) if "{" not in b][:3]
-        links = (f'<a href="/circuits/{r["track"]}/">Circuit guide</a> · ' if r["track"] in TI else "") + f'<a href="/tracks/{r["track"]}">{"See it in 3D" if r["track"] in TI else "See the full layout"}</a> · <a href="/travel">Plan a trip</a>'
+        links = (f'<a href="/circuits/{r["track"]}/">Circuit guide</a> · ' if r["track"] in TI else "") + f'<a href="/tracks/{r["track"]}">{"See it in 3D" if r["track"] in TI else "See the full layout"}</a> · <a href="/travel?race={r["track"]}">Plan a trip to this race</a>'
         caution = f'<p class="note">{e(N["note"])}</p>' if r["short"] in ("BHR", "SAU", "QAT", "ABU") and N.get("note") else ""
         pv = f'<a href="{R[i-1]["page"]}">← {e(R[i-1]["gp"])}</a>' if i else "<span></span>"
         nx = f'<a href="{R[i+1]["page"]}">{e(R[i+1]["gp"])} →</a>' if i + 1 < len(R) else "<span></span>"
@@ -2084,27 +2084,23 @@ def section_content(A, key, src):
 <p>New stories arrive every five minutes from Autosport, Motorsport.com, Sky Sports, BBC Sport, Formula1.com, The Race, PlanetF1, GPFans, RACER, Crash.net and others. When several outlets cover the same story you see it once, with every source listed. Use the filters to follow one team, the biggest stories or only the rumours.</p>
 <p>Background for the headlines: the <a href="/f1-{YEAR + 1}-grid/">{YEAR + 1} driver line-ups</a>, <a href="/f1-calendar-{YEAR + 1}/">{YEAR + 1} race times</a>, <a href="/f1-{YEAR + 1}-testing/">pre-season testing</a> and the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>.</p><p>Teams: {tl}</p></section>"""
     if key == "travel":
-        m = re.search(r"const VENUES=(\[.*?\n\]);", src, re.S)
-        if not m: raise SystemExit("section_content: VENUES not found in index.html (travel text would be empty)")
-        V = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(eval(require('fs').readFileSync(0,'utf8'))))"],
-                                      input=m.group(1), capture_output=True, text=True, check=True).stdout)
-        V = [v for v in V if v.get("main")]
-        ga = sorted((v for v in V if v.get("ga")), key=lambda v: v["ga"])
-        main = sorted(V, key=lambda v: -v["main"])
-        med = sorted(v["main"] for v in V)[len(V) // 2]
-        row = lambda v, k: f'<tr><td>{e(v["gp"])}</td><td>{e(v["city"])}</td><td class="n">${v[k]:,}</td></tr>'
-        N = next_season() or {"year": YEAR, "rounds": []}
-        Y = N["year"]
-        bydate = "".join(f'<tr><td>{v["rd27"]}</td><td>{e(v["gp"])}</td><td>{e(v["d27"])}</td><td class="n">${(v["ga"] or v["cheap"]):,}</td></tr>' for v in sorted((v for v in V if v.get("rd27")), key=lambda v: v["rd27"]))
-        newv = [r for r in N["rounds"] if r.get("new")]
-        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Planning a trip to a {Y} F1 race</h2>
-<p>The {Y} season has {len(N["rounds"]) or "24"} races, from Bahrain in March to Abu Dhabi in December{", with " + " and ".join("the " + e(r["gp"]) + " (" + dspan(r["from"], r["race"]) + ")" for r in newv) + " back on the calendar" if newv else ""}. Ticket prices below are the published {YEAR} rates, the best guide until each race puts {Y} tickets on sale.</p>
-<p>Three-day tickets range from <b>${ga[0]["ga"]} for general admission at the {e(ga[0]["gp"])}</b> to <b>${main[0]["main"]:,} for a main grandstand seat at the {e(main[0]["gp"])}</b>. A typical main grandstand ticket costs about ${med:,}. {len(V) - len(ga)} races sell no general admission at all, so a grandstand seat is the only way in.</p>
-<h3>Cheapest races to go to (3-day general admission)</h3><table><thead><tr><th>Grand Prix</th><th>City</th><th class="n">From</th></tr></thead><tbody>{"".join(row(v, "ga") for v in ga[:5])}</tbody></table>
-<h3>Most expensive main grandstands</h3><table><thead><tr><th>Grand Prix</th><th>City</th><th class="n">3 days</th></tr></thead><tbody>{"".join(row(v, "main") for v in main[:5])}</tbody></table>
-<h3>Planning tips</h3><ul><li><b>Book early:</b> the cheapest general admission tickets usually sell out first.</li><li><b>Hotels matter more than tickets</b> at expensive cities: the planner above adds hotels, food and flights for your home city.</li><li><b>Go for Friday too:</b> practice day is quieter, and you can explore the circuit on foot.</li></ul>
-<h3>Every {Y} race weekend and its cheapest ticket</h3><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>{Y} dates</th><th class="n">From</th></tr></thead><tbody>{bydate}</tbody></table>
-<p>Prices are official circuit prices in US dollars before fees, compiled by GP Destinations (May {YEAR}).{" Prices for the " + " and the ".join(e(r["gp"]) for r in newv) + " are not published yet." if newv else ""} See every track in our <a href="/circuits/">circuit guides</a> and the full <a href="/f1-calendar-{YEAR}/">{YEAR} calendar</a>.</p></section>"""
+        T = json.load(open(os.path.join(ROOT, "data", "travel.json"), encoding="utf-8")); V = T["races"]; Y = T["year"]
+        usd = lambda x: f'${x["usd"]:,}{"" if x["yr"] == Y else "*"}' if x else "–"
+        low = lambda v: min((v[t] for t in ("ga", "cheap") if v[t]), key=lambda x: x["usd"], default=None)
+        rank = sorted((v for v in V if low(v)), key=lambda v: low(v)["usd"]); seats = sorted((v for v in V if v["cheap"]), key=lambda v: v["cheap"]["usd"])
+        nm = lambda v: f'<a href="{v["page"]}">{e(v["gp"])}</a>'
+        SALE = {"on": "On sale", "part": "Some sold out", "out": "First batches sold out", "soon": "Not on sale yet", "wait": "Waitlist"}
+        checked = nice_date(T["checked"] + "T00:00:00Z")
+        rows = "".join(f'<tr><td>{v["rd"]}</td><td>{nm(v)}</td><td>{v["dates"]}</td><td class="n">{"Not sold" if v.get("noga") else usd(v["ga"])}</td><td class="n">{usd(v["cheap"])}</td><td class="n">{usd(v["main"])}</td><td>{SALE[v["sale"]]}</td></tr>' for v in V)
+        gulf = " and ".join([", ".join(e(v["name"]) for v in V if v.get("gulf"))]).rpartition(", ")
+        return f"""<section class="tx-guide" aria-labelledby="secAboutT"><h2 id="secAboutT">Good questions</h2>
+<details open><summary>What's the cheapest F1 race to go to in {Y}?</summary><p>The {nm(rank[0])}, where general admission starts at about <b>${low(rank[0])["usd"]}</b> for three days{"" if low(rank[0])["yr"] == Y else f" ({YEAR} price)"}. The {nm(rank[1])} (${low(rank[1])["usd"]}), {nm(rank[2])} (${low(rank[2])["usd"]}) and {nm(rank[3])} (${low(rank[3])["usd"]}) come next. For a reserved seat, the {nm(seats[0])} is lowest at about ${seats[0]["cheap"]["usd"]}. Flights and hotels often cost more than the ticket, so try your own city in the planner above.</p></details>
+<details><summary>Where should I sit at my first Grand Prix?</summary><p>The first corner after a long straight is a safe choice. You see the start, the fight for position and plenty of overtaking, and there's usually a big screen for the rest. Open any poster above for a stand to look at.</p></details>
+<details><summary>When should I book?</summary><p>As soon as tickets come out. They usually go on sale six to nine months ahead, and popular races sell out quickly: Portugal's first two batches for {Y} are already gone. Book a hotel you can cancel at the same time.</p></details>
+<details><summary>Can I meet the drivers?</summary><p>You have a good chance if you go early in the weekend. Many circuits hold autograph sessions and pit lane walks on Thursday, and drivers appear on the Fan Zone stage from Friday. Places are limited, so check the circuit's app.</p></details>
+<details><summary>Are the races in the Middle East certain?</summary><p>Not completely. F1 has said that {gulf[0]} and {gulf[2]} depend on the situation in the region. In {YEAR} the Saudi Arabian race was cancelled and the Bahrain race moved to Malaysia. If you plan one of these, book flights and hotels you can cancel.</p></details>
+<details><summary>Ticket prices for all 24 races</summary><p>Lowest official price for the weekend in US dollars, before fees, checked on {checked}. An asterisk marks a {YEAR} price, used where the {Y} one isn't confirmed.</p><div class="tx-tw"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>{Y} dates</th><th class="n">General admission</th><th class="n">Grandstand</th><th class="n">Main grandstand</th><th>{Y} tickets</th></tr></thead><tbody>{rows}</tbody></table></div></details>
+<p>Prices come from official circuit price lists, as compiled by GP Destinations, Behind the Paddock, Lotso Travel and PlanetF1. Hotel, food and flight figures are planning estimates. Read more in our <a href="/circuits/">circuit guides</a>, the <a href="/f1-calendar-{Y}/">{Y} calendar</a> and <a href="/watch-f1-in-india/">how to watch F1 in India</a>.</p></section>"""
     if key == "title-fight" and title_reset():
         N = next_season(); R = N["rounds"]; ns = sum(1 for r in R if r["sprint"]); mx = len(R) * 25 + ns * 8; first = R[0]; Y = N["year"]
         ch = (A.get("CHAMPIONS") or [[0, ""]])[-1]
@@ -2266,7 +2262,7 @@ def write_app_shells(APP):
         h = re.sub(r'<h1 class="pw-h1">.*?</h1>', f'<h1 class="pw-h1">{e(M["h"])}</h1>', h, count=1)
         extra = section_content(APP, key, src)
         if extra:  # written section at the foot of that panel, so this page is clearly more than the homepage
-            i = h.find(f'<section class="panel" id="p-{key}"'); j = h.find("\n  </section>", i)
+            i = (re.search(rf'<section class="panel[^"]*" id="p-{key}"', h) or re.match("", h)).start(); j = h.find("\n  </section>", i)
             if i > 0 and j > i: h = h[:j] + "\n" + extra + h[j:]
         own = f'p-{key.split("/")[0]}'
         # this page's section is readable before (and without) the script
@@ -2338,7 +2334,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
 - [F1 Circuits]({SITE}/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example {SITE}/tracks/monza
 - [Title fight]({SITE}/title-fight): championship maths
-- [Race travel]({SITE}/travel): ticket prices and trip planner
+- [Race travel]({SITE}/travel): every 2027 race by budget and mood, 2027 ticket prices and a trip cost planner
 - [Games]({SITE}/games/reaction-test): the F1 reaction test
 - [Learn F1]({SITE}/learn): interactive guides, for example {SITE}/learn/wheel (3D steering wheel)
 

@@ -1,0 +1,927 @@
+{
+ "year": 2027,
+ "checked": "2026-12-24",
+ "about": "Ticket prices in US dollars before fees, with the season each price belongs to. Sources: official circuit price lists as compiled by GP Destinations (2026 and 2027), Behind the Paddock (5 Nov 2026), Lotso Travel (8 Nov 2026) and PlanetF1 (20 Dec 2026). sale: on = 2027 tickets on sale, part = some sold out, out = first batches sold out, soon = 2027 tickets not on sale yet, wait = waitlist only.",
+ "races": [
+  {
+   "k": "BHR",
+   "id": "bahrain",
+   "rd": 1,
+   "name": "Bahrain",
+   "gp": "Bahrain Grand Prix",
+   "dates": "12–14 Mar",
+   "from": "2027-03-12",
+   "race": "2027-03-14",
+   "sprint": true,
+   "page": "/races/bahrain-grand-prix-2027/",
+   "air": "BAH",
+   "ll": [
+    26.03,
+    50.51
+   ],
+   "cost": 2,
+   "moods": [
+    "night",
+    "easy"
+   ],
+   "why": "Lights out in the desert. The 2027 season starts here.",
+   "sit": "Turn 1 stands for the start and the first big braking zone.",
+   "go": "Shuttle buses from Manama.",
+   "tip": "A desert night race, cool after sunset.",
+   "sale": "on",
+   "ga": null,
+   "cheap": {
+    "usd": 186,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 517,
+    "yr": 2026
+   },
+   "noga": true,
+   "gulf": true
+  },
+  {
+   "k": "SAU",
+   "id": "jeddah",
+   "rd": 2,
+   "name": "Jeddah",
+   "gp": "Saudi Arabian Grand Prix",
+   "dates": "19–21 Mar",
+   "from": "2027-03-19",
+   "race": "2027-03-21",
+   "sprint": false,
+   "page": "/races/saudi-arabian-grand-prix-2027/",
+   "air": "JED",
+   "ll": [
+    21.63,
+    39.1
+   ],
+   "cost": 2,
+   "moods": [
+    "night",
+    "street"
+   ],
+   "why": "The fastest street circuit in F1, between the city and the Red Sea.",
+   "sit": "Main grandstand on the seafront section.",
+   "go": "Taxi or rideshare. Plan your exit after the race.",
+   "tip": "Very fast street circuit under lights, on the Red Sea shore.",
+   "sale": "on",
+   "ga": {
+    "usd": 132,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 270,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 778,
+    "yr": 2026
+   },
+   "gulf": true
+  },
+  {
+   "k": "AUS",
+   "id": "albert-park",
+   "rd": 3,
+   "name": "Melbourne",
+   "gp": "Australian Grand Prix",
+   "dates": "2–4 Apr",
+   "from": "2027-04-02",
+   "race": "2027-04-04",
+   "sprint": true,
+   "page": "/races/australian-grand-prix-2027/",
+   "air": "MEL",
+   "ll": [
+    -37.85,
+    144.97
+   ],
+   "cost": 3,
+   "moods": [
+    "party",
+    "easy"
+   ],
+   "why": "Four days of racing around a lake, a tram ride from the city.",
+   "sit": "Turn 1–2 stands see the start and the heavy braking into the first corner. General admission lets you roam the lakeside.",
+   "go": "Trams run from the city centre to the park gates.",
+   "tip": "Four days of support races and air displays make Thursday great value.",
+   "sale": "out",
+   "ga": {
+    "usd": 300,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 435,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 549,
+    "yr": 2026
+   },
+   "days": 4
+  },
+  {
+   "k": "JPN",
+   "id": "suzuka",
+   "rd": 4,
+   "name": "Suzuka",
+   "gp": "Japanese Grand Prix",
+   "dates": "9–11 Apr",
+   "from": "2027-04-09",
+   "race": "2027-04-11",
+   "sprint": true,
+   "page": "/races/japanese-grand-prix-2027/",
+   "air": "NGO",
+   "ll": [
+    34.84,
+    136.54
+   ],
+   "cost": 2,
+   "moods": [
+    "legend"
+   ],
+   "why": "A track almost every driver loves, and fans who dress up for it.",
+   "sit": "S-Curves stands give a view of the cars flowing through the esses, one of F1's great sights.",
+   "go": "Kintetsu train to Shiroko, then a shuttle bus. Most fans stay in Nagoya.",
+   "tip": "Japanese fans bring incredible costumes and banners. Pack for spring rain.",
+   "sale": "on",
+   "ga": {
+    "usd": 139,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 150,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 639,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "CHN",
+   "id": "shanghai",
+   "rd": 5,
+   "name": "Shanghai",
+   "gp": "Chinese Grand Prix",
+   "dates": "16–18 Apr",
+   "from": "2027-04-16",
+   "race": "2027-04-18",
+   "sprint": false,
+   "page": "/races/chinese-grand-prix-2027/",
+   "air": "PVG",
+   "ll": [
+    31.34,
+    121.22
+   ],
+   "cost": 1,
+   "moods": [
+    "easy"
+   ],
+   "why": "The cheapest ticket of the year, with a metro stop at the gate.",
+   "sit": "Stands at the Turn 14 hairpin, at the end of the 1.2 km back straight. It is the circuit's best overtaking spot.",
+   "go": "Metro Line 11 runs to Shanghai Circuit station.",
+   "tip": "The cheapest race to attend. Stay near Line 11 to skip traffic.",
+   "sale": "soon",
+   "ga": {
+    "usd": 68,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 226,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 367,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "MIA",
+   "id": "miami",
+   "rd": 6,
+   "name": "Miami",
+   "gp": "Miami Grand Prix",
+   "dates": "30 Apr–2 May",
+   "from": "2027-04-30",
+   "race": "2027-05-02",
+   "sprint": false,
+   "page": "/races/miami-grand-prix-2027/",
+   "air": "MIA",
+   "ll": [
+    25.96,
+    -80.24
+   ],
+   "cost": 3,
+   "moods": [
+    "party"
+   ],
+   "why": "Sun, music and racing around a football stadium.",
+   "sit": "Turn 1 stands for the start, or the Marina zone if you want the party.",
+   "go": "Official shuttles and rideshare lots. Driving in is slow.",
+   "tip": "Hot and humid. Plan for sun, water and shade.",
+   "sale": "on",
+   "ga": {
+    "usd": 650,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 685,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 1175,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "CAN",
+   "id": "montreal",
+   "rd": 7,
+   "name": "Montréal",
+   "gp": "Canadian Grand Prix",
+   "dates": "21–23 May",
+   "from": "2027-05-21",
+   "race": "2027-05-23",
+   "sprint": true,
+   "page": "/races/canadian-grand-prix-2027/",
+   "air": "YUL",
+   "ll": [
+    45.5,
+    -73.52
+   ],
+   "cost": 3,
+   "moods": [
+    "party",
+    "easy"
+   ],
+   "why": "An island circuit by day, a street festival by night.",
+   "sit": "Hairpin stands at Turn 10 put you close to late braking and overtakes.",
+   "go": "Metro Yellow Line to Jean-Drapeau. There is no public parking on the island.",
+   "tip": "Downtown turns into a street festival on race weekend.",
+   "sale": "soon",
+   "ga": {
+    "usd": 299,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 319,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 777,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "MON",
+   "id": "monaco",
+   "rd": 8,
+   "name": "Monaco",
+   "gp": "Monaco Grand Prix",
+   "dates": "4–6 Jun",
+   "from": "2027-06-04",
+   "race": "2027-06-06",
+   "sprint": true,
+   "page": "/races/monaco-grand-prix-2027/",
+   "air": "NCE",
+   "ll": [
+    43.73,
+    7.42
+   ],
+   "cost": 4,
+   "moods": [
+    "street",
+    "legend"
+   ],
+   "why": "F1 cars between the harbour and the hotels. Nothing else feels like it.",
+   "sit": "Grandstand K on the harbour faces the yachts and the Tabac corner.",
+   "go": "Trains from Nice take about 25 minutes. Staying in Nice saves a lot.",
+   "tip": "General admission is the Rocher hillside, sold as three separate day tickets. Arrive very early for a spot.",
+   "sale": "part",
+   "ga": {
+    "usd": 391,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 1608,
+    "yr": 2027
+   },
+   "main": null
+  },
+  {
+   "k": "POR",
+   "id": "portimao",
+   "rd": 9,
+   "name": "Portimão",
+   "gp": "Portuguese Grand Prix",
+   "dates": "18–20 Jun",
+   "from": "2027-06-18",
+   "race": "2027-06-20",
+   "sprint": false,
+   "page": "/races/portuguese-grand-prix-2027/",
+   "air": "FAO",
+   "ll": [
+    37.23,
+    -8.63
+   ],
+   "cost": 2,
+   "moods": [
+    "nature",
+    "new"
+   ],
+   "why": "F1 is back on the Algarve rollercoaster for the first time since 2021.",
+   "sit": "The first corner. Cars pour over a crest and brake downhill into it.",
+   "go": "Fly to Faro, then drive west along the coast. Portimão, Alvor and Lagos are the closest towns to stay in.",
+   "tip": "It's the middle of June on the Algarve, so add a few beach days.",
+   "sale": "out",
+   "ga": {
+    "usd": 335,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 447,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 782,
+    "yr": 2027
+   }
+  },
+  {
+   "k": "GBR",
+   "id": "silverstone",
+   "rd": 10,
+   "name": "Silverstone",
+   "gp": "British Grand Prix",
+   "dates": "2–4 Jul",
+   "from": "2027-07-02",
+   "race": "2027-07-04",
+   "sprint": true,
+   "page": "/races/british-grand-prix-2027/",
+   "air": "LHR",
+   "ll": [
+    52.07,
+    -1.02
+   ],
+   "cost": 3,
+   "moods": [
+    "legend"
+   ],
+   "why": "Where the world championship began in 1950, with a huge home crowd.",
+   "sit": "Club corner stands sit near the finish line and podium. Luffield is good for overtakes.",
+   "go": "Shuttle buses from Milton Keynes and Northampton stations. Sunday roads jam.",
+   "tip": "Expect four seasons in a day. Bring layers and waterproofs.",
+   "sale": "on",
+   "ga": {
+    "usd": 467,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 660,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 959,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "AUT",
+   "id": "red-bull-ring",
+   "rd": 11,
+   "name": "Spielberg",
+   "gp": "Austrian Grand Prix",
+   "dates": "9–11 Jul",
+   "from": "2027-07-09",
+   "race": "2027-07-11",
+   "sprint": false,
+   "page": "/races/austrian-grand-prix-2027/",
+   "air": "VIE",
+   "ll": [
+    47.22,
+    14.76
+   ],
+   "cost": 2,
+   "moods": [
+    "nature"
+   ],
+   "why": "A short, wild lap in the Alps. You can see most of it from the hills.",
+   "sit": "Stands at the Turn 3 hairpin, a classic overtaking spot. The hillsides show most of the lap.",
+   "go": "Shuttle buses from nearby stations. Many fans camp.",
+   "tip": "Mountain weather changes fast. Bring a rain layer.",
+   "sale": "on",
+   "ga": {
+    "usd": 190,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 325,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 796,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "BEL",
+   "id": "spa",
+   "rd": 12,
+   "name": "Spa",
+   "gp": "Belgian Grand Prix",
+   "dates": "23–25 Jul",
+   "from": "2027-07-23",
+   "race": "2027-07-25",
+   "sprint": false,
+   "page": "/races/belgian-grand-prix-2027/",
+   "air": "BRU",
+   "ll": [
+    50.44,
+    5.97
+   ],
+   "cost": 2,
+   "moods": [
+    "nature",
+    "legend"
+   ],
+   "why": "Forest, rain and the climb through Eau Rouge. Every fan should see it once.",
+   "sit": "Stands around Eau Rouge and Raidillon, where the cars climb the hill flat out.",
+   "go": "Park-and-ride shuttles. Many fans stay in Liège or camp.",
+   "tip": "Rain and mud are likely. Waterproof shoes are essential.",
+   "sale": "on",
+   "ga": {
+    "usd": 240,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 420,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 731,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "HUN",
+   "id": "hungaroring",
+   "rd": 13,
+   "name": "Budapest",
+   "gp": "Hungarian Grand Prix",
+   "dates": "30 Jul–1 Aug",
+   "from": "2027-07-30",
+   "race": "2027-08-01",
+   "sprint": false,
+   "page": "/races/hungarian-grand-prix-2027/",
+   "air": "BUD",
+   "ll": [
+    47.58,
+    19.25
+   ],
+   "cost": 1,
+   "moods": [
+    "easy"
+   ],
+   "why": "A great track 20 km from one of Europe's best-value cities.",
+   "sit": "Turn 1 stands at the end of the main straight. General admission hills give wide views.",
+   "go": "Shuttle buses run from central Budapest.",
+   "tip": "July heat is intense. Budapest makes a great city break.",
+   "sale": "on",
+   "ga": {
+    "usd": 190,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 270,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 737,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "ITA",
+   "id": "monza",
+   "rd": 14,
+   "name": "Monza",
+   "gp": "Italian Grand Prix",
+   "dates": "3–5 Sep",
+   "from": "2027-09-03",
+   "race": "2027-09-05",
+   "sprint": true,
+   "page": "/races/italian-grand-prix-2027/",
+   "air": "MXP",
+   "ll": [
+    45.62,
+    9.28
+   ],
+   "cost": 2,
+   "moods": [
+    "legend",
+    "easy"
+   ],
+   "why": "The Temple of Speed. After the flag, the crowd runs onto the track.",
+   "sit": "Turn 1 stands for the start, or the Parabolica for the final corner.",
+   "go": "Train from Milano Centrale to Monza, then walk or shuttle.",
+   "tip": "After the race, fans flood the track to stand under the podium.",
+   "sale": "on",
+   "ga": {
+    "usd": 141,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 395,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 800,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "ESP",
+   "id": "madring",
+   "rd": 15,
+   "name": "Madrid",
+   "gp": "Spanish Grand Prix",
+   "dates": "10–12 Sep",
+   "from": "2027-09-10",
+   "race": "2027-09-12",
+   "sprint": false,
+   "page": "/races/spanish-grand-prix-2027/",
+   "air": "MAD",
+   "ll": [
+    40.46,
+    -3.62
+   ],
+   "cost": 2,
+   "moods": [
+    "street",
+    "easy"
+   ],
+   "why": "A brand-new circuit you can reach by metro from the city.",
+   "sit": "Stands at La Monumental, the circuit's banked corner.",
+   "go": "Metro to IFEMA. The circuit is close to Madrid's airport.",
+   "tip": "A new venue for 2026. Madrid's evenings are made for late dinners.",
+   "sale": "on",
+   "ga": {
+    "usd": 340,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 486,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 1360,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "AZE",
+   "id": "baku",
+   "rd": 16,
+   "name": "Baku",
+   "gp": "Azerbaijan Grand Prix",
+   "dates": "24–26 Sep",
+   "from": "2027-09-24",
+   "race": "2027-09-26",
+   "sprint": false,
+   "page": "/races/azerbaijan-grand-prix-2027/",
+   "air": "GYD",
+   "ll": [
+    40.37,
+    49.85
+   ],
+   "cost": 1,
+   "moods": [
+    "street"
+   ],
+   "why": "Flat out past the old city walls, with the Caspian Sea next door.",
+   "sit": "Main-straight stands see top speeds and the Turn 1 lunge.",
+   "go": "Walk or take the metro. The track runs through the city centre.",
+   "tip": "The castle section beneath the old city walls is unforgettable.",
+   "sale": "on",
+   "ga": {
+    "usd": 180,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 490,
+    "yr": 2027
+   },
+   "main": {
+    "usd": 1150,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "TUR",
+   "id": "istanbul",
+   "rd": 17,
+   "name": "Istanbul",
+   "gp": "Turkish Grand Prix",
+   "dates": "1–3 Oct",
+   "from": "2027-10-01",
+   "race": "2027-10-03",
+   "sprint": false,
+   "page": "/races/turkish-grand-prix-2027/",
+   "air": "SAW",
+   "ll": [
+    40.95,
+    29.41
+   ],
+   "cost": 1,
+   "moods": [
+    "new"
+   ],
+   "why": "Turn 8 is back, in a city that sits on two continents.",
+   "sit": "Turn 8, the very fast left-hander with four apexes that made this circuit famous.",
+   "go": "The circuit is on the Asian side of the city. Sabiha Gökçen is the closest airport.",
+   "tip": "Stay on the Asian side to skip the bridge traffic on race day.",
+   "sale": "wait",
+   "ga": null,
+   "cheap": null,
+   "main": null
+  },
+  {
+   "k": "SGP",
+   "id": "marina-bay",
+   "rd": 18,
+   "name": "Singapore",
+   "gp": "Singapore Grand Prix",
+   "dates": "8–10 Oct",
+   "from": "2027-10-08",
+   "race": "2027-10-10",
+   "sprint": false,
+   "page": "/races/singapore-grand-prix-2027/",
+   "air": "SIN",
+   "ll": [
+    1.29,
+    103.86
+   ],
+   "cost": 3,
+   "moods": [
+    "night",
+    "street",
+    "party",
+    "easy"
+   ],
+   "why": "The original night race, with concerts inside the circuit.",
+   "sit": "Bay grandstand for the Marina Bay skyline at night.",
+   "go": "MRT stations sit right by the gates.",
+   "tip": "Sessions run late into the night, with concerts inside the circuit.",
+   "sale": "on",
+   "ga": {
+    "usd": 467,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 475,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 1384,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "USA",
+   "id": "cota",
+   "rd": 19,
+   "name": "Austin",
+   "gp": "United States Grand Prix",
+   "dates": "22–24 Oct",
+   "from": "2027-10-22",
+   "race": "2027-10-24",
+   "sprint": false,
+   "page": "/races/united-states-grand-prix-2027/",
+   "air": "AUS",
+   "ll": [
+    30.13,
+    -97.64
+   ],
+   "cost": 3,
+   "moods": [
+    "party"
+   ],
+   "why": "Big hills, big hats and a big concert line-up.",
+   "sit": "The Turn 1 grandstand at the top of the steep climb after the start.",
+   "go": "Shuttles from downtown Austin.",
+   "tip": "A big concert line-up runs alongside the racing.",
+   "sale": "on",
+   "ga": {
+    "usd": 450,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 605,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 1310,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "MEX",
+   "id": "mexico-city",
+   "rd": 20,
+   "name": "Mexico City",
+   "gp": "Mexico City Grand Prix",
+   "dates": "29–31 Oct",
+   "from": "2027-10-29",
+   "race": "2027-10-31",
+   "sprint": false,
+   "page": "/races/mexico-city-grand-prix-2027/",
+   "air": "MEX",
+   "ll": [
+    19.4,
+    -99.09
+   ],
+   "cost": 2,
+   "moods": [
+    "party",
+    "easy"
+   ],
+   "why": "You sit in a stadium, and the cars drive through it.",
+   "sit": "The Foro Sol stadium section. It has the loudest crowd in F1, and the podium is there.",
+   "go": "Metro Line 9 to Ciudad Deportiva.",
+   "tip": "The circuit sits at 2,200 m. Take it easy and stay hydrated.",
+   "sale": "on",
+   "ga": {
+    "usd": 298,
+    "yr": 2027
+   },
+   "cheap": {
+    "usd": 389,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 1678,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "BRA",
+   "id": "interlagos",
+   "rd": 21,
+   "name": "São Paulo",
+   "gp": "São Paulo Grand Prix",
+   "dates": "5–7 Nov",
+   "from": "2027-11-05",
+   "race": "2027-11-07",
+   "sprint": true,
+   "page": "/races/sao-paulo-grand-prix-2027/",
+   "air": "GRU",
+   "ll": [
+    -23.7,
+    -46.7
+   ],
+   "cost": 2,
+   "moods": [
+    "legend",
+    "easy"
+   ],
+   "why": "Senna's home track. The weather and the crowd both go wild.",
+   "sit": "Stands at the Senna S, the first corner after the start.",
+   "go": "CPTM train Line 9 to Autódromo station.",
+   "tip": "Afternoon rain is common, and the fans are passionate.",
+   "sale": "soon",
+   "ga": null,
+   "cheap": {
+    "usd": 182,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 636,
+    "yr": 2026
+   },
+   "noga": true
+  },
+  {
+   "k": "LVG",
+   "id": "las-vegas",
+   "rd": 22,
+   "name": "Las Vegas",
+   "gp": "Las Vegas Grand Prix",
+   "dates": "18–20 Nov",
+   "from": "2027-11-18",
+   "race": "2027-11-20",
+   "sprint": false,
+   "page": "/races/las-vegas-grand-prix-2027/",
+   "air": "LAS",
+   "ll": [
+    36.11,
+    -115.17
+   ],
+   "cost": 3,
+   "moods": [
+    "night",
+    "street",
+    "party"
+   ],
+   "why": "Flat out down the Strip on a Saturday night.",
+   "sit": "Zones along the Strip straight, where cars pass the hotels flat out.",
+   "go": "Walk or take the monorail from Strip hotels.",
+   "tip": "A November night race gets cold. Bring a warm jacket.",
+   "sale": "soon",
+   "ga": {
+    "usd": 492,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 925,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 2051,
+    "yr": 2026
+   }
+  },
+  {
+   "k": "QAT",
+   "id": "lusail",
+   "rd": 23,
+   "name": "Lusail",
+   "gp": "Qatar Grand Prix",
+   "dates": "3–5 Dec",
+   "from": "2027-12-03",
+   "race": "2027-12-05",
+   "sprint": true,
+   "page": "/races/qatar-grand-prix-2027/",
+   "air": "DOH",
+   "ll": [
+    25.49,
+    51.45
+   ],
+   "cost": 2,
+   "moods": [
+    "night",
+    "easy"
+   ],
+   "why": "Racing under floodlights, with a metro from Doha.",
+   "sit": "Main grandstand opposite the pits, or general admission on Lusail Hill.",
+   "go": "Doha Metro, then circuit shuttles.",
+   "tip": "A night race with warm, comfortable evenings.",
+   "sale": "soon",
+   "ga": {
+    "usd": 165,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 275,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 549,
+    "yr": 2026
+   },
+   "gulf": true
+  },
+  {
+   "k": "ABU",
+   "id": "yas-marina",
+   "rd": 24,
+   "name": "Abu Dhabi",
+   "gp": "Abu Dhabi Grand Prix",
+   "dates": "10–12 Dec",
+   "from": "2027-12-10",
+   "race": "2027-12-12",
+   "sprint": true,
+   "page": "/races/abu-dhabi-grand-prix-2027/",
+   "air": "AUH",
+   "ll": [
+    24.47,
+    54.6
+   ],
+   "cost": 3,
+   "moods": [
+    "night",
+    "party"
+   ],
+   "why": "The last race of the year, from sunset into the night.",
+   "sit": "Stands at the hairpin after the first long straight, the main overtaking spot.",
+   "go": "Shuttle buses from Abu Dhabi and Dubai.",
+   "tip": "The season finale races from sunset into the night, with big concerts after.",
+   "sale": "soon",
+   "ga": {
+    "usd": 461,
+    "yr": 2026
+   },
+   "cheap": {
+    "usd": 516,
+    "yr": 2026
+   },
+   "main": {
+    "usd": 951,
+    "yr": 2026
+   },
+   "days": 4,
+   "gulf": true
+  }
+ ]
+}
