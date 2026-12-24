@@ -96,7 +96,7 @@ def race_stats(d):
         sets[n] = out
         redchg[n] = [x["c"] for x in out[1:] if x["red"]]
         reliable[n] = ok and all(x["c"] in "SMHIW" for x in out)
-    neutral = [(k, lap_at(a), lap_at(b)) for k, a, b in d.get("status", [])]
+    neutral = [(k, lap_at(a), lap_at(b)) for k, a, b in d.get("status", []) if k != "RED"]  # red flags are in reds
     top = {}
     for n, rows in d["laps"].items():
         sp = [r[6] for r in rows if len(r) > 6 and isinstance(r[6], (int, float))]

@@ -2062,10 +2062,10 @@ def section_content(A, key, src):
 <div><h3>Constructors' championship</h3><table><thead><tr><th>Pos</th><th>Team</th><th class="n">Points</th></tr></thead><tbody>{teams}</tbody></table></div></div>
 <p><a href="/formula-1-standings-{YEAR}/">Full {YEAR} standings</a> · <a href="/f1-results-{YEAR}/">every race result</a> · <a href="/f1-stats-{YEAR}/">season stats</a> · <a href="/circuits/">circuit guides</a> · <a href="/learn-f1/">F1 explained for beginners</a> · <a href="/f1-reaction-test/">reaction test</a></p></section>"""
     if key == "race-centre":
-        rows = "".join(f'<tr><td>{r["rd"]}</td><td><a href="{ru(r)}">{e(gp_(r))}</a></td><td>{dl_(r["win"])}</td><td><a href="{ru(r)}replay/">Lap-by-lap story</a></td></tr>' for r in RACES if r.get("win"))
-        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Every {YEAR} race you can replay</h2>
-<p>Pick a session above to watch it again: each car on the track map, the timing tower, gaps, tyres, pit stops, race control messages and team radio, at up to 90 times real speed. Each race also has a written story with its tyre strategies and turning points.</p>
-<table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Winner</th><th>Read</th></tr></thead><tbody>{rows}</tbody></table></section>"""
+        li = "".join(f'<li><a href="{ru(r)}replay/">{e(gp_(r))}</a></li>' for r in RACES if r.get("win"))
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Rather read it? Every {YEAR} race as a story</h2>
+<ul class="wl-read" style="columns:4 190px;column-gap:28px;list-style:none;padding:0;margin:0 0 18px;line-height:1.9">{li}</ul>
+<p>The Race Centre replays every {YEAR} F1 session: practice, qualifying, sprints and races. Follow one driver, watch the big moments, and compare lap times, tyre strategies, pit stops, overtakes, sector times and car telemetry. Every table can be downloaded as CSV.</p></section>"""
     if key == "replay":
         lead, turns = None, []
         for i in range(done):
@@ -2329,7 +2329,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - Race stories: {SITE}/races/<grand-prix>-{YEAR}/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy
 
 ## Interactive app (JavaScript)
-- [Race centre]({SITE}/race-centre): every {YEAR} race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
+- [Race centre]({SITE}/race-centre): every {YEAR} session replayed on a track map with live timing, plus charts of lap times, tyres, pit stops, overtakes and telemetry, and CSV downloads
 - [Season replay]({SITE}/replay): the {YEAR} championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
 - [F1 Circuits]({SITE}/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example {SITE}/tracks/monza

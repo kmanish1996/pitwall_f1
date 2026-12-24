@@ -29,7 +29,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - Race stories: https://pitwallf1.in/races/<grand-prix>-2026/replay/ and /sprint-replay/: the race in words, a lap-by-lap position chart and tyre strategy
 
 ## Interactive app (JavaScript)
-- [Race centre](https://pitwallf1.in/race-centre): every 2026 race and sprint replayed lap by lap, with timing tower, track map, race control and team radio
+- [Race centre](https://pitwallf1.in/race-centre): every 2026 session replayed on a track map with live timing, plus charts of lap times, tyres, pit stops, overtakes and telemetry, and CSV downloads
 - [Season replay](https://pitwallf1.in/replay): the 2026 championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule](https://pitwallf1.in/schedule): the 2027 calendar, round by round, with countdowns
 - [F1 Circuits](https://pitwallf1.in/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example https://pitwallf1.in/tracks/monza
