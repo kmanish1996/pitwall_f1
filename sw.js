@@ -6,7 +6,7 @@ self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || "Pit Wall F1", {
-    body: d.body || "", tag: d.tag, renotify: !!d.tag, icon: "/assets/icon-192.png", badge: "/favicon-96.png",
+    body: d.body || "", tag: d.tag, renotify: !!d.tag, icon: "/assets/icon-192.png", badge: "/assets/badge-96.png",
     data: { url: d.url || "/" },
   }));
 });
