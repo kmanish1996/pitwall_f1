@@ -973,295 +973,25 @@ function carState(d,n,t){
 }
 function orderAt(d,t,S){
   S=S||Object.fromEntries(d.drivers.map(x=>[x.n,carState(d,x.n,t)]));
-  const info=d.drivers.map(x=>{const s=S[x.n];const done=s.out||s.fin?(s.done||0):Math.max(0,(s.lap||1)-1);const l=done>0&&d.byLap[x.n]?d.byLap[x.n][done]:null;return {n:x.n,out:!!s.out,fin:!!s.fin,done,c:l?l.end:0,g:d.grid[x.n]||99,rp:(d.status_[x.n]&&d.status_[x.n].pos)||99}});
+  const info=d.drivers.map(x=>{const s=S[x.n];const done=s.out||s.fin?(s.done||0):Math.max(0,(s.lap||1)-1);const l=done>0&&d.byLap[x.n]?d.byLap[x.n][done]:null;return {n:x.n,out:!!s.out,fin:!!s.fin,done,c:l?(l.ord??l.end):0,g:d.grid[x.n]||99,rp:(d.status_[x.n]&&d.status_[x.n].pos)||99}});
   info.sort((a,b)=>(a.out-b.out)||(a.fin&&b.fin?a.rp-b.rp:0)||(b.done-a.done)||(a.done===0?a.g-b.g:a.c-b.c));
   return info.map(i=>i.n);
 }
 function posAt(d,n,t){const a=d.P[n];if(!a)return 99;const i=bs(a,t);return i>=0?a[i][1]:a[0][1]}
-function inPit(d,n,t){const ps=d.pitsBy[n];if(!ps)return false;return ps.some(p=>t>=p[0]-2&&t<=p[0]+(p[3]||22))}
-function pitCount(d,n,t){const ps=d.pitsBy[n];return ps?ps.filter(p=>p[0]<=t).length:0}
+/* a stop is logged at the moment the car leaves the pit lane, so it came in p[3] seconds earlier */
+function inPit(d,n,t){const ps=d.pitsBy[n];if(!ps)return false;return ps.some(p=>t>=p[0]-(p[3]||22)&&t<=p[0])}
+function pitCount(d,n,t){const ps=d.pitsBy[n];return ps?ps.filter(p=>p[0]-(p[3]||22)/2<=t).length:0}
 function stintAt(d,n,lap){const s=d.stints[n];if(!s||!s.length)return null;let cur=s[0];for(const x of s){if((x[0]||1)<=Math.max(1,lap))cur=x}return cur}
 
-/* ---------- UI ---------- */
-function rcBuildShell(d){
-  // map
-  const pad=60,W=d.track.w,H=d.track.h;
-  const svg=$("#rcMap");svg.setAttribute("viewBox",`${-pad} ${-pad} ${W+pad*2} ${H+pad*2}`);
-  const P=d.trk.pts,[s1,s2]=d.track.sec;
-  const seg=(a,b)=>P.filter(p=>p[2]>=a&&p[2]<=b).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
-  const sf=trackPoint(d,0.001),sf2=trackPoint(d,0.012);const ang=Math.atan2(sf2[1]-sf[1],sf2[0]-sf[0])*180/Math.PI;
-  let g=`<polyline points="${seg(0,1)} ${P[0][0]},${P[0][1]}" class="trk-under"/>
-    <polyline points="${seg(0,s1)}" class="trk s1"/><polyline points="${seg(s1,s2)}" class="trk s2"/><polyline points="${seg(s2,1)} ${P[0][0]},${P[0][1]}" class="trk s3"/>
-    <g transform="translate(${sf[0]},${sf[1]}) rotate(${ang})"><rect x="-3" y="-26" width="6" height="52" fill="url(#chk)"/></g>`;
-  [[s1,"S1"],[s2,"S2"]].forEach(([f,l])=>{const p=trackPoint(d,f);g+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" class="trk-sec"/><text x="${p[0]+16}" y="${p[1]-14}" class="trk-lbl">${l}</text>`});
-  g+=`<g id="rcCars"></g>`;
-  svg.innerHTML=`<defs><pattern id="chk" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff"/><rect x="3" y="3" width="3" height="3" fill="#fff"/><rect x="3" width="3" height="3" fill="#111"/><rect y="3" width="3" height="3" fill="#111"/></pattern></defs>`+g;
-  const cars=$("#rcCars");
-  const r=Math.max(W,H)/58;
-  d.drivers.forEach(x=>{const e=document.createElementNS("http://www.w3.org/2000/svg","g");e.setAttribute("class","car");e.dataset.n=x.n;
-    e.innerHTML=`<circle r="${r}" fill="${x.col}" stroke="#0A0C11" stroke-width="${r*.28}"/><text y="${-r*1.45}" text-anchor="middle" font-size="${r*1.5}" class="car-lbl">${x.c}</text>`;cars.appendChild(e)});
-  // tower
-  const tw=$("#rcTower");tw.innerHTML=`<div class="rt-row rt-head"><span>Pos</span><span>Driver</span>${d.timed?'<span title="In the garage, or the qualifying session a driver was knocked out in">Status</span>':'<span title="Places gained since the start">+/−</span>'}<span>Last lap</span><span>Best lap</span><span>${d.timed?"Interval":"Interval"}</span><span>${d.timed?"Gap to P1":"Gap"}</span><span>S1</span><span>S2</span><span>S3</span><span>Tyres</span>${d.timed?'<span title="Laps completed">Laps</span>':'<span title="Pit stops">Pit</span>'}<span title="Speed trap, last lap">Speed</span></div><div class="rt-body" id="rcBody" style="height:${d.drivers.length*38}px"></div>`;
-  const body=$("#rcBody");d.rows={};
-  d.drivers.forEach(x=>{const row=el("div",{className:"rt-row",style:`--team:${x.col}`});row.dataset.n=x.n;
-    row.innerHTML=`<span class="rt-pos"></span><span class="rt-drv"><i class="rt-sw"></i><b>${x.c}</b><span class="rt-no">${x.n}</span></span><span class="rt-chg"></span><span class="rt-last mono"></span><span class="rt-best mono"></span><span class="rt-int mono"></span><span class="rt-gap mono"></span><span class="rt-s mono"></span><span class="rt-s mono"></span><span class="rt-s mono"></span><span class="rt-ty"></span><span class="rt-pit mono"></span><span class="rt-spd mono"></span>`;
-    body.appendChild(row);d.rows[x.n]=row});
-  // scrubber bands
-  const span=d.tMax-d.tMin;const bands=$("#rcBands");
-  bands.innerHTML=d.status.map(([k,a,b])=>`<i class="band ${k}" style="left:${(a-d.tMin)/span*100}%;width:${(((b??d.tMax)-a)/span*100).toFixed(2)}%" title="${k==="SC"?"Safety car":k==="VSC"?"Virtual safety car":"Red flag"}"></i>`).join("")+
-    d.radio.map(r=>`<b class="rmark" style="left:${(r[0]-d.tMin)/span*100}%"></b>`).join("");
-  const rng=$("#rcRange");rng.min=d.tMin;rng.max=d.tMax;rng.step=1;
-  // radio audio
-  const au=$("#rcAudio");try{au.pause()}catch(e){}au.removeAttribute("src");RCX.audioOK=true;
-  $("#rcBoxH").textContent=d.timed?"Fastest laps":"Fighting now";
-  $("#rcPrev").textContent=d.timed?"−5 min":"−1 lap";$("#rcNext").textContent=d.timed?"+5 min":"+1 lap";
-  RCX.lastFeedKey="";
-}
-
 const SESSION_CODE={"Practice 1":"FP1","Practice 2":"FP2","Practice 3":"FP3","Qualifying":"Quali","Sprint Qualifying":"SQ","Sprint":"Sprint","Race":"Race"};
-function rcRenderTimed(force){
-  const d=RCX.d,t=RCX.t;
-  const S={};d.drivers.forEach(x=>S[x.n]=carState(d,x.n,t));
-  // header: session or qualifying phase, and time left
-  const phI=d.phases.length?d.phases.map((p,i)=>t>=p.a-90?i:-1).filter(i=>i>=0).pop():undefined;
-  const ph=phI!=null?d.phases[phI]:null;const sq=d.type==="Sprint Qualifying"?"SQ":"Q";
-  const endT=ph?ph.b:d.end;const left=endT-t;
-  const label=ph?sq+ph.q:d.code;
-  $("#rcLap").innerHTML=`<b>${label}</b><span>${t<(d.start||0)?" · not started":left>0?` · ${fmtClock(left)} left`:" · finished"}</span>`;
-  $("#rcClock").textContent=fmtClock(Math.max(0,t-(d.start||0)));
-  const stt=d.status.find(([k,a,b])=>t>=a&&t<(b??1e9));const chip=$("#rcStatus");
-  if(t<(d.start||0)){chip.className="rc-st";chip.textContent="Not started"}
-  else if(stt&&stt[0]==="RED"){chip.className="rc-st RED";chip.textContent="Red flag"}
-  else if(t>=d.end){chip.className="rc-st chq";chip.textContent="Chequered flag"}
-  else if(ph&&t>ph.b){chip.className="rc-st";chip.textContent=`${sq}${ph.q} finished`}
-  else{chip.className="rc-st green";chip.textContent="Session live"}
-  const wi=bs(d.weather,t);const w=d.weather[Math.max(0,wi)];
-  if(w)$("#rcWx").innerHTML=`<span><small>Air</small>${w[1]!=null?w[1].toFixed(1)+"°":"—"}</span><span><small>Track</small>${w[2]!=null?w[2].toFixed(1)+"°":"—"}</span><span><small>Wind</small>${w[4]!=null?(w[4]*3.6).toFixed(0)+" km/h":"—"}</span><span><small>Rain</small>${w[3]?"Yes":"No"}</span>`;
-  const rng=$("#rcRange");if(document.activeElement!==rng)rng.value=t;
-  // cars: only those out on track
-  $("#rcCars").querySelectorAll(".car").forEach(e=>{const s=S[+e.dataset.n];if(s.garage||s.out){e.style.display="none";return}e.style.display="";
-    const p=trackPoint(d,s.frac);e.setAttribute("transform",`translate(${p[0].toFixed(1)},${p[1].toFixed(1)})`);e.classList.remove("lead","pit")});
-  const now=performance.now();if(!force&&now-RCX.lastTowerTs<110)return;RCX.lastTowerTs=now;
-  // personal and overall bests so far (all laps, for sector colours)
-  const ei=bs(d.ev,t);const ob=[null,null,null,null];const pb={};
-  for(let i=0;i<=ei;i++){const e=d.ev[i];if(e[5]!=null&&e[5]<=t)continue;const k=e[2];if(ob[k]==null||e[3]<ob[k])ob[k]=e[3];const P=pb[e[1]]=pb[e[1]]||[null,null,null,null];if(P[k]==null||e[3]<P[k])P[k]=e[3]}
-  // best lap per driver within a phase (0 = whole session), using laps finished by tLimit
-  const best=(n,phase,tLimit)=>{let b=null;(d.L[n]||[]).forEach(l=>{if(!l.est&&l.end<=tLimit&&!(l.delAt!=null&&l.delAt<=Math.max(tLimit,t))&&(phase===0||l.ph===phase)&&(b==null||l.du<b))b=l.du});return b};
-  const rank=(ns,phase,tLimit)=>ns.map(n=>({n,b:best(n,phase,tLimit)})).sort((a,b)=>(a.b==null)-(b.b==null)||(a.b??0)-(b.b??0)||a.n-b.n);
-  let rows=[];const all=d.drivers.map(x=>x.n);
-  if(d.phases.length&&ph){
-    let alive=all.slice();const out=[];
-    for(let k=0;k<phI;k++){const r=rank(alive,k+1,d.phases[k].b+150);const keep=d.keep[k]??r.length;out.unshift(...r.slice(keep).map(x=>({...x,elim:k+1})));alive=r.slice(0,keep).map(x=>x.n)}
-    let cur=rank(alive,phI+1,t);const keep=d.keep[phI];
-    if(keep!=null){if(t>ph.b+20){out.unshift(...cur.slice(keep).map(x=>({...x,elim:phI+1})));cur=cur.slice(0,keep)}else cur=cur.map((x,i)=>({...x,ko:i>=keep}))}
-    rows=[...cur,...out];
-  }else rows=rank(all,0,t);
-  const lead=rows.find(r=>!r.elim&&r.b!=null);
-  const fastest=ob[3]!=null?Object.keys(pb).find(n=>pb[n][3]===ob[3]):null;
-  let prevB=null,prevGroup=null;
-  rows.forEach((r,i)=>{
-    const n=r.n,row=d.rows[n],s=S[n],q=row.children,P=pb[n]||[];
-    row.style.transform=`translateY(${i*38}px)`;
-    row.classList.toggle("out",!!r.elim);row.classList.toggle("ko",!!r.ko);row.classList.remove("out-race");
-    q[0].textContent=i+1;
-    q[2].innerHTML=r.elim?`<em class="elim">${sq}${r.elim}</em>`:s.garage?`<em class="gar">PIT</em>`:"";
-    const lastL=s.done>0?d.L[n][s.done-1]:null;
-    q[3].textContent=lastL&&!lastL.est?fmtLap(lastL.du):"—";q[3].className="rt-last mono "+(lastL&&!lastL.est?rcSectorClass(lastL.du,P[3],ob[3]):"");
-    q[4].innerHTML=r.b!=null?fmtLap(r.b)+(String(n)===fastest&&!r.elim?' <i class="fl" title="Fastest lap">FL</i>':""):"—";q[4].className="rt-best mono"+(String(n)===fastest?" pu":"");
-    const group=r.elim||0;
-    q[5].textContent=r.b==null?"":(prevB!=null&&prevGroup===group?"+"+(r.b-prevB).toFixed(3):(i===0||group?"":"—"));q[5].className="rt-int mono";
-    q[6].textContent=r.b==null?"no time":(!group&&lead&&r.n!==lead.n?"+"+(r.b-lead.b).toFixed(3):"");
-    if(r.b!=null){prevB=r.b;prevGroup=group}
-    const cur=s.cur;let secs=[null,null,null],from=lastL;
-    if(cur){let c=cur.st;const live=cur.s.map(v=>{if(v==null)return null;c+=v;return c<=t?v:null});if(live[0]!=null){secs=live;from=null}}
-    if(from)secs=from.s;
-    for(let k=0;k<3;k++){const v=secs[k];q[7+k].textContent=v!=null?fmtSec(v):"";q[7+k].className="rt-s mono "+(v!=null?rcSectorClass(v,P[k],ob[k]):"")+(cur&&from==null&&v==null?" pend":"")}
-    const lapNo=Math.max(1,s.lap||s.done||1);const stints=(d.stints[n]||[]).filter(z=>(z[0]||1)<=lapNo);const cs=stints[stints.length-1];
-    q[10].innerHTML=cs?tyreChip(cs[2],cs[3]+(lapNo-(cs[0]||1)))+`<span class="ty-age mono">${cs[3]+(lapNo-(cs[0]||1))}</span>`:"";
-    q[11].textContent=s.done||"";
-    q[12].textContent=lastL&&lastL.sp?lastL.sp:"";
-  });
-  // sector board
-  const top=k=>Object.keys(pb).filter(n=>pb[n][k]!=null).sort((a,b)=>pb[a][k]-pb[b][k]).slice(0,3);
-  $("#rcSecBoard").innerHTML=[0,1,2].map(k=>`<div class="sb-col"><div class="label">Sector ${k+1}</div>${top(k).map((n,j)=>`<div class="sb-row" style="--team:${d.dm[n].col}"><span class="sb-p">${j+1}</span><b>${d.dm[n].c}</b><span class="mono">${fmtSec(pb[n][k])}</span></div>`).join("")||'<div class="note">No times yet</div>'}</div>`).join("");
-  // fastest laps of the session so far
-  const fl=rank(all,0,t).filter(x=>x.b!=null).slice(0,5);
-  $("#rcBattles").innerHTML=fl.length?fl.map((x,j)=>`<div class="bt"><span class="bt-p mono">P${j+1}</span><span class="bt-d" style="--team:${d.dm[x.n].col}">${d.dm[x.n].c}</span><span class="bt-vs mono">${fmtLap(x.b)}</span><span></span><span class="bt-gap mono">${j?"+"+(x.b-fl[0].b).toFixed(3):"Fastest"}</span></div>`).join(""):'<p class="note">No lap times set yet.</p>';
-  rcFeeds(force);
+/* the page itself lives in assets/race-centre/ and is loaded when the section opens */
+let rcOn=false;
+function rcInit(){
+  rcOn=true;window.PWApp={RCX,rcLoad,rcLoadIndex,roundForSession,carState,orderAt,trackPoint,inPit,pitCount,bs,fmtLap,fmtClock,tyreChip,helmet,FLAG,GP_FLAG,LONG_NAMES,YEAR_NOW,hlFor,hlLink,esc,SITE,pwTrack};
+  const el=$("#p-race-centre"),ok=()=>window.PWStats&&window.PWDig&&window.PWCentre,go=()=>{if(rcOn&&ok()){if(RCX.want){PWCentre.want(RCX.want);RCX.want=null}PWCentre.mount(el)}};if(ok())return go();if(document.getElementById("rcJs1"))return;
+  ["stats","charts","centre"].forEach((f,i)=>{const j=document.createElement("script");j.id="rcJs"+i;j.src="/assets/race-centre/"+f+".js";j.async=false;j.onload=go;j.onerror=()=>j.remove();document.head.appendChild(j)});
 }
-function rcSectorClass(val,pb,ob){if(val==null)return "";if(ob!=null&&val<=ob+1e-6)return "pu";if(pb!=null&&val<=pb+1e-6)return "gr";return "yl"}
-function rcRender(force){
-  const d=RCX.d;if(!d)return;if(d.timed)return rcRenderTimed(force);const t=RCX.t;
-  // cars on map
-  const S={};d.drivers.forEach(x=>S[x.n]=carState(d,x.n,t));
-  const order=orderAt(d,t,S);const lead=order[0];
-  $("#rcCars").querySelectorAll(".car").forEach(e=>{const n=+e.dataset.n,s=S[n];if(s.out){e.style.display="none";return}e.style.display="";
-    const p=trackPoint(d,s.frac);e.setAttribute("transform",`translate(${p[0].toFixed(1)},${p[1].toFixed(1)})`);e.classList.toggle("lead",n===lead);e.classList.toggle("pit",inPit(d,n,t))});
-  // header
-  const ls=S[lead]||{};const lapNow=t<0?0:Math.min(d.total,ls.fin?d.total:(ls.lap||0));
-  $("#rcLap").innerHTML=`<b>${t<0?"Grid":`Lap ${lapNow}`}</b><span>/${d.total}</span>`;
-  $("#rcClock").textContent=fmtClock(t);
-  const stt=d.status.find(([k,a,b])=>t>=a&&t<(b??1e9));
-  const chip=$("#rcStatus");
-  if(t<0){chip.className="rc-st";chip.textContent="Formation"}
-  else if(t>=d.tFinish){chip.className="rc-st chq";chip.textContent="Chequered flag"}
-  else if(stt){chip.className="rc-st "+stt[0];chip.textContent=stt[0]==="SC"?"Safety car":stt[0]==="VSC"?"Virtual safety car":"Red flag"}
-  else{chip.className="rc-st green";chip.textContent="Track clear"}
-  const wi=bs(d.weather,t);const w=d.weather[Math.max(0,wi)];
-  if(w)$("#rcWx").innerHTML=`<span><small>Air</small>${w[1]!=null?w[1].toFixed(1)+"°":"—"}</span><span><small>Track</small>${w[2]!=null?w[2].toFixed(1)+"°":"—"}</span><span><small>Wind</small>${w[4]!=null?(w[4]*3.6).toFixed(0)+" km/h":"—"}</span><span><small>Rain</small>${w[3]?"Yes":"No"}</span>`;
-  const rng=$("#rcRange");if(document.activeElement!==rng)rng.value=t;
-  // tower at ~10 fps while playing
-  const now=performance.now();
-  if(!force&&now-RCX.lastTowerTs<110)return;RCX.lastTowerTs=now;
-  // bests up to t
-  const ei=bs(d.ev,t);const ob=[null,null,null,null];const pb={};
-  for(let i=0;i<=ei;i++){const e=d.ev[i];if(e[5]!=null&&e[5]<=t)continue;const k=e[2];if(ob[k]==null||e[3]<ob[k])ob[k]=e[3];const P=pb[e[1]]=pb[e[1]]||[null,null,null,null];if(P[k]==null||e[3]<P[k])P[k]=e[3]}
-  const cross=(n,k)=>{const l=d.byLap[n]&&d.byLap[n][k];return l?l.end:null};
-  let prev=null;const fastest=ob[3]!=null?Object.keys(pb).find(n=>pb[n][3]===ob[3]):null;
-  const battles=[];
-  order.forEach((n,i)=>{
-    const row=d.rows[n];const s=S[n];const x=d.dm[n];
-    row.style.transform=`translateY(${i*38}px)`;
-    row.classList.toggle("out",!!s.out);
-    const q=row.children;
-    q[0].textContent=i+1;
-    const done=s.out||s.fin?s.done:Math.max(0,(s.lap||1)-1);
-    const ch=(d.grid[n]||i+1)-(i+1);q[2].innerHTML=t<0?"":ch>0?`<em class="up">▲${ch}</em>`:ch<0?`<em class="dn">▼${-ch}</em>`:`<em>–</em>`;
-    const lastL=done>0?d.byLap[n][done]:null;
-    const P=pb[n]||[];
-    q[3].textContent=lastL?fmtLap(lastL.du):"—";q[3].className="rt-last mono "+(lastL&&lastL.n>1?rcSectorClass(lastL.du,P[3],ob[3]):"");
-    q[4].innerHTML=P[3]!=null?fmtLap(P[3])+(String(n)===fastest?' <i class="fl" title="Fastest lap">FL</i>':""):"—";q[4].className="rt-best mono"+(String(n)===fastest?" pu":"");
-    // gaps
-    let intv="—",gap="—";const ld=order[0];
-    if(s.out){intv=d.status_[n]&&d.status_[n].st?d.status_[n].st:"OUT";gap=""}
-    else if(i===0){intv=t<0?"":"Leader";gap=""}
-    else if(done>0){
-      const lc=cross(ld,done),mc=cross(n,done);
-      if(lc!=null&&mc!=null){let nl=0;while(nl<5&&cross(ld,done+nl+1)!=null&&cross(ld,done+nl+1)<=mc)nl++;gap=nl>=1?`+${nl} lap${nl>1?"s":""}`:"+"+(mc-lc).toFixed(3)}
-      const pa=prev;const pc=pa!=null?cross(pa,done):null;
-      if(pc!=null&&mc!=null){const iv=mc-pc;intv="+"+iv.toFixed(3);if(iv<1&&iv>0&&!S[pa].out)battles.push([pa,n,iv])}
-    }
-    if(!s.out&&inPit(d,n,t)){intv="IN PIT"}
-    q[5].textContent=intv;q[5].className="rt-int mono"+(intv==="IN PIT"?" pit":(intv.startsWith("+")&&parseFloat(intv)<1?" near":""));
-    q[6].textContent=gap;
-    // sectors: current lap's completed sectors, else last lap's
-    const cur=s.cur;let secs=[null,null,null],from=lastL;
-    if(cur){let c=cur.st;const live=cur.s.map(v=>{if(v==null)return null;c+=v;return c<=t?v:null});if(live[0]!=null){secs=live;from=null}}
-    if(from)secs=from.s;
-    for(let k=0;k<3;k++){const v=secs[k];q[7+k].textContent=v!=null?fmtSec(v):"";q[7+k].className="rt-s mono "+(v!=null?rcSectorClass(v,P[k],ob[k]):"")+(cur&&from==null&&v==null?" pend":"")}
-    // tyres
-    const lapNo=Math.max(1,s.lap||done||1);const stints=(d.stints[n]||[]).filter(z=>(z[0]||1)<=lapNo);
-    const cs=stints[stints.length-1];
-    q[10].innerHTML=cs?tyreChip(cs[2],cs[3]+(lapNo-(cs[0]||1)))+`<span class="ty-age mono">${cs[3]+(lapNo-(cs[0]||1))}</span>`+(stints.length>1?`<span class="ty-hist">${stints.slice(0,-1).map(z=>tyreChip(z[2],null,12)).join("")}</span>`:""):"";
-    q[11].textContent=pitCount(d,n,t)||"";
-    q[12].textContent=lastL&&lastL.sp?lastL.sp:"";
-    prev=n;
-  });
-  // fastest sectors board
-  const top=k=>Object.keys(pb).filter(n=>pb[n][k]!=null).sort((a,b)=>pb[a][k]-pb[b][k]).slice(0,3);
-  $("#rcSecBoard").innerHTML=[0,1,2].map(k=>`<div class="sb-col"><div class="label">Sector ${k+1}</div>${top(k).map((n,j)=>`<div class="sb-row" style="--team:${d.dm[n].col}"><span class="sb-p">${j+1}</span><b>${d.dm[n].c}</b><span class="mono">${fmtSec(pb[n][k])}</span></div>`).join("")||'<div class="note">No times yet</div>'}</div>`).join("");
-  // battles
-  battles.sort((a,b)=>a[2]-b[2]);
-  $("#rcBattles").innerHTML=battles.length?battles.slice(0,4).map(([a,b,iv])=>{const pa=order.indexOf(a)+1;return `<div class="bt"><span class="bt-p mono">P${pa}</span><span class="bt-d" style="--team:${d.dm[a].col}">${d.dm[a].c}</span><span class="bt-vs">ahead of</span><span class="bt-d" style="--team:${d.dm[b].col}">${d.dm[b].c}</span><span class="bt-gap mono">${iv.toFixed(3)}s</span><span class="bt-bar"><i style="width:${(1-iv)*100}%"></i></span></div>`}).join(""):'<p class="note">No cars within a second of each other right now.</p>';
-  rcFeeds(force);
-}
-function rcFeeds(force){
-  const d=RCX.d,t=RCX.t;
-  const nrc=bs(d.rc,t),nra=bs(d.radio,t),nov=bs(d.ovt,t),np=bs(d.pits,t);
-  const key=[RCX.feed,nrc,nra,nov,np,RCX.playingRadio].join("|");
-  if(!force&&key===RCX.lastFeedKey)return;
-  const prevKey=RCX.lastFeedKey;RCX.lastFeedKey=key;
-  // auto-play radio: only for a newly reached clip, and never over a clip that is already playing
-  if(RCX.radioAuto&&RCX.playing&&prevKey&&RCX.playingRadio==null&&!RCX.inRadio){const prevRa=+prevKey.split("|")[2];if(nra>prevRa&&nra>=0)setTimeout(()=>rcPlayRadio(nra),0)}
-  const counts={rc:nrc+1,radio:nra+1,ovt:nov+1+np+1};
-  document.querySelectorAll("#rcFeedTabs button").forEach(b=>{b.querySelector("i").textContent=counts[b.dataset.f]||0});
-  const box=$("#rcFeed");let html="";
-  const lapOf=tt=>{if(d.timed){const ph=d.phases.filter(p=>tt>=p.a-60).pop();return (ph?(d.code.startsWith("SQ")||d.type==="Sprint Qualifying"?"SQ":"Q")+ph.q:d.code)+" · "+fmtClock(Math.max(0,tt-(d.start||0)))}if(tt<0)return "Pre-race";const lead=orderAt(d,tt)[0];const s=carState(d,lead,tt);return `Lap ${Math.min(d.total,s.fin?d.total:s.lap||1)}`};
-  if(RCX.feed==="rc"){
-    const items=d.rc.slice(0,nrc+1).reverse().slice(0,40);
-    html=items.map(m=>{const cat=(m[2]||"").toLowerCase();const fl=(m[3]||"").toLowerCase();const cls=fl==="yellow"||fl==="double yellow"?"yl":fl==="red"?"rd":fl==="green"||fl==="clear"?"gr":fl==="blue"?"bl":cat==="safetycar"?"sc":fl==="chequered"?"chq":"";
-      return `<div class="fe ${cls}"><span class="fe-t mono">${m[1]?`L${m[1]}`:""} · ${fmtClock(m[0])}</span><span class="fe-m">${esc(m[4]||"")}</span></div>`}).join("");
-  }else if(RCX.feed==="radio"){
-    const items=d.radio.map((r,i)=>[r,i]).slice(0,nra+1).reverse();
-    html=items.map(([r,i])=>{const x=d.dm[r[1]]||{c:"?",col:"#888",f:"",l:"",n:r[1]};const on=RCX.playingRadio===i;
-      return `<div class="fe rad${on?" on":""}" style="--team:${x.col}">${helmet("",x.n,34,x.col)}<div class="rad-b"><b>${esc(x.f)} ${esc(x.l)}</b><span class="fe-t mono">${lapOf(r[0])} · ${fmtClock(r[0])}${r[3]?` · ${Math.round(r[3])}s`:""}</span></div>
-        ${RCX.audioOK&&SITE.radioPlayer?`<button type="button" class="rad-play" data-i="${i}" aria-label="${on?"Stop":"Play"} radio from ${esc(x.l)}">${on?'<span class="eq"><i></i><i></i><i></i></span>':"▶"}</button>`:`<a class="rad-play" href="${esc(r[2])}" target="_blank" rel="noopener" aria-label="Open clip">↗</a>`}</div>`}).join("")||'<p class="note">No team radio yet.</p>';
-  }else{
-    const ev=[...d.ovt.slice(0,nov+1).map(o=>["o",...o]),...d.pits.slice(0,np+1).map(p=>["p",...p])].sort((a,b)=>b[1]-a[1]).slice(0,40);
-    html=ev.map(e=>{if(e[0]==="o"){const a=d.dm[e[2]],b=d.dm[e[3]];if(!a||!b)return "";return `<div class="fe ov"><span class="fe-t mono">${lapOf(e[1])} · ${fmtClock(e[1])}</span><span class="fe-m"><b style="color:${a.col}">${a.c}</b> passes <b style="color:${b.col}">${b.c}</b>${e[4]?` for P${e[4]}`:""}</span></div>`}
-      const a=d.dm[e[2]];if(!a)return "";return `<div class="fe pt"><span class="fe-t mono">Lap ${e[3]||"?"} · ${fmtClock(e[1])}</span><span class="fe-m"><b style="color:${a.col}">${a.c}</b> pits${e[5]?` · stop ${e[5].toFixed(1)}s`:""}${e[4]?` · pit lane ${e[4].toFixed(1)}s`:""}</span></div>`}).join("")||'<p class="note">No passes or pit stops yet.</p>';
-  }
-  box.innerHTML=html;
-  box.querySelectorAll("button.rad-play").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(RCX.playingRadio===i)rcStopRadio();else rcPlayRadio(i)});
-}
-let radioTimer=null;
-function rcPlayRadio(i){
-  if(RCX.inRadio)return;RCX.inRadio=true;try{rcPlayRadio_(i)}finally{RCX.inRadio=false}
-}
-function rcPlayRadio_(i){
-  const d=RCX.d,r=d&&d.radio[i];if(!r||!r[2])return;const au=$("#rcAudio");
-  clearTimeout(radioTimer);try{au.pause()}catch(e){}
-  au.src=r[2];RCX.playingRadio=i;rcFeeds(true);
-  const p=au.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name==="AbortError")return;RCX.audioOK=false;RCX.playingRadio=null;rcFeeds(true)});
-  radioTimer=setTimeout(rcStopRadio,((r[3]||30)+2)*1000);
-}
-function rcStopRadio(){clearTimeout(radioTimer);const au=$("#rcAudio");try{au.pause()}catch(e){}RCX.playingRadio=null;rcFeeds(true)}
-// if F1's server refuses the clip, every radio item falls back to a link that opens it on F1's site
-$("#rcAudio").addEventListener("error",()=>{if(!$("#rcAudio").getAttribute("src"))return;RCX.audioOK=false;RCX.playingRadio=null;clearTimeout(radioTimer);rcFeeds(true)});
-$("#rcAudio").addEventListener("ended",()=>{if(RCX.playingRadio!=null)rcStopRadio()});
-
-function rcTick(ts){
-  if(!RCX.playing){RCX.raf=null;return}
-  const dt=Math.min(.25,(ts-(RCX.lastTs||ts))/1000);RCX.lastTs=ts;
-  RCX.t=Math.min(RCX.d.tMax,RCX.t+dt*RCX.speed);
-  if(RCX.t>=RCX.d.tMax)rcPause();
-  RCX.raf=requestAnimationFrame(rcTick);
-  try{rcRender(false)}catch(e){console.error(e)}
-}
-function rcPlay(){if(!RCX.d)return;if(RCX.t>=RCX.d.tMax-1)RCX.t=RCX.d.tMin;RCX.playing=true;RCX.lastTs=0;$("#rcPlay").textContent="Pause";$("#rcPlay").setAttribute("aria-pressed","true");if(!RCX.raf)RCX.raf=requestAnimationFrame(rcTick)}
-function rcPause(){RCX.playing=false;$("#rcPlay").textContent="Play";$("#rcPlay").setAttribute("aria-pressed","false")}
-function rcLeaderLapStart(k){const d=RCX.d;const lead=d.result&&d.result[0]?d.result[0][1]:d.drivers[0].n;const l=d.byLap[lead]&&d.byLap[lead][k];return l?l.st:null}
-function rcJumpLap(delta){
-  const d=RCX.d;if(!d)return;if(d.timed){RCX.t=Math.max(d.tMin,Math.min(d.tMax,RCX.t+delta*300));rcRender(true);return}const t=RCX.t;const lead=orderAt(d,t)[0];const s=carState(d,lead,t);
-  let k=(s.lap||0)+delta;k=Math.max(1,Math.min(d.total,k));const st=rcLeaderLapStart(k);if(st!=null){RCX.t=st+0.5;rcRender(true)}
-}
-
-async function rcOpen(sk){
-  const sel=$("#rcSession");
-  try{
-    $("#rcLoading").hidden=false;
-    const d=await rcLoad(sk);RCX.d=d;sel.value=sk;
-    const meta=RCX.idx.find(s=>s.sk==sk);const R=meta.round;
-    $("#rcTitle").innerHTML=`${FLAG(GP_FLAG[R.short],30)}<span>${esc((LONG_NAMES[R.rd]||R.name).replace(/ GP$/," Grand Prix"))}${meta.type!=="Race"?` <em class="spr">${esc(meta.type)}</em>`:""}</span>`;
-    $("#rcSub").textContent=`Round ${R.rd} · ${R.circuit} · ${d.timed?`${Math.round(((d.end||0)-(d.start||0))/60)} min session`:`${d.total} laps`} · ${new Date(meta.date).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`;
-    $("#p-race-centre").classList.remove("rc-first");rcStopRadio();rcBuildShell(d);RCX.t=d.tMin;rcRender(true);$("#rcLoading").hidden=true;
-    const w=d.result&&d.result[0]&&d.dm[d.result[0][1]];
-    $("#rcResult").innerHTML=(d.result||[]).slice(0,10).map(r=>{const x=d.dm[r[1]];if(!x)return "";const best=Array.isArray(r[6])?r[6].filter(v=>v!=null).pop():d.timed?r[6]:null;return `<span class="rr-chip" style="--team:${x.col}"><b>${r[0]??"–"}</b>${x.c}${best?` <span class="mono rr-t">${fmtLap(best)}</span>`:""}</span>`}).join("");
-    $("#rcResH").textContent=d.note?"No times set":d.timed?"Classification · top 10":"Final classification · top 10";
-    rcHlBtn();
-    if(d.note)$("#rcResult").innerHTML=`<p class="note rc-note">${esc(d.note)}</p>`;
-    rcPlay();
-  }catch(e){$("#rcLoading").hidden=false;$("#rcLoading").textContent="This replay couldn't load. Check your connection and pick the session again."}
-}
-async function rcInit(){
-  if(RCX.inited){if(RCX.pending){const p=RCX.pending;RCX.pending=null;rcOpen(p)}else if(RCX.d&&!RCX.playing)rcRender(true);return}
-  RCX.inited=true;
-  try{await rcLoadIndex()}catch(e){$("#rcLoading").textContent="Replays couldn't load. Check your connection and reload the page.";return}
-  const sel=$("#rcSession");
-  sel.innerHTML=RCX.idx.map(s=>`<option value="${s.sk}">R${s.round.rd} · ${esc(s.round.name)} · ${esc(s.type)}</option>`).join("");
-  sel.onchange=()=>{rcPause();rcOpen(+sel.value)};
-  const first=RCX.pending||RCX.idx[0].sk;RCX.pending=null;rcOpen(first);
-}
-$("#rcPlay").onclick=()=>{if(!RCX.playing&&RCX.d){const m=(RCX.idx||[]).find(s=>s.sk==RCX.d.sk);RCX.counted=RCX.counted||{};
-  if(m&&m.round&&!RCX.counted[m.sk]){RCX.counted[m.sk]=1;pwTrack(`replay/${m.round.short.toLowerCase()}-${m.type.toLowerCase().replace(/\s+/g,"-")}`)}}
-  RCX.playing?rcPause():rcPlay()};
-$("#rcSpeed").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RCX.speed=+b.dataset.s;$("#rcSpeed").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-$("#rcRange").addEventListener("input",e=>{RCX.t=+e.target.value;rcRender(true)});
-$("#rcPrev").onclick=()=>rcJumpLap(-1);$("#rcNext").onclick=()=>rcJumpLap(1);
-$("#rcStart").onclick=()=>{RCX.t=RCX.d?RCX.d.tMin:0;rcRender(true)};
-$("#rcEnd").onclick=()=>{if(RCX.d){RCX.t=RCX.d.timed?RCX.d.tMax-1:RCX.d.tFinish+2;rcRender(true)}};
-$("#rcFeedTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RCX.feed=b.dataset.f;$("#rcFeedTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));rcFeeds(true)});
-$("#rcRadioAuto").onchange=e=>{RCX.radioAuto=e.target.checked};
+function rcPause(){rcOn=false;if(window.PWCentre)PWCentre.leave()}
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("article[data-replay]")){e.preventDefault();e.target.click()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-replay]");if(!b)return;e.preventDefault();RCX.pending=+b.dataset.replay;if(location.pathname==="/race-centre")rcInit();else go("/race-centre")});
 
@@ -1285,6 +1015,7 @@ if(SITE.goatcounter&&!document.documentElement.classList.contains("embed")){SITE
   const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${SITE.goatcounter}.goatcounter.com/count`;document.head.appendChild(g);}
 /* count an action (share, retry, replay play) as a GoatCounter event: it shows under "Events" on the dashboard */
 function pwTrack(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+window.pwTrack=pwTrack;
 /* ============================================================================ */
 const ph=v=>/^\[.*\]$/.test(String(v))?`<mark class="ph" title="Placeholder: edit SITE settings">${esc(v)}</mark>`:esc(v);
 const IG_ICON=`<svg class="ig-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>`;
@@ -2760,7 +2491,7 @@ function themeApply(t,save){
 /* ================= ROUTING ================= */
 const ROUTES=["news","standings","race-centre","replay","schedule","tracks","title-fight","travel","games","learn"];
 /* each section's title and description: the browser tab here, and each address's own <head> (scripts/build_pages.py reads this line) */
-const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 headlines","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story, updated every five minutes, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: every race lap by lap with team radio","d":"Replay every 2026 Formula 1 race and sprint lap by lap: live timing tower, track map, gaps, tyres, pit stops, race control messages and team radio.","h":"F1 race centre: every 2026 race replayed lap by lap","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"F1 circuits: every track layout, with 3D maps","d":"Every Formula 1 circuit on one page: all 24 tracks of the 2027 calendar and six recent ones, with length and corners. Open a circuit to fly around it in 3D on a real pole lap.","h":"F1 circuits","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 trip planner: find a race for your budget","d":"Which 2027 Formula 1 race can you afford? Set a budget and see all 24 races light up, with ticket prices, flights, hotels, the best seats and how to get there.","h":"F1 2027 race travel planner","og":"travel","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
+const ROUTE_META={"news":{"t":"F1 news today: the latest Formula 1 headlines","d":"The latest Formula 1 news, rumours and paddock stories from Autosport, Sky Sports, BBC Sport, Formula1.com, The Race and more, one card per story, updated every five minutes, with links to the original reporting.","h":"F1 news: the latest Formula 1 stories","og":"news","sm":1},"standings":{"t":"F1 2026 standings live: drivers' and constructors' table","d":"Live Formula 1 2026 drivers' and constructors' standings, the next race countdown in your time zone, and the 2026 world champion.","h":"F1 2026 standings, live","og":"standings","c":"/formula-1-standings-2026/"},"race-centre":{"t":"F1 race replays 2026: lap times, tyres, telemetry and data","d":"Watch every 2026 F1 session again on a track map with live timing, then compare lap times, tyre strategies, pit stops, overtakes and telemetry. Free data downloads.","h":"F1 race centre: every 2026 session replayed, with the data behind it","og":"results","sm":1},"replay":{"t":"F1 2026 season replay: the championship and every race","d":"Watch the 2026 Formula 1 championship unfold race by race, then every round's winner, fastest lap, highlights and replays.","h":"F1 2026 season replay","og":"standings","sm":1},"schedule":{"t":"F1 2027 schedule: all 24 races and 10 sprints","d":"The 2027 F1 schedule, round by round: every race weekend's dates, sprint weekends, the returning Portuguese and Turkish Grands Prix, and a countdown to each race.","h":"F1 2027 schedule","og":"calendar","c":"/f1-calendar-2027/"},"tracks":{"t":"F1 circuits: every track layout, with 3D maps","d":"Every Formula 1 circuit on one page: all 24 tracks of the 2027 calendar and six recent ones, with length and corners. Open a circuit to fly around it in 3D on a real pole lap.","h":"F1 circuits","og":"circuits","c":"/circuits/"},"title-fight":{"t":"F1 2026 title fight: championship maths and points left","d":"The 2026 Formula 1 title maths: how the championship was decided, points still available and the fights for second place in both championships.","h":"F1 2026 title fight","og":"champions","sm":1},"travel":{"t":"F1 2027 trip planner: find a race for your budget","d":"Which 2027 Formula 1 race can you afford? Set a budget and see all 24 races light up, with ticket prices, flights, hotels, the best seats and how to get there.","h":"F1 2027 race travel planner","og":"travel","sm":1},"games":{"t":"Free F1 reaction test: can you beat Bottas's 0.201s?","d":"A free Formula 1 game: the real five-light start. Beat Valtteri Bottas's famous 0.201s getaway and share your time.","h":"F1 games","og":"reaction","c":"/f1-reaction-test/"},"games/reaction-test":{"t":"F1 reaction test: can you beat Bottas's 0.201s?","d":"Free F1 reaction time test with the real five-light start. Beat Valtteri Bottas's famous 0.201s start and share your time.","h":"F1 reaction test","og":"reaction","c":"/f1-reaction-test/"},"learn":{"t":"Learn F1: Formula 1 explained for beginners","d":"Formula 1 explained for beginners, with animations: what F1 is, race weekends and points, trophies, track terms, tyres, the steering wheel, 2026 car tech and the people of F1.","h":"Learn F1","og":"learn","c":"/learn-f1/"},"learn/about":{"t":"What is Formula 1? F1 explained for beginners","h":"What is Formula 1?","og":"learn-about","c":"/learn-f1/what-is-formula-1/"},"learn/weekend":{"t":"F1 race weekend explained: practice, qualifying, sprint and points","h":"F1 race weekend explained","og":"learn-weekend","c":"/learn-f1/race-weekend-format/"},"learn/trophies":{"t":"F1 trophies and championships explained","h":"F1 trophies and championships","og":"learn-trophies","c":"/learn-f1/trophies-and-championships/"},"learn/track":{"t":"F1 terms explained: apex, kerbs, chicanes, VSC and flags","h":"F1 track terms explained","og":"learn-track","c":"/learn-f1/track-terms/"},"learn/tyres":{"t":"F1 tyres explained: soft, medium, hard, inters and wets","h":"F1 tyres explained","og":"learn-tyres","c":"/learn-f1/f1-tyres-explained/"},"learn/wheel":{"t":"F1 steering wheel explained: every button and dial in 3D","h":"F1 steering wheel explained","og":"learn-wheel","c":"/learn-f1/f1-steering-wheel-buttons/"},"learn/tech":{"t":"2026 F1 car tech explained: active aero, overtake mode and ERS","h":"2026 F1 car tech explained","og":"learn-tech","c":"/learn-f1/f1-car-technology-2026/"},"learn/people":{"t":"Who's who in F1: drivers, engineers, pit crews and marshals","h":"The people of F1","og":"learn-people","c":"/learn-f1/people-of-f1/"},"privacy":{"t":"Privacy Policy","h":"Privacy Policy"},"terms":{"t":"Terms and Conditions","h":"Terms and Conditions"},"contact":{"t":"Contact us","h":"Contact us"},"about":{"t":"About Pit Wall F1","h":"About Pit Wall F1"}};
 const HOME_TITLE="Pit Wall F1 · Every F1 Stat, Every Lap, Every Track",HOME_H1="Pit Wall F1: live Formula 1 2026 standings, stats, race replays and 3D tracks";
 if(tf27On())Object.assign(ROUTE_META["title-fight"],{t:"F1 2027 title fight: every driver starts on zero",h:"F1 2027 title fight"});
 function routeMeta(h){const m=ROUTE_META[h];if(m)return m;const t=h.match(/^tracks\/([\w-]+)/);if(t&&typeof TRACK_INFO!=="undefined"&&TRACK_INFO[t[1]]){const I=TRACK_INFO[t[1]];return{t:`${I.full} in 3D: F1 track map and pole lap`,h:`${I.full} in 3D`,c:`/circuits/${t[1]}/`}}if(t&&typeof WALL_FACTS!=="undefined"&&WALL_FACTS[t[1]]){const F=WALL_FACTS[t[1]];return{t:`${F.full}: F1 track layout and facts`,h:F.full,c:"/circuits/"}}return ROUTE_META[h.split("/")[0]]||null}
@@ -2857,7 +2588,7 @@ function route(){
   setRouteMeta(h);
   const isLegal=Object.prototype.hasOwnProperty.call(LEGAL_ROUTES,h);
   $("#p-legal").hidden=!isLegal;
-  if(isLegal){showOnly("p-legal",false);ROUTES.forEach(x=>{$("#p-"+x).hidden=true});document.querySelectorAll("nav.tabs a").forEach(a=>a.removeAttribute("aria-current"));renderLegal(h);gmLeave();if(typeof rcPause==="function"&&RCX.playing)rcPause();scrollTo(0,0);return}
+  if(isLegal){showOnly("p-legal",false);ROUTES.forEach(x=>{$("#p-"+x).hidden=true});document.querySelectorAll("nav.tabs a").forEach(a=>a.removeAttribute("aria-current"));renderLegal(h);gmLeave();rcPause();scrollTo(0,0);return}
   const hb=h.split("/")[0],r=ROUTES.includes(hb)?hb:"standings";
   ROUTES.forEach(x=>{$("#p-"+x).hidden=x!==r});
   showOnly("p-"+r,h==="");
@@ -2874,7 +2605,7 @@ function route(){
   if(r==="tracks")tkRoute();else if(typeof TK!=="undefined"&&TK.full)tkExitFull();
   if(r==="learn")lnInit();
   if(r==="news")nwInit();else nwLeave();
-  if(r==="race-centre")rcInit();else if(typeof rcPause==="function"&&RCX.playing){rcPause()}
+  if(r==="race-centre")rcInit();else rcPause();
 }
 /* clean URLs: /calendar, /tracks/monza, /games/reaction-test … are the app's sections (Netlify serves index.html for them) */
 const APP_PATH=new RegExp("^/(?:(?:"+[...ROUTES,...Object.keys(LEGAL_ROUTES)].join("|")+")(?:/[\\w-]*)?)?/?$");
@@ -2925,7 +2656,7 @@ function hlLoad(){
     if(!d||!d.rounds)return;HL=d.rounds;
     try{renderSessions(new Date())}catch(e){}
     if(!$("#p-replay").hidden)renderCalendar(false);
-    if(RCX.d)rcHlBtn();
+    if(window.PWCentre)PWCentre.highlights();
     renderLastRace();
   }).catch(()=>{});
 }
@@ -2936,13 +2667,6 @@ function hlLink(rd,k,cls,label){
   return `<a class="${cls}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="r${rd}-${esc(k.toLowerCase().replace(/\s+/g,"-"))}" title="Watch the official ${esc(HL_SHORT[k]||k)} highlights on YouTube (opens a new tab)" aria-label="${esc(HL_SHORT[k]||k)} highlights on YouTube (opens a new tab)">${HL_ICON}<span>${esc(label)}</span></a>`;
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-hlt]");if(a){e.stopPropagation();pwTrack("highlights/"+a.dataset.hlt)}},true);
-function rcHlBtn(){
-  const old=$("#rcHl");if(old)old.remove();
-  const meta=RCX.d&&(RCX.idx||[]).find(s=>s.sk==RCX.d.sk);if(!meta||!meta.round)return;
-  const k=hlFor(meta.round.rd)[meta.type]?meta.type:hlBest(meta.round.rd);if(!k)return;
-  const w=el("span",{id:"rcHl",className:"rc-hl"});w.innerHTML=hlLink(meta.round.rd,k,"hl-btn",`${HL_SHORT[k]||k} highlights`);
-  $(".rc-top").insertBefore(w,$(".rc-pick"));
-}
 
 /* ================= BOOT ================= */
 renderLastRace();
@@ -2951,7 +2675,7 @@ hlLoad();
 if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")history.replaceState(null,"","/schedule"+location.search);  // the section was renamed
 {const m=(location.hash||"").match(/^#([\w-]+(?:\/[\w-]+)?)$/);if(m&&APP_PATH.test("/"+m[1])&&!document.documentElement.classList.contains("embed"))history.replaceState(null,"","/"+m[1]+location.search)}
 renderFooter();renderPulse();renderPicks();
-try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){RCX.pending=+q;history.replaceState(null,"","/race-centre")}}catch(e){}
+try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){const p=new URLSearchParams(location.search);RCX.pending=+q;RCX.want={lap:p.get("lap"),t:p.get("t"),view:p.get("view"),d:p.get("d")};if(location.pathname!=="/race-centre")history.replaceState(null,"","/race-centre")}}catch(e){}
 rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawReplay();renderSessions(new Date());
 route();tickCountdown();document.documentElement.classList.remove("boot","boot-s");if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);setInterval(tickCountdown,1000);
 if(!reduce)setTimeout(()=>runLights(false),400);

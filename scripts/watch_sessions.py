@@ -81,7 +81,9 @@ def one_pass(push):
     sh("python3 scripts/update_schedule.py", check=False)
     sh("python3 scripts/update_testing.py", check=False)
     sh("python3 scripts/update_highlights.py", check=False)
+    sh("python3 scripts/update_deep_data.py --max-minutes 8", check=False)  # mini-sectors and telemetry for the Race Centre
     if out("git status --porcelain data"):
+        sh("node scripts/build_race_index.mjs", check=False)
         sh("python3 scripts/update_standings.py")
         sh("python3 scripts/build_pages.py")
     elif out("git status --porcelain index.html"):

@@ -111,13 +111,17 @@ def status_segments(rc, T0, starts=()):
         if cur: cur[2] = t; segs.append(cur); cur = None
     for m in sorted(rc, key=lambda m: m["date"]):
         t = ts(m["date"]) - T0; msg = (m.get("message") or "").upper(); flag = m.get("flag"); scope = m.get("scope")
-        if "VSC DEPLOYED" in msg or "VIRTUAL SAFETY CAR DEPLOYED" in msg: close(t); cur = ["VSC", t, None]
+        if cur and cur[0] == "STOP":  # the race is suspended: only the restart ends it
+            if "SESSION STARTED" in msg: cur[0] = "RED"; close(t)
+        elif "RACE SUSPENDED" in msg: close(t); cur = ["STOP", t, None]
+        elif "VSC DEPLOYED" in msg or "VIRTUAL SAFETY CAR DEPLOYED" in msg: close(t); cur = ["VSC", t, None]
         elif "SAFETY CAR DEPLOYED" in msg: close(t); cur = ["SC", t, None]
         elif cur and cur[0] == "SC" and "IN THIS LAP" in msg:
             nxt = [s for s in starts if s > t + 5]; close(min(nxt) if nxt else t + 90)
         elif flag == "RED" and scope == "Track": close(t); cur = ["RED", t, None]
         elif cur and cur[0] == "VSC" and "ENDING" in msg: close(t + 10)
         elif cur and flag in ("GREEN", "CLEAR") and scope == "Track": close(t)
+    if cur and cur[0] == "STOP": cur[0] = "RED"  # never restarted
     close(None)
     return [[s[0], r1(s[1]), r1(s[2])] for s in segs]
 
