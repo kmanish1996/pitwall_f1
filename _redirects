@@ -31,6 +31,7 @@
 /terms                    /app/home.html                    200
 /contact                  /app/home.html                    200
 /about                    /app/home.html                    200
+/learn/history            /app/learn-history.html           200
 /tracks/*                 /app/tracks.html                  200
 /learn/*                  /app/learn.html                   200
 /games/*                  /app/games.html                   200
