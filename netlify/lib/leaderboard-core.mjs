@@ -5,7 +5,7 @@ import { createHmac, createHash, randomBytes } from "node:crypto";
 import { checkName, REMOVED } from "./names.mjs";
 
 export const TOP = 20, MIN_MS = 150, MAX_MS = 3000;   // quicker than 0.150 s is a guess, not a reaction to light
-const BINS = 1000, LIGHTS_MS = 5000, SLACK = 2500, START_TTL = 10 * 6e4, CLAIM_TTL = 15 * 6e4;
+const BINS = 1000, LIGHTS_MS = 5000, SLACK = 2500, START_TTL = 10 * 6e4, CLAIM_TTL = 15 * 6e4, ACTIVE = 10 * 6e4; // "playing now" = finished a go in the last ten minutes
 
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
 const fresh = () => ({ v: 1, secret: randomBytes(24).toString("hex"), top: [], bins: Array(BINS).fill(0), players: 0, plays: 0, used: {} });
@@ -16,7 +16,7 @@ const seal = (b, parts) => { const t = parts.join("~"); return t + "~" + sign(b.
 const open = (b, token) => { const p = String(token || "").split("~"), s = p.pop(); return p.length && s === sign(b.secret, p.join("~")) ? p : null; };
 /** The list people see: real players, with computer rivals in the places nobody has taken yet. Only real players are stored. */
 export const listed = (b, rivals) => [...rivals, ...b.top].sort((x, y) => x.ms - y.ms).slice(0, TOP);
-export const publicBoard = (b, rivals = []) => ({ top: listed(b, rivals).map(({ name, ms, t, cpu }) => ({ name, ms, ...(cpu ? { cpu } : { t }) })), players: b.players, plays: b.plays });
+export const publicBoard = (b, rivals = [], now = Date.now()) => ({ top: listed(b, rivals).map(({ name, ms, t, cpu }) => ({ name, ms, ...(cpu ? { cpu } : { t }) })), players: b.players, plays: b.plays, active: Object.values(b.recent || {}).filter((t) => now - t < ACTIVE).length });
 
 async function load(store) {
   const r = await store.getWithMetadata("board", { type: "json" });
@@ -42,7 +42,7 @@ export function place(top, pid, ms) {
 }
 
 export async function handle(req, store, now = Date.now(), rivals = []) {
-  if (req.method === "GET") { const { b } = await load(store); return json(publicBoard(b, rivals), 200, { "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, s-maxage=10" }); }
+  if (req.method === "GET") { const { b } = await load(store); return json(publicBoard(b, rivals, now), 200, { "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, s-maxage=10" }); }
   if (req.method !== "POST") return json({ error: "method" }, 405);
   const text = await req.text(); if (text.length > 2000) return json({ error: "too_large" }, 413);
   let q; try { q = JSON.parse(text); } catch { return json({ error: "bad_json" }, 400); }
@@ -64,9 +64,10 @@ export async function handle(req, store, now = Date.now(), rivals = []) {
       for (const k in b.used) if (b.used[k] < now) delete b.used[k];
       if (b.used[p[1]]) return { stop: { error: "used" } };
       b.used[p[1]] = now + START_TTL; b.plays++;
+      b.recent = { ...Object.fromEntries(Object.entries(b.recent || {}).filter(([, t]) => now - t < ACTIVE)), [pid]: now };
       if (!old) { b.players++; b.bins[bin(ms)]++; } else if (ms < old) { b.bins[bin(old)] = Math.max(0, b.bins[bin(old)] - 1); b.bins[bin(ms)]++; }
       const faster = b.bins.slice(0, bin(ms)).reduce((a, c) => a + c, 0), rank = Math.min(b.players, faster + 1), pos = place(listed(b, rivals), pid, ms);
-      return { rank, players: b.players, pct: Math.max(0.01, Math.round((rank / b.players) * 10000) / 100), pos, ...(pos ? { claim: seal(b, ["c", ms, pid, now]) } : {}), board: publicBoard(b, rivals) };
+      return { rank, players: b.players, pct: Math.max(0.01, Math.round((rank / b.players) * 10000) / 100), pos, ...(pos ? { claim: seal(b, ["c", ms, pid, now]) } : {}), board: publicBoard(b, rivals, now) };
     });
     if (out.error) return json(out, 409);
     if (!old || ms < old) await store.setJSON("p/" + pid, { b: ms });
@@ -81,7 +82,7 @@ export async function handle(req, store, now = Date.now(), rivals = []) {
       if ([...rivals, ...b.top].some((r) => r.id !== pid && key(r.name) === key(name.ok))) return { stop: { error: "name_taken" } };
       if (mine && mine.ms === ms) mine.name = name.ok; // the same go again: only the name changes
       else { if (!place(listed(b, rivals), pid, ms)) return { stop: { error: "beaten" } }; b.top = b.top.filter((r) => r.id !== pid).concat({ id: pid, name: name.ok, ms, t: new Date(now).toISOString().slice(0, 10) }).sort((x, y) => x.ms - y.ms).slice(0, TOP); }
-      return { pos: listed(b, rivals).findIndex((r) => r.id === pid) + 1, name: name.ok, board: publicBoard(b, rivals) };
+      return { pos: listed(b, rivals).findIndex((r) => r.id === pid) + 1, name: name.ok, board: publicBoard(b, rivals, now) };
     });
     return json(out, out.error ? 409 : 200);
   }

@@ -1,5 +1,5 @@
 // /api/leaderboard: the reaction test's top 20 (rules in ../lib/leaderboard-core.mjs)
-//   GET                                   { top: [{ name, ms, t }], players, plays }
+//   GET                                   { top: [{ name, ms, t }], players, plays, active }
 //   POST { a: "start" }                   a ticket for one go
 //   POST { a: "result", k, id, ms, hold } counts the go; says how it compares, and gives a claim if it makes the top 20
 //   POST { a: "name", claim, name }       puts the player on the board
