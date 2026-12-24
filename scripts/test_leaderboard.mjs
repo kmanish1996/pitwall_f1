@@ -12,7 +12,7 @@ if (process.argv[1].endsWith("test_leaderboard.mjs")) {
   const board = async () => (await handle(new Request("http://x/api/leaderboard"), S, T)).json();
   const id = (i) => "player-number-" + String(i).padStart(6, "0");
   const go = async (i, ms) => { const { k } = await post({ a: "start" }); return post({ a: "result", k, id: id(i), ms, hold: 900 }, T + 5900 + ms); };
-  assert.deepEqual(await board(), { top: [], players: 0, plays: 0 });
+  assert.deepEqual(await board(), { top: [], players: 0, plays: 0, active: 0 });
   let r = await go(1, 240); assert.equal(r.pos, 1); assert.equal(r.rank, 1); assert.ok(r.claim);
   assert.equal((await post({ a: "name", claim: r.claim, name: "x" })).error, "name_short");
   let w = await post({ a: "name", claim: r.claim, name: "  Asha   K " }); assert.equal(w.pos, 1); assert.equal(w.name, "Asha K");
@@ -41,6 +41,9 @@ if (process.argv[1].endsWith("test_leaderboard.mjs")) {
   r = await g3(2, 240); assert.equal(r.pos, 7); assert.equal((await p3({ a: "name", claim: r.claim, name: "turbo tara" }, T + 8000)).error, "name_taken");
   w = await p3({ a: "name", claim: r.claim, name: "Asha" }, T + 8000); assert.equal(w.pos, 7); assert.equal(w.board.top[6].name, "Asha"); assert.ok(!w.board.top[6].cpu); assert.equal(w.board.top.length, TOP); assert.ok(!w.board.top.some((x) => x.name === "Backmarker Bo"), "the slowest rival drops off");
   assert.equal((await S3.get("board")).top.length, 1, "rivals are never saved"); r = await g3(3, 205); assert.equal(r.pos, 1); assert.equal(r.players, 3);
+  // "playing now" is a real count: each player once, and only for ten minutes
+  const at = async (t) => (await (await handle(new Request("http://x/"), S3, t, RIVALS)).json()).active; await g3(2, 300);
+  assert.equal(await at(T + 8000), 3); assert.equal(await at(T + 7000 + 9 * 6e4), 3); assert.equal(await at(T + 7000 + 10 * 6e4), 0);
   // names
   for (const n of ["Kanathil", "मनीष", "José R.", "Dickson", "Hancock", "Max_33", "O'Ward", "Scunthorpe FC", "Gandhi", "Bassi", "Lunden", "Sussex"]) assert.ok(checkName(n).ok, n + " should be fine: " + checkName(n).error);
   for (const n of ["fuck", "F u c k", "sh1t head", "b.h.e.n.c.h.o.d", "FUUUCK", "ch00tiya", "9876543210", "call 98765 43210", "bit.ly.com", "Pit Wall F1", "<b>x</b>", "a", "12345", "aVeryLongNameIndeed"]) assert.ok(checkName(n).error, n + " should be refused");
