@@ -48,7 +48,7 @@
 .rxg-main{display:grid;gap:16px;min-width:0}.rxg-info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .rxg-card{background:#10141D;border:1px solid var(--ln);border-radius:12px;padding:18px 20px}.rxg-card h3{margin:0 0 10px;font:800 22px/1.1 var(--fdx);color:#fff}.rxg-card p{margin:0;font-size:15px;line-height:1.55;color:#C5CCD9}.rxg-card p+p{margin-top:8px;font-size:13.5px;color:var(--dim)}
 .rxg-me{display:flex;gap:26px;margin-bottom:12px}.rxg-me b{display:block;font:800 30px/1 var(--fdx);font-variant-numeric:tabular-nums}.rxg-me span{font-size:13.5px;color:var(--dim)}
-.rxg-hist{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.rxg-hist li{flex:none;width:auto;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.07);font-size:14px;font-variant-numeric:tabular-nums}.rxg-hist .bad{color:#FF9A92}.rxg-hist .pb{color:#2FE08A}
+.rxg-hist{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.rxg-hist li{flex:none;width:auto;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.07);font-size:14px;font-variant-numeric:tabular-nums}.rxg-hist .bad{color:#FF9A92}.rxg-hist .rxg-pb{color:#2FE08A}
 .rxg-lb{padding:0;overflow:hidden}.rxg-lb header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 20px 12px}.rxg-lb h3{margin:0;font-size:26px}.rxg-lb header span{font-size:13.5px;color:var(--dim)}
 .rxg-lb ol{list-style:none;margin:0;padding:0 10px 12px}.rxg-lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:38px;padding:4px 10px;border-radius:7px;font-size:16px}
 .rxg-lb li+li{margin-top:2px}.rxg-lb li>i{font:800 17px var(--fdx);color:var(--dim)}.rxg-lb li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.rxg-lb li>b{font:700 18px var(--fdx);font-variant-numeric:tabular-nums;letter-spacing:.02em}
@@ -174,7 +174,7 @@
   // ------------------------------------------------ side panels
   function mine() {
     var ok = S.hist.filter(function (h) { return !h.js; }), av = ok.slice(0, 5).reduce(function (a, h) { return a + h.ms; }, 0) / Math.min(5, ok.length || 1);
-    $('[data-r="me"]').innerHTML = '<h3>Your times</h3><div class="rxg-me"><div><b>' + (S.best === null ? "–" : sec(S.best)) + "</b><span>Your best</span></div><div><b>" + (ok.length ? sec(av) : "–") + '</b><span>Average of last 5</span></div></div><ul class="rxg-hist">' + (S.hist.length ? S.hist.map(function (h) { return h.js ? '<li class="bad">Too early</li>' : "<li" + (h.pb ? ' class="pb"' : "") + ">" + sec(h.ms) + "</li>"; }).join("") : '<li style="background:none;padding-left:0;color:#AEB7C8">Your goes will show up here.</li>') + "</ul>";
+    $('[data-r="me"]').innerHTML = '<h3>Your times</h3><div class="rxg-me"><div><b>' + (S.best === null ? "–" : sec(S.best)) + "</b><span>Your best</span></div><div><b>" + (ok.length ? sec(av) : "–") + '</b><span>Average of last 5</span></div></div><ul class="rxg-hist">' + (S.hist.length ? S.hist.map(function (h) { return h.js ? '<li class="bad">Too early</li>' : "<li" + (h.pb ? ' class="rxg-pb"' : "") + ">" + sec(h.ms) + "</li>"; }).join("") : '<li style="background:none;padding-left:0;color:#AEB7C8">Your goes will show up here.</li>') + "</ul>";
   }
   function boardDraw() {
     var b = S.board, h = $(".rxg-lb"), mineName = LS.get("pw_rx_row"), rows = "", bot = false, B = '<li class="bot"><i></i><span>Bottas, Austria 2017</span><b>0.201</b></li>';
