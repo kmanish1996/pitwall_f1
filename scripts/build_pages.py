@@ -50,23 +50,14 @@ vm.runInContext(h.slice(a,b)+';this.o={TEAMS,DRIVERS,CONSTRUCTORS,PER_RACE,RACES
 const t0=h.indexOf('const TRACK_INFO={'),t1=h.indexOf('const TK={');
 if(t0>0){vm.runInContext(h.slice(t0,t1)+';this.o.TRACK_INFO=TRACK_INFO;this.o.TRACK_SOURCES=TRACK_SOURCES;',c);
  const w=h.match(/id="wallData">(.*?)<\/script>/);c.o.WALL=w?JSON.parse(w[1]):{}}
+const l0=h.indexOf('/* ================= LEARN F1: illustrations'),l1=h.indexOf('/* ---------- 3D steering wheel'),l2=h.indexOf('const LW={');
+if(l0>0){vm.runInContext(h.slice(l0,l1)+h.slice(l1,l2)+`;this.o.LEARN={terms:LN_TERMS.map(t=>({id:t.id,name:t.name,short:t.short,body:t.body,svg:t.svg()})),
+ tyres:LN_TYRES.map(t=>({...t,svg:lnTyreSvg(t)})),tech:LN_TECH.map(t=>({id:t.id,name:t.name,kick:t.kick,body:t.body,svg:t.svg()})),people:LN_PEOPLE.map(t=>({id:t.id,name:t.name,kick:t.kick,body:t.body,svg:t.svg()})),
+ history:LN_HISTORY,nums:LN_NUMS,wcc:LN_WCC,awards:LN_AWARDS,sess:LN_SESS.map(s=>({id:s.id,name:s.name,when:s.when,time:s.time,body:s.body,svg:'<svg viewBox="0 0 320 160" class="ln-svg" role="img">'+lnDefs+s.svg()+'</svg>'})),limit:LN_LIMIT.map(c=>({t:c.t,d:c.d,svg:'<svg viewBox="0 0 200 110" class="ln-svg" role="img">'+lnDefs+c.svg+'</svg>'})),parts:LN_PARTS.map(p=>({name:p.name,txt:p.txt})),
+ ctrl:LN_CTRL.map(c=>({id:c.id,name:c.name,txt:c.txt}))};`,c)}
 process.stdout.write(JSON.stringify(c.o));"""
     out = subprocess.run(["node", "-e", js, os.path.join(ROOT, "index.html")], capture_output=True, text=True, check=True).stdout
-    A = json.loads(out)
-    A["LEARN"] = learn_content()
-    return A
-
-
-def learn_content():
-    """The words of the Learn section (assets/learn/content.json, shared with the app), each with a picture from its 3D scene."""
-    p = os.path.join(ROOT, "assets", "learn", "content.json")
-    if not os.path.exists(p): return None
-    L = json.load(open(p, encoding="utf-8"))
-    pic = lambda name, alt: f'<img src="/assets/learn/stills/{name}.webp" alt="{html.escape(re.sub("<[^>]+>", "", alt))}" width="1200" height="750" loading="lazy">'
-    for key, ep, pre in (("terms", "track", ""), ("tyres", "tyres", ""), ("tech", "tech", "t_"), ("people", "people", ""), ("sess", "weekend", ""), ("parts", "about", "")):
-        for x in L[key]: x["pic"] = pic(f'{ep}-{pre}{x["id"]}', f'{x["name"]}: a 3D model')
-    for x in L["limit"]: x["pic"] = pic(f'about-{x["id"]}', f'{x["t"]}: a 3D model of an F1 car')
-    return L
+    return json.loads(out)
 
 
 def fmt_lap(s):
@@ -1597,22 +1588,29 @@ LEARN_CSS = """<style>
 .dj-feature span:not(.k){color:#cfd6e4;max-width:62ch}
 .dj-feature em{font-style:normal;font:800 14px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:6px}
 .dj-feature:hover{border-color:#38D2FF}.dj-feature:hover em{color:#38D2FF}
+.ln-svg,.ln-tyre{display:block;width:100%;height:auto;border-radius:4px;background:#12161E}
+.ln-t{font-family:var(--fd);font-weight:700;font-size:12px;letter-spacing:.06em;fill:#F1F3F7;text-transform:uppercase}
+.ln-t.y{fill:#FFC93C}.ln-t.r{fill:#ff5a52}.ln-t.g{fill:#2FD480}.ln-t.w{fill:#fff}.ln-t.k{fill:#111}.ln-t.s{font-size:10px;fill:#B9C0CF}.ln-t.big{font-size:30px;font-family:var(--fm)}
+.ln-gear{font-family:var(--fm);font-weight:700;font-size:84px;fill:#fff}
+.ln-dash,.ln-air{animation:lnDash 1.2s linear infinite}@keyframes lnDash{to{stroke-dashoffset:-24}}
+.ln-aero .ln-rflap{transform-box:fill-box;transform-origin:center;transform:rotate(-38deg)}.ln-aero .ln-fflap{transform-box:fill-box;transform-origin:center;transform:rotate(-24deg)}
+.ln-diff .ln-whl{animation:lnSpin .9s linear infinite}@keyframes lnSpin{to{transform:translateX(5px)}}
 .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.lg article{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .lg .tx{padding:12px 14px}.lg h3{margin:0 0 4px}.lg .k{color:var(--red);font:700 12px var(--fd);text-transform:uppercase;letter-spacing:.08em}.lg p{margin:6px 0 0;font-size:15px}
-.tyres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.tyres div{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px}.tyres img{border-radius:3px}
-.lg img,.tyres img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#0B0E15}
+.tyres{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.tyres div{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px}
+@media (prefers-reduced-motion:reduce){.ln-dash,.ln-air,.ln-diff .ln-whl{animation:none}}
 </style>"""
 
 
 LEARN_TOPICS = [
     ("what-is-formula-1", "about", "What is Formula 1?", "What is Formula 1? F1 explained for beginners",
-     "What Formula 1 is, how fast the cars go, how they're built, and a brief history of F1 from 1950 to the 2026 rules, with pictures of every part."),
+     "What Formula 1 is, how fast the cars go, how they're built, and a brief history of F1 from 1950 to the 2026 rules, with animated pictures."),
     ("race-weekend-format", "weekend", "Race weekend & points", "F1 race weekend explained: practice, qualifying, sprint and the points system",
      "How an F1 weekend works: FP1, FP2, FP3, Sprint Qualifying, the Sprint, the Q1-Q2-Q3 qualifying knockout, the Grand Prix, and how many points each finish is worth."),
     ("trophies-and-championships", "trophies", "Trophies & championships", "F1 trophies and championships: Drivers' and Constructors' titles explained",
      "The F1 World Drivers' and Constructors' Championships explained: who has won the most titles, how they're decided, and the prizes at every race."),
     ("track-terms", "track", "Track talk", "F1 terms explained: racing line, apex, kerbs, chicanes, VSC and flags",
-     "The words you hear on an F1 broadcast, explained with pictures: racing line and apex, kerbs, chicanes, hairpins, slipstream, track limits, pit lane, the virtual safety car and every flag."),
+     "The words you hear on an F1 broadcast, explained with animations: racing line and apex, kerbs, chicanes, hairpins, slipstream, track limits, pit lane, the virtual safety car and every flag."),
     ("f1-tyres-explained", "tyres", "Tyres", "F1 tyres explained: soft, medium, hard, intermediate and wet (2026)",
      "How Formula 1 tyres work in 2026: the C1 to C5 compounds, soft, medium and hard, intermediates and wets, the two-compound rule, and tyre words like deg, graining and undercut."),
     ("f1-steering-wheel-buttons", "wheel", "The steering wheel", "F1 steering wheel buttons explained: what every control does",
@@ -1621,23 +1619,17 @@ LEARN_TOPICS = [
      "The tech inside a 2026 F1 car: the hybrid power unit, ERS, active aerodynamics (straight and corner mode), overtake mode, the differential, brakes, gearbox, halo, size and weight."),
     ("people-of-f1", "people", "The people of F1", "Who's who in F1: drivers, race engineers, strategists, pit crews, marshals and stewards",
      "The people who make a Grand Prix happen: drivers, team principals, race engineers, strategists, pit crews, mechanics, designers, marshals, race control, stewards, the safety car and more."),
-    ("history-of-f1", "history", "History", "The history of Formula 1: 19 turning points from 1950 to 2026",
-     "A brief history of Formula 1 with pictures: the first championship in 1950, rear engines, wings, turbos, ground effect, carbon fibre, the hybrid era, the halo and the 2026 cars."),
 ]
 SEO_TITLE = {"what-is-formula-1": "What is Formula 1? F1 explained for beginners", "race-weekend-format": "F1 race weekend & points system explained",
              "trophies-and-championships": "F1 championships & trophies explained", "track-terms": "F1 terms explained: apex, kerbs, VSC & flags",
              "f1-tyres-explained": "F1 tyres explained: compounds & colours (2026)", "f1-steering-wheel-buttons": "F1 steering wheel buttons explained",
-             "f1-car-technology-2026": "F1 2026 tech explained: active aero, ERS & more", "people-of-f1": "Who's who in F1: engineers, pit crews & more",
-             "history-of-f1": "History of Formula 1: 1950 to 2026 in pictures"}
+             "f1-car-technology-2026": "F1 2026 tech explained: active aero, ERS & more", "people-of-f1": "Who's who in F1: engineers, pit crews & more"}
 TYRE_TALK = [("Degradation (\"deg\")", "The tyre slowly losing grip as it wears and heats up, so lap times drop off."),
              ("Graining", "Little rolls of rubber tear off and stick to the surface, making the tyre slide until they wear away."),
              ("Blistering", "The rubber gets so hot underneath that pockets bubble up and break off."),
              ("Undercut", "Pitting before a rival so your fresh tyres let you set faster laps and jump ahead when they stop."),
              ("Overcut", "Staying out longer than a rival and using clear track to gain time instead."),
              ("Marbles", "Bits of worn rubber that collect off the racing line and feel like driving on ball bearings.")]
-
-
-POSTER = {"about": "about-pu", "track": "track-lap", "tyres": "tyres-inter", "wheel": "wheel-look", "tech": "tech-t_ers", "weekend": "weekend-sprint", "people": "people-strategist", "trophies": "trophies-both", "history": "history-y1968"}
 
 
 def article_ld(url, headline, desc):
@@ -1657,7 +1649,7 @@ def qa_html(qa): return "<h2>Questions and answers</h2>" + "".join(f"<h3>{e(q)}<
 def build_learn_pages(L, A, D):
     """The Learn F1 hub plus one page per topic, each answering the questions people search for."""
     out = []
-    card = lambda t, kick: f'<article id="{t["id"]}">{t["pic"]}<div class="tx"><h3>{e(t["name"])}</h3><div class="k">{e(kick)}</div><p>{t["body"]}</p></div></article>'
+    card = lambda t, kick: f'<article id="{t["id"]}">{t["svg"]}<div class="tx"><h3>{e(t["name"])}</h3><div class="k">{e(kick)}</div><p>{t["body"]}</p></div></article>'
     CH = A.get("CHAMPIONS") or []
     counts = {}
     for c in CH: counts[c[1]] = counts.get(c[1], 0) + 1
@@ -1667,15 +1659,15 @@ def build_learn_pages(L, A, D):
         if key == "about":
             return (f"""<p class="lead">Formula 1 is the world's fastest racing championship. Eleven teams build their own cars from scratch, pushing engineering, aerodynamics, materials and software as far as the rules allow, and 22 drivers race them at 23 Grands Prix around the world in 2026.</p>
 <div class="tiles">{''.join(f'<div class="tile"><span>{e(l)}</span><b>{n:,}{e(u)}</b></div>' if n != 1950 else f'<div class="tile"><span>{e(l)}</span><b>1950</b></div>' for n, u, l in L.get("nums", []))}</div>
-<h2>Pushing everything to the limit</h2><div class="lg">{''.join(f'<article>{c["pic"]}<div class="tx"><h3>{e(c["t"])}</h3><p>{e(c["d"])}</p></div></article>' for c in L.get("limit", []))}</div>
-<h2>Anatomy of an F1 car</h2><div class="lg">{''.join(f'<article>{x["pic"]}<div class="tx"><h3>{e(x["name"])}</h3><p>{e(x["txt"])}</p></div></article>' for x in L.get("parts", []))}</div>
-<h2>A brief history of F1</h2><p>From the first world championship race at Silverstone in 1950 to the cars of 2026: <a href="/learn-f1/history-of-f1/">the history of Formula 1 in {len(L.get("history", []))} turning points</a>.</p>""",
+<h2>Pushing everything to the limit</h2><div class="lg">{''.join(f'<article>{c["svg"]}<div class="tx"><h3>{e(c["t"])}</h3><p>{e(c["d"])}</p></div></article>' for c in L.get("limit", []))}</div>
+<h2>Anatomy of an F1 car</h2><dl>{''.join(f'<dt><b>{e(x["name"])}</b></dt><dd>{e(x["txt"])}</dd>' for x in L.get("parts", []))}</dl>
+<h2>A brief history of F1</h2><ul>{''.join(f'<li><b>{y}: {e(t)}.</b> {e(d)}</li>' for y, t, d in L.get("history", []))}</ul>""",
                     [("What is Formula 1?", "Formula 1 (F1) is the top level of single-seater motor racing: 11 teams and 22 drivers race purpose-built cars at 23 Grands Prix around the world in 2026, competing for the Drivers' and Constructors' world championships."),
                      ("How fast is an F1 car?", "F1 cars reach around 350 km/h on the longest straights; on 2026 pole laps the highest top speed was 350 km/h at Mexico City. They brake at more than 5 g. See <a href=\"/how-fast-is-an-f1-car/\">top speeds at every track</a>."),
                      ("How much horsepower does an F1 car have?", "About 1,000 hp in 2026: roughly 400 kW from the 1.6-litre V6 turbo engine and up to 350 kW from the electric motor (MGU-K)."),
                      ("When did Formula 1 start?", "The first World Championship race was held at Silverstone on 13 May 1950. Nino Farina won it and became the first world champion.")])
         if key == "weekend":
-            sess = "".join(f'<article id="{s["id"]}">{s["pic"]}<div class="tx"><h3>{e(s["name"])}</h3><div class="k">{e(s["when"])} · {e(s["time"])}</div><p>{s["body"]}</p></div></article>' for s in L.get("sess", []))
+            sess = "".join(f'<article id="{s["id"]}">{s["svg"]}<div class="tx"><h3>{e(s["name"])}</h3><div class="k">{e(s["when"])} · {e(s["time"])}</div><p>{s["body"]}</p></div></article>' for s in L.get("sess", []))
             return (f"""<p class="lead">A Grand Prix weekend runs from Friday to Sunday. Most weekends have three practice sessions, qualifying on Saturday and the race on Sunday. Six weekends in 2026 are <b>sprint weekends</b>, with Sprint Qualifying on Friday and a short Sprint race on Saturday.</p>
 <h2>Normal weekend</h2><p><b>Friday:</b> Practice 1, Practice 2. <b>Saturday:</b> Practice 3, Qualifying. <b>Sunday:</b> Grand Prix.</p>
 <h2>Sprint weekend</h2><p><b>Friday:</b> Practice 1, Sprint Qualifying. <b>Saturday:</b> Sprint, Qualifying. <b>Sunday:</b> Grand Prix.</p>
@@ -1699,7 +1691,7 @@ def build_learn_pages(L, A, D):
 <p><a href="/formula-1-world-champions/">Every world champion since 1950</a>.</p>
 <h2>World Constructors' Championship</h2><p>Awarded since 1958, when Vanwall won it. Both of a team's drivers' points count, and the final order decides each team's share of the sport's prize money.</p>
 <div class="tbl"><table><thead><tr><th>Team</th><th class="n">Titles (to 2025)</th></tr></thead><tbody>{''.join(f'<tr><td>{e(n)}</td><td class="n">{k}</td></tr>' for n, k, c in wcc)}</tbody></table></div>
-<h2>Prizes at every race</h2><ul>{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in L.get("awards", []))}</ul>
+<h2>Prizes at every race</h2><ul>{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for i, t, d in L.get("awards", []))}</ul>
 <p class="note">Constructors' title counts: Autosport (to 2024) plus McLaren's 2025 title.</p>""",
                     [("Who has won the most F1 world championships?", f"Michael Schumacher and Lewis Hamilton, with seven titles each. Juan Manuel Fangio won five."),
                      ("Which team has the most F1 constructors' championships?", "Ferrari, with 16 titles, followed by McLaren (10), Williams (9) and Mercedes (8), counting to the end of 2025."),
@@ -1709,12 +1701,12 @@ def build_learn_pages(L, A, D):
             terms = L.get("terms", [])
             ask = {"line": "What is the racing line and apex in F1?", "kerbs": "What are kerbs in F1?", "chicane": "What is a chicane in F1?", "hairpin": "What is a hairpin in F1?",
                    "tow": "What is slipstream (a tow) in F1?", "limits": "What are track limits in F1?", "vsc": "What is a virtual safety car (VSC) in F1?", "flags": "What do the flags mean in F1?", "pit": "How does the pit lane work in F1?"}
-            return (f'<p class="lead">The words you hear on an F1 broadcast, each with a picture.</p><div class="lg">{"".join(card(t, t["short"]) for t in terms)}</div>',
+            return (f'<p class="lead">The words you hear on an F1 broadcast, each with an animated picture.</p><div class="lg">{"".join(card(t, t["short"]) for t in terms)}</div>',
                     [(ask[t["id"]], t["body"]) for t in terms if t["id"] in ask])
         if key == "tyres":
             ty = L.get("tyres", [])
             return (f"""<p class="lead">Tyres are the only part of the car touching the track, and managing them decides races.</p>
-<div class="tyres">{''.join(f'<div>{t["pic"]}<h3>{e(t["name"])}</h3><p class="note">{e(t["tag"])}</p><p>{e(t["txt"])}</p></div>' for t in ty)}</div>
+<div class="tyres">{''.join(f'<div>{t["svg"]}<h3>{e(t["name"])}</h3><p class="note">{e(t["tag"])}</p><p>{e(t["txt"])}</p></div>' for t in ty)}</div>
 <h2>How tyres work in 2026</h2><ul><li><b>Five dry compounds, C1 to C5.</b> C1 is the hardest and C5 the softest; the C6 used in 2025 was dropped.</li>
 <li><b>Three per weekend.</b> Pirelli picks three: the hardest is called the Hard (white), the middle the Medium (yellow), the softest the Soft (red).</li>
 <li><b>Two for the rain:</b> Intermediates (green) and full Wets (blue).</li>
@@ -1738,12 +1730,6 @@ def build_learn_pages(L, A, D):
             ppl = L.get("people", [])
             return (f'<p class="lead">A Grand Prix takes thousands of people: around a thousand or more at each big team, plus FIA officials, tyre engineers, medical crews and the marshals.</p><div class="lg">{"".join(card(t, t["kick"]) for t in ppl)}</div>',
                     [(f"What does {('an' if t['name'][0] in 'AEIOU' else 'a')} {t['name'].lower()} do in F1?", t["body"]) for t in ppl if t["id"] in ("tp", "engineer", "strategist", "pitcrew", "marshals", "stewards")])
-        if key == "history":
-            H = L.get("history", [])
-            arts = "".join(f'<article id="y{y}"><img src="/assets/learn/stills/history-y{y}.webp" alt="{e(t)}, {y}: a simplified 3D model" width="1200" height="750" loading="lazy"><div class="tx"><h3>{y}: {e(t)}</h3><p>{e(d)}</p></div></article>' for y, t, d in H)
-            by_y = {y: d for y, t, d in H}
-            return (f'<p class="lead">More than seventy years of Formula 1, from cars with the engine in front of the driver to cars with moving wings. {len(counts)} different drivers have been world champion along the way.</p><div class="lg">{arts}</div><p class="note">The cars are our own simplified shapes of each era, not exact copies.</p>',
-                    [("When was the first Formula 1 race?", by_y.get(1950, "")), ("When did F1 cars get wings?", by_y.get(1968, "")), ("When was the halo introduced in F1?", by_y.get(2018, "")), ("When did the F1 hybrid era start?", by_y.get(2014, ""))])
         return ("", [])
     for n, (slug_, key, short, h1, desc) in enumerate(LEARN_TOPICS):
         url = f"/learn-f1/{slug_}/"
@@ -1754,21 +1740,21 @@ def build_learn_pages(L, A, D):
 {content}{qa_html(qa) if qa else ''}
 <div class="pager">{prev}<a href="/learn-f1/">All topics</a>{nxt}</div>"""
         out.append(page(url, f"{SEO_TITLE.get(slug_, h1)} | {BRAND}", desc, body, [("Learn F1", "/learn-f1/"), (short, url)], article_ld(SITE + url, h1, desc),
-                        extra_head=LEARN_CSS, ld_list=[faq_ld(qa)] if qa else None, og=f"learn-{key}" if key != "history" else "learn"))
+                        extra_head=LEARN_CSS, ld_list=[faq_ld(qa)] if qa else None, og=f"learn-{key}"))
     hub = f"""<h1>Learn F1: Formula 1 explained for beginners</h1>
 <p class="sub">New to F1, or want to understand what the commentators are on about? Start here.</p>
-<p class="lead">Formula 1 is the world's fastest racing championship: 11 teams, 22 drivers, 23 Grands Prix and cars that reach 350 km/h. These guides explain it all with pictures from our 3D models, from how a race weekend works to what every button on the steering wheel does.</p>
+<p class="lead">Formula 1 is the world's fastest racing championship: 11 teams, 22 drivers, 23 Grands Prix and cars that reach 350 km/h. These guides explain it all with animated pictures, from how a race weekend works to what every button on the steering wheel does.</p>
 <a class="dj-feature" href="/learn-f1/data-journey/"><span class="k">New · Interactive 3D</span><b>The journey of data</b><span>Follow a reading from a sensor on a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen. Guided tour, free explore and an active-aero car view.</span><em>Start the tour →</em></a>
-<div class="lg">{''.join(f'<article><img src="/assets/learn/stills/{POSTER[k]}.webp" alt="" width="1200" height="750" loading="lazy"><div class="tx"><h3><a href="/learn-f1/{s}/">{e(short)}</a></h3><p>{e(d)}</p></div></article>' for i, (s, k, short, h1, d) in enumerate(LEARN_TOPICS))}</div>
+<div class="lg">{''.join(f'<article><div class="tx"><div class="k">{i+1:02d}</div><h3><a href="/learn-f1/{s}/">{e(short)}</a></h3><p>{e(d)}</p></div></article>' for i, (s, k, short, h1, d) in enumerate(LEARN_TOPICS))}</div>
 <h2>Try it hands-on</h2><ul><li><a href="/learn-f1/data-journey/">The journey of data</a>: an interactive 3D tour of how data travels from a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen.</li>
-<li><a href="/learn">The interactive Learn F1 section</a>: nine short 3D episodes you scroll through, from taking a car apart to a walk through F1 history.</li>
+<li><a href="/learn">The interactive Learn F1 section</a>: a 3D car and steering wheel you can spin and click.</li>
 <li><a href="/f1-reaction-test/">F1 reaction test</a>: can you beat Valtteri Bottas's 0.201s start?</li>
 <li><a href="/circuits/">Every 2026 circuit</a>, with maps and pole-lap telemetry.</li></ul>"""
     hub_qa = [("Is F1 hard to understand?", "Not once you know the basics: 22 drivers race for points over a season, the fastest in Saturday's qualifying starts at the front, and the top ten in Sunday's race score points. These guides explain the rest."),
               ("How many races are in an F1 season?", "23 Grands Prix in 2026, from Australia in March to Abu Dhabi in December, six of them with an extra Saturday sprint."),
               ("What is the difference between F1 and other motorsport?", "Every F1 team designs and builds its own car, so the championship is as much an engineering contest as a driving one.")]
     out.append(page("/learn-f1/", f"Learn F1: Formula 1 explained for beginners (2026 guide) | {BRAND}",
-                    "Formula 1 explained for beginners: what F1 is, how a race weekend and the points work, tyres, the steering wheel, 2026 car tech, the people of F1 and the trophies, with pictures.",
+                    "Formula 1 explained for beginners: what F1 is, how a race weekend and the points work, tyres, the steering wheel, 2026 car tech, the people of F1 and the trophies, with animated pictures.",
                     hub + qa_html(hub_qa), [("Learn F1", "/learn-f1/")], article_ld(SITE + "/learn-f1/", "Learn F1: Formula 1 explained for beginners", "A beginner's guide to Formula 1."),
                     extra_head=LEARN_CSS, ld_list=[faq_ld(hub_qa)], og="learn"))
     return out
@@ -2336,7 +2322,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [How to watch F1 in India]({SITE}/watch-f1-in-india/): broadcaster, TV channel, prices and every {YEAR + 1} race time in IST. One page per race, for example {SITE}/races/bahrain-grand-prix-{YEAR + 1}/
 - [Subscribe]({SITE}/subscribe/): the {YEAR} calendar as a live .ics feed ({SITE}/f1-{YEAR}.ics) and race stories by RSS ({SITE}/feed.xml)
 - [How fast is an F1 car?]({SITE}/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
-- [Learn F1]({SITE}/learn-f1/): beginner's guide to Formula 1: the car, track terms, tyres, the steering wheel, 2026 car tech, race weekends, people, trophies and history
+- [Learn F1]({SITE}/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test]({SITE}/f1-reaction-test/): the five-light start, playable in the browser, with a top 20 leaderboard
 - [The journey of data]({SITE}/learn-f1/data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
 - Race pages: {SITE}/races/<grand-prix>-{YEAR}/ (for example {SITE}{race_url(last['rd'])})
@@ -2350,7 +2336,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [Title fight]({SITE}/title-fight): championship maths
 - [Race travel]({SITE}/travel): every 2027 race by budget and mood, 2027 ticket prices and a trip cost planner
 - [Games]({SITE}/games/reaction-test): the F1 reaction test
-- [Learn F1]({SITE}/learn): nine short interactive 3D episodes, for example {SITE}/learn/wheel (steering wheel) and {SITE}/learn/history (cars since 1950)
+- [Learn F1]({SITE}/learn): interactive guides, for example {SITE}/learn/wheel (3D steering wheel)
 
 ## Learn F1 topics
 """ + "".join(f"- [{t[3]}]({SITE}/learn-f1/{t[0]}/)\n" for t in LEARN_TOPICS) + f"""

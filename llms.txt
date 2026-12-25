@@ -22,7 +22,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [How to watch F1 in India](https://pitwallf1.in/watch-f1-in-india/): broadcaster, TV channel, prices and every 2027 race time in IST. One page per race, for example https://pitwallf1.in/races/bahrain-grand-prix-2027/
 - [Subscribe](https://pitwallf1.in/subscribe/): the 2026 calendar as a live .ics feed (https://pitwallf1.in/f1-2026.ics) and race stories by RSS (https://pitwallf1.in/feed.xml)
 - [How fast is an F1 car?](https://pitwallf1.in/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
-- [Learn F1](https://pitwallf1.in/learn-f1/): beginner's guide to Formula 1: the car, track terms, tyres, the steering wheel, 2026 car tech, race weekends, people, trophies and history
+- [Learn F1](https://pitwallf1.in/learn-f1/): beginner's guide to track terms, tyres, the steering wheel and 2026 car tech (active aero, overtake mode, ERS)
 - [F1 reaction test](https://pitwallf1.in/f1-reaction-test/): the five-light start, playable in the browser, with a top 20 leaderboard
 - [The journey of data](https://pitwallf1.in/learn-f1/data-journey/): interactive 3D explainer of how F1 data travels from car sensors to garages, race control, Biggin Hill, the cloud and broadcasters, with sources
 - Race pages: https://pitwallf1.in/races/<grand-prix>-2026/ (for example https://pitwallf1.in/races/abu-dhabi-grand-prix-2026/)
@@ -36,7 +36,7 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [Title fight](https://pitwallf1.in/title-fight): championship maths
 - [Race travel](https://pitwallf1.in/travel): every 2027 race by budget and mood, 2027 ticket prices and a trip cost planner
 - [Games](https://pitwallf1.in/games/reaction-test): the F1 reaction test
-- [Learn F1](https://pitwallf1.in/learn): nine short interactive 3D episodes, for example https://pitwallf1.in/learn/wheel (steering wheel) and https://pitwallf1.in/learn/history (cars since 1950)
+- [Learn F1](https://pitwallf1.in/learn): interactive guides, for example https://pitwallf1.in/learn/wheel (3D steering wheel)
 
 ## Learn F1 topics
 - [What is Formula 1? F1 explained for beginners](https://pitwallf1.in/learn-f1/what-is-formula-1/)
@@ -47,7 +47,6 @@ Current state (after round 23 of 23, the Abu Dhabi Grand Prix):
 - [F1 steering wheel buttons explained: what every control does](https://pitwallf1.in/learn-f1/f1-steering-wheel-buttons/)
 - [F1 2026 car technology explained: active aero, overtake mode, ERS and more](https://pitwallf1.in/learn-f1/f1-car-technology-2026/)
 - [Who's who in F1: drivers, race engineers, strategists, pit crews, marshals and stewards](https://pitwallf1.in/learn-f1/people-of-f1/)
-- [The history of Formula 1: 19 turning points from 1950 to 2026](https://pitwallf1.in/learn-f1/history-of-f1/)
 
 ## Circuits
 - [Bahrain International Circuit](https://pitwallf1.in/circuits/bahrain/): Sakhir
