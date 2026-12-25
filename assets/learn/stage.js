@@ -1,6 +1,6 @@
 // Learn F1: the 3D stage. One renderer and one camera; each episode brings its own set (car.js, track.js, tyres.js ...).
 // A set is { root, stops: { id: { cam:[x,y,z], at:[x,y,z], ...state } }, enter(id, stop), update(dt, t, k) }.
-// The camera glides between stops, drifts a little with the scroll, and can be dragged round by hand.
+// The camera glides between stops. Drag to turn the scene all the way round; it stays where you leave it until the next stop.
 import * as THREE from "three";
 import { canvasTex } from "./shape.js";
 
@@ -27,8 +27,8 @@ export class Stage {
     r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
     host.prepend(r.domElement); r.domElement.className = "le-gl"; r.domElement.setAttribute("aria-hidden", "true");
     this.scene = new THREE.Scene(); this.scene.environment = studio(r); this.head = new THREE.DirectionalLight("#dfe8ff", .9); this.scene.add(this.head, this.head.target); this.cam = new THREE.PerspectiveCamera(30, 1, .05, 400);
-    this.pos = new THREE.Vector3(6, 3, 8); this.at = new THREE.Vector3(); this.t = 0; this.k = 0; this.fov = 30; this.drag = { a: 0, p: 0, ta: 0, tp: 0 }; this.set = null; this.labels = [];
-    this.labelHost = document.createElement("div"); this.labelHost.className = "le-labels"; this.labelHost.setAttribute("aria-hidden", "true"); host.append(this.labelHost);
+    this.pos = new THREE.Vector3(6, 3, 8); this.at = new THREE.Vector3(); this.t = 0; this.k = 0; this.fov = 30; this.drag = { a: 0, p: 0, z: 1, ta: 0, tp: 0, tz: 1, v: 0 }; this.set = null; this.labels = [];
+    this.labelHost = document.createElement("div"); this.labelHost.className = "le-labels"; host.append(this.labelHost);
     this.bindDrag(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host); this.resize();
   }
   resize() {
@@ -39,17 +39,17 @@ export class Stage {
   }
   use(set) { if (this.set === set) return; if (this.set) { this.scene.remove(this.set.root); this.set.leave && this.set.leave(); } this.set = set; this.scene.add(set.root); this.scene.fog = set.fog || null; this.scene.environmentIntensity = set.env ?? .7; this.head.intensity = set.head ?? .9; this.r.toneMappingExposure = set.exposure ?? 1.05; this.host.style.background = set.back || ""; this.stop = null; }
   go(id, instant) {
-    const s = this.set.stops[id]; if (!s) return; const same = this.stop === s; this.stop = s; this.id = id; if (!same) { this.drag.ta = this.drag.tp = 0; this.set.enter && this.set.enter(id, s); this.setLabels(s.labels || []); }
+    const s = this.set.stops[id]; if (!s) return; const same = this.stop === s; this.stop = s; this.id = id; if (!same) { this.settle(); this.set.enter && this.set.enter(id, s); this.setLabels(s.labels || []); }
     if (instant) { this.k = 0; const g = this.goal(); this.pos.copy(g.p); this.at.copy(g.a); this.fov = g.f; for (let i = 0; i < 90; i++) { this.t += 1 / 30; this.set.update(1 / 30, this.t, 0); } }
   }
   goal() { // where the camera wants to be, allowing for a narrow screen and the reader's drag
     const s = this.stop, a = new THREE.Vector3(...(this.tall && s.tallAt || s.at)), v = new THREE.Vector3(...s.cam).sub(a), asp = this.w / this.h, need = (s.wide ?? 1.35) * (this.tall ? s.tall ?? .82 : 1); let m = asp < need ? Math.pow(need / asp, s.fit ?? .82) : 1; if (this.free && !this.tall) m *= .92;
-    const sp = new THREE.Spherical().setFromVector3(v); sp.radius *= m * (s.zoom || this.set.zoom || 1); sp.theta += this.drag.a + (still ? 0 : (this.k - .5) * (s.sway ?? -.3)); sp.phi = clamp(sp.phi + this.drag.p, .08, s.under ? 2.6 : 1.55);
+    const sp = new THREE.Spherical().setFromVector3(v); sp.radius *= m * (s.zoom || this.set.zoom || 1) * this.drag.z * (this.near || 1); sp.theta += this.drag.a + (still ? 0 : (this.k - .5) * (s.sway ?? -.3)); sp.phi = clamp(sp.phi + this.drag.p, .08, s.under ? 2.6 : 1.53);
     const F = this.set.fog; if (F) { F.userData0 ??= [F.near, F.far]; const q = Math.max(1, m); F.near = F.userData0[0] * q; F.far = F.userData0[1] * q; } return { p: new THREE.Vector3().setFromSpherical(sp).add(a), a, f: s.fov || 30 };
   }
   frame(dt) {
-    if (!this.set || !this.stop) return; dt = Math.min(dt, .05); this.t += dt; const D = this.drag; D.a = damp(D.a, D.ta, 9, dt); D.p = damp(D.p, D.tp, 9, dt);
-    const g = this.goal(), r = still ? 60 : this.stop.pace || 3.1; this.at.lerp(g.a, 1 - Math.exp(-r * dt));
+    if (!this.set || !this.stop) return; dt = clamp(dt, 0, .05); this.t += dt; const D = this.drag; if (!this.held && Math.abs(D.v) > .02) { D.ta = this.lim(D.ta + D.v * dt); D.v *= Math.exp(-3.2 * dt); } D.a = damp(D.a, D.ta, 18, dt); D.p = damp(D.p, D.tp, 18, dt); D.z = damp(D.z, D.tz, 9, dt);
+    const g = this.goal(), r = still ? 60 : this.hot ? 26 : this.stop.pace || 3.1; this.at.lerp(g.a, 1 - Math.exp(-r * dt));
     const c = new THREE.Spherical().setFromVector3(this.pos.clone().sub(this.at)), q = new THREE.Spherical().setFromVector3(g.p.clone().sub(g.a)), k = 1 - Math.exp(-r * dt); let da = q.theta - c.theta; da = Math.atan2(Math.sin(da), Math.cos(da));
     c.theta += da * k; c.phi += (q.phi - c.phi) * k; c.radius += (q.radius - c.radius) * k; this.pos.setFromSpherical(c).add(this.at); this.fov += (g.f - this.fov) * k;
     this.cam.position.copy(this.pos); if (this.shake) this.cam.position.add(new THREE.Vector3((Math.random() - .5), (Math.random() - .5), 0).multiplyScalar(this.shake)); this.cam.lookAt(this.at); this.head.position.copy(this.pos).add(new THREE.Vector3(0, 1.5, 0)); this.head.target.position.copy(this.at); this.head.target.updateMatrixWorld(); if (Math.abs(this.cam.fov - this.fov) > .01) { this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
@@ -60,16 +60,22 @@ export class Stage {
     const w = Math.round(this.w * .6), h = Math.round(this.h * .6); if (this.vt.width !== w) this.vt.setSize(w, h); const c = this.cam, v = this.vc; v.fov = Math.min(80, c.fov * 1.45); v.aspect = w / h; v.near = c.near; v.far = c.far; v.position.set(c.position.x, -c.position.y, c.position.z); v.up.set(0, -1, 0); v.lookAt(this.at.x, -this.at.y, this.at.z); v.updateProjectionMatrix(); v.updateMatrixWorld();
     const u = f.userData.mir; u.uM.value.multiplyMatrices(v.projectionMatrix, v.matrixWorldInverse); u.uR.value = this.vt.texture; u.uK.value = f.userData.k ?? .5; f.visible = false; const sh = this.r.shadowMap.autoUpdate; this.r.shadowMap.autoUpdate = false; this.r.setRenderTarget(this.vt); this.r.clear(); this.r.render(this.scene, v); this.r.setRenderTarget(null); this.r.shadowMap.autoUpdate = sh; f.visible = true;
   }
-  start() { if (this.raf) return; let last = performance.now(); const f = (now) => { this.raf = requestAnimationFrame(f); if (document.hidden) { last = now; return; } const dt = (now - last) / 1000; last = now; if (dt < .2) this.slow = (this.slow ?? .016) * .95 + dt * .05; /* a longer gap is the browser pausing the page, not a slow device */ if (this.slow > .045 && !this.low && this.t > 3) { this.low = true; this.r.setPixelRatio(1); this.r.setSize(this.w, this.h, false); } this.frame(dt); }; this.raf = requestAnimationFrame(f); }
+  start() { if (this.raf) return; let last = performance.now(); const f = (now) => { this.raf = requestAnimationFrame(f); if (document.hidden) { last = now; return; } const dt = Math.max(0, now - last) / 1000; last = now; if (dt < .2) this.slow = (this.slow ?? .016) * .95 + dt * .05; /* a longer gap is the browser pausing the page, not a slow device */ if (this.low && this.slow > .1 && this.t > this.lowAt + 6 && this.onSlow) { this.onSlow(); return; } if (this.slow > .045 && !this.low && this.t > 3) { this.low = true; this.lowAt = this.t; this.r.setPixelRatio(1); this.r.setSize(this.w, this.h, false); } this.frame(dt); }; this.raf = requestAnimationFrame(f); }
   halt() { cancelAnimationFrame(this.raf); this.raf = 0; }
-  bindDrag() {
-    const el = this.host; let d = null; el.addEventListener("pointerdown", (e) => { if (e.target.closest("a,button,input,.le-card")) return; d = { x: e.clientX, y: e.clientY, a: this.drag.ta, p: this.drag.tp, m: 0, t: e.pointerType }; });
-    addEventListener("pointermove", (e) => { if (!d) { if (e.pointerType === "mouse" && this.set && this.set.hover) this.set.hover(this.pick(e)); return; } d.m = Math.max(d.m, Math.hypot(e.clientX - d.x, e.clientY - d.y)); this.drag.ta = d.a - (e.clientX - d.x) / this.w * 4.2; if (d.t === "mouse") this.drag.tp = clamp(d.p - (e.clientY - d.y) / this.h * 2, -1.2, 1.2); if (d.m > 6) el.classList.add("dragging"); });
-    const up = (e) => { if (!d) return; const tap = d.m < 7; d = null; el.classList.remove("dragging"); if (tap && this.set && this.set.tap && el.contains(e.target)) this.set.tap(this.pick(e), this); }; addEventListener("pointerup", up); addEventListener("pointercancel", () => { d = null; el.classList.remove("dragging"); });
+  lim(a) { const t = this.stop && this.stop.turn || this.set && this.set.turn; return t ? clamp(a, -t, t) : a; } // some sets have a back you shouldn't see
+  settle() { Object.assign(this.drag, { ta: 0, tp: 0, tz: 1, v: 0 }); const D = this.drag; D.a = Math.atan2(Math.sin(D.a), Math.cos(D.a)); this.hot = false; }
+  zoomBy(f) { this.drag.tz = clamp(this.drag.tz * f, .42, 1.7); this.hot = true; }
+  turnBy(a, p = 0) { this.drag.ta = this.lim(this.drag.ta + a); this.drag.tp = clamp(this.drag.tp + p, -1.3, 1.3); this.hot = true; }
+  bindDrag() { // a mouse turns it both ways; a finger turns it sideways, so up and down still scrolls the page
+    const el = this.host; let d = null; el.addEventListener("dragstart", (e) => e.preventDefault());
+    el.addEventListener("pointerdown", (e) => { if (e.button || e.target.closest("a,button:not(.pin),input") || !this.set) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), a: this.drag.ta, p: this.drag.tp, m: 0, t: e.pointerType }; this.drag.v = 0; this.held = true; if (d.t === "mouse" && !e.target.closest("button")) e.preventDefault(); });
+    addEventListener("pointermove", (e) => { if (!d) { if (e.pointerType === "mouse" && this.raf && this.set && this.set.hover && el.contains(e.target)) this.set.hover(this.pick(e)); return; } if (e.pointerId !== d.id) return; d.m = Math.max(d.m, Math.hypot(e.clientX - d.x, e.clientY - d.y)); if (d.m < 5) return; const K = 5.2 / Math.min(this.w, 1000), n = performance.now(); this.hot = true; this.drag.ta = this.lim(d.a - (e.clientX - d.x) * K); if (d.t === "mouse") this.drag.tp = clamp(d.p - (e.clientY - d.y) / this.h * 2.2, -1.3, 1.3); const dt = Math.max(8, n - d.lt) / 1000; this.drag.v = this.drag.v * .6 - (e.clientX - d.lx) * K / dt * .4; d.lx = e.clientX; d.lt = n; el.classList.add("dragging"); if (this.onTurn) this.onTurn(); });
+    const up = (e) => { if (!d || e.pointerId !== d.id) return; const tap = d.m < 7 && !e.target.closest?.("button"); if (d.m >= 7) this.turned = performance.now(); if (performance.now() - d.lt > 90) this.drag.v = 0; this.drag.v = clamp(this.drag.v, -5, 5); d = null; this.held = false; el.classList.remove("dragging"); if (tap && e.type === "pointerup" && this.set && this.set.tap && el.contains(e.target)) this.set.tap(this.pick(e), this); }; addEventListener("pointerup", up); addEventListener("pointercancel", up);
   }
   pick(e) { const b = this.host.getBoundingClientRect(), p = new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), R = this.ray || (this.ray = new THREE.Raycaster()); if (Math.abs(p.x) > 1 || Math.abs(p.y) > 1 || !this.set.targets) return null; R.setFromCamera(p, this.cam); const h = R.intersectObjects(this.set.targets, true)[0]; let o = h && h.object; while (o && !o.userData.id) o = o.parent; return o ? o.userData.id : null; }
-  setLabels(L) { this.labels = L.map((l) => { const e = document.createElement("span"); e.className = "le-lb" + (l.k ? " " + l.k : ""); e.innerHTML = l.t; return Object.assign({ e }, l); }); this.labelHost.replaceChildren(...this.labels.map((l) => l.e)); this.lt = this.t; }
-  place() { const v = new THREE.Vector3(), on = this.t - this.lt > .5; for (const l of this.labels) { v.copy(typeof l.at === "function" ? l.at() : new THREE.Vector3(...l.at)).project(this.cam); const x = (v.x + 1) / 2 * this.w, y = (1 - v.y) / 2 * this.h, ok = on && v.z < 1 && x > 4 && x < this.w - 4 && y > 10 && y < this.h - 6; l.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.classList.toggle("in", ok); } }
+  setLabels(L) { this.labels = L.map((l) => { const e = document.createElement(l.go ? "button" : "span"); e.className = "le-lb" + (l.k ? " " + l.k : ""); e.innerHTML = l.t; if (l.go) { e.type = "button"; e.dataset.go = l.go; e.setAttribute("aria-label", l.n || l.t); if (l.n) e.title = l.n; } return Object.assign({ e }, l); }); this.labelHost.replaceChildren(...this.labels.map((l) => l.e)); this.lt = this.t; }
+  marks() { const v = new THREE.Vector3(); return this.labels.map((l) => { v.copy(typeof l.at === "function" ? l.at() : new THREE.Vector3(...l.at)).project(this.cam); return { t: l.t, k: l.k, go: l.go, x: +((v.x + 1) * 50).toFixed(1), y: +((1 - v.y) * 50).toFixed(1), z: v.z }; }).filter((m) => m.z < 1 && m.x > 1 && m.x < 99 && m.y > 1 && m.y < 99); } // where the labels are, in per cent, for the still pictures
+  place() { const v = new THREE.Vector3(), on = this.t - this.lt > .5; for (const l of this.labels) { v.copy(typeof l.at === "function" ? l.at() : new THREE.Vector3(...l.at)).project(this.cam); const x = (v.x + 1) / 2 * this.w, y = (1 - v.y) / 2 * this.h, ok = on && v.z < 1 && x > 4 && x < this.w - 4 && y > 10 && y < this.h - 6; l.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.classList.toggle("in", ok); if (!l.go) l.e.classList.toggle("lft", x > this.w - 24 - (l.wd ??= l.e.offsetWidth)); } }
   dispose() { this.halt(); this.ro.disconnect(); this.r.dispose(); this.r.domElement.remove(); this.labelHost.remove(); }
 }
 

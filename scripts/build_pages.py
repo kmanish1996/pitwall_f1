@@ -1761,7 +1761,7 @@ def build_learn_pages(L, A, D):
 <a class="dj-feature" href="/learn-f1/data-journey/"><span class="k">New · Interactive 3D</span><b>The journey of data</b><span>Follow a reading from a sensor on a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen. Guided tour, free explore and an active-aero car view.</span><em>Start the tour →</em></a>
 <div class="lg">{''.join(f'<article><img src="/assets/learn/stills/{POSTER[k]}.webp" alt="" width="1200" height="750" loading="lazy"><div class="tx"><h3><a href="/learn-f1/{s}/">{e(short)}</a></h3><p>{e(d)}</p></div></article>' for i, (s, k, short, h1, d) in enumerate(LEARN_TOPICS))}</div>
 <h2>Try it hands-on</h2><ul><li><a href="/learn-f1/data-journey/">The journey of data</a>: an interactive 3D tour of how data travels from a 2026 car to the garage, race control, Biggin Hill, the cloud and your screen.</li>
-<li><a href="/learn">The interactive Learn F1 section</a>: nine short 3D episodes you scroll through, from taking a car apart to a walk through F1 history.</li>
+<li><a href="/learn">The interactive Learn F1 section</a>: nine short 3D episodes that follow one car through a race weekend, from qualifying to the podium.</li>
 <li><a href="/f1-reaction-test/">F1 reaction test</a>: can you beat Valtteri Bottas's 0.201s start?</li>
 <li><a href="/circuits/">Every 2026 circuit</a>, with maps and pole-lap telemetry.</li></ul>"""
     hub_qa = [("Is F1 hard to understand?", "Not once you know the basics: 22 drivers race for points over a season, the fastest in Saturday's qualifying starts at the front, and the top ten in Sunday's race score points. These guides explain the rest."),

@@ -26,7 +26,7 @@ export function tyreSet({ small }) {
   const set = { root, mirror: fl, back: "radial-gradient(110% 90% at 60% 42%, #1c2333 0%, #0b0e15 55%, #05070b 100%)", env: .9, targets: ids.map((i) => T[i].g), tap(id) { if (id && set.onTap) set.onTap(id); }, enter(id, s) { S = s; sel = s.tyre || null; },
     update(dt, t) { fl.material.envMapIntensity = .06; for (const id of ids) { const o = T[id], on = id === sel; o.k = damp(o.k, on ? 1 : 0, 3.6, dt); o.g.position.z = o.k * 1.05 - (sel && !on ? .25 : 0); o.g.position.x = o.x * (1 - o.k * (sel ? 1 : 0)) + 0; const r = (S.all ? Math.sin(t * .5 + o.x) * .35 : 0); o.roll = damp(o.roll, on ? 1 : 0, 3, dt); o.sp.rotation.z -= dt * (on ? 1.1 : S.all ? .25 : 0); o.g.rotation.y = -.1 + o.k * -.52 + r * .3; o.spot.material.opacity = .1 + o.k * .55; }
       wet = damp(wet, S.wet || 0, 3, dt); rain.visible = wet > .01; rain.material.opacity = wet * .4; if (rain.visible) { rs.forEach((d, i) => { d[1] -= d[3] * dt; if (d[1] < 0) d[1] = 2.8; rp.set([d[0], d[1], d[2], d[0] + .015, d[1] + .13, d[2]], i * 6); }); rg.attributes.position.needsUpdate = true; } fl.material.roughness = .8 - wet * .45; } };
-  const one = (id, w = 0) => ({ cam: [1.35, .95, 3.5], at: [.05, .34, 1.0], fov: 25, wide: 1.4, tyre: id, wet: w, sway: -.5 });
+  const one = (id, w = 0) => ({ labels: [{ t: { soft: "Red: soft", medium: "Yellow: medium", hard: "White: hard", inter: "Shallow grooves", wet: "Deep grooves" }[id], at: [.02, .8, 1.05] }], cam: [1.35, .95, 3.5], at: [.05, .34, 1.0], fov: 25, wide: 1.4, tyre: id, wet: w, sway: -.5 });
   set.stops = { all: { cam: [1.7, 1.25, 4.9], at: [.1, .32, 0], fov: 27, wide: 1.9, zoom: 1, all: 1, sway: -.6 }, soft: one("soft"), medium: one("medium"), hard: one("hard"), inter: one("inter", .45), wet: one("wet", 1), talk: { cam: [-3.4, 1.1, 3.6], at: [0, .3, 0], fov: 28, wide: 2, all: 1 } };
-  return set;
+  set.pins = { all: Object.fromEntries(ids.map((i) => [i, [T[i].x, .84, 0]])) }; return set;
 }
