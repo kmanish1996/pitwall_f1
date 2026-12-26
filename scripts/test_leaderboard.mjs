@@ -28,7 +28,8 @@ if (process.argv[1].endsWith("test_leaderboard.mjs")) {
   // tickets
   const { k } = await post({ a: "start" }); assert.equal((await post({ a: "result", k, id: id(50), ms: 160, hold: 900 }, T + 300)).error, "too_soon");
   const ok = await post({ a: "result", k, id: id(50), ms: 260, hold: 900 }, T + 6200); assert.ok(ok.rank); assert.equal((await post({ a: "result", k, id: id(50), ms: 160, hold: 900 }, T + 6300)).error, "used");
-  assert.equal((await post({ a: "result", k: "s~abc~1~zzz", id: id(50), ms: 160, hold: 900 })).error, "bad_ticket"); assert.equal((await go(51, 120)).error, "bad_time");
+  assert.equal((await post({ a: "result", k: "s~abc~1~zzz", id: id(50), ms: 160, hold: 900 })).error, "bad_ticket"); assert.equal((await go(51, -5)).error, "bad_time"); assert.equal((await go(51, null)).error, "bad_time"); assert.equal((await go(51, 3001)).error, "bad_time");
+  r = await go(52, 90); assert.equal(r.pos, 1, "no lower limit"); assert.equal(r.rank, 1); r = await go(53, 120); assert.equal(r.rank, 2); r = await go(54, 0); assert.equal(r.rank, 1); const pl = r.players; r = await go(54, 100); assert.equal(r.players, pl, "a best of 0.000 still counts once"); r = await go(55, 151); assert.equal(r.rank, 4);
   // forty people finishing at the same moment: nobody is lost
   const S2 = memStore(), p2 = async (q, t) => (await handle(new Request("http://x/", { method: "POST", body: JSON.stringify(q) }), S2, t)).json(); await p2({ a: "start" }, T);
   const res = await Promise.all([...Array(8)].map(async (_, i) => { const { k } = await p2({ a: "start" }, T); const r = await p2({ a: "result", k, id: id(100 + i), ms: 200 + i, hold: 900 }, T + 7000); return p2({ a: "name", claim: r.claim, name: "Pal " + String.fromCharCode(65 + i) }, T + 8000); }));
@@ -44,6 +45,15 @@ if (process.argv[1].endsWith("test_leaderboard.mjs")) {
   // "playing now" is a real count: each player once, and only for ten minutes
   const at = async (t) => (await (await handle(new Request("http://x/"), S3, t, RIVALS)).json()).active; await g3(2, 300);
   assert.equal(await at(T + 8000), 3); assert.equal(await at(T + 7000 + 9 * 6e4), 3); assert.equal(await at(T + 7000 + 10 * 6e4), 0);
+  // the board as it was saved under the old 0.150 s limit: every name, every total and every rank survives, and majin gets 0.113 back
+  const S4 = memStore(), real = [["Vandit", 153.6], ["Stuka", 173.2], ["Bobek", 196], ["Unkn0wn_guitar", 199.5], ["manish2", 211.8], ["majin", 245.1], ["Krisztian", 282]], bins = Array(1000).fill(0), H = (await import("node:crypto")).createHash, hid = (i) => H("sha256").update("pw-rx:" + id(i)).digest("hex").slice(0, 20);
+  for (const [i, [n, ms]] of real.entries()) { const best = n === "majin" ? 198.4 : ms; bins[Math.floor(best) - 150]++; await S4.setJSON("p/" + hid(700 + i), { b: best }); } for (const ms of [290, 310, 350, 400, 600]) bins[ms - 150]++;
+  await S4.setJSON("board", { v: 1, secret: "s".repeat(48), top: real.map(([name, ms], i) => ({ id: hid(700 + i), name, ms, t: "2026-12-25" })), bins, players: 12, plays: 128, used: {} });
+  const p4 = async (q, t = T + 7000) => (await handle(new Request("http://x/", { method: "POST", body: JSON.stringify(q) }), S4, t, RIVALS)).json(), g4 = async (i, ms) => p4({ a: "result", k: (await p4({ a: "start" }, T)).k, id: id(i), ms, hold: 900 }), all = (o) => [...(o.low || []), ...o.bins].reduce((a, c) => a + c, 0);
+  let b4 = await (await handle(new Request("http://x/"), S4, T, RIVALS)).json(); assert.deepEqual([b4.top[0].name, b4.top[0].ms, b4.players, b4.plays], ["majin", 113, 12, 128]);
+  assert.deepEqual(b4.top.filter((x) => !x.cpu).map((x) => x.name), ["majin", "Vandit", "Stuka", "Bobek", "Unkn0wn_guitar", "manish2", "Krisztian"]); for (const [n, ms] of real) if (n !== "majin") assert.equal(b4.top.find((x) => x.name === n).ms, ms);
+  r = await g4(705, 180); assert.equal(r.pos, 0, "majin's slower go leaves 0.113 alone"); assert.equal(r.players, 12); assert.equal(r.rank, 4); assert.equal(r.board.plays, 129); let raw = await S4.get("board"); assert.equal(all(raw), 12); assert.equal(raw.given.length, 1); assert.equal((await S4.get("p/" + hid(705))).b, 113);
+  r = await g4(800, 205); assert.equal(r.players, 13); assert.equal(r.rank, 6, "old saved counts still line up"); r = await g4(800, 100); assert.equal(r.pos, 1); assert.equal(r.players, 13); assert.equal(all(await S4.get("board")), 13);
   // names
   for (const n of ["Kanathil", "मनीष", "José R.", "Dickson", "Hancock", "Max_33", "O'Ward", "Scunthorpe FC", "Gandhi", "Bassi", "Lunden", "Sussex"]) assert.ok(checkName(n).ok, n + " should be fine: " + checkName(n).error);
   for (const n of ["fuck", "F u c k", "sh1t head", "b.h.e.n.c.h.o.d", "FUUUCK", "ch00tiya", "9876543210", "call 98765 43210", "bit.ly.com", "Pit Wall F1", "<b>x</b>", "a", "12345", "aVeryLongNameIndeed"]) assert.ok(checkName(n).error, n + " should be refused");

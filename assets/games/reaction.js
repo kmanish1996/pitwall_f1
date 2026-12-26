@@ -3,7 +3,7 @@
    Scores: /api/leaderboard (netlify/lib/leaderboard-core.mjs). The game also works when that can't be reached. */
 (function () {
   "use strict";
-  var API = "/api/leaderboard", URL_ = "https://pitwallf1.in/f1-reaction-test/", BOTTAS = 201, MIN = 150, PCT_FROM = 100;
+  var API = "/api/leaderboard", URL_ = "https://pitwallf1.in/f1-reaction-test/", BOTTAS = 201, PCT_FROM = 100;
   var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var S = { st: "ready", timers: [], t0: 0, hold: 0, last: null, best: null, hist: [], ticket: null, board: null, res: null, claim: null, pic: null, n: 0, began: 0 }, el = null, live = false;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
@@ -101,8 +101,8 @@
     var now = at || performance.now();
     if (S.st === "arm") { if (now - S.began < 450) return; foul("Too early!", "You tapped while the lights were still on. Wait until <b>all five go out</b> and the box turns green, then tap.", true); return; }
     if (S.st !== "go") return;
-    var ms = Math.max(0, now - S.t0); clear();
-    if (ms < MIN) { foul("Too early!", "That was " + sec(ms) + " seconds. Nobody can react to a light in under 0.150, so it counts as a lucky guess.", true); return; }
+    var ms = now - S.t0; clear();
+    if (ms < 0) { foul("Too early!", "You tapped just before the lights went out. That's a jump start.", true); return; }
     var pb = S.best === null || ms < S.best; if (pb) { S.best = ms; LS.set("pw_rx_best", ms.toFixed(1)); }
     S.last = ms; S.hist.unshift({ ms: ms, pb: pb }); S.hist = S.hist.slice(0, 8); mine(); S.lock = performance.now() + 350; result(pb); track("play/reaction-test");
     var n = S.n, hold = S.hold; S.ticket.then(function (k) { if (!k) throw 0; return post({ a: "result", k: k, id: pid(), ms: ms, hold: Math.round(hold) }); }).then(function (r) {
@@ -179,8 +179,9 @@
     $('[data-r="me"]').innerHTML = '<h3>Your times</h3><div class="rxg-me"><div><b>' + (S.best === null ? "–" : sec(S.best)) + "</b><span>Your best</span></div><div><b>" + (ok.length ? sec(av) : "–") + '</b><span>Average of last 5</span></div></div><ul class="rxg-hist">' + (S.hist.length ? S.hist.map(function (h) { return h.js ? '<li class="bad">Too early</li>' : "<li" + (h.pb ? ' class="rxg-pb"' : "") + ">" + sec(h.ms) + "</li>"; }).join("") : '<li style="background:none;padding-left:0;color:#AEB7C8">Your goes will show up here.</li>') + "</ul>";
   }
   function boardDraw() {
-    var b = S.board, h = $(".rxg-lb"), mineName = LS.get("pw_rx_row"), rows = "", bot = false, B = '<li class="bot"><i></i><span>Bottas, Austria 2017</span><b>0.201</b></li>';
+    var b = S.board, h = $(".rxg-lb"), mineName = LS.get("pw_rx_row"), own = b && mineName && b.top.filter(function (r) { return r.name === mineName; })[0], rows = "", bot = false, B = '<li class="bot"><i></i><span>Bottas, Austria 2017</span><b>0.201</b></li>';
     if (!b) { h.innerHTML = "<header><h3>Top 20</h3></header><ol><li class=\"open\">" + (S.boardErr ? "The leaderboard can't be reached right now. You can still play." : "Loading the fastest times…") + "</li></ol>"; return; }
+    if (own && S.best !== null && own.ms < S.best) { S.best = own.ms; LS.set("pw_rx_best", own.ms.toFixed(1)); mine(); } // the board knows a quicker go of yours
     b.top.forEach(function (r, i) { if (!bot && r.ms > BOTTAS) { rows += B; bot = true; } var me = mineName && r.name === mineName; rows += '<li class="' + (i ? "" : "first") + (me ? " me" : "") + '"><i>' + (i ? i + 1 : CUP) + "</i><span>" + esc(r.name) + (me ? '<em class="you">You</em>' : r.cpu ? '<em class="cpu">CPU</em>' : "") + "</span><b>" + sec(r.ms) + "</b></li>"; });
     if (!bot) rows += B; var left = 20 - b.top.length; if (left) rows += '<li class="open">' + (b.top.length ? left + (left === 1 ? " place is" : " places are") + " still open." : "Nobody is on the list yet. Play now and you could be number 1.") + "</li>";
     if (b.top.some(function (r) { return r.cpu; })) rows += '<li class="open">CPU rivals are computer drivers. Beat their times to take their places.</li>';
@@ -208,7 +209,7 @@
   function stop() { if (S.st === "arm" || S.st === "go") { clear(); ready(); } }
 
   window.PWReaction = {
-    mount: function (e) { live = true; if (el === e && e.firstElementChild) { refresh(); return; } el = e; if (!document.getElementById("rxgCss")) { var s = document.createElement("style"); s.id = "rxgCss"; s.textContent = CSS; document.head.appendChild(s); } var b = parseFloat(LS.get("pw_rx_best")); S.best = b >= MIN ? b : null; draw(); refresh(); },
+    mount: function (e) { live = true; if (el === e && e.firstElementChild) { refresh(); return; } el = e; if (!document.getElementById("rxgCss")) { var s = document.createElement("style"); s.id = "rxgCss"; s.textContent = CSS; document.head.appendChild(s); } var b = parseFloat(LS.get("pw_rx_best")); S.best = b >= 0 ? b : null; draw(); refresh(); },
     stop: function () { if (el) stop(); live = false; }
   };
   var auto = document.querySelector("[data-reaction-test]"); if (auto) window.PWReaction.mount(auto);
