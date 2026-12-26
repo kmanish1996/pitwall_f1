@@ -4,12 +4,26 @@
 import { createHmac, createHash, randomBytes } from "node:crypto";
 import { checkName, REMOVED } from "./names.mjs";
 
-export const TOP = 20, MIN_MS = 150, MAX_MS = 3000;   // quicker than 0.150 s is a guess, not a reaction to light
-const BINS = 1000, LIGHTS_MS = 5000, SLACK = 2500, START_TTL = 10 * 6e4, CLAIM_TTL = 15 * 6e4, ACTIVE = 10 * 6e4; // "playing now" = finished a go in the last ten minutes
+export const TOP = 20, MAX_MS = 3000;   // any tap after the lights go out counts, however quick
+const BIN0 = 150, BINS = 1000, LIGHTS_MS = 5000, SLACK = 2500, START_TTL = 10 * 6e4, CLAIM_TTL = 15 * 6e4, ACTIVE = 10 * 6e4; // "playing now" = finished a go in the last ten minutes
 
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
 const fresh = () => ({ v: 1, secret: randomBytes(24).toString("hex"), top: [], bins: Array(BINS).fill(0), players: 0, plays: 0, used: {} });
-const bin = (ms) => Math.max(0, Math.min(BINS - 1, Math.floor(ms) - MIN_MS));
+// Saved counts: b.bins starts at 150 ms (its places must never move, or every saved rank would shift); b.low, added later, holds 0-149 ms.
+const bin = (ms) => Math.min(BINS - 1, Math.floor(ms) - BIN0);
+const count = (b, ms, by) => { const lo = ms < BIN0, a = lo ? (b.low ||= Array(BIN0).fill(0)) : b.bins, i = lo ? Math.floor(ms) : bin(ms); a[i] = Math.max(0, a[i] + by); };
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const quicker = (b, ms) => ms < BIN0 ? sum((b.low || []).slice(0, Math.floor(ms))) : sum(b.low || []) + sum(b.bins.slice(0, bin(ms)));
+// Times the old 0.150 s limit turned away, given back once to a player already on the board. Nobody else's row or any total changes.
+export const GIVEN_BACK = [{ key: "majin-0113", name: "majin", ms: 113, t: "2026-12-27" }];
+async function giveBack(store, b) {
+  for (const g of GIVEN_BACK) {
+    if ((b.given || []).includes(g.key)) continue; const row = b.top.find((r) => r.name === g.name); if (!row) continue;
+    const p = await store.get("p/" + row.id, { type: "json" }), old = Math.min(row.ms, p && p.b != null ? p.b : Infinity);
+    if (g.ms < old) { count(b, old, -1); count(b, g.ms, 1); row.ms = g.ms; row.t = g.t; b.top.sort((x, y) => x.ms - y.ms); }
+    (b.given ||= []).push(g.key);
+  }
+}
 const sign = (secret, text) => createHmac("sha256", secret).update(text).digest("base64url").slice(0, 27);
 const hashId = (id) => createHash("sha256").update("pw-rx:" + id).digest("hex").slice(0, 20);
 const seal = (b, parts) => { const t = parts.join("~"); return t + "~" + sign(b.secret, t); };
@@ -22,6 +36,7 @@ async function load(store) {
   const r = await store.getWithMetadata("board", { type: "json" });
   if (!r || !r.data) return { b: fresh(), etag: null };
   const gone = new Set(REMOVED.map((n) => n.toLowerCase())); r.data.top = r.data.top.filter((x) => !gone.has(x.name.toLowerCase()));
+  await giveBack(store, r.data);
   return { b: r.data, etag: r.etag };
 }
 /** Reads the board, changes it, and saves it only if nobody else saved in between; otherwise starts over. */
@@ -54,9 +69,9 @@ export async function handle(req, store, now = Date.now(), rivals = []) {
   }
   if (q.a === "result") {
     const ms = Math.round(+q.ms * 10) / 10, hold = +q.hold;
-    if (!(ms >= MIN_MS && ms <= MAX_MS) || !(hold >= 0 && hold <= 6000)) return json({ error: "bad_time" }, 400);
+    if (typeof q.ms !== "number" || !(ms >= 0 && ms <= MAX_MS) || !(hold >= 0 && hold <= 6000)) return json({ error: "bad_time" }, 400);
     if (!/^[\w-]{16,64}$/.test(String(q.id || ""))) return json({ error: "bad_id" }, 400);
-    const pid = hashId(q.id), before = await store.get("p/" + pid, { type: "json" }), old = before && before.b;
+    const pid = hashId(q.id), before = await store.get("p/" + pid, { type: "json" }), kept = before ? before.b : null; let old = null;
     const out = await change(store, (b) => {
       const p = open(b, q.k); if (!p || p[0] !== "s") return { stop: { error: "bad_ticket" } };
       const age = now - +p[2]; if (age > START_TTL) return { stop: { error: "expired" } };
@@ -65,12 +80,13 @@ export async function handle(req, store, now = Date.now(), rivals = []) {
       if (b.used[p[1]]) return { stop: { error: "used" } };
       b.used[p[1]] = now + START_TTL; b.plays++;
       b.recent = { ...Object.fromEntries(Object.entries(b.recent || {}).filter(([, t]) => now - t < ACTIVE)), [pid]: now };
-      if (!old) { b.players++; b.bins[bin(ms)]++; } else if (ms < old) { b.bins[bin(old)] = Math.max(0, b.bins[bin(old)] - 1); b.bins[bin(ms)]++; }
-      const faster = b.bins.slice(0, bin(ms)).reduce((a, c) => a + c, 0), rank = Math.min(b.players, faster + 1), pos = place(listed(b, rivals), pid, ms);
+      const row = b.top.find((x) => x.id === pid), had = [kept, row && row.ms].filter((x) => x != null); old = had.length ? Math.min(...had) : null;
+      if (old === null) { b.players++; count(b, ms, 1); } else if (ms < old) { count(b, old, -1); count(b, ms, 1); }
+      const rank = Math.min(b.players, quicker(b, ms) + 1), pos = place(listed(b, rivals), pid, ms);
       return { rank, players: b.players, pct: Math.max(0.01, Math.round((rank / b.players) * 10000) / 100), pos, ...(pos ? { claim: seal(b, ["c", ms, pid, now]) } : {}), board: publicBoard(b, rivals, now) };
     });
     if (out.error) return json(out, 409);
-    if (!old || ms < old) await store.setJSON("p/" + pid, { b: ms });
+    const best = old === null ? ms : Math.min(old, ms); if (best !== kept) await store.setJSON("p/" + pid, { b: best });
     return json(out);
   }
   if (q.a === "name") {
