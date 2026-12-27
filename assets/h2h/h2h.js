@@ -1,14 +1,18 @@
 // Pit Wall F1, Head to head (/head-to-head and /head-to-head/<driver>-vs-<driver>).
-// Numbers: data/h2h.json, written by scripts/build_pages.py after every session. Faces: faces.js.
-import { racer, mix } from "./faces.js";
+// Numbers: data/h2h.json, written by scripts/build_pages.py after every session. Driver pictures: drivers/, placed with fit.js.
+import FIT from "./fit.js";
+const mix = (a, b, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
 const A = () => window.PWH2HApp, still = matchMedia("(prefers-reduced-motion: reduce)");
 let D, root, el = {}, pair = [], raf = 0, on = false, seen = true, side = 0, last = 0, clock = 0, hit = false, sparks = [], io, t0 = 0;
 const $ = (q, r = root) => r.querySelector(q), $$ = (q, r = root) => [...r.querySelectorAll(q)], isN = (v) => typeof v === "number";
 const sl = (c) => D.drivers[c].l.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
-const bySlug = (s) => Object.keys(D.drivers).find((c) => sl(c) === s), face = (c, calm) => `/assets/h2h/faces/${c.toLowerCase()}${calm ? "-calm" : ""}.svg`;
+const bySlug = (s) => Object.keys(D.drivers).find((c) => sl(c) === s), face = (c, s, k = "-s") => `/assets/h2h/drivers/${c.toLowerCase()}-${s ? "r" : "l"}${k}.webp`;
 const ALT = { "Haas F1 Team": "#E8354C", Audi: "#F50537" }, short = (t) => t.replace(" F1 Team", "").replace(" Racing", "");
 const near = (a, b) => { const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = n(a), y = n(b); return Math.hypot(...x.map((v, i) => v - y[i])) < 70; };
 const colours = (a, b) => { const x = D.drivers[a], y = D.drivers[b], same = near(x.c, y.c); return [x.c, same ? ALT[y.t] || "var(--hh-alt)" : y.c, same]; };
+
+/** How two pictures meet: hair may overlap a little, faces may not. In picture widths: g = back edge to back edge, l = left edge to the touching point, y = its height. */
+function meet(a, b) { const L = FIT[a].l, R = FIT[b].r; let g = 0, y = 0; for (let i = 3; i < 58; i++) { const v = L[i + 1] < 0 || R[i + 1] < 0 ? 0 : L[i + 1] + R[i + 1] - (i < 28 ? 0.055 : 0.008); if (v > g) { g = v; y = i; } } return { g, y: (y + 0.5) / 64, l: L[y + 1] - (L[y + 1] + R[y + 1] - g) / 2 }; }
 
 /** What the two seasons say. Same rules as h2h_score in build_pages.py: only rounds both took part in, and a finish beats a retirement. */
 export function compare(a, b) {
@@ -49,10 +53,10 @@ function shell() {
   <div class="hh-toast" role="status"></div></div>`;
   el = { arena: $(".hh-arena"), figs: $$(".hh-fig"), cv: $("canvas"), names: $$(".hh-name"), score: $(".hh-score"), dlg: $("dialog"), toast: $(".hh-toast") };
   $(".hh-mates").innerHTML = D.pairs.map(([a, b]) => { const c = compare(a, b), X = D.drivers[a], Y = D.drivers[b], [ca, cb] = colours(a, b), bar = (n, [p, q]) => `<span class="hh-mb"><b class="${p >= q ? "w" : ""}">${p}</b><i><s style="width:${(p / (p + q || 1)) * 100}%"></s></i><b class="${q >= p ? "w" : ""}">${q}</b><em>${n}</em></span>`;
-    return `<button type="button" class="hh-mate" data-pair="${a} ${b}" style="--a:${ca};--b:${cb};--t:${X.c}" aria-label="${esc(X.l)} against ${esc(Y.l)}: ${c.r[0]} to ${c.r[1]} in races, ${c.q[0]} to ${c.q[1]} in qualifying"><span class="hh-mt">${esc(short(X.t))}</span><span class="hh-mf"><img src="${face(a)}" alt="" loading="lazy" width="104" height="112"><img src="${face(b)}" alt="" loading="lazy" width="104" height="112"></span><span class="hh-mn"><b>${esc(X.l)}</b><b>${esc(Y.l)}</b></span>${bar("Races", c.r)}${bar("Qualifying", c.q)}</button>`; }).join("") +
+    return `<button type="button" class="hh-mate" data-pair="${a} ${b}" style="--a:${ca};--b:${cb};--t:${X.c}" aria-label="${esc(X.l)} against ${esc(Y.l)}: ${c.r[0]} to ${c.r[1]} in races, ${c.q[0]} to ${c.q[1]} in qualifying"><span class="hh-mt">${esc(short(X.t))}</span><span class="hh-mf"><img src="${face(a)}" alt="" loading="lazy" width="116" height="116"><img src="${face(b, 1)}" alt="" loading="lazy" width="116" height="116" style="margin-left:${Math.round((meet(a, b).g - 2) * 116)}px"></span><span class="hh-mn"><b>${esc(X.l)}</b><b>${esc(Y.l)}</b></span>${bar("Races", c.r)}${bar("Qualifying", c.q)}</button>`; }).join("") +
     `<button type="button" class="hh-mate hh-any" data-do="dice"><span class="hh-mt">Any two drivers</span>${DICE}<b>Surprise me</b><em>A random battle from the ${D.year} grid</em></button>`;
   const teams = [...new Set(D.pairs.map(([a]) => D.drivers[a].t))];
-  $(".hh-grid").innerHTML = teams.map((t) => `<div class="hh-tm" style="--t:${D.drivers[D.pairs.find(([a]) => D.drivers[a].t === t)[0]].c}"><h4>${esc(short(t))}</h4><div>${Object.keys(D.drivers).filter((c) => D.drivers[c].t === t).map((c) => { const d = D.drivers[c]; return `<button type="button" data-c="${c}"><img src="${face(c)}" alt="" loading="lazy" width="84" height="90"><span><small>${esc(d.f)}</small><b>${esc(d.l)}</b><em>${d.pts} pts</em></span></button>`; }).join("")}</div></div>`).join("");
+  $(".hh-grid").innerHTML = teams.map((t) => `<div class="hh-tm" style="--t:${D.drivers[D.pairs.find(([a]) => D.drivers[a].t === t)[0]].c}"><h4>${esc(short(t))}</h4><div>${Object.keys(D.drivers).filter((c) => D.drivers[c].t === t).map((c) => { const d = D.drivers[c]; return `<button type="button" data-c="${c}"><img src="${face(c)}" alt="" loading="lazy" width="62" height="62"><span><small>${esc(d.f)}</small><b>${esc(d.l)}</b><em>${d.pts} pts</em></span></button>`; }).join("")}</div></div>`).join("");
   root.onclick = click; el.dlg.addEventListener("click", (e) => { if (e.target === el.dlg) el.dlg.close(); });
   io = new IntersectionObserver((x) => { seen = x[0].isIntersecting; run(); }, { threshold: 0.05 }); io.observe(el.arena);
 }
@@ -80,7 +84,8 @@ function set(p, how) {
   const path = `/head-to-head/${sl(a)}-vs-${sl(b)}`; if (how && location.pathname !== path) history.replaceState(null, "", path);
   if (how) { document.title = `${X.l} vs ${Y.l}: F1 ${D.year} head to head · Pit Wall F1`; A().pwTrack("h2h/" + how); }
   root.firstElementChild.style.cssText = `--a:${ca};--b:${cb};--ga:${mix(X.c, "#07080c", 0.34)};--gb:${same ? mix(Y.c, "#07080c", 0.66) : mix(Y.c, "#07080c", 0.34)}`;
-  el.figs[0].innerHTML = racer(a, { id: "hA", col: X.c, num: X.no, alt: `${X.f} ${X.l}, drawn as an anime racer` }); el.figs[1].innerHTML = racer(b, { id: "hB", col: Y.c, num: Y.no, alt: `${Y.f} ${Y.l}, drawn as an anime racer` });
+  [[a, X], [b, Y]].forEach(([c, d], i) => { const f = el.figs[i], src = face(c, i, ""); f.innerHTML = `<div role="img" aria-label="${esc(d.f)} ${esc(d.l)}, angry, as an anime character"></div>`; const s = f.firstChild; s.style.cssText = `background:url(${face(c, i)}) 0 0/100% 100%`; const im = new Image(); im.onload = () => { if (f.firstChild === s) { s.style.cssText = `background-image:url(${src})`; s.dataset.on = 1; cel(s); } }; im.src = src; });
+  fit = meet(a, b);
   el.arena.classList.remove("in"); void el.arena.offsetWidth; el.arena.classList.add("in"); clock = how ? 0.35 : 0; hit = false; sparks = [];
   [[X, 0], [Y, 1]].forEach(([d, i]) => { el.names[i].innerHTML = `<small>${esc(d.f)}</small><b>${esc(d.l)}</b><span><i>${d.no}</i>${esc(short(d.t))}</span><em>Change driver</em>`; el.names[i].setAttribute("aria-label", `${d.f} ${d.l}, ${short(d.t)}. Change driver`); });
   const tile = (n, [p, q]) => `<div><b class="${p > q ? "w" : ""}">${p}</b><span>${n}</span><b class="${q > p ? "w" : ""}">${q}</b></div>`;
@@ -118,17 +123,25 @@ function chart(X, Y) {
 
 // ---- the face-off: lean back, crash together, grind, let go. The same clock drives heads and sparks.
 const ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, LOOP = 3.1, HIT = 1.3;
+let fit = null, cur = 0;
+// how far each head is tipped from its touching angle (degrees) and pulled back (in 1/640 of the picture)
 function pose(t) {
-  if (t < 0.8) return [11 + Math.sin(t * 4) * 0.7, 0]; if (t < 1.1) { const k = ease((t - 0.8) / 0.3); return [11 - 9 * k, -26 * k]; }
-  if (t < HIT) { const k = Math.pow((t - 1.1) / (HIT - 1.1), 2); return [2 + 17 * k, -26 + 32 * k]; } if (t < 2.4) { const d = Math.exp(-(t - HIT) * 5); return [19 - 2 * d + Math.sin(t * 70) * 0.35, 6 - 9 * d + Math.sin(t * 58) * 0.9]; }
-  const k = ease((t - 2.4) / 0.7); return [19 - 8 * k + Math.sin((t - LOOP) * 4) * 0.7 * k, 6 - 6 * k];
+  if (t < 0.8) return [-5 + Math.sin(t * 4) * 0.6, -10]; if (t < 1.1) { const k = ease((t - 0.8) / 0.3); return [-5 - 6 * k, -10 - 34 * k]; }
+  if (t < HIT) { const k = Math.pow((t - 1.1) / (HIT - 1.1), 2); return [-11 + 11 * k, -44 + 44 * k]; } if (t < 2.4) { const d = Math.exp(-(t - HIT) * 5); return [-1.5 * d + Math.sin(t * 70) * 0.3, -8 * d + Math.sin(t * 58) * 0.9]; }
+  const k = ease((t - 2.4) / 0.7); return [-5 * k + Math.sin((t - LOOP) * 4) * 0.6 * k, -10 * k];
 }
+// which of the 12 pictures to show: winding up before the hit, grinding after it
+const AFTER = [5, 6, 7, 6, 5, 6, 7, 8, 7, 8, 9, 10, 11, 0], frameAt = (t) => (t < HIT ? Math.min(5, (t / HIT) * 5.5) | 0 : AFTER[Math.min(13, ((t - HIT) / (LOOP - HIT)) * 14) | 0]);
+function cel(s) { if (s.dataset.on) s.style.backgroundPosition = `${((cur % 4) / 3) * 100}% ${((cur >> 2) / 2) * 100}%`; }
 let cw = 0, ch = 0, dpr = 1;
 function resize() { if (!el.cv) return; const r = el.cv.getBoundingClientRect(); dpr = Math.min(1.5, devicePixelRatio || 1); cw = r.width; ch = r.height; el.cv.width = cw * dpr; el.cv.height = ch * dpr; }
-function apply(t) { el.figs.forEach((f, i) => { const [r, x] = pose(t + i * 0.012), s = f.firstElementChild; if (!s) return; f.style.setProperty("--dx", (x * f.clientHeight) / 640 + "px"); s.querySelectorAll(".hh-lean").forEach((h) => (h.style.transform = `rotate(${r.toFixed(2)}deg)`)); }); }
+function apply(t) {
+  if (!fit || !cw) return; const S = el.figs[0].offsetWidth, base = cw / 2 - fit.l * S; cur = frameAt(t);
+  el.figs.forEach((f, i) => { const [r, x] = pose(t + i * 0.012), d = (x * S) / 640, c = pair[i], th = FIT[c][i ? "r" : "l"][0] + r, at = i ? base + (fit.g - 1) * S - d : base + d; f.style.transform = `translateX(${at.toFixed(1)}px) rotate(${(i ? -th : th).toFixed(2)}deg)`; if (f.firstChild) cel(f.firstChild); });
+}
 function burst(n, p) { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 3.6, v = (120 + Math.random() * 520) * p; sparks.push({ x: 0, y: 0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0.25 + Math.random() * 0.6, t: 0, w: 1 + Math.random() * 2.4 }); } }
 function draw(dt) {
-  const g = el.cv.getContext("2d"), cx = cw / 2, cy = ch * 0.335, k = clock - HIT; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.globalCompositeOperation = "lighter";
+  const g = el.cv.getContext("2d"), cx = cw / 2, F = el.figs[0], cy = F.offsetTop + F.offsetHeight * (fit ? fit.y : 0.4), k = clock - HIT; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.globalCompositeOperation = "lighter";
   if (k > 0 && k < 1.1) { const f = Math.exp(-k * 7), rr = ch * (0.1 + 0.32 * f), q = g.createRadialGradient(cx, cy, 0, cx, cy, rr); q.addColorStop(0, `rgba(255,236,170,${0.25 + 0.7 * f})`); q.addColorStop(0.35, `rgba(255,150,40,${0.12 + 0.35 * f})`); q.addColorStop(1, "rgba(255,90,0,0)"); g.fillStyle = q; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
     if (Math.random() < 0.55) { g.strokeStyle = "rgba(255,232,150,.9)"; g.lineWidth = 1.6; g.beginPath(); let x = cx, y = cy; const a = Math.random() * 6.28; g.moveTo(x, y); for (let i = 0; i < 5; i++) { x += Math.cos(a) * ch * 0.035 + (Math.random() - 0.5) * 16; y += Math.sin(a) * ch * 0.035 + (Math.random() - 0.5) * 16; g.lineTo(x, y); } g.stroke(); } if (Math.random() < 0.5) burst(1, 0.55); }
   g.lineCap = "round"; sparks = sparks.filter((s) => (s.t += dt) < s.l); for (const s of sparks) { s.vy += 620 * dt; s.x += s.vx * dt; s.y += s.vy * dt; const f = 1 - s.t / s.l; g.strokeStyle = `rgba(255,${(150 + 90 * f) | 0},${(60 + 120 * f) | 0},${f})`; g.lineWidth = s.w; g.beginPath(); g.moveTo(cx + s.x, cy + s.y); g.lineTo(cx + s.x - s.vx * 0.028, cy + s.y - s.vy * 0.028); g.stroke(); }
