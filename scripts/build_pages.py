@@ -879,6 +879,7 @@ def main():
             "links": {"story": f"{race_url(lr['rd'])}replay/", "replay": f"/race-centre?replay={hv['Race']}", "results": race_url(lr["rd"])}})
     write_llms(A, D, C, RACES, done, total, champ_now, gp_long, race_url)
     write_robots()
+    build_h2h(A, RACES, done, sess, sdata, finish, race_url, gp_long)
     app_urls = write_app_shells(A)
     pages.extend(build_next_season(tc, team_link, NameLinks({plain_name(f"{d['first']} {d['last']}"): drv(d["code"]) for d in D})))
     pages.extend(build_india(A, RACES, sess, sdata, drv, race_url, gp_long))
@@ -1078,6 +1079,103 @@ def india_times(N, r):
     return html, {"race": G, "quali": Q, "tip": tip, "ahead": ahead, "track": track, "sprint": ist_of(S["SPR"]) if "SPR" in S else None}
 
 
+HUB_CSS = """<style>.wi :is(h2){margin:0 0 6px}.wi section{margin-top:52px}.wi a{color:inherit}.wi .p{color:var(--muted);margin:0 0 18px;max-width:68ch;font-size:16px}
+.wh{position:relative;display:grid;grid-template-columns:1.050fr 1fr;gap:20px;min-height:430px;border-radius:14px;overflow:hidden;color:#fff;isolation:isolate;background:linear-gradient(180deg,#070B1E 0,#141B47 46%,#4A2A66 74%,#C2513F 92%,#F09A4A 100%)}
+.wh-t{padding:36px 0 32px 36px;display:flex;flex-direction:column;align-items:flex-start}.wh h1{margin:0;font-size:clamp(40px,5.600vw,66px);line-height:.92}.wh .a{font-size:20px;line-height:1.45;margin:18px 0 0;max-width:30em}.wh .a b{color:#FFC93C}
+.wh-c{margin-top:auto;padding-top:26px}.wh-c>span{display:block;font-size:16px;margin-bottom:8px}.wh-c>span a{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px}.wh-c div{display:flex;gap:8px}.wh-c div b{min-width:68px;padding:9px 10px 8px;border-radius:8px;background:rgba(6,8,20,.62);text-align:center;font:italic 900 32px/1 var(--fd);font-variant-numeric:tabular-nums}.wh-c div small{display:block;margin-top:4px;font:500 14px var(--fb,Barlow,sans-serif)}
+.wh>svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.wh-d{position:relative;align-self:end;margin:22px 22px 0 0}.wh-d svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes wtw{50%{opacity:.25}}.sky circle{animation:wtw 3.400s infinite}.sky circle:nth-child(3n){animation-delay:-1.200s}.sky circle:nth-child(3n+1){animation-delay:-2.300s}@keyframes wrd{to{transform:translateX(-80px)}}.rd{animation:wrd .32s linear infinite}@keyframes wbg{to{transform:translateX(-400px)}}.bgm{animation:wbg 5s linear infinite}@keyframes wcr{0%,100%{transform:translate(-9px,1px)}50%{transform:translate(12px,-2px)}}.crr{animation:wcr 2.600s ease-in-out infinite}.crr.z{animation-duration:3.700s;animation-delay:-1.100s}
+.wo{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.wo article{position:relative;display:grid;grid-template-columns:84px 1fr;gap:18px;padding:20px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.wo article.top{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.wo svg{width:84px;height:84px}.wo h3{margin:0;font-size:25px;text-transform:none}.wo p{margin:5px 0 0;font-size:16px;line-height:1.45}.wo .c{margin-top:10px;font:700 17px var(--fd)}.wo .c span{font-weight:500;color:var(--muted)}.wo mark{display:inline-block;background:var(--red);color:#fff;border-radius:4px;padding:3px 8px;font:700 14px var(--fd);margin-bottom:7px}.wo :is(h3,p) a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.wc{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;align-items:center;padding:26px 28px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.wc label{display:block;font-size:18px}.wc label b{font:italic 900 44px/1 var(--fd);color:var(--red);margin-right:6px}.wc input{width:100%;height:34px;margin:10px 0 0;accent-color:var(--red);cursor:pointer}.wc-e{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.wb{display:grid;gap:12px}.wb div{position:relative;height:50px;border-radius:8px;background:var(--panel2);overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:16px;gap:10px}.wb i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--muted) 26%,transparent);transition:width .25s}.wb .on i{background:color-mix(in srgb,#19B36B 42%,transparent)}.wb span,.wb b{position:relative}.wb b{font:italic 900 25px var(--fd)}.wb p{margin:0;font-size:17px;font-weight:600}
+.wd{position:relative;height:var(--h);border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#060A1C 0,#0B1130 15%,#3A2A5E 21%,#D9683F 25%,#F2B563 28.500%,#6FB2E2 36%,#4E9BDA 50%,#6FB2E2 66%,#F2B563 73%,#D9583F 77%,#46295F 82%,#0F1538 89%,#060A1C 100%)}.wd::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:#0a0c11}.wd .hr{position:absolute;bottom:8px;z-index:2;transform:translateX(-50%);color:#dfe3ec;font-size:14px;white-space:nowrap}.wd .hr:first-of-type{transform:none}.wd .hr.z{transform:translateX(-100%)}
+.wd .m{position:absolute;left:clamp(26px,var(--x),calc(100% - 26px));bottom:calc(42px + var(--l)*30px);transform:translateX(-50%);z-index:3;width:46px;height:26px;display:grid;place-items:center;border-radius:5px;background:var(--red);color:#fff;font:800 15px var(--fd);letter-spacing:.02em;text-decoration:none;box-shadow:0 0 0 1.500px rgba(6,8,20,.55);transition:transform .14s}.wd .m:is(:hover,:focus-visible){transform:translateX(-50%) scale(1.180);z-index:5;outline:2px solid #fff}.wd .bd{position:absolute;top:44px;width:46px;height:46px}.wd .now{position:absolute;top:0;bottom:34px;width:2px;background:#fff;z-index:2}.wd .now b{position:absolute;top:10px;left:8px;white-space:nowrap;font:700 15px var(--fd);color:#fff;text-shadow:0 1px 4px #000}.wd .now.r b{left:auto;right:8px}
+.wf{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.wf button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:22px;padding:10px 16px;font:700 16px var(--fd);cursor:pointer}.wf button span{color:var(--muted);margin-left:5px}.wf button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.wf button[aria-pressed=true] span{color:#fff}.wf button:focus-visible,.wi a:focus-visible,.wi summary:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.wg a{position:relative;display:flex;flex-direction:column;height:186px;padding:14px 15px;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none;background:var(--k);transition:transform .16s}.wg a[hidden]{display:none}.wg a:hover{transform:translateY(-4px);text-decoration:none}.wg svg{position:absolute;right:10px;top:56px;width:56%;height:74px;fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:.42}.wg a:hover svg{opacity:.9}.wg b{font:800 21px/1 var(--fd);position:relative}.wg small{font-size:14px;margin-top:4px;position:relative}.wg strong{margin-top:auto;font:italic 900 33px/1 var(--fd);position:relative}.wg em{font-style:normal;font-size:14px;margin-top:4px;position:relative}.wg u{position:absolute;right:11px;top:12px;text-decoration:none;background:#FFC93C;color:#14161c;border-radius:4px;padding:2px 7px;font:700 14px var(--fd)}
+.k-evening{--k:linear-gradient(170deg,#33235A,#A8402F)}.k-late{--k:linear-gradient(170deg,#0E1538,#432762)}.k-night{--k:linear-gradient(170deg,#050818,#17204F)}.k-morning{--k:linear-gradient(170deg,#1F5F96,#B4612C)}.k-day{--k:linear-gradient(170deg,#17598F,#2C7DB4)}
+.wi details{margin:0;border-top:1px solid var(--line)}.wi details:last-of-type{border-bottom:1px solid var(--line)}.wi summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 4px;font:700 20px var(--fd);text-transform:none;list-style:none}.wi summary::-webkit-details-marker{display:none}.wi summary::after{content:"+";flex:none;font:700 36px/.7 var(--fd);color:var(--red);transition:transform .2s}.wi details[open] summary::after{transform:rotate(45deg)}.wi details>p{margin:0 4px 18px;font-size:17px;max-width:68ch}.wi details .tbl{margin-bottom:18px}.wt{margin-top:18px}
+@media (max-width:860px){.wh{grid-template-columns:1fr;gap:0}.wh-t{padding:26px 20px 0}.wh .a{font-size:18px}.wh-d{margin:24px 14px 0}.wh-c div b{min-width:0;flex:1;font-size:28px}.wh-c,.wh-c div{width:100%}.wo{grid-template-columns:1fr}.wo article{grid-template-columns:62px 1fr;gap:14px;padding:16px}.wo svg{width:62px;height:62px}.wc{grid-template-columns:1fr;padding:20px 16px}.wg{grid-template-columns:1fr 1fr;gap:10px}.wg a{height:178px;padding:12px}.wg svg{top:54px;height:60px;width:62%}.wg u{right:9px;top:10px;padding:1px 6px}.wg b{font-size:19px}.wg strong{font-size:28px}.wf{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:3px 16px;scrollbar-width:none}.wf button{flex:none}.wi section{margin-top:42px}
+.wd{height:var(--hm);margin:0 -8px}.wd .m{left:clamp(20px,var(--x),calc(100% - 20px));bottom:calc(40px + var(--lm)*27px);width:36px;height:23px;font-size:14px}.wd .hr.x{display:none}.wd .bd{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.wi *{animation:none!important;transition:none!important}}</style>"""
+
+HUB_JS = """<script>(function(){var $=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+var C=$$(".wg a"),F=$$(".wf button");F.forEach(function(b){b.onclick=function(){F.forEach(function(x){x.setAttribute("aria-pressed",x===b)});C.forEach(function(c){c.hidden=b.value&&c.getAttribute("data-g")!==b.value})}});
+var r=$("#wr"),S=+r.getAttribute("data-s"),W=+r.getAttribute("data-w"),M=Math.max(S,W*r.max),q=function(n){return "₹"+n.toLocaleString("en-IN")};function calc(){var n=+r.value,p=n*W,a=$("#wbp"),b=$("#wbs");$("#wn").textContent=n;$("#wnl").textContent=n===1?"race":"races";a.querySelector("b").textContent=q(p);a.querySelector("i").style.width=p/M*100+"%";b.querySelector("i").style.width=S/M*100+"%";a.className=p<S?"on":"";b.className=p<S?"":"on";$("#wv").textContent=p<S?"Race passes save you "+q(S-p)+".":"The season pass saves you "+q(p-S)+"."}r.oninput=calc;calc();
+var L=C.map(function(c){return{t:+new Date(c.getAttribute("data-t")),n:c.querySelector("b").textContent,h:c.getAttribute("href")}}),cd=$("#wcd"),nx=$("#wnx"),nw=$(".wd .now");function tick(){var n=Date.now(),x=L.filter(function(l){return l.t+72e5>n})[0];if(!x){cd.parentNode.hidden=true}else{nx.textContent=x.n.replace(/ GP$/," Grand Prix");nx.href=x.h;var s=Math.max(0,(x.t-n)/1000|0),v=[s/86400|0,(s%86400)/3600|0,(s%3600)/60|0,s%60];[].forEach.call(cd.children,function(b,i){b.firstChild.nodeValue=v[i]})}
+var m=((n/6e4+330)%1440+1440)%1440,h=m/60|0,k=m%60|0;nw.hidden=false;nw.style.left=m/14.4+"%";nw.classList.toggle("r",m>1080);nw.firstChild.textContent="Now "+(h%12||12)+":"+(k<10?"0":"")+k+(h<12?" am":" pm")}tick();setInterval(tick,1000)})();</script>"""
+
+
+def build_india_hub(A, N):
+    """/watch-f1-in-india/: what shows F1, what it costs and every race on an Indian day."""
+    Y, R, I = N["year"], N["rounds"], N["india"]; s = I["sources"]; T = [(r, ist_of(r["sessions"][-1])) for r in R]
+    ol = json.load(open(os.path.join(ROOT, "data", "outlines.json"))); nm = lambda r: r["gp"].replace(" Grand Prix", "")
+    ql = lambda r: ist_of(next(x for x in r["sessions"] if x["k"] == "Q"))
+    grp = {k: [(r, g) for r, g in T if slot(g)[1] == k] for _, k, _ in IN_SLOTS}
+    early = len(grp["evening"]) + len(grp["morning"]) + len(grp["day"]); rs = lambda x: int(re.sub(r"\D", "", x)); W, S = rs(I["weekend"]), rs(I["season"]); br = S // W + 1
+    link = lambda r: f'<a href="{r["page"]}">{e(r["gp"])}</a>'
+
+    # the day band: markers stack where they would overlap, worked out once for wide screens and once for phones
+    def levels(width, edge=0):
+        used, lv = [], {}
+        for r, g in sorted(T, key=lambda t: (t[1].hour * 60 + t[1].minute, t[0]["rd"])):
+            x = min(100 - edge, max(edge, (g.hour * 60 + g.minute) / 14.4)); l = 0
+            while any(l == b and abs(x - a) < width for a, b in used): l += 1
+            used.append((x, l)); lv[r["rd"]] = l
+        return lv
+    lw, lm = levels(4.7, 2.5), levels(11, 5.5)
+    marks = "".join(f'<a class="m" href="{r["page"]}" title="{e(r["gp"])}, {t12(g)}" aria-label="{e(r["gp"])}, {t12(g)}" style="--x:{min(97.5, max(2.5, (g.hour * 60 + g.minute) / 14.4)):.2f}%;--l:{lw[r["rd"]]};--lm:{lm[r["rd"]]}">{e(r["short"])}</a>' for r, g in T)
+    hrs = "".join(f'<span class="hr{" x" if h % 6 else ""}{" z" if h == 24 else ""}" style="left:{h / .24:.2f}%">{"Midnight" if h in (0, 24) else "Noon" if h == 12 else f"{h % 12} {"am" if h < 12 else "pm"}"}</span>' for h in range(0, 25, 3)).replace('left:0.00%', 'left:8px').replace('left:100.00%', 'left:calc(100% - 8px)')
+    band = (f'<div class="wd" style="--h:{max(230, 112 + max(lw.values()) * 30 + 60)}px;--hm:{max(230, 100 + max(lm.values()) * 27 + 50)}px"><svg class="bd" style="left:9%" viewBox="0 0 46 46" aria-hidden="true"><path d="M31 6A18 18 0 1 0 40 31 15 15 0 0 1 31 6Z" fill="#F4F0DC"/></svg>'
+            f'<svg class="bd" style="left:48%" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="12" fill="#FFE28A"/><path d="M23 2v6M23 38v6M2 23h6M38 23h6M8 8l4 4M34 34l4 4M38 8l-4 4M12 34l-4 4" stroke="#FFE28A" stroke-width="3" stroke-linecap="round"/></svg>{marks}{hrs}<div class="now" hidden><b></b></div></div>')
+    lab = {"evening": "Evening", "late": "Late evening", "night": "After midnight", "morning": "Morning", "day": "Afternoon"}
+    tabs = f'<button value="" aria-pressed="true">All<span>{len(R)}</span></button>' + "".join(f'<button value="{k}" aria-pressed="false">{v}<span>{len(grp[k])}</span></button>' for k, v in lab.items() if grp[k])
+    cards = "".join(f'<a class="k-{slot(g)[1]}" data-g="{slot(g)[1]}" data-t="{r["sessions"][-1]["t"]}" href="{r["page"]}"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="{ol[r["track"]]["d"]}"/></svg><b>{e(nm(r))} GP</b><small>{g.strftime("%a")} {g.day} {g.strftime("%B")}</small><strong>{t12(g)}</strong><em>Qualifying {ql(r).strftime("%a")} {t12(ql(r))}</em>{"<u>Sprint</u>" if r["sprint"] else ""}</a>' for r, g in T)
+    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r).replace(" Grand Prix", "<span class=gpx> Grand Prix</span>")}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n"><span class="dy">{ql(r).strftime("%a")}</span> {t12(ql(r))}</td></tr>' for r, g in T)
+    qa = [("Which app shows F1 live in India?", f"FanCode. It streams every practice, qualifying, sprint and race, and holds the rights until the end of {I['until']}."),
+          ("Is F1 on Hotstar or Star Sports?", "No. Star's deal, which included Hotstar, ended after the 2022 season."),
+          ("Which TV channel shows F1 in India?", f"{I['tv']}, on channel {I['channel']} of Tata Play."),
+          ("Can I watch F1 for free in India?", "Not live. F1 posts free highlights on its YouTube channel after each session."),
+          (f"How many {Y} races start after midnight in India?", f"{len(grp['night'])}: " + ", ".join(f"{nm(r)} ({t12(g)})" for r, g in grp["night"]) + ".")]
+
+    # drawings: a car on a moving road, inside a TV and a phone
+    road = lambda i, x, y, w, h, z: (f'<clipPath id="{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6"/></clipPath><g clip-path="url(#{i})"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#2C7A46"/><g class="bgm">' + "".join(f'<rect x="{x + k * 100}" y="{y}" width="50" height="{h}" fill="#348A50"/>' for k in range(0, int(w / 100) + 6))
+        + f'</g><rect x="{x}" y="{y + h * .2:.0f}" width="{w}" height="{h * .6:.0f}" fill="#3A3F4B"/><g class="rd">' + "".join(f'<rect x="{x + k * 40}" y="{y + h * .2 - 7:.0f}" width="40" height="7" fill="{"#E10600" if k % 2 else "#fff"}"/><rect x="{x + k * 40}" y="{y + h * .8:.0f}" width="40" height="7" fill="{"#fff" if k % 2 else "#E10600"}"/>' for k in range(0, int(w / 40) + 4)) + "".join(f'<rect x="{x + k * 80}" y="{y + h / 2 - 2:.0f}" width="40" height="4" fill="#fff" opacity=".6"/>' for k in range(0, int(w / 80) + 3)) + f'</g>{z}</g>')
+    car = lambda x, y, w, c, k="": f'<g class="crr {k}"><svg x="{x}" y="{y}" width="{w}" height="{w * 116 / 230:.0f}" viewBox="0 0 230 116" style="color:{c}"><use href="#pwCar" width="230" height="116"/></svg></g>'
+    art = ('<svg viewBox="0 0 520 390" role="img" aria-label="A drawn TV and phone, both showing a race"><rect x="14" y="20" width="430" height="262" rx="16" fill="#0A0C14" stroke="#4A5066" stroke-width="3"/>' + road("wtv", 26, 32, 406, 238, car(196, 82, 168, "#E10600") + car(62, 150, 150, "#3F7FE0", "z"))
+           + '<g transform="translate(42 46)"><rect width="78" height="30" rx="5" fill="#E10600"/><circle cx="15" cy="15" r="5" fill="#fff"/><text x="27" y="22" fill="#fff" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="20">LIVE</text></g><path d="M196 282h66l8 42h-82z" fill="#151926"/><rect x="146" y="322" width="166" height="11" rx="5" fill="#4A5066"/>'
+           '<g transform="rotate(6 440 250)"><rect x="352" y="136" width="150" height="250" rx="22" fill="#05060B" stroke="#8088A0" stroke-width="4"/>' + road("wph", 362, 176, 130, 116, car(372, 204, 112, "#FF8000"))
+           + '<rect x="404" y="148" width="46" height="9" rx="4" fill="#23283A"/><rect x="374" y="308" width="76" height="9" rx="4" fill="#fff"/><rect x="374" y="326" width="106" height="7" rx="3" fill="#6B738A"/><rect x="374" y="341" width="88" height="7" rx="3" fill="#6B738A"/><rect x="374" y="359" width="54" height="7" rx="3" fill="#E10600"/></g></svg>')
+    stars = "".join(f'<circle cx="{(i * 137) % 1040 + 8}" cy="{(i * 53) % 190 + 8}" r="{1 + (i * 7 % 10) / 9:.1f}" fill="#fff"/>' for i in range(46) if not ((i * 137) % 1040 < 640 and (i * 53) % 190 > 22))
+    sky = f'<svg class="sky" viewBox="0 0 1040 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{stars}<path d="M0 430V366h52v-22h38v30h46v-52h30v44h58v-28h44v36h60v-60h12v-18h8v18h12v60h64v-34h50v26h54v-46h36v50h70v-30h42v36h60v-58h34v50h62v-26h52v32h60v-44h38v44h58v66z" fill="#0A0914" opacity=".78"/><path d="M0 372h1040v60H0z" fill="#0A0914"/></svg>'
+    ic = lambda x: f'<svg viewBox="0 0 84 84" aria-hidden="true">{x}</svg>'
+    ph = ic('<rect x="22" y="4" width="40" height="76" rx="8" fill="#0A0C14" stroke="#8088A0" stroke-width="3"/><rect x="27" y="14" width="30" height="50" fill="#E10600"/><path d="m37 29 13 10-13 10z" fill="#fff"/><path d="M37 72h10" stroke="#8088A0" stroke-width="3" stroke-linecap="round"/>')
+    tv = ic('<rect x="4" y="14" width="76" height="50" rx="6" fill="#0A0C14" stroke="#8088A0" stroke-width="3"/><rect x="10" y="20" width="64" height="38" fill="#2657B8"/><text x="42" y="47" text-anchor="middle" fill="#fff" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="25">' + e(I["channel"]) + '</text><path d="M28 75h28M42 64v11" stroke="#8088A0" stroke-width="4" stroke-linecap="round"/>')
+    ob = ic('<rect x="3" y="12" width="78" height="60" rx="8" fill="#0A0C14" stroke="#8088A0" stroke-width="3"/><path d="M10 48h64v17H10z" fill="#3A3F4B"/><path d="M10 48 36 32h12l26 16z" fill="#565D6C"/><path d="M42 32v33" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><path d="M27 65q15-27 30 0z" fill="#FFC93C"/><path d="M32 58q10-9 20 0z" fill="#14161c"/><rect x="12" y="19" width="20" height="5" rx="2" fill="#19B36B"/><rect x="54" y="19" width="18" height="5" rx="2" fill="#E10600"/>')
+    fr = ic('<rect x="3" y="26" width="78" height="46" rx="6" fill="#0A0C14" stroke="#8088A0" stroke-width="3"/><path d="M3 26 5 12l74-4 2 14z" fill="#8088A0"/><path d="m17 11 9 13M37 10l9 13M57 9l9 13" stroke="#0A0C14" stroke-width="7"/><path d="m35 38 17 11-17 11z" fill="#19B36B"/>')
+    r0, g0 = T[0]
+    body = f"""<div class="wi">{CAR_SYMBOL}<div class="wh">{sky}<div class="wh-t"><h1>How to watch F1 in India in {Y}</h1>
+<p class="a">Stream it on <b>FanCode</b>, or watch on TV on <b>{e(I["tv"])}</b>, channel {e(I["channel"])}. {early} of the {len(R)} races fall in the morning, afternoon or evening in India.</p>
+<div class="wh-c"><span>Next: <a id="wnx" href="{r0["page"]}">{e(r0["gp"])}</a></span><div id="wcd"><b>–<small>days</small></b><b>–<small>hours</small></b><b>–<small>min</small></b><b>–<small>sec</small></b></div></div></div><div class="wh-d">{art}</div></div>
+<section><h2>Pick your screen</h2><p class="p">Prices are the last known ones, from {I["priceYear"]}. Prices for {Y} have not been announced.</p><div class="wo">
+<article class="top">{ph}<div><mark>Every session</mark><h3><a href="{e(s["rights"])}" rel="nofollow">FanCode</a></h3><p>Phone, laptop or smart TV. Every practice, qualifying, sprint and race, until the end of {I["until"]}. The season pass adds F2, F3, F1 Academy and full race replays.</p><p class="c">{e(I["weekend"])} <span>a race weekend</span> &nbsp; {e(I["season"])} <span>a season</span></p></div></article>
+<article>{tv}<div><h3><a href="{e(s["tv"])}" rel="nofollow">{e(I["tv"])}</a></h3><p>Live races on channel {e(I["channel"])}, through a Tata Play connection.</p><p class="c">{e(I["tvPrice"].split(" at ")[0])} <span>at {e(I["tvPrice"].split(" at ", 1)[1])}</span></p></div></article>
+<article>{ob}<div><h3>F1 TV Pro</h3><p>Onboard cameras, team radio and live timing alongside the race. Sold through FanCode.</p><p class="c">$29.99 <span>a year</span></p></div></article>
+<article>{fr}<div><h3>Free</h3><p>There is no free live coverage in India. F1 posts highlights on its YouTube channel after each session.</p><p class="c">₹0 <span>highlights only</span></p></div></article></div></section>
+<section><h2>Season pass or race passes?</h2><p class="p">At {I["priceYear"]} FanCode prices, the season pass is the cheaper choice from {br} races.</p>
+<div class="wc"><div><label for="wr">I'll watch <b id="wn">12</b><span id="wnl">races</span></label><input id="wr" type="range" min="1" max="{len(R)}" value="12" data-w="{W}" data-s="{S}"><div class="wc-e"><span>1</span><span>{len(R)}</span></div></div>
+<div class="wb"><div id="wbp"><i></i><span>Race passes</span><b>₹{W * 12:,}</b></div><div id="wbs"><i></i><span>Season pass</span><b>{e(I["season"])}</b></div><p id="wv" aria-live="polite"></p></div></div></section>
+<section><h2>Every race on an Indian day</h2><p class="p">From midnight to midnight, each red tag is a race start in IST. {len(grp["night"])} of the {len(R)} start after midnight. Tap one for its full timetable.</p>{band}</section>
+<section><h2>All {len(R)} races in IST</h2><p class="p">Filter by the time of day that suits you.</p><div class="wf" role="group" aria-label="Filter races by time of day">{tabs}</div><div class="wg">{cards}</div>
+<div class="btns"><a class="btn primary" href="/subscribe/">Add every race to your calendar</a><a class="btn" href="/f1-calendar-{Y}/">Full {Y} calendar</a></div>
+<div class="wt"><details><summary>See it as a table</summary><div class="tbl"><table class="ia"><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div></details></div></section>
+<section><h2>Questions and answers</h2>{"".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(qa))}</section>
+<p class="note" style="margin-top:28px">Checked {datetime.fromisoformat(I["checked"]).strftime("%d %B %Y").lstrip("0")}. Sources: <a href="{e(s["rights"])}" rel="nofollow">Formula 1's rights announcement</a>, <a href="{e(s["list"])}" rel="nofollow">F1's broadcaster list</a>, <a href="{e(s["prices"])}" rel="nofollow">Autocar India's price guide</a> and <a href="{e(s["tv"])}" rel="nofollow">Dream Sports</a>. Check the price in the app before you pay. We earn nothing from any of these links.</p></div>{HUB_JS}"""
+    return page("/watch-f1-in-india/", f"How to watch F1 in India {Y}: FanCode, TV channel and IST times",
+                f"Where to watch Formula 1 live in India in {Y}: FanCode, the Tata Play TV channel, passes and prices, and all {len(R)} race start times in IST.",
+                body, [("Watch F1 in India", "/watch-f1-in-india/")], ld_list=[faq_ld(qa)], extra_head=IN_CSS + HUB_CSS,
+                og=OG.ensure(f"watch-india-{Y}", {"kicker": f"{Y} season · all times in IST", "title": ["How to watch", "F1 in India"], "sub": f"FanCode, TV and all {len(R)} race times", "outline": R[0]["track"]}))
+
+
 def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
     """One page per race of next season (/races/<gp>-<year>/, the address its results will use) and /watch-f1-in-india/."""
     N = next_season()
@@ -1142,39 +1240,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
         out.append(page(P, f"{short} {Y} India time (IST) and where to watch", desc, body, [(f"{Y} calendar", f"/f1-calendar-{Y}/"), (f"{gp} {Y}", P)], ld, ld_list=[faq_ld(qa)], extra_head=IN_CSS, og=og))
 
     # ---------- the hub ----------
-    I = N["india"]; T = [(r, ist_of(r["sessions"][-1])) for r in R]
-    link = lambda r: f'<a href="{r["page"]}">{e(r["gp"])}</a>'
-    grp = {k: [(r, g) for r, g in T if slot(g)[1] == k] for _, k, _ in IN_SLOTS}
-    intro = {"evening": "The easy ones. Dinner and a race.", "late": "Start before midnight, finish late.", "night": "Set an alarm, or watch the replay the next morning.", "morning": "Races from Asia, Australia and the American west coast land in the Indian morning.", "day": "Starts between lunch and tea."}
-    groups = "".join(f'<h3>{next(h for _, kk, h in IN_SLOTS if kk == k)}: {len(grp[k])} race{"s" if len(grp[k]) != 1 else ""}</h3><p>{intro[k]}</p><ul>' + "".join(f'<li>{link(r)}: {g.strftime("%a")} {g.day} {g.strftime("%b")}, <b>{t12(g)}</b></li>' for r, g in grp[k]) + "</ul>" for k in ("evening", "late", "night", "morning", "day") if grp[k])
-    table = "".join(f'<tr><td class="pos">{r["rd"]}</td><td>{link(r).replace(" Grand Prix", "<span class=gpx> Grand Prix</span>")}{" · Sprint" if r["sprint"] else ""}</td><td>{g.strftime("%a")} {g.day} {g.strftime("%b")}</td><td class="n">{t12(g)}</td><td class="n"><span class="dy">{ist_of(next(x for x in r["sessions"] if x["k"] == "Q")).strftime("%a")}</span> {t12(ist_of(next(x for x in r["sessions"] if x["k"] == "Q")))}</td></tr>' for r, g in T)
-    chart = clock_rows([(link(r).replace(" Grand Prix", ""), [("Race", g, 90, True)]) for r, g in T], True)
-    early = len(grp["evening"]) + len(grp["morning"]) + len(grp["day"]); s = I["sources"]
-    qa = [("Which app shows F1 live in India?", f"FanCode. It streams every practice, qualifying, sprint and race, and holds the rights until the end of {I['until']}."),
-          ("Is F1 on Hotstar or Star Sports?", "No. Star's deal, which included Hotstar, ended after the 2022 season."),
-          ("Which TV channel shows F1 in India?", f"{I['tv']}, on channel {I['channel']} of Tata Play."),
-          ("Can I watch F1 for free in India?", "Not live. F1 posts free highlights on its YouTube channel after each session."),
-          (f"How many {Y} races start after midnight in India?", f"{len(grp['night'])}: " + ", ".join(f"{r['gp'].replace(' Grand Prix', '')} ({t12(g)})" for r, g in grp["night"]) + ".")]
-    body = f"""<h1>How to watch F1 in India in {Y}</h1>
-<p class="sub">Streaming, TV and every race time in IST · checked {datetime.fromisoformat(I["checked"]).strftime("%d %B %Y").lstrip("0")}</p>
-<p class="lead"><b>FanCode</b> shows every Formula 1 session live in India, and will until the end of {I["until"]}. On TV, look for <b>{e(I["tv"])}</b>. {early} of the {len(R)} races in {Y} fall in the morning, afternoon or evening in India, and {len(grp["night"])} start after midnight.</p>
-<h2>Where F1 is shown</h2>{watch_in_india(N)}
-<div class="tbl"><table class="wr"><thead><tr><th>Option</th><th>What you get</th><th>Last known price</th></tr></thead><tbody>
-<tr><td><b>FanCode race weekend pass</b></td><td class="w">All sessions of one Grand Prix</td><td>{e(I["weekend"])} ({I["priceYear"]})</td></tr>
-<tr><td><b>FanCode F1 season pass</b></td><td class="w">Every session of the season, F2, F3 and F1 Academy, and full race replays</td><td>{e(I["season"])} ({I["priceYear"]})</td></tr>
-<tr><td><b>Tata Play FanCode Sports</b></td><td class="w">Live races on your TV through a Tata Play connection</td><td class="w">{e(I["tvPrice"])}</td></tr>
-<tr><td><b>F1 TV Pro</b></td><td class="w">Onboard cameras, team radio and live timing alongside the race. Sold through FanCode</td><td>$29.99 a year ({I["priceYear"]})</td></tr></tbody></table></div>
-<p class="note" style="margin-top:10px">Sources: <a href="{e(s["rights"])}" rel="nofollow">Formula 1's rights announcement</a>, <a href="{e(s["list"])}" rel="nofollow">F1's broadcaster list</a>, <a href="{e(s["prices"])}" rel="nofollow">Autocar India's price guide</a> and <a href="{e(s["tv"])}" rel="nofollow">Dream Sports</a>. Check the price in the app before you pay. We earn nothing from any of these links.</p>
-<h2>Every {Y} race on an Indian clock</h2><p>Each red bar is a race, placed on an Indian day from midnight to midnight. Tap a race for its full timetable.</p>{chart}
-<h2>Which races can you watch without losing sleep?</h2>{groups}
-<h2>All {len(R)} race times in IST</h2>
-<div class="tbl"><table class="ia"><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race day in India</th><th class="n">Race (IST)</th><th class="n">Qualifying (IST)</th></tr></thead><tbody>{table}</tbody></table></div>
-<div class="btns"><a class="btn primary" href="/subscribe/">📅 Add every race to your calendar</a><a class="btn" href="/f1-calendar-{Y}/">Full {Y} calendar</a></div>
-{qa_html(qa)}"""
-    out.append(page("/watch-f1-in-india/", f"How to watch F1 in India {Y}: FanCode, TV channel and IST times",
-                    f"Where to watch Formula 1 live in India in {Y}: FanCode, the Tata Play TV channel, passes and prices, and all {len(R)} race start times in IST.",
-                    body, [("Watch F1 in India", "/watch-f1-in-india/")], ld_list=[faq_ld(qa)], extra_head=IN_CSS,
-                    og=OG.ensure(f"watch-india-{Y}", {"kicker": f"{Y} season · all times in IST", "title": ["How to watch", "F1 in India"], "sub": f"FanCode, TV and all {len(R)} race times", "outline": R[0]["track"]})))
+    out.append(build_india_hub(A, N))
     return out
 
 
@@ -2039,6 +2105,104 @@ def write_api(A, D, C, RACES, wins, race_url, gp_long, dslug, tslug, done, total
         "docs": f"{SITE}/llms.txt"})
 
 
+# our own F1 car from above, pointing right. Colour it with CSS color; use as <svg class="..."><use href="#pwCar"/></svg>
+CAR_SYMBOL = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pwCar" viewBox="-114 -58 230 116"><g transform="rotate(90)">'
+              '<rect x="-34" y="-70" width="68" height="150" rx="20" fill="#0b0d12"/>'
+              + "".join(f'<path d="M{s*10} -62L{s*42} -54M{s*14} 58L{s*40} 64" stroke="#3a3f4a" stroke-width="4"/><rect x="{s*46-11}" y="-74" width="22" height="40" rx="6" fill="#15171c"/><rect x="{s*46-7}" y="-70" width="3" height="32" fill="#4a4f5a"/><rect x="{s*45-14}" y="42" width="28" height="46" rx="7" fill="#15171c"/><rect x="{s*45-9}" y="46" width="3" height="38" fill="#4a4f5a"/>' for s in (-1, 1))
+              + '<rect x="-50" y="-108" width="100" height="15" rx="5" fill="currentColor"/><rect x="-50" y="-108" width="100" height="8" fill="#000" opacity=".3"/>'
+              '<path d="M-7-106H7L15-40Q38-26 36 10L22 72 12 96H-12L-22 72-36 10Q-38-26-15-40Z" fill="currentColor"/><path d="M-3-104H3L6-34H-6Z" fill="#fff" opacity=".4"/><path d="M-5 22H5L3 92H-3Z" fill="#000" opacity=".35"/>'
+              '<ellipse cy="-10" rx="12" ry="22" fill="#0a0b0f"/><path d="M-13-16A14 14 0 0 1 13-16" fill="none" stroke="#3a3f4a" stroke-width="4"/><circle cy="-4" r="8.5" fill="#FFE14A"/><rect x="-42" y="92" width="84" height="17" rx="4" fill="currentColor"/><rect x="-42" y="100" width="84" height="9" fill="#000" opacity=".3"/></g></symbol></svg>')
+
+FINISH_CSS = """<style>.sf{margin:44px 0 8px}.sf :is(h2,h3,b,strong){font-family:var(--f-display)}.sf a{color:inherit;text-decoration:none}.sf a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.sf>h2{margin:0;font-size:clamp(30px,4.200vw,46px);font-style:italic;font-weight:900;text-transform:uppercase;line-height:1}.sf-in{margin:10px 0 22px;color:var(--muted);font-size:17px;line-height:1.55;max-width:72ch}.sf-in a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.sf-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}.sf-ch{position:relative;display:block;height:250px;border-radius:12px;overflow:hidden;color:#fff!important;background:radial-gradient(120% 130% at 82% 30%,var(--t),color-mix(in srgb,var(--t) 26%,#07080c) 74%);isolation:isolate}
+.sf-ch::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:repeating-linear-gradient(112deg,#fff 0 2px,transparent 2px 26px)}
+.sf-tx{position:absolute;left:24px;top:22px;bottom:20px;display:flex;flex-direction:column;z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.45)}.sf-tx small{font:700 17px var(--f-display)}.sf-tx strong{font-size:clamp(40px,4.600vw,58px);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;margin-top:4px}
+.sf-tx dl{display:flex;gap:22px;margin:auto 0 0}.sf-tx dl div{display:flex;flex-direction:column-reverse}.sf-tx dt{font-size:15px}.sf-tx dd{margin:0;font:italic 900 34px/1 var(--f-display);color:#FFC93C}
+.sf-ch img{position:absolute;right:-6px;bottom:-14px;height:262px;width:auto;transform-origin:60% 100%;transition:transform .4s cubic-bezier(.3,1.500,.5,1)}.sf-ch:hover img{transform:rotate(3deg) scale(1.03)}
+.sf-car{position:absolute;right:18px;top:34px;width:min(54%,300px);color:#00D7B6;color:var(--t);filter:drop-shadow(0 14px 16px rgba(0,0,0,.5)) drop-shadow(0 0 1px #fff);animation:sfcar 3.200s ease-in-out infinite alternate}@keyframes sfcar{from{transform:translateX(-16px)}to{transform:translateX(8px)}}
+.sf-sp{position:absolute;inset:0;overflow:hidden;z-index:-1}.sf-sp i{position:absolute;height:3px;width:150px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65));animation:sfsp 1s linear infinite}@keyframes sfsp{from{transform:translateX(620px)}to{transform:translateX(-260px)}}
+.sf ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.sf-r{position:relative;display:grid;grid-template-columns:30px 52px 1fr auto;align-items:center;gap:10px;height:54px;padding:0 16px 0 12px;border-radius:8px;background:var(--panel);overflow:hidden;transition:transform .16s}.sf-r:hover{transform:translateX(5px)}
+.sf-r::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,color-mix(in srgb,var(--t) 20%,transparent),color-mix(in srgb,var(--t) 46%,transparent));border-radius:0 8px 8px 0;transition:width .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*45ms)}.sf.pre .sf-r::before{width:0}.sf-r>*{position:relative}
+.sf-r>i{font:italic 900 24px var(--f-display);text-align:center;color:var(--muted)}.sf-r:is(.p2,.p3)>i{color:var(--fg)}.sf-r img{height:54px;width:auto;align-self:end;margin-left:-2px}.sf-r svg{width:52px;height:28px;color:var(--t)}
+.sf-r span{min-width:0;line-height:1.15}.sf-r span b{display:block;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf-r span small{color:var(--muted);font-size:14px}.sf-r em{font:italic 900 26px var(--f-display)}.sf-r.more{grid-template-columns:1fr;text-align:center;background:none;border:1px solid var(--line);font:700 17px var(--f-display)}.sf-r.more::before{display:none}.sf-r.more:hover{transform:none;border-color:var(--fg)}
+.sf-n{display:grid;grid-template-columns:1.250fr 1fr 1fr;gap:14px;margin-top:26px}.sf-n>a{position:relative;display:flex;flex-direction:column;min-height:148px;padding:16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .16s}.sf-n>a:hover{border-color:var(--red)}
+.sf-n small{color:var(--muted);font-size:15px}.sf-n b{font-size:25px;font-weight:800;line-height:1.05;margin-top:3px;max-width:62%}.sf-n p{margin:auto 0 0;font-size:16px;max-width:62%}.sf-n svg.o{position:absolute;right:14px;top:18px;width:34%;height:auto;fill:none;stroke:var(--red);stroke-width:5;stroke-linejoin:round}.sf-duo{position:absolute;right:-4px;bottom:-8px;display:flex}.sf-duo img{height:112px;width:auto;transform:rotate(9deg);margin-right:-12px}.sf-duo img+img{transform:scaleX(-1) rotate(9deg);margin:0 0 0 -12px}
+.sf-tv{position:absolute;right:16px;bottom:20px;width:112px}.sf-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sf-l a{padding:9px 15px;border:1px solid var(--line);border-radius:20px;font-weight:500;font-size:15px}.sf-l a:hover{border-color:var(--fg)}
+@media (max-width:900px){.sf-2{grid-template-columns:1fr;gap:26px}.sf-n{grid-template-columns:1fr}.sf-n>a{min-height:132px}.sf-ch{height:224px}.sf-ch img{height:234px}.sf-tx{left:18px;top:18px;bottom:16px}.sf-tx dl{gap:16px}.sf-tx dd{font-size:29px}.sf-tx strong{font-size:37px}.sf-car{width:52%;top:26px;right:14px}}
+@media (prefers-reduced-motion:reduce){.sf *,.sf *::before{animation:none!important;transition:none!important}}</style>"""
+
+
+def season_finish(A, D, C, RACES, N0, ds, gp_):
+    """The homepage's season summary: champions on top, everyone else as bars, then where to go next."""
+    T = A["TEAMS"]; w, tw = {}, {}
+    for r in RACES:
+        if r.get("win"): w[r["win"]] = w.get(r["win"], 0) + 1; tw[r["winTeam"]] = tw.get(r["winTeam"], 0) + 1
+    tcol = lambda t: T.get(t, {}).get("c", "#888"); turl = lambda t: f'/teams/{slug(t.replace(" F1 Team", ""))}/'; sh = lambda t: t.replace(" F1 Team", "").replace(" Racing", "") if t != "Racing Bulls" else t
+    durl = lambda d: f"/drivers/{ds(d)}/"; img = lambda d, c="-calm": f'/assets/h2h/faces/{d["code"].lower()}{c}.svg'; pl = lambda n, x: f'{n} {x}{"" if n == 1 else "s"}'
+    d1, t1 = D[0], C[0]
+    rows = "".join(f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i><img src="{img(d)}" alt="" width="50" height="54" loading="lazy"><span><b>{e(d["first"])} {e(d["last"])}</b><small>{e(sh(d["team"]))}{" · " + pl(w[d["code"]], "win") if w.get(d["code"]) else ""}</small></span><em>{d["pts"]}</em></a></li>' for i, d in enumerate(D[1:10], 2))
+    trow = "".join(f'<li><a class="sf-r p{i}" href="{turl(t)}" style="--t:{tcol(t)};--w:{max(2, p / t1[1] * 100):.1f}%;--i:{i}"><i>{i}</i><svg aria-hidden="true"><use href="#pwCar"/></svg><span><b>{e(sh(t))}</b><small>{" and ".join(e(d["last"]) for d in [x for x in D if x["team"] == t][:2])}</small></span><em>{p}</em></a></li>' for i, (t, p) in enumerate(C[1:], 2))
+    sp = "".join(f'<i style="top:{8 + k * 11}%;animation-delay:-{(k * 37 % 100) / 100:.2f}s;animation-duration:{0.7 + (k * 23 % 50) / 100:.2f}s"></i>' for k in range(9))
+    r = N0["rounds"][0]; t = utc(r["sessions"][-1]["t"]).astimezone(IST); o = json.load(open(os.path.join(ROOT, "data", "outlines.json")))[r["track"]]["d"]
+    return FINISH_CSS + CAR_SYMBOL + f"""<section class="sf" aria-labelledby="secAboutT"><h2 id="secAboutT">How the {YEAR} season finished</h2>
+<p class="sf-in"><a href="{durl(d1)}">{e(d1["first"])} {e(d1["last"])}</a> is the {YEAR} Formula 1 World Champion, {d1["pts"] - D[1]["pts"]} points ahead of <a href="{durl(D[1])}">{e(D[1]["first"])} {e(D[1]["last"])}</a>, and {e(t1[0])} are the constructors' champions. Read <a href="/f1-{YEAR}-season-review/">how the title was won</a>.</p>
+<div class="sf-2"><div><a class="sf-ch" href="{durl(d1)}" style="--t:{tcol(d1["team"])}"><div class="sf-tx"><small>Drivers' champion</small><strong>{e(d1["first"])}<br>{e(d1["last"])}</strong><dl><div><dt>points</dt><dd>{d1["pts"]}</dd></div><div><dt>wins</dt><dd>{w.get(d1["code"], 0)}</dd></div><div><dt>clear</dt><dd>{d1["pts"] - D[1]["pts"]}</dd></div></dl></div><img src="{img(d1)}" alt="{e(d1["last"])}, drawn as an anime racer" width="243" height="262" loading="lazy"></a>
+<ol start="2">{rows}<li><a class="sf-r more" href="/formula-1-standings-{YEAR}/">See all {len(D)} drivers</a></li></ol></div>
+<div><a class="sf-ch" href="{turl(t1[0])}" style="--t:{tcol(t1[0])}"><div class="sf-sp">{sp}</div><div class="sf-tx"><small>Constructors' champions</small><strong style="margin-top:auto">{e(sh(t1[0]))}</strong><dl style="margin-top:12px"><div><dt>points</dt><dd>{t1[1]}</dd></div><div><dt>wins</dt><dd>{tw.get(t1[0], 0)}</dd></div><div><dt>clear</dt><dd>{t1[1] - C[1][1]}</dd></div></dl></div><svg class="sf-car" viewBox="-114 -58 230 116" aria-hidden="true"><use href="#pwCar" x="-114" y="-58" width="230" height="116"/></svg></a>
+<ol start="2">{trow}</ol></div></div>
+<div class="sf-n"><a href="/next-f1-race/"><small>Next race</small><b>{e(r["gp"])}</b><p>{t.strftime("%A")} {t.day} {t.strftime("%B")}, {t12(t)} IST</p><svg class="o" viewBox="0 0 240 150" aria-hidden="true"><path d="{o}"/></svg></a>
+<a href="/head-to-head"><small>Settle it</small><b>Head to head</b><p>Compare any two drivers</p><span class="sf-duo"><img src="{img(D[1], "")}" alt="" width="104" height="112" loading="lazy"><img src="{img(D[3], "")}" alt="" width="104" height="112" loading="lazy"></span></a>
+<a href="/watch-f1-in-india/"><small>Watching from India?</small><b>Where to watch</b><p>Every race time in IST</p><svg class="sf-tv" viewBox="0 0 112 84" aria-hidden="true"><rect x="2" y="2" width="108" height="66" rx="7" fill="#0d1018" stroke="currentColor" stroke-width="3" opacity=".9"/><path d="M40 80h32M56 68v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="8" y="26" width="96" height="26" fill="#343944"/><path d="M8 39h96" stroke="#fff" stroke-width="2" stroke-dasharray="9 8" opacity=".7"/><svg x="30" y="25" width="54" height="28" style="color:var(--red)"><use href="#pwCar"/></svg></svg></a></div>
+<nav class="sf-l" aria-label="More from {YEAR}"><a href="/formula-1-standings-{YEAR}/">Full standings</a><a href="/f1-results-{YEAR}/">Every race result</a><a href="/f1-stats-{YEAR}/">Season stats</a><a href="/f1-calendar-{N0["year"]}/">{N0["year"]} calendar</a><a href="/f1-{N0["year"]}-grid/">{N0["year"]} line-ups</a><a href="/circuits/">Circuit guides</a><a href="/learn-f1/">F1 for beginners</a><a href="/f1-reaction-test/">Reaction test</a></nav>
+<script>(function(s){{if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.classList.add("pre");new IntersectionObserver(function(x,o){{if(x[0].isIntersecting){{s.classList.remove("pre");o.disconnect()}}}},{{threshold:.12}}).observe(s)}})(document.currentScript.parentNode)</script></section>"""
+
+
+def build_h2h(A, RACES, done, sess, sdata, finish, race_url, gp_long):
+    """data/h2h.json: every driver's season, round by round, for the head to head page (assets/h2h/h2h.js) and its written table.
+    The counting rules live in h2h_score below and in h2h.js, and must stay the same as the driver pages' own comparison."""
+    T, R = A["TEAMS"], RACES[:done]; out = {}
+    pts = {d["code"]: [0] * done for d in A["DRIVERS"]}; starts = {}
+    for i, r in enumerate(R):
+        for kind in ("Sprint", "Race"):
+            sk = sess.get(r["rd"], {}).get(kind)
+            if not sk: continue
+            d = sdata(sk); nm = {x["n"]: x["c"] for x in d["drivers"]}
+            for x in d["result"]:
+                c = nm.get(x[1])
+                if c in pts and x[5]: pts[c][i] += int(x[5]) if float(x[5]).is_integer() else x[5]
+    for d in A["DRIVERS"]:
+        c = d["code"]; qt = []
+        for r in R:
+            sk = sess.get(r["rd"], {}).get("Qualifying"); row = None
+            if sk:
+                q = sdata(sk); n = {x["c"]: x["n"] for x in q["drivers"]}.get(c); row = next((x for x in q["result"] if x[1] == n), None)
+            qt.append([round(v, 3) if v else None for v in row[6]] if row and len(row) > 6 and row[6] else None)
+        race = [finish(r["rd"], c) for r in R]; starts[c] = sum(v is not None and v != "DNS" for v in race)
+        out[c] = {"f": d["first"], "l": d["last"], "no": d["no"], "t": d["team"], "c": T[d["team"]]["c"], "pts": d["pts"], "q": [finish(r["rd"], c, "Qualifying") for r in R], "qt": qt,
+                  "r": race, "s": [finish(r["rd"], c, "Sprint") for r in R], "p": pts[c], "page": f'/drivers/{slug(d["first"] + " " + d["last"])}/'}
+        if sum(pts[c]) != d["pts"]: print(f"h2h: {c} adds up to {sum(pts[c])}, standings say {d['pts']}")
+    pairs = []
+    for t, _ in A["CONSTRUCTORS"]:
+        m = sorted((c for c in out if out[c]["t"] == t), key=lambda c: (-starts[c], -out[c]["pts"]))[:2]
+        if len(m) == 2: pairs.append(sorted(m, key=lambda c: -out[c]["pts"]))
+    data = {"year": YEAR, "rounds": [{"rd": r["rd"], "s": r["short"], "n": gp_long(r), "u": race_url(r["rd"])} for r in R], "drivers": out, "pairs": pairs}
+    write_json("data/h2h.json", data); A["H2H"] = data
+    return data
+
+
+def h2h_score(D, a, b):
+    """(qualifying a, b), (races a, b): only rounds where both took part; a classified finish beats a retirement."""
+    q, rc = [0, 0], [0, 0]; X, Y = D["drivers"][a], D["drivers"][b]
+    for i in range(len(D["rounds"])):
+        qa, qb = X["q"][i], Y["q"][i]
+        if isinstance(qa, int) and isinstance(qb, int): q[0 if qa < qb else 1] += 1
+        fa, fb = X["r"][i], Y["r"][i]
+        if fa is None or fb is None: continue
+        if isinstance(fa, int) or isinstance(fb, int): rc[0 if not isinstance(fb, int) or (isinstance(fa, int) and fa < fb) else 1] += 1
+    return q, rc
+
+
 def title_reset():
     """From 1 January 2027, Indian time, the Title fight page starts again for the new season (tf27On in index.html).
     TITLE_RESET=1 shows the new text early, for testing."""
@@ -2063,6 +2227,7 @@ def section_content(A, key, src):
     gp_ = lambda r: A["LONG_NAMES"].get(str(r["rd"])) or r["name"].replace(" GP", " Grand Prix")
     ru = lambda r: f"/races/{slug(f'{gp_(r)} {YEAR}')}/"
     over = done == total; N0 = next_season()
+    if key == "home" and over and N0: return season_finish(A, D, C, RACES, N0, ds, gp_)
     if key == "home":
         top = "".join(f'<tr><td>{i}</td><td>{dl_(d["code"])}</td><td>{e(d["team"])}</td><td class="n">{d["pts"]}</td></tr>' for i, d in enumerate(D[:10], 1))
         teams = "".join(f'<tr><td>{i}</td><td><a href="/teams/{slug(t.replace(" F1 Team", ""))}/">{e(t)}</a></td><td class="n">{p}</td></tr>' for i, (t, p) in enumerate(C, 1))
@@ -2075,6 +2240,13 @@ def section_content(A, key, src):
 <div class="sec-2"><div><h3>Drivers' championship, top ten</h3><table><thead><tr><th>Pos</th><th>Driver</th><th>Team</th><th class="n">Points</th></tr></thead><tbody>{top}</tbody></table></div>
 <div><h3>Constructors' championship</h3><table><thead><tr><th>Pos</th><th>Team</th><th class="n">Points</th></tr></thead><tbody>{teams}</tbody></table></div></div>
 <p><a href="/formula-1-standings-{YEAR}/">Full {YEAR} standings</a> · <a href="/f1-results-{YEAR}/">every race result</a> · <a href="/f1-stats-{YEAR}/">season stats</a> · <a href="/circuits/">circuit guides</a> · <a href="/learn-f1/">F1 explained for beginners</a> · <a href="/f1-reaction-test/">reaction test</a></p></section>"""
+    if key == "head-to-head":
+        H = A["H2H"]; dn = lambda c: f'<a href="{H["drivers"][c]["page"]}"><span class="hf">{e(H["drivers"][c]["f"])} </span>{e(H["drivers"][c]["l"])}</a>'; rows = ""
+        for a, b in H["pairs"]:
+            q, rc = h2h_score(H, a, b); rows += f'<tr><td>{e(H["drivers"][a]["t"].replace(" F1 Team", ""))}</td><td>{dn(a)} against {dn(b)}</td><td class="n">{rc[0]}–{rc[1]}</td><td class="n">{q[0]}–{q[1]}</td><td class="n">{H["drivers"][a]["pts"]}–{H["drivers"][b]["pts"]}</td></tr>'
+        return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Every {YEAR} teammate battle in one table</h2>
+<style>@media (max-width:760px){{.hf{{display:none}}.h2t :is(td,th){{padding:9px 6px!important;font-size:15px}}.h2t :is(td,th):first-child{{display:none}}.h2t td:nth-child(2){{padding-left:0!important}}}}</style><div class="h2t" style="overflow-x:auto"><table style="max-width:none"><thead><tr><th>Team</th><th>Drivers</th><th class="n">Races</th><th class="n">Qualifying</th><th class="n">Points</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>How it's counted: a race counts when both drivers took part, and finishing beats retiring. Points include sprints. The faces are our own drawings, not official artwork.</p></section>"""
     if key == "race-centre":
         li = "".join(f'<li><a href="{ru(r)}replay/">{e(gp_(r))}</a></li>' for r in RACES if r.get("win"))
         return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">Rather read it? Every {YEAR} race as a story</h2>
@@ -2291,7 +2463,7 @@ def write_app_shells(APP):
     for f in os.listdir(os.path.join(ROOT, "app")):
         if f.endswith(".html") and f not in keep: os.remove(os.path.join(ROOT, "app", f))
     # deeper addresses: one circuit in 3D, an unknown learn topic or game
-    rules += [("/tracks/*", "/app/tracks.html"), ("/learn/*", "/app/learn.html"), ("/games/*", "/app/games.html")]
+    rules += [("/tracks/*", "/app/tracks.html"), ("/learn/*", "/app/learn.html"), ("/games/*", "/app/games.html"), ("/head-to-head/*", "/app/head-to-head.html")]
     txt = ("# Generated by scripts/build_pages.py from ROUTE_META in index.html: do not edit by hand.\n"
            "# Clean URLs for the app's sections. Each one is the app with that section's own title, description and\n"
            "# canonical link (app/<section>.html). Real pages such as /circuits/ or /learn-f1/ are files and win.\n"

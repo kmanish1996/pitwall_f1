@@ -16,6 +16,7 @@
 /tracks                   /app/tracks.html                  200
 /title-fight              /app/title-fight.html             200
 /travel                   /app/travel.html                  200
+/head-to-head             /app/head-to-head.html            200
 /games                    /app/games.html                   200
 /games/reaction-test      /app/games-reaction-test.html     200
 /learn                    /app/learn.html                   200
@@ -35,3 +36,4 @@
 /tracks/*                 /app/tracks.html                  200
 /learn/*                  /app/learn.html                   200
 /games/*                  /app/games.html                   200
+/head-to-head/*           /app/head-to-head.html            200
