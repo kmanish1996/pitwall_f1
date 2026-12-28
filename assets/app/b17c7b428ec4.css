@@ -615,7 +615,6 @@ footer a{color:var(--muted)}
 .q-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .dash-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .dash-team-link{display:block;margin:10px auto 0;font-size:13px}
-  font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 /* ================= TRACKS ================= */
 /* the wall of circuits */
 .cw-wall{text-align:center;padding:8px 0 10px}
