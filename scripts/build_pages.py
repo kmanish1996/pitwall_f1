@@ -1643,7 +1643,7 @@ RX_PAGE = """<h1>F1 reaction test</h1>
 <h2>What is a good reaction time?</h2>
 <p>Most people take about 0.25 seconds to react to a light. Anything under 0.23 is very quick. Valtteri Bottas's famous start at the 2017 Austrian Grand Prix was 0.201 seconds, measured until his car moved. The FIA checked the data after rivals called it a jump start, and let his win stand.</p>
 <h2>More to explore</h2>
-<p>Ride a pole lap in the <a href="/tracks">3D circuit explorer</a>, or relive the season in the <a href="/replay">2026 season replay</a>.</p>"""
+<p>Ride a pole lap in the <a href="/tracks">3D circuit explorer</a>, or relive the season in the <a href="/replay">2026 season recap</a>.</p>"""
 
 def build_games():
     out = []
@@ -2113,34 +2113,32 @@ CAR_SYMBOL = ('<svg width="0" height="0" style="position:absolute" aria-hidden="
               '<path d="M-7-106H7L15-40Q38-26 36 10L22 72 12 96H-12L-22 72-36 10Q-38-26-15-40Z" fill="currentColor"/><path d="M-3-104H3L6-34H-6Z" fill="#fff" opacity=".4"/><path d="M-5 22H5L3 92H-3Z" fill="#000" opacity=".35"/>'
               '<ellipse cy="-10" rx="12" ry="22" fill="#0a0b0f"/><path d="M-13-16A14 14 0 0 1 13-16" fill="none" stroke="#3a3f4a" stroke-width="4"/><circle cy="-4" r="8.5" fill="#FFE14A"/><rect x="-42" y="92" width="84" height="17" rx="4" fill="currentColor"/><rect x="-42" y="100" width="84" height="9" fill="#000" opacity=".3"/></g></symbol></svg>')
 
-FINISH_CSS = """<style>.sf{margin:44px 0 8px}.sf :is(h2,h3,b,strong){font-family:var(--f-display)}.sf a{color:inherit;text-decoration:none}.sf a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
-.sf>h2{margin:0;font-size:clamp(30px,4.200vw,46px);font-style:italic;font-weight:900;text-transform:uppercase;line-height:1}.sf-in{margin:10px 0 22px;color:var(--muted);font-size:17px;line-height:1.55;max-width:72ch}.sf-in a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-.sf-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}.sf-ch{position:relative;display:block;height:250px;border-radius:12px;overflow:hidden;color:#fff!important;background:radial-gradient(120% 130% at 82% 30%,var(--t),color-mix(in srgb,var(--t) 26%,#07080c) 74%);isolation:isolate}
+FINISH_CSS = """<style>.sf{margin:22px 0 40px}.sf :is(h2,h3,b,strong){font-family:var(--f-display)}.sf a{color:inherit;text-decoration:none}.sf a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.sf>h3{margin:0;font-size:clamp(30px,4.200vw,46px);font-style:italic;font-weight:900;text-transform:uppercase;line-height:1}.sf-in{margin:10px 0 22px;color:var(--muted);font-size:17px;line-height:1.55;max-width:72ch}.sf-in a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.sf-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}.sf-ch{position:relative;display:block;height:320px;border-radius:12px;overflow:hidden;color:#fff!important;background:radial-gradient(120% 130% at 82% 30%,var(--t),color-mix(in srgb,var(--t) 26%,#07080c) 74%);isolation:isolate}
 .sf-ch::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:repeating-linear-gradient(112deg,#fff 0 2px,transparent 2px 26px)}
 .sf-tx{position:absolute;left:24px;top:22px;bottom:20px;display:flex;flex-direction:column;z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.45)}.sf-tx small{font:700 17px var(--f-display)}.sf-tx strong{font-size:clamp(40px,4.600vw,58px);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;margin-top:4px}
 .sf-tx dl{display:flex;gap:22px;margin:auto 0 0}.sf-tx dl div{display:flex;flex-direction:column-reverse}.sf-tx dt{font-size:15px}.sf-tx dd{margin:0;font:italic 900 34px/1 var(--f-display);color:#FFC93C}
-.sf-ch img{position:absolute;right:0;bottom:-10px;height:256px;width:auto;transform-origin:60% 100%;transition:transform .4s cubic-bezier(.3,1.500,.5,1)}.sf-ch:hover img{transform:scale(1.04)}.sf-ch img.sf-cg{right:-2px;bottom:4px;height:auto;width:min(58%,336px);filter:drop-shadow(0 0 1px rgba(255,255,255,.5));transform-origin:70% 90%}
+.sf-ch img{position:absolute;right:0;bottom:-10px;height:256px;width:auto;transform-origin:60% 100%;transition:transform .4s cubic-bezier(.3,1.500,.5,1)}.sf-ch:hover img{transform:scale(1.04)}.sf-ch.wdc img{right:0;top:0;bottom:0;height:100%;width:auto;aspect-ratio:1;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%);transform:none!important}.sf-ch img.sf-cg{right:6px;bottom:auto;top:18px;height:auto;width:min(74%,440px);filter:drop-shadow(0 0 1px rgba(255,255,255,.5));transform-origin:70% 90%}
 .sf-car{position:absolute;right:18px;top:34px;width:min(54%,300px);color:#00D7B6;color:var(--t);filter:drop-shadow(0 14px 16px rgba(0,0,0,.5)) drop-shadow(0 0 1px #fff);animation:sfcar 3.200s ease-in-out infinite alternate}@keyframes sfcar{from{transform:translateX(-16px)}to{transform:translateX(8px)}}
 .sf-sp{position:absolute;inset:0;overflow:hidden;z-index:-1}.sf-sp i{position:absolute;height:3px;width:150px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65));animation:sfsp 1s linear infinite}@keyframes sfsp{from{transform:translateX(620px)}to{transform:translateX(-260px)}}
 .sf ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.sf-r{position:relative;display:grid;grid-template-columns:30px 64px 1fr auto;align-items:center;gap:12px;height:64px;padding:0 16px 0 12px;border-radius:8px;background:var(--panel);overflow:hidden;transition:transform .16s}.sf-r:hover{transform:translateX(5px)}
 .sf-r::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,color-mix(in srgb,var(--t) 20%,transparent),color-mix(in srgb,var(--t) 46%,transparent));border-radius:0 8px 8px 0;transition:width .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*45ms)}.sf.pre .sf-r::before{width:0}.sf-r>*{position:relative}
 .sf-r>i{font:italic 900 24px var(--f-display);text-align:center;color:var(--muted)}.sf-r:is(.p2,.p3)>i{color:var(--fg)}.sf-r picture,.sf-r picture img{display:block}.sf-r img{height:64px;width:64px}.sf-r.t{grid-template-columns:30px 104px 1fr auto;gap:10px}.sf-r.t img{width:104px;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.45))}.sf-r svg{width:52px;height:28px;color:var(--t)}
 .sf-r span{min-width:0;line-height:1.15}.sf-r span b{display:block;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf-r span small{color:var(--muted);font-size:14px}.sf-r em{font:italic 900 26px var(--f-display)}.sf-r.more{grid-template-columns:1fr;text-align:center;background:none;border:1px solid var(--line);font:700 17px var(--f-display)}.sf-r.more::before{display:none}.sf-r.more:hover{transform:none;border-color:var(--fg)}
-.sf-n{display:grid;grid-template-columns:1.250fr 1fr 1fr;gap:14px;margin-top:26px}.sf-n>a{position:relative;display:flex;flex-direction:column;min-height:148px;padding:16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .16s}.sf-n>a:hover{border-color:var(--red)}
-.sf-n small{color:var(--muted);font-size:15px}.sf-n b{font-size:25px;font-weight:800;line-height:1.05;margin-top:3px;max-width:62%}.sf-n p{margin:auto 0 0;font-size:16px;max-width:62%}.sf-n svg.o{position:absolute;right:14px;top:18px;width:34%;height:auto;fill:none;stroke:var(--red);stroke-width:5;stroke-linejoin:round}.sf-duo{position:absolute;right:-4px;bottom:-8px;display:flex}.sf-duo img{height:108px;width:108px;transform:rotate(3deg)}.sf-duo img+img{transform:rotate(-3deg);margin-left:-10px}.sf-n a:has(.sf-duo) p{max-width:36%;line-height:1.3}
-.sf-tv{position:absolute;right:16px;bottom:20px;width:112px}.sf-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sf-l a{padding:9px 15px;border:1px solid var(--line);border-radius:20px;font-weight:500;font-size:15px}.sf-l a:hover{border-color:var(--fg)}
-@media (max-width:900px){.sf-2{grid-template-columns:1fr;gap:26px}.sf-n{grid-template-columns:1fr}.sf-n>a{min-height:132px}.sf-ch{height:224px}.sf-ch img{height:212px;right:-20px}.sf-ch img.sf-cg{right:0;width:64%;bottom:auto;top:14px}.sf-r span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.sf-r{gap:10px;padding:0 13px 0 8px}.sf-r.t{grid-template-columns:28px 88px 1fr auto}.sf-r.t img{width:88px}.sf-tx{left:18px;top:18px;bottom:16px}.sf-tx dl{gap:16px}.sf-tx dd{font-size:29px}.sf-tx strong{font-size:37px}.sf-car{width:52%;top:26px;right:14px}}
+.sf-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sf-l a{padding:9px 15px;border:1px solid var(--line);border-radius:20px;font-weight:500;font-size:15px}.sf-l a:hover{border-color:var(--fg)}
+@media (max-width:900px){.sf-2{grid-template-columns:1fr;gap:26px}.sf-ch{height:262px}.sf-ch.wdc{height:auto;display:flex;flex-direction:column}.sf-ch.wdc picture{order:-1}.sf-ch.wdc img{position:static;display:block;width:100%;height:auto;aspect-ratio:1/.92;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.sf-ch.wdc .sf-tx{position:static;padding:0 18px 18px;margin-top:-34px}.sf-ch.wdc strong br{display:none}.sf-ch.wdc .sf-tx dl{margin-top:14px;gap:26px}.sf-ch img{height:212px;right:-20px}.sf-ch img.sf-cg{right:0;width:64%;bottom:auto;top:14px}.sf-r span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.sf-r{gap:10px;padding:0 13px 0 8px}.sf-r.t{grid-template-columns:28px 88px 1fr auto}.sf-r.t img{width:88px}.sf-tx{left:18px;top:18px;bottom:16px}.sf-tx dl{gap:16px}.sf-tx dd{font-size:29px}.sf-tx strong{font-size:37px}.sf-car{width:52%;top:26px;right:14px}}
 @media (prefers-reduced-motion:reduce){.sf *,.sf *::before{animation:none!important;transition:none!important}}</style>"""
 
 
 def season_finish(A, D, C, RACES, N0, ds, gp_):
-    """The homepage's season summary: champions on top, everyone else as bars, then where to go next."""
+    """The season recap's opening: champions on top, everyone else as bars. Sits at the head of the Season recap section (see with_finish)."""
     T = A["TEAMS"]; w, tw = {}, {}
     for r in RACES:
         if r.get("win"): w[r["win"]] = w.get(r["win"], 0) + 1; tw[r["winTeam"]] = tw.get(r["winTeam"], 0) + 1
     tcol = lambda t: T.get(t, {}).get("c", "#888"); turl = lambda t: f'/teams/{slug(t.replace(" F1 Team", ""))}/'; sh = lambda t: t.replace(" F1 Team", "").replace(" Racing", "") if t != "Racing Bulls" else t
     durl = lambda d: f"/drivers/{ds(d)}/"; img = lambda d, c="l-s": f'/assets/h2h/drivers/{d["code"].lower()}-{c}.webp'; pl = lambda n, x: f'{n} {x}{"" if n == 1 else "s"}'
-    d1, t1 = D[0], C[0]; car = lambda t: "car-" + re.sub(r"[^a-z]", "", t.lower().replace(" f1 team", "").replace("red bull racing", "red bull"))
+    d1, t1 = D[0], C[0]; wdc = os.path.exists(os.path.join(ROOT, "assets", "home", d1["code"].lower() + "-wdc.webp")); car = lambda t: "car-" + re.sub(r"[^a-z]", "", t.lower().replace(" f1 team", "").replace("red bull racing", "red bull"))
     def move(name, w, back, cls=""):
         """A moving picture from assets/home (a still for people who turn motion off), or the drawing it falls back to."""
         f = os.path.join(ROOT, "assets", "home", name + ".webp")
@@ -2151,18 +2149,14 @@ def season_finish(A, D, C, RACES, N0, ds, gp_):
     rows = "".join(f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(d["code"].lower(), 64, f'<img src="{img(d)}" alt="" width="64" height="64" loading="lazy">')}<span><b>{e(d["first"])} {e(d["last"])}</b><small>{e(sh(d["team"]))}{" · " + pl(w[d["code"]], "win") if w.get(d["code"]) else ""}</small></span><em>{d["pts"]}</em></a></li>' for i, d in enumerate(D[1:10], 2))
     trow = "".join(f'<li><a class="sf-r t p{i}" href="{turl(t)}" style="--t:{tcol(t)};--w:{max(2, p / t1[1] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(car(t), 104, '<svg aria-hidden="true"><use href="#pwCar"/></svg>')}<span><b>{e(sh(t))}</b><small>{" and ".join(e(d["last"]) for d in [x for x in D if x["team"] == t][:2])}</small></span><em>{p}</em></a></li>' for i, (t, p) in enumerate(C[1:], 2))
     sp = "".join(f'<i style="top:{8 + k * 11}%;animation-delay:-{(k * 37 % 100) / 100:.2f}s;animation-duration:{0.7 + (k * 23 % 50) / 100:.2f}s"></i>' for k in range(9))
-    r = N0["rounds"][0]; t = utc(r["sessions"][-1]["t"]).astimezone(IST); o = json.load(open(os.path.join(ROOT, "data", "outlines.json")))[r["track"]]["d"]
-    return FINISH_CSS + CAR_SYMBOL + f"""<section class="sf" aria-labelledby="secAboutT"><h2 id="secAboutT">How the {YEAR} season finished</h2>
+    return FINISH_CSS + CAR_SYMBOL + f"""<section class="sf" aria-labelledby="sfT"><h3 id="sfT">How the {YEAR} season finished</h3>
 <p class="sf-in"><a href="{durl(d1)}">{e(d1["first"])} {e(d1["last"])}</a> is the {YEAR} Formula 1 World Champion, {d1["pts"] - D[1]["pts"]} points ahead of <a href="{durl(D[1])}">{e(D[1]["first"])} {e(D[1]["last"])}</a>, and {e(t1[0])} are the constructors' champions. Read <a href="/f1-{YEAR}-season-review/">how the title was won</a>.</p>
-<div class="sf-2"><div><a class="sf-ch" href="{durl(d1)}" style="--t:{tcol(d1["team"])}"><div class="sf-tx"><small>Drivers' champion</small><strong>{e(d1["first"])}<br>{e(d1["last"])}</strong><dl><div><dt>points</dt><dd>{d1["pts"]}</dd></div><div><dt>wins</dt><dd>{w.get(d1["code"], 0)}</dd></div><div><dt>clear</dt><dd>{d1["pts"] - D[1]["pts"]}</dd></div></dl></div>{move(d1["code"].lower() + "-b", 280, f'<img src="{img(d1, "l-b")}" alt="" width="262" height="262" loading="lazy">')}</a>
+<div class="sf-2"><div><a class="sf-ch{" wdc" if wdc else ""}" href="{durl(d1)}" style="--t:{tcol(d1["team"])}"><div class="sf-tx"><small>{YEAR} World Champion</small><strong>{e(d1["first"])} <br>{e(d1["last"])}</strong><dl><div><dt>points</dt><dd>{d1["pts"]}</dd></div><div><dt>wins</dt><dd>{w.get(d1["code"], 0)}</dd></div><div><dt>clear</dt><dd>{d1["pts"] - D[1]["pts"]}</dd></div></dl></div>{move(d1["code"].lower() + ("-wdc" if wdc else "-b"), 600 if wdc else 280, f'<img src="{img(d1, "l-b")}" alt="" width="262" height="262" loading="lazy">')}</a>
 <ol start="2">{rows}<li><a class="sf-r more" href="/formula-1-standings-{YEAR}/">See all {len(D)} drivers</a></li></ol></div>
 <div><a class="sf-ch" href="{turl(t1[0])}" style="--t:{tcol(t1[0])}"><div class="sf-sp">{sp}</div><div class="sf-tx"><small>Constructors' champions</small><strong style="margin-top:auto">{e(sh(t1[0]))}</strong><dl style="margin-top:12px"><div><dt>points</dt><dd>{t1[1]}</dd></div><div><dt>wins</dt><dd>{tw.get(t1[0], 0)}</dd></div><div><dt>clear</dt><dd>{t1[1] - C[1][1]}</dd></div></dl></div>{move(car(t1[0]) + "-b", 400, '<svg class="sf-car" viewBox="-114 -58 230 116" aria-hidden="true"><use href="#pwCar" x="-114" y="-58" width="230" height="116"/></svg>', "sf-cg")}</a>
 <ol start="2">{trow}</ol></div></div>
-<div class="sf-n"><a href="/next-f1-race/"><small>Next race</small><b>{e(r["gp"])}</b><p>{t.strftime("%A")} {t.day} {t.strftime("%B")}, {t12(t)} IST</p><svg class="o" viewBox="0 0 240 150" aria-hidden="true"><path d="{o}"/></svg></a>
-<a href="/head-to-head"><small>Settle it</small><b>Head to head</b><p>Compare any two drivers</p><span class="sf-duo"><img src="{img(D[1])}" alt="" width="112" height="112" loading="lazy"><img src="{img(D[3], "r-s")}" alt="" width="112" height="112" loading="lazy"></span></a>
-<a href="/watch-f1-in-india/"><small>Watching from India?</small><b>Where to watch</b><p>Every race time in IST</p><svg class="sf-tv" viewBox="0 0 112 84" aria-hidden="true"><rect x="2" y="2" width="108" height="66" rx="7" fill="#0d1018" stroke="currentColor" stroke-width="3" opacity=".9"/><path d="M40 80h32M56 68v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="8" y="26" width="96" height="26" fill="#343944"/><path d="M8 39h96" stroke="#fff" stroke-width="2" stroke-dasharray="9 8" opacity=".7"/><svg x="30" y="25" width="54" height="28" style="color:var(--red)"><use href="#pwCar"/></svg></svg></a></div>
 <nav class="sf-l" aria-label="More from {YEAR}"><a href="/formula-1-standings-{YEAR}/">Full standings</a><a href="/f1-results-{YEAR}/">Every race result</a><a href="/f1-stats-{YEAR}/">Season stats</a><a href="/f1-calendar-{N0["year"]}/">{N0["year"]} calendar</a><a href="/f1-{N0["year"]}-grid/">{N0["year"]} line-ups</a><a href="/circuits/">Circuit guides</a><a href="/learn-f1/">F1 for beginners</a><a href="/f1-reaction-test/">Reaction test</a></nav>
-<script>(function(s){{if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;s.classList.add("pre");new IntersectionObserver(function(x,o){{if(x[0].isIntersecting){{s.classList.remove("pre");o.disconnect()}}}},{{threshold:.12}}).observe(s)}})(document.currentScript.parentNode)</script></section>"""
+</section>"""
 
 
 def build_h2h(A, RACES, done, sess, sdata, finish, race_url, gp_long):
@@ -2234,7 +2228,8 @@ def section_content(A, key, src):
     gp_ = lambda r: A["LONG_NAMES"].get(str(r["rd"])) or r["name"].replace(" GP", " Grand Prix")
     ru = lambda r: f"/races/{slug(f'{gp_(r)} {YEAR}')}/"
     over = done == total; N0 = next_season()
-    if key == "home" and over and N0: return season_finish(A, D, C, RACES, N0, ds, gp_)
+    if key == "finish": return season_finish(A, D, C, RACES, N0, ds, gp_) if over and N0 else ""
+    if key == "home" and over and N0: return ""   # the season summary sits in the recap section
     if key == "home":
         top = "".join(f'<tr><td>{i}</td><td>{dl_(d["code"])}</td><td>{e(d["team"])}</td><td class="n">{d["pts"]}</td></tr>' for i, d in enumerate(D[:10], 1))
         teams = "".join(f'<tr><td>{i}</td><td><a href="/teams/{slug(t.replace(" F1 Team", ""))}/">{e(t)}</a></td><td class="n">{p}</td></tr>' for i, (t, p) in enumerate(C, 1))
@@ -2414,6 +2409,15 @@ def home_page(APP, src):
     return h
 
 
+def with_finish(APP, src):
+    """The app's page with the season summary at the head of the recap section, so it is there however a visitor arrives."""
+    block = section_content(APP, "finish", src)
+    if not block: return src
+    mark = '    <div class="rp-sub">'
+    if src.count(mark) != 1: raise SystemExit("with_finish: the recap section's marker is missing")
+    return src.replace(mark, block + "\n" + mark, 1)
+
+
 def write_app_shells(APP):
     """Give each app section its own <head>: /race-centre, /calendar, /games/qualifying, /learn/tyres …
 
@@ -2431,6 +2435,7 @@ def write_app_shells(APP):
     learn_desc = {f"/learn-f1/{t[0]}/": t[4] for t in LEARN_TOPICS}
     home_desc = re.search(r'<meta name="description" content="([^"]*)"', src).group(1)
     os.makedirs(os.path.join(ROOT, "app"), exist_ok=True)
+    src = with_finish(APP, src)
     light = app_assets(src)
     keep, sitemap, rules = set(), [], []
     # the homepage itself: "/" is served from app/home.html (a forced rewrite, so it wins over index.html)
@@ -2523,7 +2528,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 
 ## Interactive app (JavaScript)
 - [Race centre]({SITE}/race-centre): every {YEAR} session replayed on a track map with live timing, plus charts of lap times, tyres, pit stops, overtakes and telemetry, and CSV downloads
-- [Season replay]({SITE}/replay): the {YEAR} championship table animated race by race, then every round's winner, results, highlights and replays
+- [Season recap]({SITE}/replay): how the {YEAR} season finished, the championship table animated race by race, then every round's winner, results, highlights and replays
 - [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
 - [F1 Circuits]({SITE}/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example {SITE}/tracks/monza
 - [Title fight]({SITE}/title-fight): championship maths
