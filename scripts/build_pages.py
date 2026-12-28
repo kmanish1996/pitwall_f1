@@ -96,21 +96,20 @@ CSS = """
 .hlp::after{content:"";position:absolute;left:34px;top:17px;border-left:22px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
 .hlt{position:absolute;left:0;right:0;top:62%;text-align:center;font-weight:800;font-size:18px;letter-spacing:.02em}
 .h2h-win{color:#2FD480;font-weight:700}.h2h-lose{color:var(--muted)}main h3{margin:20px 0 8px;font-size:18px}
+/* the page's own names for the main site's colours and fonts */
+:root{--carbon:var(--bg);--panel-2:var(--panel2);--f-display:var(--fd);--f-body:var(--fb);--f-mono:var(--fm);--amber:#FFC93C;--green:#2FD480;--red-glow:rgba(225,6,0,.45);--r:4px}
 :root{--bg:#0A0C11;--panel:#12161E;--panel2:#1A1F2A;--line:#262C39;--fg:#F1F3F7;--muted:#8C94A6;--red:#E10600;--purple:#B54BE8;
 --fd:"Saira Condensed","Arial Narrow",Impact,sans-serif;--fb:"Barlow","Segoe UI",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased}
-a{color:var(--red);font-weight:700;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
-.w{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{border-bottom:1px solid var(--line);background:var(--bg)}
-header.top .w{display:flex;align-items:center;gap:4px 20px;min-height:60px;flex-wrap:wrap;padding-top:14px;padding-bottom:6px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font:italic 900 24px/1 var(--fd);text-transform:uppercase}
-.brand:hover{text-decoration:none}.brand i{flex:none;width:38px;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='120 130 820 820'%3E%3Crect x='120' y='130' width='820' height='820' rx='180' fill='%23E10600'/%3E%3Cg transform='translate(540 540) skewX(-13)'%3E%3Cpath fill='%23fff' d='M-262-330H146A120 120 0 0 1 266-210V-66A120 120 0 0 1 146 54H-117V330H-262Z'/%3E%3Cpath fill='%230B0D14' d='M10-330H138V-202H10ZM-118-202H10V-74H-118ZM138-202H266V-74H138ZM10-74H138V54H10Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-.brand b{color:var(--red)}.brand small{display:block;font:500 11px var(--fb);text-transform:none;color:var(--muted);margin-top:2px}
-nav.main{display:flex;gap:4px 16px;flex-wrap:wrap;margin-left:auto}
-nav.main a{color:var(--muted);font:700 14px var(--fd);text-transform:uppercase;letter-spacing:.08em}nav.main a:hover{color:var(--fg);text-decoration:none}
+*{box-sizing:border-box}html{background:var(--bg);scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding:0 max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.strip,.site-foot{font-size:15px;line-height:1.5}a{color:var(--fg);font-weight:600;text-decoration:none}
+main :is(p,li,dd) a:not([class]),main .note a:not([class]){text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}main :is(p,li,dd) a:not([class]):hover{color:var(--red)}
+td a:hover,.crumbs a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}:focus-visible{outline:2px solid #FFC93C;outline-offset:2px}
+.w{max-width:1180px;margin:0 auto}main.w>:is(p,ul,ol):not([class]){max-width:80ch}
+.who{display:inline-flex;align-items:center;gap:9px;vertical-align:middle}.who img{border-radius:50%;flex:none;display:block}td br+.who,td .who:not(:only-child){margin-block:2px}
 .crumbs{font-size:13px;color:var(--muted);margin:22px 0 6px}.crumbs a{color:var(--muted);font-weight:500}
 h1,h2,h3{font-family:var(--fd);text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,58px);font-weight:900;font-style:italic;margin:4px 0 8px}
+h1{font-size:clamp(34px,4.600vw,50px);font-weight:900;font-style:italic;margin:4px 0 8px}
 h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;font-style:italic;margin:36px 0 12px}
 h3{font-size:20px;font-weight:800;margin:24px 0 8px}
 .sub{color:var(--muted);margin:0 0 18px}
@@ -121,7 +120,7 @@ h3{font-size:20px;font-weight:800;margin:24px 0 8px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font:700 11px var(--fd);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:left;padding:9px 10px;background:var(--panel2);white-space:nowrap}
-td{padding:8px 10px;border-top:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);white-space:nowrap}
 td.n{font:700 14px var(--fm);text-align:right}th.n{text-align:right}
 td.pos{font:italic 900 17px var(--fd);width:40px}
 .sw{display:inline-block;width:4px;height:16px;vertical-align:-3px;margin-right:8px;background:var(--team,#888)}
@@ -132,20 +131,80 @@ button.btn{border:0;cursor:pointer}
 .rec{border-left:3px solid var(--purple);padding:8px 12px;background:var(--panel);margin:16px 0}.rec b{color:var(--purple);font-family:var(--fm)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0;flex-wrap:wrap}
 details{margin:10px 0}summary{cursor:pointer;font:800 18px var(--fd);text-transform:uppercase}
-footer.site{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 32px;text-align:center;font-size:13px;color:var(--muted)}
-footer.site p{margin:8px auto;max-width:110ch}footer.site nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
-footer.site nav a{color:var(--fg);font-weight:500}
-@media (max-width:640px){header.top .w{padding-block:10px;row-gap:6px}header.top .brand{margin-right:auto}nav.main{margin-left:0;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}nav.main a{white-space:nowrap}}
 :root[data-theme="light"]{--bg:#F3F4F7;--panel:#FFFFFF;--panel2:#EEF0F4;--line:#DCE0E7;--fg:#12151C;--muted:#5A6272;--red:#D70500;--purple:#8A32CF;color-scheme:light}
-.theme-btn{display:inline-grid;place-items:center;width:34px;height:32px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
-.theme-btn svg{width:17px;height:17px}.theme-btn .sun{display:none}:root[data-theme="light"] .theme-btn .sun{display:block}:root[data-theme="light"] .theme-btn .moon{display:none}
 """
 THEME_HEAD = """<meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem("pw_theme");if(t!=="light")t="dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>"""
-THEME_BTN = """<button type="button" class="theme-btn" aria-label="Switch between light and dark mode" title="Light / dark mode" onclick="var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('pw_theme',t)}catch(e){}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>"""
+THEME_BTN = """<button type="button" class="theme-btn" id="themeBtn" aria-label="Switch between light and dark mode" title="Light / dark mode" onclick="var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('pw_theme',t)}catch(e){}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>"""
 
 
 CHANGED = {}
+FACES = {}  # "/drivers/<slug>/" -> small face picture, filled in main()
+
+SHELL_KEYS = re.compile(r"(?:\.(?:strip|strip-in|brand|brand-txt|brand-name|brand-tag|champ-btn|troph|learn-cta|theme-btn|nav-yr|nav-news|site-foot|lg-links|ig|ig-ic)(?![\w-])|nav\.tabs)")
+
+
+def css_rules(css):
+    """Top-level rules of a stylesheet as (selector, whole rule)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S); out, i = [], 0
+    while (j := css.find("{", i)) != -1:
+        d, k = 1, j + 1
+        while d and k < len(css): d += {"{": 1, "}": -1}.get(css[k], 0); k += 1
+        out.append((css[i:j].strip(), css[j + 1:k - 1])); i = k
+    return out
+
+
+def shell_css(css):
+    """Only the rules that style the header, menu and footer, media queries included."""
+    out = []
+    for sel, body in css_rules(css):
+        if sel.startswith("@media"):
+            inner = shell_css(body)
+            if inner: out.append(f"{sel}{{{inner}}}")
+        elif sel.startswith("@keyframes"):
+            if "ctaPulse" in sel: out.append(f"{sel}{{{body}}}")
+        elif SHELL_KEYS.search(sel) and not re.search(r"\.(?:boot|embed|lg-body|boot-s)\b", sel): out.append(f"{sel}{{{body}}}")
+    return "".join(out)
+
+
+SHELL = {}
+
+
+def shell():
+    """The main site's own header and footer. Taken from index.html at build time so the two can never look different."""
+    if SHELL: return SHELL
+    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    SHELL["css"] = shell_css("\n".join(re.findall(r"<style[^>]*>(.*?)</style>", src, re.S)))
+    h = re.search(r'<header class="strip">.*?</header>', src, re.S).group(0)
+    h = re.sub(r'<button type="button" class="champ-btn" id="champBtn"([^>]*)>(.*?)</button>', r'<a class="champ-btn" href="/formula-1-world-champions/"\1>\2</a>', h, flags=re.S)
+    h = re.sub(r'<button type="button" class="theme-btn".*?</button>', lambda m: THEME_BTN, h, flags=re.S)
+    SHELL["header"] = h
+    SHELL["explore"] = re.search(r'<nav class="lg-links" aria-label="Explore">.*?</nav>', src, re.S).group(0)
+    ig = re.search(r'instagram:"([^"]*)"', src); icon = re.search(r"const IG_ICON=`(.*?)`", src, re.S)
+    SHELL["ig"] = f'<a class="ig" href="https://www.instagram.com/{ig.group(1)}/" target="_blank" rel="noopener">{icon.group(1)}<span>Follow <b>@{ig.group(1)}</b> on Instagram</span></a>' if ig and ig.group(1) else ""
+    return SHELL
+
+
+def nav_for(path):
+    """Which menu item a page belongs to."""
+    if path in ("/learn-f1/", "/how-fast-is-an-f1-car/") or path.startswith("/learn-f1/"): return "/learn"
+    if path.startswith("/circuits/"): return "/tracks"
+    if path.startswith("/f1-reaction-test/"): return "/games"
+    if path.startswith(("/next-f1-race/", "/watch-f1-in-india/", "/subscribe/")) or path == f"/f1-calendar-{YEAR + 1}/" or path.endswith("-testing/") or (path.startswith("/races/") and f"-{YEAR + 1}/" in path): return "/schedule"
+    if path.startswith(("/races/", "/formula-1-standings-", "/f1-results-", "/f1-stats-", "/f1-calendar-")) or path.endswith("-season-review/"): return "/replay"
+    return ""
+
+
+def header_for(path):
+    n = nav_for(path); h = shell()["header"]
+    return h.replace(f'href="{n}"', f'href="{n}" aria-current="page"', 1) if n else h
+
+
+def with_faces(body):
+    """Give every driver named in a table his face."""
+    def cell(m):
+        return m.group(1) + re.sub(r'<a href="(/drivers/[a-z0-9-]+/)">', lambda a: f'<a class="who" href="{a.group(1)}"><img src="{FACES[a.group(1)]}" alt="" width="28" height="28" loading="lazy" decoding="async">' if a.group(1) in FACES else a.group(0), m.group(2)) + "</td>"
+    return re.sub(r"(<td[^>]*>)((?:(?!</td>).)*)</td>", cell, body, flags=re.S)
 
 
 OG_BY_PREFIX = [("/circuits/", "circuits"), ("/f1-reaction-test/", "reaction"), ("/formula-1-standings-", "standings"),
@@ -211,25 +270,22 @@ def page(path, title, desc, body, crumbs, ld=None, extra_head="", ld_list=None, 
 <script src="/assets/alerts.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800;900&family=Barlow:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<style>{CSS}</style>
+<style>{CSS}{shell()["css"]}</style>
 {extra_head}
 {''.join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocks)}
 </head>
 <body>
-<header class="top"><div class="w">
-<a class="brand" href="/"><i aria-hidden="true"></i><span>Pit Wall <b>F1</b><small>The unofficial Formula 1 fan hub</small></span></a>
-{THEME_BTN}
-<nav class="main" aria-label="Main"><a href="/next-f1-race/">Next race</a><a href="/formula-1-standings-{YEAR}/">Standings</a><a href="/f1-results-{YEAR}/">Results</a><a href="/f1-stats-{YEAR}/">Stats</a><a href="/f1-calendar-{NAV_YEAR}/">Schedule</a><a href="/circuits/">Circuits</a><a href="/learn-f1/">Learn F1</a><a href="/drivers/">Drivers</a><a href="/teams/">Teams</a><a href="/formula-1-world-champions/">Champions</a><a href="/f1-reaction-test/">Reaction test</a></nav>
-</div></header>
+{header_for(path)}
 <main class="w">
 <div class="crumbs">{crumb_html}</div>
-{body}
+{with_faces(body)}
 </main>
-<footer class="site"><div class="w">
+<footer class="w"><div class="site-foot">{shell()["explore"]}
 <p>This website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.</p>
-<nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact us</a><a href="/about">About us</a></nav>
-<p>©{YEAR} {BRAND}. Timing data from OpenF1.</p>
-</div></footer>
+{shell()["ig"]}
+<nav class="lg-links" aria-label="Legal"><a href="/privacy">Privacy Policy</a><span aria-hidden="true">|</span><a href="/terms">Terms</a><span aria-hidden="true">|</span><a href="/contact">Contact us</a><span aria-hidden="true">|</span><a href="/about">About us</a></nav>
+<p>©{YEAR} {BRAND}. Timing data from OpenF1.</p></div></footer>
+<script>(function(){{var n=document.querySelector("nav.tabs"),a=n&&n.querySelector("[aria-current]");function f(){{var m=n.scrollWidth-n.clientWidth;n.classList.toggle("nav-fl",n.scrollLeft>4);n.classList.toggle("nav-fr",m>4&&n.scrollLeft<m-4)}}if(!n)return;if(a)n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2);n.addEventListener("scroll",f,{{passive:true}});addEventListener("resize",f);f()}})()</script>
 </body>
 </html>
 """
@@ -254,6 +310,8 @@ def main():
     rslug = {r["rd"]: slug(f"{gp_long(r)} {YEAR}") for r in RACES}
     race_url = lambda rd: f"/races/{rslug[rd]}/"
     drv = lambda code: f'<a href="/drivers/{dslug[code]}/">{e(by_code[code]["first"])} {e(by_code[code]["last"])}</a>' if code in by_code else e(code)
+    for c, sl in dslug.items():
+        if os.path.exists(os.path.join(ROOT, "assets", "home", c.lower() + "-f.webp")): FACES[f"/drivers/{sl}/"] = f"/assets/home/{c.lower()}-f.webp"
     team_link = lambda t: f'<a href="/teams/{tslug[t]}/">{e(t)}</a>' if t in tslug else e(t)
     tc = lambda t: T.get(t, {}).get("c", "#888")
     wins = {}
@@ -294,13 +352,11 @@ def main():
     FEED = []  # race stories for /feed.xml
 
     # ---------- standings ----------
-    rows = "".join(f'<tr style="--team:{tc(d["team"])}"><td class="pos">{i+1}</td><td><span class="sw"></span>{drv(d["code"])}</td><td>{e(NATIONS.get(d["nat"], d["nat"]))}</td><td>{team_link(d["team"])}</td><td class="n">{wins.get(d["code"], 0)}</td><td class="n">{d["pts"]}</td><td class="n">{"" if i == 0 else "+" + str(leader["pts"] - d["pts"])}</td></tr>' for i, d in enumerate(D))
-    trows = "".join(f'<tr style="--team:{tc(t)}"><td class="pos">{i+1}</td><td><span class="sw"></span>{team_link(t)}</td><td>{", ".join(drv(d["code"]) for d in D if d["team"] == t)}</td><td class="n">{p}</td></tr>' for i, (t, p) in enumerate(C))
+    board = season_finish(A, D, C, RACES, None, lambda d: dslug[d["code"]], gp_long, full=True)
     body = f"""<h1>Formula 1 standings {YEAR}</h1>
 <p class="sub">Drivers' and constructors' championships after round {done} of {total}, the {e(gp_long(RACES[done-1]))}.</p>
-<p class="lead">{drv(leader["code"])} {"is the " + str(YEAR) + " Formula 1 World Champion. He has" if champ_now else "leads the " + str(YEAR) + " drivers' championship with"} {leader["pts"]} points, {leader["pts"]-second["pts"]} more than {drv(second["code"])}. With {total-done} races left, {left} points are still available. {team_link(C[0][0])} lead the constructors' championship on {C[0][1]} points.</p>
-<h2>Drivers' championship</h2><div class="tbl"><table><thead><tr><th>Pos</th><th>Driver</th><th>Nationality</th><th>Team</th><th class="n">Wins</th><th class="n">Points</th><th class="n">Gap</th></tr></thead><tbody>{rows}</tbody></table></div>
-<h2>Constructors' championship</h2><div class="tbl"><table><thead><tr><th>Pos</th><th>Team</th><th>Drivers</th><th class="n">Points</th></tr></thead><tbody>{trows}</tbody></table></div>
+<p class="lead">{drv(leader["code"])} {"is the " + str(YEAR) + " Formula 1 World Champion. He has" if champ_now else "leads the " + str(YEAR) + " drivers' championship with"} {leader["pts"]} points, {leader["pts"]-second["pts"]} more than {drv(second["code"])}. {f"With {total-done} races left, {left} points are still available. " if done < total else ""}{team_link(C[0][0])} {"won" if done == total else "lead"} the constructors' championship on {C[0][1]} points.</p>
+{board}
 <p class="note" style="margin-top:16px">Want the title maths? <a href="/title-fight">See who can still win the {YEAR} championship</a>, or <a href="/replay">replay the season round by round</a>.</p>"""
     pages.append(page(f"/formula-1-standings-{YEAR}/", f"F1 {YEAR} standings: drivers' & constructors' table | {BRAND}",
                       f"Formula 1 {YEAR} championship standings after round {done}: {leader['first']} {leader['last']} leads on {leader['pts']} points. Full drivers' and constructors' tables with wins and gaps.",
@@ -657,8 +713,9 @@ def main():
 <div class="tbl"><table><thead><tr><th></th><th class="n">{e(d["code"])}</th><th class="n">{e(tm["code"])}</th></tr></thead><tbody>
 <tr><td>Qualified ahead</td><td class="n">{qa}</td><td class="n">{qb}</td></tr><tr><td>Finished ahead</td><td class="n">{ra}</td><td class="n">{rb}</td></tr><tr><td>Points</td><td class="n">{d["pts"]}</td><td class="n">{tm["pts"]}</td></tr></tbody></table></div>
 <p class="note" style="margin-top:8px">The qualifying battle is level at {qa}–{qb} after {done} rounds.</p>"""
-        body = f"""<h1>{e(full)}</h1>
-<p class="sub">#{d["no"]} · {team_link(d["team"])} · {e(NATIONS.get(d["nat"], d["nat"]))}</p>
+        big = f"/assets/h2h/drivers/{code.lower()}-l-b.webp"; big = f'<img src="{big}" alt="{e(full)}, drawn as a cartoon" width="226" height="226">' if os.path.exists(ROOT + big) else ""
+        body = f"""<div class="hb" data-n="{d["no"]}" style="--t:{tc(d["team"])}"><div><h1>{e(full)}</h1>
+<p class="sub">#{d["no"]} · {team_link(d["team"])} · {e(NATIONS.get(d["nat"], d["nat"]))}</p></div>{big}</div>
 <p class="lead">{lead}</p>
 <div class="tiles"><div class="tile"><span>Championship</span><b>P{pos}</b></div><div class="tile"><span>Points</span><b>{d["pts"]}</b></div><div class="tile"><span>GP wins</span><b>{wins.get(code, 0)}</b></div><div class="tile"><span>Sprint wins</span><b>{swins.get(code, 0)}</b></div><div class="tile"><span>Gap to leader</span><b>{"—" if pos == 1 else "+" + str(leader["pts"] - d["pts"])}</b></div></div>
 <h2>{YEAR} season in numbers</h2>
@@ -674,15 +731,15 @@ def main():
         car_desc = (f" Career: {CAR['starts']} starts, {CAR['wins']} wins, {CAR['podiums']} podiums, {CAR['poles']} poles" + (f", {len(CAR['titles'])} title{'s' if len(CAR['titles']) != 1 else ''}" if CAR["titles"] else "") + ", and his record against every team-mate.") if CAR else " Race-by-race qualifying and finishing positions."
         pages.append(page(f"/drivers/{dslug[code]}/", f"{full}: F1 {YEAR} results and career stats | {BRAND}",
                           f"{full} in the {YEAR} Formula 1 season: P{pos} with {d['pts']} point{'s' if d['pts'] != 1 else ''} for {d['team']}.{car_desc}",
-                          body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")], ld, extra_head=RP.CSS,
+                          body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")], ld, extra_head=RP.CSS + CARDS_CSS,
                           og=OG.ensure(f"driver-{dslug[code]}", {"kicker": f"Driver · {YEAR} season", "title": [d["first"], d["last"]], "sub": f'{d["team"]} · #{d["no"]}',
                                                                   "number": d["no"], "accent": tc(d["team"]),
                                                                   "stats": [["Champ.", f"P{pos}"], ["Points", d["pts"]], ["Wins", wins.get(code, 0)], ["Podiums", SS["podiums"]]]})))
-    rows = "".join(f'<tr style="--team:{tc(d["team"])}"><td class="pos">{i+1}</td><td><span class="sw"></span>{drv(d["code"])}</td><td class="n">{d["no"]}</td><td>{team_link(d["team"])}</td><td>{e(NATIONS.get(d["nat"], d["nat"]))}</td><td class="n">{d["pts"]}</td></tr>' for i, d in enumerate(D))
+    cards = "".join(f'<li><a class="dc" data-n="{d["no"]}" style="--t:{tc(d["team"])}" href="/drivers/{dslug[d["code"]]}/">{home_pic(d["code"].lower(), 112) or "<span></span>"}<div><b>{e(d["first"])}<br>{e(d["last"])}</b><small>{e(d["team"].replace(" F1 Team", ""))} · {e(NATIONS.get(d["nat"], d["nat"]))}</small><small><em>P{i} <i>{d["pts"]} points</i></em></small></div></a></li>' for i, d in enumerate(D, 1))
     pages.append(page("/drivers/", f"F1 drivers {YEAR}: every driver, number and team | {BRAND}",
                       f"All {len(D)} Formula 1 drivers in {YEAR}, with car numbers, teams, nationalities and championship points.",
-                      f'<h1>F1 drivers {YEAR}</h1><p class="sub">Every driver on the {YEAR} grid, in championship order.</p><div class="tbl"><table><thead><tr><th>Pos</th><th>Driver</th><th class="n">No.</th><th>Team</th><th>Nationality</th><th class="n">Points</th></tr></thead><tbody>{rows}</tbody></table></div>',
-                      [("Drivers", "/drivers/")]))
+                      f'<h1>F1 drivers {YEAR}</h1><p class="sub">Every driver on the {YEAR} grid, in championship order.</p><ol class="cg">{cards}</ol>',
+                      [("Drivers", "/drivers/")], extra_head=CARDS_CSS))
 
     # ---------- teams ----------
     for pos, (t, p) in enumerate(C, 1):
@@ -708,8 +765,8 @@ def main():
 <tr><td>Qualified ahead</td><td class="n">{qa}</td><td class="n">{qb}</td></tr><tr><td>Finished ahead</td><td class="n">{ra}</td><td class="n">{rb}</td></tr><tr><td>Points</td><td class="n">{reg[0]["pts"]}</td><td class="n">{reg[1]["pts"]}</td></tr></tbody></table></div>"""
         shade = lambda c, k: c if k == 0 else c + "99"
         tchart = points_chart([(shade(tc(t), i), [x[3] for x in tss[x_["code"]]["rows"]]) for i, x_ in enumerate(ds)], f"{t}: points per round, " + " (solid) and ".join(x["last"] for x in ds) + " (light)")
-        body = f"""<h1>{e(t)}</h1>
-<p class="sub">Formula 1 team · {YEAR} season</p>
+        body = f"""<div class="hb team" style="--t:{tc(t)}"><div><h1>{e(t)}</h1>
+<p class="sub">Formula 1 team · {YEAR} season</p></div>{home_pic(car_name(t) + ("-b" if os.path.exists(os.path.join(ROOT, "assets", "home", car_name(t) + "-b.webp")) else ""), 330, f"The {t} car, drawn as a cartoon")}</div>
 <p class="lead">{lead}</p>
 <div class="tiles"><div class="tile"><span>Constructors'</span><b>P{pos}</b></div><div class="tile"><span>Points</span><b>{p}</b></div><div class="tile"><span>GP wins</span><b>{tw}</b></div><div class="tile"><span>Podiums</span><b>{tpod}</b></div></div>
 <ul>{"".join(f"<li>{x}.</li>" for x in tfacts)}</ul>
@@ -723,14 +780,14 @@ def main():
         th_desc = (f" History: {TH['entries']} Grands Prix, {TH['wins']} wins" + (f", {len(TH['titles'])} constructors' titles" if TH["titles"] else "") + ".") if TH else ""
         pages.append(page(f"/teams/{tslug[t]}/", f"{t} F1 {YEAR}: results, drivers and team history | {BRAND}",
                           f"{t} in the {YEAR} Formula 1 season: P{pos} in the constructors' championship with {p} points. Drivers, wins and race-by-race results.{th_desc}",
-                          body, [("Teams", "/teams/"), (t, f"/teams/{tslug[t]}/")], ld, extra_head=RP.CSS,
+                          body, [("Teams", "/teams/"), (t, f"/teams/{tslug[t]}/")], ld, extra_head=RP.CSS + CARDS_CSS,
                           og=OG.ensure(f"team-{tslug[t]}", {"kicker": f"F1 team · {YEAR} season", "title": [t.replace(" F1 Team", "")], "sub": " & ".join(f'{x["first"]} {x["last"]}' for x in ds),
                                                             "accent": tc(t), "stats": [["Constructors'", f"P{pos}"], ["Points", p], ["Wins", tw], ["Podiums", tpod]]})))
-    rows = "".join(f'<tr style="--team:{tc(t)}"><td class="pos">{i+1}</td><td><span class="sw"></span>{team_link(t)}</td><td>{", ".join(drv(d["code"]) for d in D if d["team"] == t)}</td><td class="n">{p}</td></tr>' for i, (t, p) in enumerate(C))
+    cards = "".join(team_card(t, tc(t), f"/teams/{tslug[t]}/", f"P{i} · {p} points", [(f'{d["first"]} {d["last"]}', f'/drivers/{dslug[d["code"]]}/', FACES.get(f'/drivers/{dslug[d["code"]]}/'), f'<em>{d["pts"]}</em>') for d in D if d["team"] == t]) for i, (t, p) in enumerate(C, 1))
     pages.append(page("/teams/", f"F1 teams {YEAR}: every team and its drivers | {BRAND}",
                       f"All {len(C)} Formula 1 teams in {YEAR}, with their drivers and constructors' championship points.",
-                      f'<h1>F1 teams {YEAR}</h1><p class="sub">Every team on the {YEAR} grid, in constructors\' championship order.</p><div class="tbl"><table><thead><tr><th>Pos</th><th>Team</th><th>Drivers</th><th class="n">Points</th></tr></thead><tbody>{rows}</tbody></table></div>',
-                      [("Teams", "/teams/")]))
+                      f'<h1>F1 teams {YEAR}</h1><p class="sub">Every team on the {YEAR} grid, in constructors\' championship order.</p><ol class="cg tm">{cards}</ol>',
+                      [("Teams", "/teams/")], extra_head=CARDS_CSS))
 
     # ---------- season recap: how the title was won ----------
     CHL2 = (A.get("CHAMPIONS") or [[0, ""]])[-1]
@@ -1286,10 +1343,12 @@ def build_next_season(tc, team_link, name_link):
                     body, [(f"{Y} calendar", f"/f1-calendar-{Y}/")], ld_list=[faq_ld(qa)], extra_head=NS_CSS))
 
     # ---------- grid ----------
-    badge = {"confirmed": '<span class="st ok">Confirmed</span>', "expected": '<span class="st exp">Expected, not announced</span>', "open": '<span class="st open">Open</span>'}
     conf = sum(1 for t in N["grid"] for _, st in t["drivers"] if st == "confirmed")
-    grows = "".join(f'<tr style="--team:{tc(t["team"])}"><td><span class="sw"></span>{team_link(t["team"])}</td><td>' +
-                    "<br>".join(f'{name_link.get(n, e(n))} {badge.get(st, "")}' for n, st in t["drivers"]) + "</td></tr>" for t in N["grid"])
+    note = {"confirmed": '<em class="new">Confirmed</em>', "expected": '<em class="wait">Expected</em>', "open": '<em class="wait">Open seat</em>'}
+    def seat(n, st):
+        m = re.search(r'href="([^"]+)"', name_link.get(n, "")); u = m.group(1) if m else ""
+        return n, u, FACES.get(u), note.get(st, "")
+    grows = "".join(team_card(t["team"], tc(t["team"]), f'/teams/{slug(t["team"].replace(" F1 Team", ""))}/', f"{Y} line-up", [seat(n, st) for n, st in t["drivers"]]) for t in N["grid"])
     moves = "".join(f'<li><b>{name_link.get(m["driver"], e(m["driver"]))}</b>: {e(m["from"])} → {e(m["to"]) if m["to"] else "no seat announced"}. {e(m.get("note", ""))}</li>' for m in N.get("moves", []))
     openseats = [f'{t["team"]}' for t in N["grid"] for _, st in t["drivers"] if st != "confirmed"]
     qa = [(f"Who is new on the {Y} F1 grid?", " ".join(f'{e(m["driver"])} ({e(m["to"])}).' for m in N.get("moves", []) if m["to"]) or "No new drivers have been confirmed yet."),
@@ -1304,13 +1363,13 @@ def build_next_season(tc, team_link, name_link):
     body = f"""<h1>F1 {Y} grid: every driver and team</h1>
 <p class="sub">Driver line-ups for the {Y} Formula 1 season · updated {upd}</p>
 <p class="lead">{glead}</p>
-<div class="tbl"><table><thead><tr><th>Team</th><th>{Y} drivers</th></tr></thead><tbody>{grows}</tbody></table></div>
+<ul class="cg tm">{grows}</ul>
 {entry}<h2>Driver moves for {Y}</h2><ul>{moves}</ul>
 <p class="note">{'"Expected" means the driver is widely reported to be staying but the team has not announced it. ' if openseats else ""}Sources: team announcements and <a href="{N["sources"]["grid"]}" rel="nofollow">The Race</a>. {"We update this page as deals are confirmed." if openseats else ""}</p>
 {qa_html(qa)}{links}"""
     out.append(page(f"/f1-{Y}-grid/", f"F1 {Y} grid: confirmed drivers, line-ups and moves | {BRAND}",
                     f"Every confirmed Formula 1 driver for {Y}, team by team: {"all 22 seats are confirmed" if not openseats else f"{conf} of 22 seats confirmed, and the seats still open"}. Plus every driver move.",
-                    body, [(f"{Y} grid", f"/f1-{Y}-grid/")], ld_list=[faq_ld(qa)], extra_head=NS_CSS))
+                    body, [(f"{Y} grid", f"/f1-{Y}-grid/")], ld_list=[faq_ld(qa)], extra_head=NS_CSS + CARDS_CSS))
 
     # ---------- testing tracker ----------
     def tdata(y):
@@ -1962,7 +2021,7 @@ def build_results(A, RACES, done, gp_long, race_url, drv, sess, sdata):
         items.append({"@type": "ListItem", "position": r["rd"], "url": SITE + race_url(r["rd"]), "name": f'{gp_long(r)} {YEAR}: won by {r.get("win") or "?"}'})
     last = RACES[done - 1]
     body = f"""<h1>F1 results {YEAR}</h1>
-<p class="sub">Every Grand Prix of the {YEAR} season so far: winner, podium, pole position and sprint winner.</p>
+<p class="sub">Every Grand Prix of the {YEAR} season{"" if done >= A["TOTAL"] else " so far"}: winner, podium, pole position and sprint winner.</p>
 <p class="lead">After {done} rounds, the latest race was the {e(gp_long(last))}, won by {drv(last["win"])}. Tap a race for full results from every session and a lap-by-lap replay.</p>
 <div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Winner</th><th>2nd</th><th>3rd</th><th>Pole</th><th>Sprint winner</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note" style="margin-top:12px">See also the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a> and the <a href="/next-f1-race/">next race</a>.</p>"""
@@ -2012,9 +2071,9 @@ def build_stats(A, RACES, done, gp_long, race_url, drv, team_link, sess, sdata):
 <p class="lead">After {done} of {A["TOTAL"]} rounds (latest: the {e(gp_long(last))}), {drv(mw)} leads the way with <b>{S[mw]["w"]} wins</b>. {len(winners)} different drivers have won a Grand Prix this year, and {drv(mpo)} has the most pole positions with {S[mpo]["pole"]}.</p>
 <div class="tiles"><div class="tile"><span>Most wins</span><b>{S[mw]["w"]}</b><small>{e(nm(mw))}</small></div><div class="tile"><span>Most podiums</span><b>{S[mp]["pod"]}</b><small>{e(nm(mp))}</small></div><div class="tile"><span>Most poles</span><b>{S[mpo]["pole"]}</b><small>{e(nm(mpo))}</small></div><div class="tile"><span>Most fastest laps</span><b>{S[mfl]["fl"]}</b><small>{e(nm(mfl))}</small></div><div class="tile"><span>Different winners</span><b>{len(winners)}</b><small>{done} races</small></div></div>
 <h2>Driver stats</h2>
-<div class="tbl"><table><thead><tr><th>#</th><th>Driver</th><th>Team</th><th>Pts</th><th>Wins</th><th>Podiums</th><th>Poles</th><th>Fastest laps</th><th>Sprint wins</th><th>Best finish</th><th>DNFs</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="tbl"><table><thead><tr><th>#</th><th>Driver</th><th>Team</th><th class="n">Pts</th><th class="n">Wins</th><th class="n">Podiums</th><th class="n">Poles</th><th class="n">Fastest laps</th><th class="n">Sprint wins</th><th class="n">Best finish</th><th class="n">DNFs</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>Team stats</h2>
-<div class="tbl"><table><thead><tr><th>Team</th><th>Pts</th><th>Wins</th><th>Podiums</th><th>Poles</th><th>Fastest laps</th></tr></thead><tbody>{trows}</tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Team</th><th class="n">Pts</th><th class="n">Wins</th><th class="n">Podiums</th><th class="n">Poles</th><th class="n">Fastest laps</th></tr></thead><tbody>{trows}</tbody></table></div>
 <h2>More F1 numbers</h2>
 <p>How fast do they go? See <a href="/how-fast-is-an-f1-car/">top speeds at every track</a>. Want the race by race story? See every <a href="/f1-results-{YEAR}/">{YEAR} result</a>, the <a href="/formula-1-standings-{YEAR}/">championship standings</a>, or relive any race lap by lap in the <a href="/replay">race replay</a>.</p>
 <p class="note">Stats are calculated from official timing data via OpenF1 and update automatically after every session. Fastest laps are the quickest race lap of each Grand Prix.</p>"""
@@ -2126,19 +2185,51 @@ FINISH_CSS = """<style>.sf{margin:22px 0 40px}.sf :is(h2,h3,b,strong){font-famil
 .sf-r::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,color-mix(in srgb,var(--t) 20%,transparent),color-mix(in srgb,var(--t) 46%,transparent));border-radius:0 8px 8px 0;transition:width .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*45ms)}.sf.pre .sf-r::before{width:0}.sf-r>*{position:relative}
 .sf-r>i{font:italic 900 24px var(--f-display);text-align:center;color:var(--muted)}.sf-r:is(.p2,.p3)>i{color:var(--fg)}.sf-r picture,.sf-r picture img{display:block}.sf-r img{height:64px;width:64px}.sf-r.t{grid-template-columns:30px 104px 1fr auto;gap:10px}.sf-r.t img{width:104px;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.45))}.sf-r svg{width:52px;height:28px;color:var(--t)}
 .sf-r span{min-width:0;line-height:1.15}.sf-r span b{display:block;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf-r span small{color:var(--muted);font-size:14px}.sf-r em{font:italic 900 26px var(--f-display)}.sf-r.more{grid-template-columns:1fr;text-align:center;background:none;border:1px solid var(--line);font:700 17px var(--f-display)}.sf-r.more::before{display:none}.sf-r.more:hover{transform:none;border-color:var(--fg)}
-.sf-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sf-l a{padding:9px 15px;border:1px solid var(--line);border-radius:20px;font-weight:500;font-size:15px}.sf-l a:hover{border-color:var(--fg)}
+.sf-r.more{width:100%;color:var(--fg);cursor:pointer}.sf ol.sf-rest{grid-column:1/-1;margin:-18px 0 0;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);column-gap:28px}.sf ol.sf-rest[hidden]{display:none}.sf-r em small{display:block;font:600 13px var(--f-body);color:var(--muted);text-align:right;line-height:1.1}
+@media (max-width:900px){.sf-2>:first-child{order:1}.sf ol.sf-rest{order:2;grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;margin-top:-20px}.sf-2>:nth-child(2){order:3}}
 @media (max-width:900px){.sf-2{grid-template-columns:1fr;gap:26px}.sf-ch{height:262px}.sf-ch.wdc{height:auto;display:flex;flex-direction:column}.sf-ch.wdc picture{order:-1}.sf-ch.wdc img{position:static;display:block;width:100%;height:auto;aspect-ratio:1/.92;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.sf-ch.wdc .sf-tx{position:static;padding:0 18px 18px;margin-top:-34px}.sf-ch.wdc strong br{display:none}.sf-ch.wdc .sf-tx dl{margin-top:14px;gap:26px}.sf-ch img{height:212px;right:-20px}.sf-ch img.sf-cg{right:0;width:64%;bottom:auto;top:14px}.sf-r span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.sf-r{gap:10px;padding:0 13px 0 8px}.sf-r.t{grid-template-columns:28px 88px 1fr auto}.sf-r.t img{width:88px}.sf-tx{left:18px;top:18px;bottom:16px}.sf-tx dl{gap:16px}.sf-tx dd{font-size:29px}.sf-tx strong{font-size:37px}.sf-car{width:52%;top:26px;right:14px}}
 @media (prefers-reduced-motion:reduce){.sf *,.sf *::before{animation:none!important;transition:none!important}}</style>"""
 
 
-def season_finish(A, D, C, RACES, N0, ds, gp_):
-    """The season recap's opening: champions on top, everyone else as bars. Sits at the head of the Season recap section (see with_finish)."""
+CARDS_CSS = """<style>.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin:22px 0 30px;padding:0;list-style:none}.cg>li{display:grid}main .cg li a{text-decoration:none;color:inherit}
+.dc{position:relative;display:grid;grid-template-columns:112px 1fr;align-items:end;min-height:128px;border-radius:12px;overflow:hidden;isolation:isolate;color:#fff!important;background:radial-gradient(130% 150% at 0 20%,var(--t),color-mix(in srgb,var(--t) 24%,#07080c) 78%);transition:transform .16s}.dc:hover{transform:translateY(-3px)}
+.dc::before{content:attr(data-n);position:absolute;right:10px;top:-14px;z-index:-1;font:italic 900 104px/1 var(--fd);color:#fff;opacity:.15}.dc picture,.dc img{display:block;width:112px;height:128px;object-fit:cover}.dc div{padding:0 14px 13px;line-height:1.2;min-width:0;text-shadow:0 1px 8px rgba(0,0,0,.5)}.dc b{display:block;font:italic 900 25px/1 var(--fd);text-transform:uppercase}.dc small{display:block;margin-top:5px;font-size:14px;font-weight:500}.dc em{font:italic 900 24px/1 var(--fd);color:#FFC93C}.dc em i{font:500 14px var(--fb);color:#fff}
+.cg>li.tc{display:flex}.cg.tm{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.tc{position:relative;border-radius:12px;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(130% 150% at 90% 10%,var(--t),color-mix(in srgb,var(--t) 24%,#07080c) 78%);padding:14px 16px 14px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.tc::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;background:repeating-linear-gradient(112deg,#fff 0 2px,transparent 2px 26px)}main .cg .tc a{color:#fff}.tc header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-height:78px}.tc header>a{font:italic 900 28px/.95 var(--fd);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.45)}.tc header>a small{display:block;margin-top:7px;font:500 15px var(--fb);text-transform:none}.tc header picture{flex:none}.tc header img{display:block;width:176px;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.tc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.tc li a{display:flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;border-radius:9px;background:rgba(5,7,11,.5);font-weight:700}.tc li a:hover{background:rgba(5,7,11,.8)}.tc li img{width:42px;height:42px;border-radius:6px;display:block}.tc li em{margin-left:auto;font:italic 900 20px var(--fd);color:#FFC93C}.tc li em.new{font:700 14px var(--fb);color:#5CF0A2}.tc li em.wait{font:700 14px var(--fb)}
+.hb{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;min-height:216px;margin:12px 0 20px;padding:22px 24px;border-radius:14px;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(120% 150% at 84% 20%,var(--t),color-mix(in srgb,var(--t) 24%,#07080c) 74%)}.hb::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background:repeating-linear-gradient(112deg,#fff 0 2px,transparent 2px 26px)}
+.hb::after{content:attr(data-n);position:absolute;right:246px;top:-10px;z-index:-1;font:italic 900 230px/1 var(--fd);opacity:.13}.hb h1{margin:0;font-size:clamp(38px,5.800vw,68px);line-height:.9;text-shadow:0 2px 14px rgba(0,0,0,.45)}.hb .sub{margin:10px 0 0;color:#fff;font-size:17px}main .hb .sub a{color:#fff}.hb>img{height:226px;width:auto;margin:-12px 0 -26px;flex:none}.hb>picture img{display:block;width:min(38vw,330px);height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+@media (max-width:640px){.cg{grid-template-columns:1fr;gap:10px}.cg.tm{grid-template-columns:1fr}.hb{min-height:176px;padding:16px;gap:6px}.hb>img{height:158px;margin:0 -14px -18px 0}.hb::after{font-size:150px;right:110px}.hb .sub{font-size:15px}.tc header img{width:150px}.hb.team{flex-direction:column-reverse;align-items:flex-start}.hb.team>picture{align-self:flex-end}.hb.team>picture img{width:230px}}
+@media (prefers-reduced-motion:reduce){.dc{transition:none}}</style>"""
+
+
+def home_pic(name, w, alt=""):
+    """A moving picture from assets/home with its still for people who turn motion off, or nothing."""
+    f = os.path.join(ROOT, "assets", "home", name + ".webp")
+    if not os.path.exists(f): return ""
+    from PIL import Image
+    W, H = Image.open(f).size
+    return f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/home/{name}-s.webp"><img src="/assets/home/{name}.webp" alt="{e(alt)}" width="{w}" height="{round(w * H / W)}" loading="lazy" decoding="async"></picture>'
+
+
+def car_name(t): return "car-" + re.sub(r"[^a-z]", "", t.lower().replace(" f1 team", "").replace("red bull racing", "red bull"))
+
+
+def team_card(t, col, url, sub, drivers):
+    """One team: its car, a line of facts and its drivers as (name, link, face, right-hand note)."""
+    li = "".join(f'<li><a href="{u}">{f'<img src="{f}" alt="" width="42" height="42" loading="lazy">' if f else ""}<span>{e(n)}</span>{x}</a></li>' if u else f'<li><a>{f'<img src="{f}" alt="" width="42" height="42" loading="lazy">' if f else ""}<span>{e(n)}</span>{x}</a></li>' for n, u, f, x in drivers)
+    return f'<li class="tc" style="--t:{col}"><header><a href="{url}">{e(t.replace(" F1 Team", ""))}<small>{sub}</small></a>{home_pic(car_name(t), 176)}</header><ul>{li}</ul></li>'
+
+
+def season_finish(A, D, C, RACES, N0, ds, gp_, full=False):
+    """The season recap's opening: champions on top, everyone else as bars. Sits at the head of the Season recap section (see with_finish).
+    full=True is the standings page: every driver listed, with nationality and gap."""
     T = A["TEAMS"]; w, tw = {}, {}
     for r in RACES:
         if r.get("win"): w[r["win"]] = w.get(r["win"], 0) + 1; tw[r["winTeam"]] = tw.get(r["winTeam"], 0) + 1
     tcol = lambda t: T.get(t, {}).get("c", "#888"); turl = lambda t: f'/teams/{slug(t.replace(" F1 Team", ""))}/'; sh = lambda t: t.replace(" F1 Team", "").replace(" Racing", "") if t != "Racing Bulls" else t
     durl = lambda d: f"/drivers/{ds(d)}/"; img = lambda d, c="l-s": f'/assets/h2h/drivers/{d["code"].lower()}-{c}.webp'; pl = lambda n, x: f'{n} {x}{"" if n == 1 else "s"}'
-    d1, t1 = D[0], C[0]; wdc = os.path.exists(os.path.join(ROOT, "assets", "home", d1["code"].lower() + "-wdc.webp")); car = lambda t: "car-" + re.sub(r"[^a-z]", "", t.lower().replace(" f1 team", "").replace("red bull racing", "red bull"))
+    d1, t1 = D[0], C[0]; over = sum(1 for x in RACES if x.get("win")) >= A["TOTAL"]; wdc = over and os.path.exists(os.path.join(ROOT, "assets", "home", d1["code"].lower() + "-wdc.webp")); car = lambda t: "car-" + re.sub(r"[^a-z]", "", t.lower().replace(" f1 team", "").replace("red bull racing", "red bull"))
     def move(name, w, back, cls=""):
         """A moving picture from assets/home (a still for people who turn motion off), or the drawing it falls back to."""
         f = os.path.join(ROOT, "assets", "home", name + ".webp")
@@ -2147,17 +2238,23 @@ def season_finish(A, D, C, RACES, N0, ds, gp_):
         W, H = Image.open(f).size; c = f' class="{cls}"' if cls else ""
         return f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/home/{name}-s.webp"><img{c} src="/assets/home/{name}.webp" alt="" width="{w}" height="{round(w * H / W)}" loading="lazy" decoding="async"></picture>'
     share = '<button type="button" class="cp-share" data-champ-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.500 8.500M12 4l4.500 4.500M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Share or save</button>' if wdc and os.path.exists(os.path.join(ROOT, "assets", "share", f'{slug(d1["first"] + " " + d1["last"])}-{YEAR}-world-champion.mp4')) else ""
-    rows = "".join(f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(d["code"].lower(), 64, f'<img src="{img(d)}" alt="" width="64" height="64" loading="lazy">')}<span><b>{e(d["first"])} {e(d["last"])}</b><small>{e(sh(d["team"]))}{" · " + pl(w[d["code"]], "win") if w.get(d["code"]) else ""}</small></span><em>{d["pts"]}</em></a></li>' for i, d in enumerate(D[1:10], 2))
+    def row(i, d):
+        sub = e(sh(d["team"])) + (f' · {e(NATIONS.get(d["nat"], d["nat"]))}' if full else "") + (" · " + pl(w[d["code"]], "win") if w.get(d["code"]) else "")
+        gap = f'<small>−{d1["pts"] - d["pts"]}</small>' if full else ""
+        return f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(d["code"].lower(), 64, f'<img src="{img(d)}" alt="" width="64" height="64" loading="lazy">')}<span><b>{e(d["first"])} {e(d["last"])}</b><small>{sub}</small></span><em>{d["pts"]}{gap}</em></a></li>'
+    rows = "".join(row(i, d) for i, d in enumerate(D[1:10], 2)); n = len(D) - 10
+    more = f'''<li><button type="button" class="sf-r more" aria-expanded="false" aria-controls="sfRest" onclick="var l=document.getElementById('sfRest'),o=l.hidden;l.hidden=!o;this.setAttribute('aria-expanded',o);this.textContent=o?'Show the top 10 only':'See all {len(D)} drivers'">See all {len(D)} drivers</button></li>''' if n > 0 and not full else ""
+    rest = f'<ol class="sf-rest" id="sfRest" start="11" style="--n:{-(-n // 2)}"{"" if full else " hidden"}>{"".join(row(i, d) for i, d in enumerate(D[10:], 11))}</ol>' if n > 0 else ""
     trow = "".join(f'<li><a class="sf-r t p{i}" href="{turl(t)}" style="--t:{tcol(t)};--w:{max(2, p / t1[1] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(car(t), 104, '<svg aria-hidden="true"><use href="#pwCar"/></svg>')}<span><b>{e(sh(t))}</b><small>{" and ".join(e(d["last"]) for d in [x for x in D if x["team"] == t][:2])}</small></span><em>{p}</em></a></li>' for i, (t, p) in enumerate(C[1:], 2))
     sp = "".join(f'<i style="top:{8 + k * 11}%;animation-delay:-{(k * 37 % 100) / 100:.2f}s;animation-duration:{0.7 + (k * 23 % 50) / 100:.2f}s"></i>' for k in range(9))
-    return FINISH_CSS + CAR_SYMBOL + f"""<section class="sf" aria-labelledby="sfT"><h3 id="sfT">How the {YEAR} season finished</h3>
-<p class="sf-in"><a href="{durl(d1)}">{e(d1["first"])} {e(d1["last"])}</a> is the {YEAR} Formula 1 World Champion, {d1["pts"] - D[1]["pts"]} points ahead of <a href="{durl(D[1])}">{e(D[1]["first"])} {e(D[1]["last"])}</a>, and {e(t1[0])} are the constructors' champions. Read <a href="/f1-{YEAR}-season-review/">how the title was won</a>.</p>
-<div class="sf-2"><div><div class="sf-w"><a class="sf-ch{" wdc" if wdc else ""}" href="{durl(d1)}" style="--t:{tcol(d1["team"])}"><div class="sf-tx"><small>{YEAR} World Champion</small><strong>{e(d1["first"])} <br>{e(d1["last"])}</strong><dl><div><dt>points</dt><dd>{d1["pts"]}</dd></div><div><dt>wins</dt><dd>{w.get(d1["code"], 0)}</dd></div><div><dt>clear</dt><dd>{d1["pts"] - D[1]["pts"]}</dd></div></dl></div>{move(d1["code"].lower() + ("-wdc" if wdc else "-b"), 600 if wdc else 280, f'<img src="{img(d1, "l-b")}" alt="" width="262" height="262" loading="lazy">')}</a>{share}</div>
-<ol start="2">{rows}<li><a class="sf-r more" href="/formula-1-standings-{YEAR}/">See all {len(D)} drivers</a></li></ol></div>
-<div><a class="sf-ch" href="{turl(t1[0])}" style="--t:{tcol(t1[0])}"><div class="sf-sp">{sp}</div><div class="sf-tx"><small>Constructors' champions</small><strong style="margin-top:auto">{e(sh(t1[0]))}</strong><dl style="margin-top:12px"><div><dt>points</dt><dd>{t1[1]}</dd></div><div><dt>wins</dt><dd>{tw.get(t1[0], 0)}</dd></div><div><dt>clear</dt><dd>{t1[1] - C[1][1]}</dd></div></dl></div>{move(car(t1[0]) + "-b", 400, '<svg class="sf-car" viewBox="-114 -58 230 116" aria-hidden="true"><use href="#pwCar" x="-114" y="-58" width="230" height="116"/></svg>', "sf-cg")}</a>
-<ol start="2">{trow}</ol></div></div>
-<nav class="sf-l" aria-label="More from {YEAR}"><a href="/formula-1-standings-{YEAR}/">Full standings</a><a href="/f1-results-{YEAR}/">Every race result</a><a href="/f1-stats-{YEAR}/">Season stats</a><a href="/f1-calendar-{N0["year"]}/">{N0["year"]} calendar</a><a href="/f1-{N0["year"]}-grid/">{N0["year"]} line-ups</a><a href="/circuits/">Circuit guides</a><a href="/learn-f1/">F1 for beginners</a><a href="/f1-reaction-test/">Reaction test</a></nav>
-</section>"""
+    if full: share = ""
+    head = "" if full else f"""<h3 id="sfT">How the {YEAR} season finished</h3>
+<p class="sf-in"><a href="{durl(d1)}">{e(d1["first"])} {e(d1["last"])}</a> is the {YEAR} Formula 1 World Champion, {d1["pts"] - D[1]["pts"]} points ahead of <a href="{durl(D[1])}">{e(D[1]["first"])} {e(D[1]["last"])}</a>, and {e(t1[0])} are the constructors' champions. Read <a href="/f1-{YEAR}-season-review/">how the title was won</a>.</p>"""
+    return FINISH_CSS + CAR_SYMBOL + f"""<section class="sf" {'aria-label="Standings"' if full else 'aria-labelledby="sfT"'}>{head}
+<div class="sf-2"><div><div class="sf-w"><a class="sf-ch{" wdc" if wdc else ""}" href="{durl(d1)}" style="--t:{tcol(d1["team"])}"><div class="sf-tx"><small>{f"{YEAR} World Champion" if over else "Championship leader"}</small><strong>{e(d1["first"])} <br>{e(d1["last"])}</strong><dl><div><dt>points</dt><dd>{d1["pts"]}</dd></div><div><dt>wins</dt><dd>{w.get(d1["code"], 0)}</dd></div><div><dt>clear</dt><dd>{d1["pts"] - D[1]["pts"]}</dd></div></dl></div>{move(d1["code"].lower() + ("-wdc" if wdc else "-b"), 600 if wdc else 280, f'<img src="{img(d1, "l-b")}" alt="" width="262" height="262" loading="lazy">')}</a>{share}</div>
+<ol start="2">{rows}{more}</ol></div>
+<div><a class="sf-ch" href="{turl(t1[0])}" style="--t:{tcol(t1[0])}"><div class="sf-sp">{sp}</div><div class="sf-tx"><small>Constructors' {'champions' if over else 'leaders'}</small><strong style="margin-top:auto">{e(sh(t1[0]))}</strong><dl style="margin-top:12px"><div><dt>points</dt><dd>{t1[1]}</dd></div><div><dt>wins</dt><dd>{tw.get(t1[0], 0)}</dd></div><div><dt>clear</dt><dd>{t1[1] - C[1][1]}</dd></div></dl></div>{move(car(t1[0]) + "-b", 400, '<svg class="sf-car" viewBox="-114 -58 230 116" aria-hidden="true"><use href="#pwCar" x="-114" y="-58" width="230" height="116"/></svg>', "sf-cg")}</a>
+<ol start="2">{trow}</ol></div>{rest}</div></section>"""
 
 
 def build_h2h(A, RACES, done, sess, sdata, finish, race_url, gp_long):
