@@ -389,6 +389,13 @@ function runLights(withSound){
 $("#lightsBtn").addEventListener("click",()=>runLights(true));
 
 /* pulse card */
+/* the champion's celebration (assets/home): a small still first, the moving one once the page has finished loading */
+const CHAMP_PIC={"2026ANT":"ant-wdc-m"};let champPicOn=false;
+function champPicPlay(){
+  const i=$("#pulse .cp-top img"),c=navigator.connection;if(!i||champPicOn||reduce||c&&c.saveData)return;
+  const go=()=>{const m=new Image();m.onload=()=>{champPicOn=true;const n=$("#pulse .cp-top img");if(n)n.src=m.src};m.src=i.src.replace("-s.webp",".webp")},near=()=>onSeen($("#pulse"),0,()=>setTimeout(go,400));
+  if(document.readyState==="complete")near();else addEventListener("load",near,{once:true});
+}
 function renderPulse(){
   const L=DRIVERS[0],P2=DRIVERS[1];const left=TOTAL-COMPLETED;const maxLeft=left*25;
   const lead=L.pts-P2.pts;
@@ -396,10 +403,12 @@ function renderPulse(){
   const isChamp=champDecided();card.classList.toggle("is-champ",isChamp);
   card.removeAttribute("role");card.removeAttribute("tabindex");card.removeAttribute("aria-label");
   card.title=isChamp?"Tap to celebrate":"";
+  const pic=isChamp&&CHAMP_PIC[YEAR_NOW+L.code];card.classList.toggle("has-pic",!!pic);
   card.innerHTML=`
+    ${pic?`<div class="cp-top"><img src="/assets/home/${pic}${champPicOn?"":"-s"}.webp" alt="${esc(L.last)} lifting the championship trophy, drawn as an anime character" width="440" height="440"></div>`:""}
     ${champDecided()?`<button type="button" class="champ-badge" data-champions>${TROPHY_SVG}<span>${YEAR_NOW} World Champion</span></button>`:'<div class="label">Championship leader</div>'}
     <div class="leader" style="--team:${tc(L.team)}">
-      ${helmet(L.team,L.no,72)}
+      ${pic?"":helmet(L.team,L.no,72)}
       <div><h2>${esc(L.first)} ${esc(L.last)}</h2><div class="sub">${esc(L.team)} · ${wins[L.code]} wins from ${COMPLETED} races</div></div>
     </div>
     <div class="stats">
@@ -1896,7 +1905,7 @@ hlLoad();
 /* old #section links (shared before clean URLs) still work: #tracks/monza becomes /tracks/monza */
 if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")history.replaceState(null,"","/schedule"+location.search);  // the section was renamed
 {const m=(location.hash||"").match(/^#([\w-]+(?:\/[\w-]+)?)$/);if(m&&APP_PATH.test("/"+m[1])&&!document.documentElement.classList.contains("embed"))history.replaceState(null,"","/"+m[1]+location.search)}
-renderFooter();renderPulse();renderPicks();
+renderFooter();renderPulse();champPicPlay();renderPicks();
 try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){const p=new URLSearchParams(location.search);RCX.pending=+q;RCX.want={lap:p.get("lap"),t:p.get("t"),view:p.get("view"),d:p.get("d")};if(location.pathname!=="/race-centre")history.replaceState(null,"","/race-centre")}}catch(e){}
 rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawReplay();renderSessions(new Date());
 route();tickCountdown();document.documentElement.classList.remove("boot","boot-s");if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);setInterval(tickCountdown,1000);
