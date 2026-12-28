@@ -780,7 +780,7 @@ nav.tabs a:first-child{padding-left:0}
 @media (max-width:720px){.learn-cta .full{display:none}.learn-cta .short{display:inline}.learn-cta{padding:0 10px;font-size:12px}}
 @media (max-width:520px){nav.tabs a:first-child{padding-left:12px}}
 @media (max-width:440px){.strip-in{gap:6px}.brand{font-size:19px;gap:8px}.brand i{width:33px;height:33px}.brand-tag{font-size:9.5px}.champ-btn{padding:5px 6px}.theme-btn{width:30px;height:30px}.learn-cta{height:30px;padding:0 8px;font-size:11.5px;letter-spacing:.04em}.learn-cta i{display:none}}
-@media (max-width:380px){.brand{font-size:17px;gap:6px}.brand i{width:28px;height:28px}.brand-tag{font-size:8.5px}.learn-cta{padding:0 7px;font-size:11px}.champ-btn{padding:4px 5px}}
+@media (max-width:389px){.brand{font-size:17px;gap:6px}.brand i{width:28px;height:28px}.brand-tag{font-size:8.5px}.learn-cta{padding:0 7px;font-size:11px}.champ-btn{padding:4px 5px}}
 @media (max-width:350px){.brand-tag{display:none}.brand i{width:24px;height:24px}}
 @media (prefers-reduced-motion:reduce){.learn-cta i{animation:none}}
 /* ===== light theme ===== */
