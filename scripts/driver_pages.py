@@ -91,7 +91,7 @@ def index_body(A, S, D, C, tc, dslug, tslug, car_pic, year, over):
         line = " · ".join([pl(v["w"], "win")] * (v["w"] > 0) + [pl(v["pod"], "podium")] * (v["pod"] > 0) + [pl(v["pol"], "pole")] * (v["pol"] > 0)) or (f'Best finish {nth(v["best"])}' if v["best"] else pl(v["st"], "start"))
         return (f'<li class="dk" data-team="{e(tslug[d["team"]])}" style="--t:{tc(d["team"])}"><a href="/drivers/{dslug[d["code"]]}/"><span class="dk-no" aria-hidden="true">{d["no"]}</span>'
                 f'<span class="dk-pos">{"<em>Champion</em>" if over and i == 1 else ""}P{i}</span><span class="dk-pic">{pic(d["code"], 200, "", i <= 3)}</span>'
-                f'<span class="dk-tx"><b><small>{e(d["first"])}</small> {e(d["last"])}</b><span class="dk-tm">{e(d["team"].replace(" F1 Team", ""))}</span><span class="dk-ln">{line}</span></span>'
+                f'<span class="dk-tx"><b{' class="lg"' if len(d["last"]) > 9 else ""}><small>{e(d["first"])}</small> {e(d["last"])}</b><span class="dk-tm">{e(d["team"].replace(" F1 Team", ""))}</span><span class="dk-ln">{" · ".join(f"<span>{x}</span>" for x in line.split(" · "))}</span></span>'
                 f'<span class="dk-pt"><b>{d["pts"]}</b> points</span>{spark(v, n)}</a>'
                 f'<button type="button" class="dk-sh" data-share="{d["code"]}" aria-label="Share or save {e(full)}\'s card">{SHARE}</button></li>')
     cards = "".join(card(i, d) for i, d in enumerate(D, 1))
@@ -133,11 +133,14 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
     def two(k):  # wins and podiums: solid for the race, short outlined box for the sprint
         lim = 1 if k == "w" else 3; a, b = is_("r", lim), half(is_("s", lim))
         return bars(S, v, a, b, tip, 1.42 if any(b(i) and a(i) for i in range(n)) else 1)
-    stat = f"""<div class="dv-stats">
-<section class="cd"><h3>Wins</h3><div class="big">{num(v["w"], v["sw"])}</div>{two("w")}{key}</section>
-<section class="cd"><h3>Podiums</h3><div class="big">{num(v["pod"], v["spod"])}</div>{two("p")}{key}</section>
-<section class="cd"><h3>Points</h3><div class="big">{num(v["P"], v["SP"])}<small>{avg:.1f} a weekend</small></div>{bars(S, v, lambda i: v["pr"][i] or 0, lambda i: v["ps"][i] or 0, tip, top, avg)}{key}</section>
-<section class="cd nos"><h3>Pole positions</h3><div class="big"><b>{v["pol"]}</b></div>{bars(S, v, lambda i: 1 if v["q"][i] == 1 else 0, lambda i: 0, lambda i: f"Started {nth(v['q'][i])}" if isinstance(v["q"][i], int) else ("Started from the pit lane or back" if v["r"][i] is not None else "Did not race"), 1)}<p class="key"><span class="k r">Pole</span></p></section></div>"""
+    W_, P_, T_ = v["w"] + v["sw"], v["pod"] + v["spod"], v["P"] + v["SP"]; secs, none = [], []   # a chart only for what he has; the rest in one line
+    def add(ok, name, html): (secs if ok else none).append(html if ok else name)
+    add(W_, "wins", f'<section class="cd"><h3>Wins</h3><div class="big">{num(v["w"], v["sw"])}</div>{two("w")}{key}</section>')
+    add(P_, "podiums", f'<section class="cd"><h3>Podiums</h3><div class="big">{num(v["pod"], v["spod"])}</div>{two("p")}{key}</section>')
+    add(T_, "points", f'<section class="cd"><h3>Points</h3><div class="big">{num(v["P"], v["SP"])}<small>{avg:.1f} a weekend</small></div>{bars(S, v, lambda i: v["pr"][i] or 0, lambda i: v["ps"][i] or 0, tip, top, avg)}{key}</section>')
+    add(v["pol"], "pole positions", f'''<section class="cd nos"><h3>Pole positions</h3><div class="big"><b>{v["pol"]}</b></div>{bars(S, v, lambda i: 1 if v["q"][i] == 1 else 0, lambda i: 0, lambda i: f"Started {nth(v['q'][i])}" if isinstance(v["q"][i], int) else ("Started from the pit lane or back" if v["r"][i] is not None else "Did not race"), 1)}<p class="key"><span class="k r">Pole</span></p></section>''')
+    if none == ["wins", "podiums", "points", "pole positions"]: none = none[:3]
+    stat = (f'<div class="dv-stats">{"".join(secs)}</div>' if secs else "") + (f'<p class="dv-none">No {", ".join(none[:-1]) + " or " if len(none) > 1 else ""}{none[-1]} in {year}.</p>' if none else "")
     # facts
     tpts = next((p for t, p in C if t == d["team"]), 0) or 0; share = d["pts"] / tpts * 100 if tpts else 0
     gap = (f'<b>{leader["pts"] - D[1]["pts"]}</b> points', f'ahead of {e(D[1]["last"])} in second') if pos == 1 else (f'<b>{leader["pts"] - d["pts"]}</b> points', f'behind {"champion" if over else "leader"} {e(leader["last"])}')
@@ -209,9 +212,9 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
 <div class="dv-two"><section class="cd"><h3>Season by season</h3><p class="fs">Points, with his championship place on top.</p><div class="scr" tabindex="0"><div class="yrs" style="--n:{len(ss)}">{ys}</div></div></section>
 {f'<section class="cd"><h3>Against every teammate</h3><p class="fs">Races finished ahead, {e(d["last"])} on the left.</p><ul class="mts">{"".join(mr(h) for h in ms)}</ul></section>' if ms else ""}</div>"""
     opts = "".join(f'<option value="/drivers/{dslug[x["code"]]}/"{" selected" if x["code"] == code else ""}>{i}. {e(x["first"])} {e(x["last"])}</option>' for i, x in enumerate(D, 1)); pv, nx = (D[pos - 2] if pos > 1 else D[-1]), (D[pos] if pos < len(D) else D[0])
-    seg = '<div class="dv-seg" role="group" aria-label="Count"><button type="button" data-v="a" aria-pressed="true">Everything</button><button type="button" data-v="r" aria-pressed="false">Grands Prix</button><button type="button" data-v="s" aria-pressed="false">Sprints</button></div>' if sprints else ""
+    seg = '<div class="dv-seg" role="group" aria-label="Count"><button type="button" data-v="a" aria-pressed="true">Everything</button><button type="button" data-v="r" aria-pressed="false">Grands Prix</button><button type="button" data-v="s" aria-pressed="false">Sprints</button></div>' if sprints and secs else ""
     return f"""<div class="dv" data-v="a" style="--t:{tc(d["team"])}"><div class="dv-nav"><a class="dv-all" href="/drivers/">All drivers</a><span><a href="/drivers/{dslug[pv["code"]]}/" aria-label="Previous: {e(pv["last"])}">‹</a><select aria-label="Choose a driver">{opts}</select><a href="/drivers/{dslug[nx["code"]]}/" aria-label="Next: {e(nx["last"])}">›</a></span></div>
-<div class="dv-hero" data-n="{d["no"]}">{pic(code, 340, f"{full}, drawn as a cartoon, waving", True)}<div class="dv-id">{f'<span class="dv-ch">{year} World Champion</span>' if over and pos == 1 else ""}<h1><small>{e(d["first"])}</small> {e(d["last"])}</h1><p>#{d["no"]} · <a href="/teams/{tslug[d["team"]]}/">{e(T(d["team"]))}</a> · {e(nations.get(d["nat"], d["nat"]))}</p></div>
+<div class="dv-hero" data-n="{d["no"]}">{pic(code, 340, f"{full}, drawn as a cartoon, waving", True)}<div class="dv-id">{f'<span class="dv-ch">{year} World Champion</span>' if over and pos == 1 else ""}<h1{' class="ac"' if any(ord(c) > 127 for c in d["last"]) else ""}><small>{e(d["first"])}</small> {e(d["last"])}</h1><p>#{d["no"]} · <a href="/teams/{tslug[d["team"]]}/">{e(T(d["team"]))}</a> · {e(nations.get(d["nat"], d["nat"]))}</p></div>
 <div class="dv-res"><b>P{pos}</b><span>{pl(d["pts"], "point")}</span><button type="button" class="dv-share" data-share="{code}">{SHARE}Share or save</button></div></div>
 <div class="dv-bar"><h2>{year} season</h2>{seg}</div>
 {stat}{facts}{sf}{race}<div class="dv-two">{fin}{led}</div>{mate}{car}

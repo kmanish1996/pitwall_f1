@@ -51,7 +51,7 @@
     var champ = o.over && d.pos === 1, y = top;
     if (m.logo) { g.save(); g.beginPath(); g.roundRect(R - 74, y, 74, 74, 16); g.clip(); g.drawImage(m.logo, R - 74, y, 74, 74); g.restore(); T("PIT WALL F1", R - 90, y + 50, "900 40px " + D, "#fff", "right", 0, 1); }
     var tag = champ ? year + " WORLD CHAMPION" : year + " SEASON"; g.font = "800 34px " + D; var tw = g.measureText(tag).width + 40; g.fillStyle = champ ? "#FFC93C" : "rgba(5,7,11,.55)"; g.beginPath(); g.roundRect(X, y + 8, tw, 58, 9); g.fill(); T(tag, X + 20, y + 50, "800 34px " + D, champ ? "#231800" : "#fff");
-    y += story ? 170 : 148; T(d.f.toUpperCase(), X, y, "800 74px " + D, "#fff", "left", 0, 1); T(d.l.toUpperCase(), X, y + 128, "900 158px " + D, "#fff", "left", W - 2 * X, 1); T(d.t + "  ·  " + d.nat, story ? X : R, y + (story ? 188 : 194), "600 38px " + B, "rgba(255,255,255,.95)", story ? "left" : "right", 520);
+    y += story ? 170 : 148; T(d.f.toUpperCase(), X, y - (/[À-ÿ]/.test(d.l) ? 20 : 0), "800 74px " + D, "#fff", "left", 0, 1); T(d.l.toUpperCase(), X, y + 128, "900 158px " + D, "#fff", "left", W - 2 * X, 1); T(d.t + "  ·  " + d.nat, story ? X : R, y + (story ? 188 : 194), "600 38px " + B, "rgba(255,255,255,.95)", story ? "left" : "right", story ? 900 : 440);
     // the driver
     var S = story ? 800 : 700, py = story ? 1392 : 1020; g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 40; g.shadowOffsetY = 14; var pic = o.frame || m.pic; g.drawImage(pic, story ? (W - S) / 2 : -14, py - S, S, S); g.restore();
     var place = "P" + d.pos; if (!story) { T(place, R, 760, "900 230px " + D, "#FFC93C", "right", 0, 1); T(d.pts + (d.pts === 1 ? " POINT" : " POINTS"), R, 830, "800 62px " + D, "#fff", "right"); }
@@ -59,8 +59,8 @@
     var ph = story ? 330 : 330, pt = py; g.fillStyle = "rgba(6,8,13,.9)"; g.fillRect(0, pt, W, story ? 330 : H - pt); g.fillStyle = d.c; g.fillRect(0, pt, W, 7);
     // three facts that say something about this driver: wins, podiums and poles where he has them
     var one = function (n, w, m) { return [n, n === 1 ? w : m || w + "s"]; }, F = [];
-    if (d.w) F.push(one(d.w, "Win")); if (d.pod) F.push(one(d.pod, "Podium")); if (d.pol) F.push(one(d.pol, "Pole")); if (d.best && F.length < 3 && d.best > 1) F.push(["P" + d.best, "Best finish"]); if (d.pf && F.length < 3) F.push(one(d.pf, "Points finish", "Points finishes")); if (F.length < 3) F.push(one(d.st, "Race"));
-    F = F.slice(0, 3); var st = story ? [[place, "Championship"], [Math.round(d.pts * ease(k * 1.4)), d.pts === 1 ? "Point" : "Points"]].concat(F) : F;
+    if (d.w) F.push(one(d.w, "Win")); if (d.pod) F.push(one(d.pod, "Podium")); if (d.pol) F.push(one(d.pol, "Pole")); if (d.best && F.length < 3 && d.best > 1) F.push(["P" + d.best, "Best finish"]); if (d.pf && F.length < 3) F.push([d.pf, "In the points"]); if (F.length < 3) F.push(one(d.st, "Race"));
+    F = F.slice(0, 3); var st = story ? [[place, "Standings"], [Math.round(d.pts * ease(k * 1.4)), d.pts === 1 ? "Point" : "Points"]].concat(F) : F;
     var cw = (W - 2 * X) / (story ? 5 : 6.2); st.forEach(function (s, i) { T(String(s[0]), X + i * cw, pt + 104, "900 88px " + D, i || !story ? "#fff" : "#FFC93C", "left", cw - 12, 1); T(s[1], X + i * cw, pt + 142, "600 28px " + B, "#C3CAD8", "left", cw - 8); });
     // points at every round
     var bx = story ? X : X + 3 * cw + 24, bw = R - bx, bh = 92, by = story ? pt + 270 : pt + 138, n = d.p.length, mx = Math.max.apply(0, d.p.concat([8])), w = bw / n;
