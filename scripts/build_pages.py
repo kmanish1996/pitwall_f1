@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import replay_pages as RP
 import data_journey_page as DJ
 import make_page_og as OG
+import driver_pages as DP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://pitwallf1.in"
@@ -139,6 +140,18 @@ THEME_BTN = """<button type="button" class="theme-btn" id="themeBtn" aria-label=
 
 
 CHANGED = {}
+
+
+def pole_at(rd, fastest=None):
+    """Who started a round from pole. Penalties count (F1DB's starting grid, data/history.json); until that is in, the fastest qualifier."""
+    if "g" not in POLES:
+        try: g = json.load(open(os.path.join(ROOT, "data", "history.json"), encoding="utf-8")).get("grid") or {}
+        except (OSError, ValueError): g = {}
+        POLES["g"] = g.get("rounds", {}) if g.get("y") == YEAR else {}
+    return next((c for c, p in POLES["g"].get(str(rd), {}).items() if p == 1), fastest)
+
+
+POLES = {}
 FACES = {}  # "/drivers/<slug>/" -> small face picture, filled in main()
 
 SHELL_KEYS = re.compile(r"(?:\.(?:strip|strip-in|brand|brand-txt|brand-name|brand-tag|champ-btn|troph|learn-cta|theme-btn|nav-yr|nav-news|site-foot|lg-links|ig|ig-ic)(?![\w-])|nav\.tabs)")
@@ -190,6 +203,7 @@ def nav_for(path):
     if path in ("/learn-f1/", "/how-fast-is-an-f1-car/") or path.startswith("/learn-f1/"): return "/learn"
     if path.startswith("/circuits/"): return "/tracks"
     if path.startswith("/f1-reaction-test/"): return "/games"
+    if path.startswith("/drivers/"): return "/drivers/"
     if path.startswith(("/next-f1-race/", "/watch-f1-in-india/", "/subscribe/")) or path == f"/f1-calendar-{YEAR + 1}/" or path.endswith("-testing/") or (path.startswith("/races/") and f"-{YEAR + 1}/" in path): return "/schedule"
     if path.startswith(("/races/", "/formula-1-standings-", "/f1-results-", "/f1-stats-", "/f1-calendar-")) or path.endswith("-season-review/"): return "/replay"
     return ""
@@ -410,11 +424,11 @@ def main():
         pole = None
         if have.get("Qualifying"):
             d = sdata(have["Qualifying"]); dm = {x["n"]: x["c"] for x in d["drivers"]}
-            if d["result"]: pole = dm.get(d["result"][0][1])
+            if d["result"]: pole = pole_at(rd, dm.get(d["result"][0][1]))
         if r.get("win"):
             sw = A["SPRINT_WIN"].get(str(rd))
             lead = f'{drv(r["win"])} won the {YEAR} {e(name)} for {team_link(r["winTeam"])}, in a race time of {e(r["time"])}.'
-            if pole: lead += f' {drv(pole)} started from pole position.'
+            if pole: lead += ' He started from pole position.' if pole == r["win"] else f' {drv(pole)} started from pole position.'
             if sw: lead += f' {drv(sw[0])} won the sprint.'
         else:
             lead = f'The {YEAR} {e(name)} is round {rd} of {total}, held at {e(r["circuit"])} in {e(r["place"])} on {e(r["dates"])} {YEAR}. The race starts at {datetime.fromisoformat(start.replace("Z","+00:00")).strftime("%H:%M")} UTC on {nice_date(start)}.'
@@ -535,7 +549,7 @@ def main():
         return dict(rows=out, best=best, worst=worst, podiums=sum(1 for f, _ in fins if f <= 3),
                     in_points=sum(1 for _, _, _, p in out if p > 0), dnfs=sum(1 for _, f, _, _ in out if f in ("DNF", "DNS", "DSQ")),
                     avg_fin=sum(f for f, _ in fins) / len(fins) if fins else None, avg_q=sum(qs) / len(qs) if qs else None,
-                    poles=sum(1 for q in qs if q == 1))
+                    poles=sum(1 for r in RACES[:done] if pole_at(r["rd"], code if finish(r["rd"], code, "Qualifying") == 1 else None) == code))
 
     def starts(code):
         """Grands Prix this driver took part in this season."""
@@ -576,7 +590,7 @@ def main():
     HIST = json.load(open(HP, encoding="utf-8")) if os.path.exists(HP) else None
     thru = (f'the {HIST["through"]["y"]} {e(HIST["through"]["gp"])}' if HIST else "")
     credit = (f'<p class="note" style="margin-top:8px">Career figures up to {thru}, from <a href="{HIST["url"]}" rel="nofollow">F1DB</a> (CC BY 4.0), '
-              f'which updates a day or two after each race. Pole = fastest in qualifying; points include sprints.</p>') if HIST else ""
+              f'which updates a day or two after each race. Pole = first on the starting grid, penalties included; points include sprints.</p>') if HIST else ""
     ordn = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
     fmt_pts = lambda v: f"{v:,.1f}".rstrip("0").rstrip(".") if isinstance(v, (int, float)) else "–"
     hcode = {}  # f1db driver id -> our code (for links)
@@ -674,6 +688,10 @@ def main():
         return html, {"entries": own["entries"], "wins": own["wins"], "titles": titles}
 
     # ---------- drivers ----------
+    A["YEAR"] = YEAR
+    SEASON = DP.collect(A, RACES, done, sess, sdata, finish, gp_long, race_url, pole_at)
+    ver = lambda f: hashlib.sha1(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
+    DHEAD = f'<link rel="stylesheet" href="/assets/drivers/drivers.css?v={ver("assets/drivers/drivers.css")}"><script defer src="/assets/drivers/drivers.js?v={ver("assets/drivers/drivers.js")}"></script>'
     for pos, d in enumerate(D, 1):
         code = d["code"]; full = f'{d["first"]} {d["last"]}'
         tm = max((x for x in D if x["team"] == d["team"] and x["code"] != code), key=lambda x: starts(x["code"]), default=None)
@@ -702,44 +720,24 @@ def main():
         facts.append(f'{SS["podiums"]} podium{"s" if SS["podiums"] != 1 else ""}, {SS["in_points"]} points finish{"es" if SS["in_points"] != 1 else ""} and {SS["dnfs"]} retirement{"s" if SS["dnfs"] != 1 else ""} in {starts(code)} start{"s" if starts(code) != 1 else ""}')
         if SS["avg_q"]: facts.append(f'Average grid slot P{SS["avg_q"]:.1f}' + (f', average finish P{SS["avg_fin"]:.1f}' if SS["avg_fin"] else "") + (f', {SS["poles"]} pole position{"s" if SS["poles"] != 1 else ""}' if SS["poles"] else ""))
         car_html, CAR = career_html(code, full, champ_now and pos == 1)
-        h2h_html = ""
-        if tm:
-            (qa, qb), (ra, rb) = h2h(code, tm["code"])
-            who_q = e(d["last"]) if qa > qb else e(tm["last"]) if qb > qa else "Neither driver"
-            h2h_html = f"""<h2>Teammate battle: {e(d["last"])} vs {e(tm["last"])}</h2>
-<div class="tbl"><table><thead><tr><th></th><th class="n">{e(d["code"])}</th><th class="n">{e(tm["code"])}</th></tr></thead><tbody>
-<tr><td>Qualified ahead</td><td class="n">{qa}</td><td class="n">{qb}</td></tr><tr><td>Finished ahead</td><td class="n">{ra}</td><td class="n">{rb}</td></tr><tr><td>Points</td><td class="n">{d["pts"]}</td><td class="n">{tm["pts"]}</td></tr></tbody></table></div>
-<p class="note" style="margin-top:8px">{who_q} {"leads" if qa != qb else "leads"} the qualifying battle {max(qa, qb)}–{min(qa, qb)} after {done} rounds.{"" if qa != qb else ""}</p>""" if qa != qb else f"""<h2>Teammate battle: {e(d["last"])} vs {e(tm["last"])}</h2>
-<div class="tbl"><table><thead><tr><th></th><th class="n">{e(d["code"])}</th><th class="n">{e(tm["code"])}</th></tr></thead><tbody>
-<tr><td>Qualified ahead</td><td class="n">{qa}</td><td class="n">{qb}</td></tr><tr><td>Finished ahead</td><td class="n">{ra}</td><td class="n">{rb}</td></tr><tr><td>Points</td><td class="n">{d["pts"]}</td><td class="n">{tm["pts"]}</td></tr></tbody></table></div>
-<p class="note" style="margin-top:8px">The qualifying battle is level at {qa}–{qb} after {done} rounds.</p>"""
-        big = f"/assets/h2h/drivers/{code.lower()}-l-b.webp"; big = f'<img src="{big}" alt="{e(full)}, drawn as a cartoon" width="226" height="226">' if os.path.exists(ROOT + big) else ""
-        body = f"""<div class="hb" data-n="{d["no"]}" style="--t:{tc(d["team"])}"><div><h1>{e(full)}</h1>
-<p class="sub">#{d["no"]} · {team_link(d["team"])} · {e(NATIONS.get(d["nat"], d["nat"]))}</p></div>{big}</div>
-<p class="lead">{lead}</p>
-<div class="tiles"><div class="tile"><span>Championship</span><b>P{pos}</b></div><div class="tile"><span>Points</span><b>{d["pts"]}</b></div><div class="tile"><span>GP wins</span><b>{wins.get(code, 0)}</b></div><div class="tile"><span>Sprint wins</span><b>{swins.get(code, 0)}</b></div><div class="tile"><span>Gap to leader</span><b>{"—" if pos == 1 else "+" + str(leader["pts"] - d["pts"])}</b></div></div>
-<h2>{YEAR} season in numbers</h2>
-<ul>{"".join(f"<li>{x}.</li>" for x in facts)}</ul>
-{points_chart([(tc(d["team"]), [x[3] for x in SS["rows"]])], f"{full}: points scored at each round of {YEAR}")}
-{h2h_html}
-<h2>{YEAR} season, race by race</h2>
-<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Qualified</th><th class="n">Finished</th><th class="n">Points</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="note" style="margin-top:10px">Points include sprint points. <a href="/formula-1-standings-{YEAR}/">See the full {YEAR} standings</a>.</p>
-{car_html}"""
+        table = (f'<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Qualified</th><th class="n">Finished</th><th class="n">Points</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                 f'<p class="note" style="margin-top:10px">Points include sprint points. <a href="/formula-1-standings-{YEAR}/">See the full {YEAR} standings</a>.</p>')
+        about = f'<p>{lead}</p><ul>{"".join(f"<li>{x}.</li>" for x in facts)}</ul>{car_html}'
+        body = DP.driver_body(A, SEASON, D, C, d, pos, tm, h2h, tc, dslug, tslug, NATIONS, YEAR, champ_now, CAR or {}, (HIST or {}).get("drivers", {}).get(code), about, table)
         ld = {"@context": "https://schema.org", "@type": "Person", "name": full, "nationality": NATIONS.get(d["nat"], d["nat"]),
               "jobTitle": "Racing driver", "memberOf": {"@type": "SportsTeam", "name": d["team"], "sport": "Formula 1"}, "url": f"{SITE}/drivers/{dslug[code]}/"}
         car_desc = (f" Career: {CAR['starts']} starts, {CAR['wins']} wins, {CAR['podiums']} podiums, {CAR['poles']} poles" + (f", {len(CAR['titles'])} title{'s' if len(CAR['titles']) != 1 else ''}" if CAR["titles"] else "") + ", and his record against every team-mate.") if CAR else " Race-by-race qualifying and finishing positions."
         pages.append(page(f"/drivers/{dslug[code]}/", f"{full}: F1 {YEAR} results and career stats | {BRAND}",
                           f"{full} in the {YEAR} Formula 1 season: P{pos} with {d['pts']} point{'s' if d['pts'] != 1 else ''} for {d['team']}.{car_desc}",
-                          body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")], ld, extra_head=RP.CSS + CARDS_CSS,
+                          body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")], ld, extra_head=DHEAD,
                           og=OG.ensure(f"driver-{dslug[code]}", {"kicker": f"Driver · {YEAR} season", "title": [d["first"], d["last"]], "sub": f'{d["team"]} · #{d["no"]}',
                                                                   "number": d["no"], "accent": tc(d["team"]),
                                                                   "stats": [["Champ.", f"P{pos}"], ["Points", d["pts"]], ["Wins", wins.get(code, 0)], ["Podiums", SS["podiums"]]]})))
-    cards = "".join(f'<li><a class="dc" data-n="{d["no"]}" style="--t:{tc(d["team"])}" href="/drivers/{dslug[d["code"]]}/">{home_pic(d["code"].lower(), 112) or "<span></span>"}<div><b>{e(d["first"])}<br>{e(d["last"])}</b><small>{e(d["team"].replace(" F1 Team", ""))} · {e(NATIONS.get(d["nat"], d["nat"]))}</small><small><em>P{i} <i>{d["pts"]} points</i></em></small></div></a></li>' for i, d in enumerate(D, 1))
-    pages.append(page("/drivers/", f"F1 drivers {YEAR}: every driver, number and team | {BRAND}",
-                      f"All {len(D)} Formula 1 drivers in {YEAR}, with car numbers, teams, nationalities and championship points.",
-                      f'<h1>F1 drivers {YEAR}</h1><p class="sub">Every driver on the {YEAR} grid, in championship order.</p><ol class="cg">{cards}</ol>',
-                      [("Drivers", "/drivers/")], extra_head=CARDS_CSS))
+    pages.append(page("/drivers/", f"F1 drivers {YEAR}: standings, stats and share cards for every driver | {BRAND}",
+                      f"All {len(D)} Formula 1 drivers of {YEAR} by championship place or by team, with points, wins, podiums and poles, and a page of charts for each.",
+                      DP.index_body(A, SEASON, D, C, tc, dslug, tslug, lambda t: home_pic(car_name(t), 150), YEAR, champ_now),
+                      [("Drivers", "/drivers/")], extra_head=DHEAD))
+    write_json("data/driver-cards.json", DP.cards_json(A, SEASON, D, tc, dslug, NATIONS, YEAR, champ_now))
 
     # ---------- teams ----------
     for pos, (t, p) in enumerate(C, 1):
@@ -929,7 +927,7 @@ def main():
         pole = None
         if hv.get("Qualifying"):
             qd = sdata(hv["Qualifying"]); qm = {x["n"]: x["c"] for x in qd["drivers"]}
-            if qd["result"]: pole = qm.get(qd["result"][0][1])
+            if qd["result"]: pole = pole_at(r["rd"], qm.get(qd["result"][0][1]))
         write_json("api/last-race.json", {"round": lr["rd"], "total": total, "name": gp_long(lr), "short": lr["name"], "circuit": lr["circuit"], "place": lr["place"],
             "date": dd["date"], "laps": max((x[2] for x in dd["result"] if isinstance(x[2], int)), default=None), "podium": pod, "pole": pole,
             "fastestLap": {"code": lr.get("flBy"), "time": fmt_lap(lr["fl"])} if lr.get("fl") else None, "time": lr.get("time"),
@@ -1255,7 +1253,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
                 dm = {x["n"]: x["c"] for x in d["drivers"]}; top = [dm.get(x[1]) for x in d["result"][:3]]
                 if len(top) == 3 and all(top): pod = f', ahead of {drv(top[1])} and {drv(top[2])}'
             if have.get("Qualifying"):
-                q = sdata(have["Qualifying"]); qm = {x["n"]: x["c"] for x in q["drivers"]}; pc = qm.get(q["result"][0][1])
+                q = sdata(have["Qualifying"]); qm = {x["n"]: x["c"] for x in q["drivers"]}; pc = pole_at(cur["rd"], qm.get(q["result"][0][1]))
                 if pc: pole = f' {drv(pc)} had taken pole position.' if pc != cur["win"] else f' {e(next((x["last"] for x in A["DRIVERS"] if x["code"] == pc), pc))} started from pole position.'
             story = (f'<p>F1 last raced here in {YEAR}, at the <a href="{race_url(cur["rd"])}">{e(gp_long(cur))}</a>. {drv(cur["win"])} won for {e(cur["winTeam"])}{pod}.{pole}'
                      + (f' Read the <a href="{race_url(cur["rd"])}replay/">lap-by-lap story</a>.' if have.get("Race") else "") + "</p>")
@@ -2015,7 +2013,7 @@ def build_results(A, RACES, done, gp_long, race_url, drv, sess, sdata):
             pod = [dm.get(x[1]) for x in d["result"][:3]]
         if have.get("Qualifying"):
             d = sdata(have["Qualifying"]); dm = {x["n"]: x["c"] for x in d["drivers"]}
-            pole = dm.get(d["result"][0][1]) if d["result"] else None
+            pole = pole_at(r["rd"], dm.get(d["result"][0][1])) if d["result"] else None
         spr = A["SPRINT_WIN"].get(str(r["rd"]))
         rows.append(f'<tr><td class="pos">{r["rd"]}</td><td><a href="{race_url(r["rd"])}">{e(gp_long(r))}</a></td>{"".join(f"<td>{drv(c) if c else chr(8211)}</td>" for c in (pod + [None] * 3)[:3])}<td>{drv(pole) if pole else "–"}</td><td>{drv(spr[0]) if spr else ""}</td></tr>')
         items.append({"@type": "ListItem", "position": r["rd"], "url": SITE + race_url(r["rd"]), "name": f'{gp_long(r)} {YEAR}: won by {r.get("win") or "?"}'})
@@ -2054,7 +2052,7 @@ def build_stats(A, RACES, done, gp_long, race_url, drv, team_link, sess, sdata):
                 if ok and row[0] <= 3: add(c, "pod")
         if have.get("Qualifying"):
             d = sdata(have["Qualifying"]); dm = {x["n"]: x["c"] for x in d["drivers"]}
-            if d["result"]: add(dm.get(d["result"][0][1]), "pole")
+            if d["result"]: add(pole_at(r["rd"], dm.get(d["result"][0][1])), "pole")
         if r.get("flBy"): add(r["flBy"], "fl")
     for v in A["SPRINT_WIN"].values():
         if v[0] in S: S[v[0]]["spr"] += 1
@@ -2243,8 +2241,8 @@ def season_finish(A, D, C, RACES, N0, ds, gp_, full=False):
         gap = f'<small>−{d1["pts"] - d["pts"]}</small>' if full else ""
         return f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(d["code"].lower(), 64, f'<img src="{img(d)}" alt="" width="64" height="64" loading="lazy">')}<span><b>{e(d["first"])} {e(d["last"])}</b><small>{sub}</small></span><em>{d["pts"]}{gap}</em></a></li>'
     rows = "".join(row(i, d) for i, d in enumerate(D[1:10], 2)); n = len(D) - 10
-    more = f'''<li><button type="button" class="sf-r more" aria-expanded="false" aria-controls="sfRest" onclick="var l=document.getElementById('sfRest'),o=l.hidden;l.hidden=!o;this.setAttribute('aria-expanded',o);this.textContent=o?'Show the top 10 only':'See all {len(D)} drivers'">See all {len(D)} drivers</button></li>''' if n > 0 and not full else ""
-    rest = f'<ol class="sf-rest" id="sfRest" start="11" style="--n:{-(-n // 2)}"{"" if full else " hidden"}>{"".join(row(i, d) for i, d in enumerate(D[10:], 11))}</ol>' if n > 0 else ""
+    more = f'<li><a class="sf-r more" href="/drivers/">Show all {len(D)} drivers</a></li>' if n > 0 and not full else ""
+    rest = f'<ol class="sf-rest" id="sfRest" start="11" style="--n:{-(-n // 2)}"{"" if full else " hidden"}>{"".join(row(i, d) for i, d in enumerate(D[10:], 11))}</ol>' if n > 0 and full else ""
     trow = "".join(f'<li><a class="sf-r t p{i}" href="{turl(t)}" style="--t:{tcol(t)};--w:{max(2, p / t1[1] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(car(t), 104, '<svg aria-hidden="true"><use href="#pwCar"/></svg>')}<span><b>{e(sh(t))}</b><small>{" and ".join(e(d["last"]) for d in [x for x in D if x["team"] == t][:2])}</small></span><em>{p}</em></a></li>' for i, (t, p) in enumerate(C[1:], 2))
     sp = "".join(f'<i style="top:{8 + k * 11}%;animation-delay:-{(k * 37 % 100) / 100:.2f}s;animation-duration:{0.7 + (k * 23 % 50) / 100:.2f}s"></i>' for k in range(9))
     if full: share = ""

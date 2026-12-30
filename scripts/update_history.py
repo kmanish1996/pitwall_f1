@@ -64,7 +64,7 @@ def main():
             if not res:
                 continue  # not run yet
             races.append({"y": y, "rd": meta.get("round"), "gp": gp_name.get(meta.get("grandPrixId"), meta.get("grandPrixId")), "date": str(meta.get("date")),
-                          "res": res, "q": load(os.path.join(rdir, r, "qualifying-results.yml")) or [],
+                          "res": res, "q": load(os.path.join(rdir, r, "qualifying-results.yml")) or [], "g": load(os.path.join(rdir, r, "starting-grid-positions.yml")) or [],
                           "fl": load(os.path.join(rdir, r, "fastest-laps.yml")) or [],
                           "spr": load(os.path.join(rdir, r, "sprint-race-results.yml")) or [], "n_rounds": None})
     last = races[-1]
@@ -78,13 +78,14 @@ def main():
     complete = {y for y in years if season_rounds[y] and done_rounds[y] == season_rounds[y]}
 
     # the current grid: drivers and teams entered this season
-    ent = load(os.path.join(D, "seasons", str(cur), "entrants.yml")) or []
+    # (before a season starts, F1DB already lists next year's entries: keep everyone who raced in the last one too)
     grid_drivers, grid_teams = {}, {}
-    for e in ent:
-        grid_teams[e["constructorId"]] = e
-        for dv in e.get("drivers") or []:
-            if not dv.get("testDriver"):
-                grid_drivers[dv["driverId"]] = e["constructorId"]
+    for y in sorted({last["y"], cur}):
+        for e in load(os.path.join(D, "seasons", str(y), "entrants.yml")) or []:
+            grid_teams[e["constructorId"]] = e
+            for dv in e.get("drivers") or []:
+                if not dv.get("testDriver"):
+                    grid_drivers[dv["driverId"]] = e["constructorId"]
 
     champ_d, champ_c = {}, {}
     for y in complete:
@@ -105,7 +106,8 @@ def main():
                      "best": None, "bestN": 0, "first": None, "firstWin": None, "lastWin": None, "teams": [], "seasons": {}, "h2h": {}}
     S = {d: blank() for d in grid_drivers}
     for r in races:
-        pole = next((x["driverId"] for x in r["q"] if x.get("position") == 1), None)
+        # pole belongs to whoever starts first: with a grid penalty that is not always the fastest qualifier (Las Vegas 2026)
+        pole = next((x["driverId"] for x in (r["g"] or r["q"]) if x.get("position") == 1), None)
         flid = next((x["driverId"] for x in r["fl"] if x.get("position") == 1), None)
         qpos = {x["driverId"]: num(x.get("position")) for x in r["q"]}
         team_of = {}
@@ -203,7 +205,7 @@ def main():
                 if ps and ps[0] == 1: t["wins"] += 1
                 if ps[:2] == [1, 2]: t["oneTwos"] += 1
                 t["podiums"] += sum(1 for p in ps if p <= 3)
-                if any(x.get("position") == 1 and ok(x["constructorId"], r["y"]) for x in r["q"]): t["poles"] += 1
+                if any(x.get("position") == 1 and ok(x["constructorId"], r["y"]) for x in (r["g"] or r["q"])): t["poles"] += 1
                 if any(x.get("position") == 1 and ok(x["constructorId"], r["y"]) for x in r["fl"]): t["fl"] += 1
             t["titles"] = sorted(y for y, w in champ_c.items() if ok(w, y))
             # drivers' titles won in this team's car
@@ -219,9 +221,12 @@ def main():
                       "all": whole,
                       "seasons": [[y, *season_pos.get((y, "c:" + cid), (None, None))] for y in years if (y, "c:" + cid) in season_pos]}
 
+    code = {v["id"]: k for k, v in out_d.items()}
     data = {"source": "F1DB", "license": "CC BY 4.0", "url": "https://github.com/f1db/f1db", "version": version,
             "through": {"y": last["y"], "rd": last["rd"], "gp": last["gp"], "date": last["date"]},
-            "drivers": out_d, "teams": out_t}
+            "drivers": out_d, "teams": out_t,
+            # where each driver really started this season, penalties included: {round: {driver code: place}}
+            "grid": {"y": last["y"], "rounds": {str(r["rd"]): {code[x["driverId"]]: num(x.get("position")) for x in r["g"] if x["driverId"] in code} for r in races if r["y"] == last["y"] and r["g"]}}}
     p = os.path.join(ROOT, "data", "history.json")
     txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     old = open(p, encoding="utf-8").read() if os.path.exists(p) else None

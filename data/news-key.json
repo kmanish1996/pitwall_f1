@@ -1,0 +1,12 @@
+{
+ "_note": "Stories that still matter after they leave the 5-minute feed. Shown first in 'Big stories' on /news, newest or most important first. Write the text ourselves; link to the reporting. Remove one when it is no longer news.",
+ "stories": [
+  { "id": "gucci-alpine-2027", "h": "Gucci enters F1: Alpine becomes Gucci Racing Alpine in 2027",
+    "s": "Gucci takes over from BWT as Alpine's title sponsor. The deal was announced on 27 May 2026, and the FIA's 2027 entry list now carries the new name. The new car, the A527, is due to be shown on 17 February 2027.",
+    "t": "2026-12-23T12:00:00Z", "until": "2027-03-31", "teams": ["alpine"], "drivers": ["gasly", "colapinto"], "topic": "business", "car": "alpine", "bg": "linear-gradient(120deg,#0b0b0b,#2a2413 70%,#5c4a1c)",
+    "src": [ { "n": "Formula1.com", "u": "https://www.formula1.com/en/latest/article/gucci-announced-as-alpine-title-partner-for-2027-season.1nrLuAEzWMeTMVJsec79lw" },
+             { "n": "PlanetF1", "u": "https://www.planetf1.com/news/gucci-alpine-f1-title-sponsor-2027-confirmed" },
+             { "n": "RacingNews365", "u": "https://racingnews365.com/f1-team-name-change-confirmed-by-official-fia-entry-list-for-2027" },
+             { "n": "AutoGuide", "u": "https://www.autoguide.com/auto/motorsports/formula-1/gucci-is-going-formula-1-racing-because-reality-has-collapsed-44633497" } ] }
+ ]
+}

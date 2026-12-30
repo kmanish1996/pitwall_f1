@@ -121,4 +121,16 @@ console.log(`\nOK: ${stories.length} stories from ${r1.fresh} articles; feed ${J
   const got = st.m.get("stories"); assert.equal(got.length, 1); assert.deepEqual(got[0].teams, ["alpine"]); assert.equal(got[0].image.url, "https://cdn.racingnews365.com/a.jpg");
   console.log("RacingNews365 check: 1 of 3 items kept, with its picture");
 }
+// big stories outlive the ordinary ones, and search words come from every outlet's version
+{
+  const st = memStore(), DAYMS = 864e5, now = Date.parse("2026-12-30T12:00:00Z");
+  const mk = (id, days, n, title, ex = "") => ({ id, headline: title, summary: null, by: null, image: null, teams: ["alpine"], drivers: [], topic: "other", major: false, published: now - days * DAYMS, updated: now - days * DAYMS,
+    sources: Array.from({ length: n }, (_, i) => ({ sid: "s" + i, name: "S" + i, url: `https://example.com/${id}/${i}`, title, excerpt: ex, published: now - days * DAYMS })) });
+  await st.set("stories", [mk("a", 8, 4, "Alpine sets date to reveal new 2027 Gucci livery"), mk("b", 40, 3, "An old big story"), mk("c", 70, 5, "A very old big story"), mk("d", 12, 1, "An old small story"), mk("e", 3, 1, "FIA confirm name change for F1 team", "The French squad will race as Gucci Racing Alpine.")]);
+  await runIngest({ store: st, card: null, sources: [], now, log: () => {}, fetchFn: async () => new Response("") });
+  const f = st.m.get("feed").stories;
+  assert.deepEqual(f.map((s) => s.id).sort(), ["a", "b", "e"], "big stories stay 60 days, small ones 10");
+  assert.ok(f.find((s) => s.id === "e").k.includes("gucci"), "a name from the article is searchable");
+  console.log("keeping check: big stories stay, small ones go, search words found");
+}
 if (cardsFile) fs.writeFileSync(new URL("../tests/news/feed.json", import.meta.url), JSON.stringify(feed, null, 1));

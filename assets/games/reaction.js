@@ -55,14 +55,30 @@
 .rxg-lb .first{min-height:74px;margin-bottom:8px;color:#2B1D00;background:linear-gradient(110deg,#FFE28A,#F5B921 45%,#FFD95E 70%,#D99A0B);grid-template-columns:46px minmax(0,1fr) auto}.rxg-lb .first>i{color:#2B1D00}.rxg-lb .first svg{display:block;width:36px;height:36px;fill:#2B1D00}.rxg-lb .first>span{font:800 26px/1.1 var(--fdx)}.rxg-lb .first>b{font-size:30px;font-weight:900}
 .rxg-lb .me:not(.first){background:rgba(225,6,0,.22);box-shadow:inset 0 0 0 1px rgba(255,80,70,.6)}.rxg-lb em{font:700 12px var(--fbx);padding:1px 7px;border-radius:4px;margin-left:7px;vertical-align:2px}.rxg-lb .you{background:#fff;color:#111}.rxg-lb .cpu{font-size:11px;padding:0 5px;border:1px solid rgba(255,255,255,.3);color:var(--dim)}.rxg-lb .first .cpu{border-color:rgba(43,29,0,.5);color:#2B1D00}
 .rxg-lb .bot{min-height:32px;margin:3px 0;border-radius:0;border-block:1px dashed rgba(255,201,60,.45);color:var(--gold);font-size:14px}.rxg-lb .bot>b{font-size:16px}.rxg-lb .open{color:var(--dim);display:block;padding:10px;font-size:15px;line-height:1.5}
+.rxg-bo{display:flex;align-items:center;gap:6px;text-align:left}.rxg-bo picture{line-height:0;flex:none}.rxg-bo img{display:block;width:150px;height:auto;transform-origin:50% 100%}.rxg-say{position:relative;margin-left:8px;max-width:190px;padding:11px 15px;border-radius:14px;background:#fff;color:#0A0C11;font:700 18px/1.25 var(--fbx)}.rxg-say::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:11px solid #fff}
+.rxg-go{display:flex;align-items:center;justify-content:center;gap:14px 30px}.rxg-go .rxg-bo{flex:none}.rxg-go .rxg-say{width:170px;flex:none;box-sizing:border-box}.rxg-go .rxg-bo img{width:128px}.rxg-stage[data-s="arm"] .rxg-bo img,.rxg-stage[data-s="go"] .rxg-bo img{width:128px}.rxg-stage[data-s="go"] .rxg-say{background:#04220F;color:#fff}.rxg-stage[data-s="go"] .rxg-say::before{border-right-color:#04220F}
+.rxg-res .rxg-bo{margin-bottom:-6px}.rxg-bo[data-k="beat"] img,.rxg-bo[data-k="same"] img{animation:rxgJump .5s cubic-bezier(.3,0,.4,1) 6 alternate}.rxg-bo[data-k="beat"] .rxg-say,.rxg-bo[data-k="same"] .rxg-say{background:#FFC93C}.rxg-bo[data-k="beat"] .rxg-say::before,.rxg-bo[data-k="same"] .rxg-say::before{border-right-color:#FFC93C}.rxg-bo[data-k="close"] img{animation:rxgNod .28s ease-in-out 6 alternate}.rxg-bo[data-k="early"] img{animation:rxgShake .13s linear 7 alternate}
+@keyframes rxgJump{from{transform:none}to{transform:translateY(-20px) scale(1.04)}}@keyframes rxgNod{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes rxgShake{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.rxg-cf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.rxg-cf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;animation:rxgFall 2.5s linear forwards}@keyframes rxgFall{0%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(720px) rotate(620deg)}}
 @keyframes rxgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.rxg-res{animation:rxgIn .3s ease-out}
-@media (prefers-reduced-motion:reduce){.rxg-res,.rxg-fire{animation:none}}
+@media (prefers-reduced-motion:reduce){.rxg-res,.rxg-fire,.rxg-bo img{animation:none!important}}
 @media (max-width:1020px){.rxg{grid-template-columns:minmax(0,1fr)}.rxg-main{display:contents}.rxg-lb{order:1}.rxg-info{order:2}}
-@media (max-width:640px){.rxg-lb .first{grid-template-columns:36px minmax(0,1fr) auto}.rxg-lb .first svg{width:30px;height:30px}.rxg-lb .first>span{font-size:22px;white-space:normal}.rxg-lb .first>b{font-size:26px}.rxg-stage{min-height:min(620px,calc(100svh - 96px));padding:18px 12px;gap:15px;margin-inline:-8px}.rxg-how{grid-template-columns:1fr;gap:8px}.rxg-how li{flex-direction:row;align-items:center;gap:14px;padding:9px 13px}.rxg-pic{width:92px;height:36px;flex:none;gap:4px}.rxg-pic u{width:12px;height:12px}.rxg-pic svg{width:32px;height:32px;margin-left:0}.rxg-pic .off:nth-child(n+4){display:none}.rxg-how b{font-size:19px}.rxg-how span{font-size:14px;margin-top:2px}.rxg-key{display:none}.rxg-b.start{width:100%}.rxg-info{grid-template-columns:1fr}.rxg-share{grid-template-columns:1fr 1fr}.rxg-res p{font-size:17px}.rxg-l i{width:clamp(34px,10.6vw,48px)}}`;
+@media (max-width:640px){.rxg-lb .first{grid-template-columns:36px minmax(0,1fr) auto}.rxg-lb .first svg{width:30px;height:30px}.rxg-lb .first>span{font-size:22px;white-space:normal}.rxg-lb .first>b{font-size:26px}.rxg-stage{min-height:min(620px,calc(100svh - 96px));padding:18px 12px;gap:15px;margin-inline:-8px}.rxg-how{grid-template-columns:1fr;gap:8px}.rxg-how li{flex-direction:row;align-items:center;gap:14px;padding:9px 13px}.rxg-pic{width:92px;height:36px;flex:none;gap:4px}.rxg-pic u{width:12px;height:12px}.rxg-pic svg{width:32px;height:32px;margin-left:0}.rxg-pic .off:nth-child(n+4){display:none}.rxg-how b{font-size:19px}.rxg-how span{font-size:14px;margin-top:2px}.rxg-key{display:none}.rxg-b.start{width:100%}.rxg-go{width:100%;gap:14px;flex-direction:column-reverse}.rxg-go .rxg-say{width:auto}.rxg-bo img{width:104px}.rxg-stage[data-s="arm"] .rxg-bo img,.rxg-stage[data-s="go"] .rxg-bo img{width:104px}.rxg-say{font-size:16px;padding:9px 13px}.rxg-info{grid-template-columns:1fr}.rxg-share{grid-template-columns:1fr 1fr}.rxg-res p{font-size:17px}.rxg-l i{width:clamp(34px,10.6vw,48px)}}`;
   var HAND = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 17V7.5a2.2 2.2 0 0 1 4.4 0V15l6 1.3a2.6 2.6 0 0 1 2 3l-1 5.2A4 4 0 0 1 20.5 28h-5a4 4 0 0 1-3.2-1.6L7.7 20a2 2 0 0 1 3-2.6z"/><path d="M8.5 9A6.8 6.8 0 0 1 22 9"/></svg>';
   var CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h3v3a4 4 0 0 1-4.1 4A5.2 5.2 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5.2 5.2 0 0 1 7.1 12 4 4 0 0 1 3 8V5h3zm0 4H5v1a2 2 0 0 0 1.2 1.8zm12 0v2.8A2 2 0 0 0 19 8V7z"/></svg>';
 
   var FIRE = '<svg class="rxg-fire" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF5A1F" d="M12.5 1.5c.6 3.600 4.200 5.600 5.700 9.200 1.900 4.700-.900 11.300-6.200 11.300S4 17.600 4.600 13.300c.3-2.300 1.600-3.700 2.600-5.300.5 1.300 1.100 2 2 2.500.1-3.500 1-6.600 3.300-9z"/><path fill="#FFC93C" d="M12.300 11c.4 2 2.900 3.200 2.900 6.200 0 2.200-1.400 3.800-3.200 3.800s-3.300-1.400-3.300-3.500c0-1.500.8-2.500 1.500-3.300.3.700.7 1.100 1.200 1.300 0-1.700.2-3.200.9-4.500z"/></svg>';
+
+  // Bottas in the box: cheers before and during a go, then reacts to the time. (A cartoon with our own words, not quotes.)
+  var SAY = { ready: ["Come on! Beat my 0.201!", "Think you're quicker than me?", "Ready? Show me your start!"], arm: ["Come on!", "You got this!", "Wait for it…"], go: ["Go! Go! Go!"],
+    beat: ["You beat me! Wow!", "Faster than me? Respect!", "0.201 is history. Well done!"], same: ["We're level! What a start!"], close: ["So close! One more go!", "Nearly had me there!", "Just behind me. Again!"],
+    good: ["Quick hands! Keep going.", "Nice one. You're getting close."], ok: ["Good start. You've got more in you!", "Not bad! Now go again."], far: ["Don't give up. Go again!", "Shake it off. You can do this!", "Eyes on the last light. Try again!"],
+    early: ["Easy! Wait for the lights."], miss: ["Hello? Tap when it goes green!"] };
+  function pick(k) { var a = SAY[k], i = Math.floor(Math.random() * a.length); if (a.length > 1 && a[i] === S.said) i = (i + 1) % a.length; return (S.said = a[i]); }
+  function bottas(k, say) { return '<div class="rxg-bo" data-k="' + k + '"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/assets/drivers/bot-s.webp"><img src="/assets/drivers/bot.webp" alt="" width="150" height="150"></picture><span class="rxg-say">' + esc(say) + "</span></div>"; }
+  function talk(k, t) { var b = $(".rxg-bo"); if (!b) return; b.dataset.k = k; b.querySelector(".rxg-say").textContent = t; }
+  function grade(ms) { ms = Math.round(ms); return ms === BOTTAS ? "same" : ms < BOTTAS ? "beat" : ms < 230 ? "close" : ms < 260 ? "good" : ms < 330 ? "ok" : "far"; }
+  function confetti() { if (matchMedia("(prefers-reduced-motion:reduce)").matches) return ""; var h = "", c = ["#FFC93C", "#E10600", "#2FE08A", "#4EA8FF", "#fff"]; for (var i = 0; i < 46; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;background:" + c[i % 5] + ";animation-delay:" + (Math.random() * .9).toFixed(2) + "s;animation-duration:" + (1.8 + Math.random() * 1.6).toFixed(2) + 's"></i>'; return '<div class="rxg-cf" aria-hidden="true">' + h + "</div>"; }
 
   function draw() {
     el.innerHTML = '<div class="rxg"><div class="rxg-main"><div class="rxg-stage" tabindex="0" data-s="ready" aria-label="F1 reaction test"></div><div class="rxg-info"><section class="rxg-card" data-r="me"></section><section class="rxg-card"><h3>The time to beat: 0.201</h3><p>At the 2017 Austrian Grand Prix, Valtteri Bottas got away so fast that rivals called it a jump start. The FIA checked, found he had reacted in 0.201 seconds, and let his win stand.</p><p>His time ran until the car moved. Yours runs until your tap. Most people take about 0.25 seconds.</p></section></div></div><section class="rxg-card rxg-lb" aria-label="Leaderboard"></section></div>';
@@ -75,7 +91,7 @@
     stage("ready", lamps(0) + '<ol class="rxg-how"><li><div class="rxg-pic"><em class="b" style="font-style:normal">START</em></div><div><b>1. Press Start</b><span>Five red lights come on, one by one.</span></div></li>'
       + '<li><div class="rxg-pic"><u></u><u></u><u></u><u></u><u></u></div><div><b>2. Wait</b><span>Don\'t tap while the lights are red.</span></div></li>'
       + '<li><div class="rxg-pic"><u class="off"></u><u class="off"></u><u class="off"></u><u class="off"></u><u class="off"></u>' + HAND + '</div><div><b>3. Lights out? Tap!</b><span>Tap anywhere on the screen' + (touch ? "" : ", or press Space") + ", as fast as you can.</span></div></li></ol>"
-      + '<button type="button" class="rxg-b p start" data-a="start">Start</button><div class="rxg-key">or press <kbd>Space</kbd></div>');
+      + '<div class="rxg-go">' + bottas("ready", pick("ready")) + '<button type="button" class="rxg-b p start" data-a="start">Start</button></div><div class="rxg-key">or press <kbd>Space</kbd></div>');
   }
 
   // ------------------------------------------------ one go
@@ -83,19 +99,19 @@
   function start() {
     clear(); S.res = S.claim = S.pic = null; S.n++; S.began = performance.now(); var n = S.n;
     S.ticket = post({ a: "start" }).then(function (r) { return r.k || null; }).catch(function () { return null; });
-    stage("arm", lamps(0) + '<div class="rxg-big" role="status">Wait</div><div class="rxg-sub">Don\'t tap yet. When all the red lights go out, tap anywhere.</div>');
+    stage("arm", lamps(0) + '<div class="rxg-big" role="status">Wait</div><div class="rxg-sub">Don\'t tap yet. When all the red lights go out, tap anywhere.</div>' + bottas("arm", SAY.arm[0]));
     var st = $(".rxg-stage"), r = st.getBoundingClientRect(); var hd = document.querySelector("header,.strip"), top = 14 + (hd && /sticky|fixed/.test(getComputedStyle(hd).position) ? hd.offsetHeight + 24 : 0);
     if (r.top < top || r.bottom > innerHeight) scrollTo(0, scrollY + r.top - top); // the whole box, just below the menu
-    for (var i = 1; i <= 5; i++) (function (i) { S.timers.push(setTimeout(function () { lit(i); if (i === 5) { S.hold = 200 + Math.random() * 2800; S.timers.push(setTimeout(function () { requestAnimationFrame(function () { if (S.st !== "arm" || S.n !== n) return; go(); }); }, S.hold)); } }, i * 1000)); })(i);
+    for (var i = 1; i <= 5; i++) (function (i) { S.timers.push(setTimeout(function () { lit(i); if (i === 3) talk("arm", SAY.arm[1]); if (i === 5) { talk("arm", SAY.arm[2]); S.hold = 200 + Math.random() * 2800; S.timers.push(setTimeout(function () { requestAnimationFrame(function () { if (S.st !== "arm" || S.n !== n) return; go(); }); }, S.hold)); } }, i * 1000)); })(i);
   }
   function go() {
-    lit(0); S.st = "go"; var st = $(".rxg-stage"); st.dataset.s = "go"; $(".rxg-big").textContent = "Tap now!"; $(".rxg-sub").textContent = "Lights out!"; S.t0 = performance.now();
+    lit(0); S.st = "go"; var st = $(".rxg-stage"); st.dataset.s = "go"; $(".rxg-big").textContent = "Tap now!"; $(".rxg-sub").textContent = "Lights out!"; talk("go", SAY.go[0]); S.t0 = performance.now();
     S.timers.push(setTimeout(function () { if (S.st === "go") foul("Did you miss it?", "The lights went out and the box turned green. That's when you tap, anywhere on the screen.", false); }, MAXWAIT));
   }
   var MAXWAIT = 3000;
   function foul(h, p, count) {
     clear(); if (count) { S.hist.unshift({ js: 1 }); S.hist = S.hist.slice(0, 8); mine(); }
-    stage("early", '<div class="rxg-res"><div class="rxg-big" style="color:#FF5A4F">' + esc(h) + "</div><p>" + p + '</p><div class="rxg-act"><button type="button" class="rxg-b p" data-a="start">Try again</button></div></div>'); S.lock = performance.now() + 350;
+    stage("early", '<div class="rxg-res">' + bottas(count ? "early" : "miss", pick(count ? "early" : "miss")) + '<div class="rxg-big" style="color:#FF5A4F">' + esc(h) + "</div><p>" + p + '</p><div class="rxg-act"><button type="button" class="rxg-b p" data-a="start">Try again</button></div></div>'); S.lock = performance.now() + 350;
   }
   function tap(at) {
     var now = at || performance.now();
@@ -104,7 +120,7 @@
     var ms = now - S.t0; clear();
     if (ms < 0) { foul("Too early!", "You tapped just before the lights went out. That's a jump start.", true); return; }
     var pb = S.best === null || ms < S.best; if (pb) { S.best = ms; LS.set("pw_rx_best", ms.toFixed(1)); }
-    S.last = ms; S.hist.unshift({ ms: ms, pb: pb }); S.hist = S.hist.slice(0, 8); mine(); S.lock = performance.now() + 350; result(pb); track("play/reaction-test");
+    S.last = ms; S.hist.unshift({ ms: ms, pb: pb }); S.hist = S.hist.slice(0, 8); mine(); S.lock = performance.now() + 350; S.g = grade(ms); S.line = pick(S.g); S.party = S.g === "beat" || S.g === "same" ? confetti() : ""; result(pb); track("play/reaction-test");
     var n = S.n, hold = S.hold; S.ticket.then(function (k) { if (!k) throw 0; return post({ a: "result", k: k, id: pid(), ms: ms, hold: Math.round(hold) }); }).then(function (r) {
       if (r.error) throw 0; S.board = r.board; boardDraw(); if (S.n !== n || S.st !== "done") return; S.res = r; S.claim = r.claim || null; result(pb); }).catch(function () { if (S.n === n && S.st === "done") { S.res = { off: 1 }; result(pb); } });
   }
@@ -124,7 +140,7 @@
   }
   function result(pb) {
     var w = words(pb), form = S.claim ? '<form class="rxg-form" novalidate><label for="rxgName">Add your name to the leaderboard</label><div class="rxg-row"><input class="rxg-in" id="rxgName" name="nickname" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your racing name" value="' + esc(LS.get("pw_rx_name") || "") + '"><button class="rxg-b p" type="submit">Save</button></div><div class="rxg-err" role="alert" hidden></div><small>Everyone can see it, so use a nickname, not your full name.</small></form>' : "";
-    stage("done", '<div class="rxg-res ' + w[2] + '"><div class="rxg-time">' + sec(S.last) + "<small>s</small></div><h3>" + w[0] + '</h3><p aria-live="polite">' + w[1] + "</p>" + form + '<div class="rxg-act"><button type="button" class="rxg-b' + (S.claim ? "" : " p") + '" data-a="start">Try again</button><button type="button" class="rxg-b" data-a="share">Share</button></div><div data-r="share" class="rxg-share" hidden></div></div>');
+    stage("done", S.party + '<div class="rxg-res ' + w[2] + '">' + bottas(S.g, S.line) + '<div class="rxg-time">' + sec(S.last) + "<small>s</small></div><h3>" + w[0] + '</h3><p aria-live="polite">' + w[1] + "</p>" + form + '<div class="rxg-act"><button type="button" class="rxg-b' + (S.claim ? "" : " p") + '" data-a="start">Try again</button><button type="button" class="rxg-b" data-a="share">Share</button></div><div data-r="share" class="rxg-share" hidden></div></div>');
     var f = $(".rxg-form"); if (f) f.addEventListener("submit", save);
   }
   var ERR = { name_short: "Use at least 2 letters.", name_long: "Use 16 letters or fewer.", name_chars: "Use letters, numbers, spaces and . _ - only.", name_private: "Leave out phone numbers and links.", name_blocked: "Please choose a different name.", name_taken: "That name is already on the list. Add a letter or number.", expired: "This took too long to save. Play again to get on the list.", beaten: "Someone just took the last place with a quicker time. Have another go!" };
