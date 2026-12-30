@@ -5,7 +5,7 @@
 // Storage (one Netlify Blobs store called "news"; each key holds one JSON document):
 //   state    { v, seeded, seen: {urlKey: firstSeenMs}, queue: [Item], src: {sourceId: SourceHealth},
 //              usage: {day, calls}, pushes: [ms], runs }
-//   stories  [Story]   the last 7 days, newest first, at most 600
+//   stories  [Story]   the last 10 days, newest first, at most 700; stories three or more outlets covered stay 60 days
 //   feed     { updated, sources: [{id, name, ok, lastOk}], stories: [Card] }   what /api/news serves
 //
 // Item   { key, sid, source, url, title, excerpt, image, published, firstSeen, cats, tries }
@@ -20,7 +20,7 @@ export const TEAMS = [
   { id: "mclaren", name: "McLaren", color: "#F47600", words: ["mclaren", "stella", "zak brown", "woking"] },
   { id: "red-bull", name: "Red Bull", color: "#4781D7", words: ["red bull", "mekies", "milton keynes"] },
   { id: "aston-martin", name: "Aston Martin", color: "#229971", words: ["aston martin", "aston", "newey", "wheatley", "cowell", "silverstone factory"] },
-  { id: "alpine", name: "Alpine", color: "#00A1E8", words: ["alpine", "enstone", "briatore"] },
+  { id: "alpine", name: "Alpine", color: "#00A1E8", words: ["alpine", "enstone", "briatore"], also: ["gucci"] },
   { id: "williams", name: "Williams", color: "#1868DB", words: ["williams", "vowles"] },
   { id: "racing-bulls", name: "Racing Bulls", color: "#6C98FF", words: ["racing bulls", "vcarb", "faenza"] },
   { id: "haas", name: "Haas", color: "#9C9FA2", words: ["haas", "komatsu"] },
@@ -170,7 +170,7 @@ export function entities(text) {
   const t = " " + fold(text).replace(/[^a-z0-9]+/g, " ") + " ";
   const teams = new Set(), drivers = new Set();
   for (const d of DRIVERS) if (t.includes(" " + d.id + " ")) { drivers.add(d.id); }
-  for (const tm of TEAMS) if (tm.words.some((w) => t.includes(" " + w + " "))) teams.add(tm.id);
+  for (const tm of TEAMS) if (tm.words.concat(tm.also || []).some((w) => t.includes(" " + w + " "))) teams.add(tm.id);
   return { teams: [...teams], drivers: [...drivers] };
 }
 export function isF1(item) {
@@ -430,7 +430,7 @@ export async function readSource(src, health, fetchFn) {
  *   send   async (story) -> void, called for each new major story (the push)
  */
 export async function runIngest({ store, fetchFn, card = null, send = null, sources, now = Date.now(), log = console.log,
-                                  budgetMs = 21000, perRun = 24, dailyCap = 600, maxAgeMs = 3 * DAY, keepMs = 7 * DAY, windowMs = WINDOW }) {
+                                  budgetMs = 21000, perRun = 24, dailyCap = 600, maxAgeMs = 3 * DAY, keepMs = 10 * DAY, bigMs = 60 * DAY, windowMs = WINDOW }) {
   const t0 = Date.now(), left = () => budgetMs - (Date.now() - t0);
   const state = (await store.get("state")) || { v: 1, seeded: false, seen: {}, queue: [], src: {}, usage: { day: "", calls: 0 }, pushes: [], runs: 0 };
   let stories = (await store.get("stories")) || [];
@@ -543,7 +543,9 @@ export async function runIngest({ store, fetchFn, card = null, send = null, sour
   const isNew = (s) => now - s.updated < 3 * DAY, before = stories.length;
   stories = joinStories(stories.filter(isNew)).concat(stories.filter((s) => !isNew(s)));
   report.joined = before - stories.length;
-  stories = stories.filter((s) => now - s.updated < keepMs).sort((a, b) => b.published - a.published).slice(0, 600);
+  // a story several outlets covered is still worth finding weeks later (Gucci and Alpine fell off the page after a week)
+  stories = stories.filter((s) => now - s.updated < (isBig(s) ? Math.max(bigMs, keepMs) : keepMs)).sort((a, b) => b.published - a.published);
+  let small = 0; stories = stories.filter((s) => isBig(s) || ++small <= 700);
   state.pushes = (state.pushes || []).filter((t) => now - t < DAY);
   const pushes = [];
   for (const s of stories) {
@@ -563,11 +565,13 @@ export async function runIngest({ store, fetchFn, card = null, send = null, sour
   return report;
 }
 
+export const isBig = (s) => !!s.major || s.sources.length >= 3;
 export function buildFeed(stories, sources, state, now, summaries) {
   return {
     updated: new Date(now).toISOString(), summaries,
     sources: sources.map((s) => ({ id: s.id, name: s.name, home: s.home, ok: !!(state.src[s.id] && state.src[s.id].ok), lastOk: (state.src[s.id] && state.src[s.id].lastOk) || null })),
-    stories: stories.filter((s) => s.summary || !summaries || s.sources.length > 1 || now - s.updated > 30 * 60e3).slice(0, 300).map(toCard),
+    // the newest 300, then every older big story that is still kept
+    stories: stories.filter((s) => s.summary || !summaries || s.sources.length > 1 || now - s.updated > 30 * 60e3).filter((s, i) => i < 300 || isBig(s)).map(toCard),
   };
 }
 export const toCard = (s) => ({
@@ -576,4 +580,15 @@ export const toCard = (s) => ({
   t: new Date(s.published).toISOString(), up: new Date(s.updated).toISOString(),
   teams: s.teams, drivers: s.drivers, topic: s.topic, major: !!s.major,
   src: s.sources.map((x) => ({ n: x.name, u: x.url })),
+  k: searchWords(s),
 });
+/** What the page's search box looks through besides the headline: the outlets' own headlines and the names in their
+ *  excerpts, so "gucci" finds "FIA confirm name change for F1 team after $150M deal". */
+export function searchWords(s) {
+  const seen = fold(s.headline), out = new Set();
+  for (const x of s.sources) {
+    if (fold(x.title) !== seen) fold(x.title).replace(/[^a-z0-9]+/g, " ").split(" ").forEach((w) => w.length > 2 && !seen.includes(w) && out.add(w));
+    names(x.excerpt || "").forEach((w) => !seen.includes(w) && out.add(w));
+  }
+  return [...out].slice(0, 40).join(" ");
+}

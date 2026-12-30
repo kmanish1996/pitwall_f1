@@ -1,5 +1,5 @@
 // /api/news: the F1 News feed for the app.
-//   GET /api/news                      latest stories (up to 300)
+//   GET /api/news                      latest 300 stories, then older big ones
 //   GET /api/news?team=ferrari         one team's stories      &driver=hamilton  &topic=rumour  &top=1 (3+ outlets)
 //   GET /api/news?limit=20&before=ISO  paging
 //   GET /api/news?health=1             each outlet's last read: ok, last success, last error (not cached)
@@ -28,7 +28,7 @@ export default async (req) => {
   if (topic) list = list.filter((s) => s.topic === topic);
   if (q.get("top")) list = list.filter((s) => s.major || s.src.length >= 3);
   if (Number.isFinite(before)) list = list.filter((s) => Date.parse(s.t) < before);
-  const limit = Math.max(1, Math.min(300, +q.get("limit") || 300)), page = list.slice(0, limit);
+  const limit = Math.max(1, Math.min(600, +q.get("limit") || 600)), page = list.slice(0, limit);
   return json({ updated: feed.updated, summaries: feed.summaries, sources: feed.sources, stories: page,
                 next: list.length > limit ? page[page.length - 1].t : null }, true);
 };

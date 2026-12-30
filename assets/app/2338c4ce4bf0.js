@@ -1767,7 +1767,7 @@ function setRouteMeta(h){const m=h?routeMeta(h):null;document.title=m?`${m.t} ·
 const NW_TEAMS=[["mercedes","Mercedes","#00D7B6"],["ferrari","Ferrari","#ED1131"],["mclaren","McLaren","#F47600"],["red-bull","Red Bull","#4781D7"],
   ["aston-martin","Aston Martin","#229971"],["alpine","Alpine","#00A1E8"],["williams","Williams","#1868DB"],["racing-bulls","Racing Bulls","#6C98FF"],
   ["haas","Haas","#9C9FA2"],["audi","Audi","#C9CED3"],["cadillac","Cadillac","#D4B26A"]];
-const NW={data:null,at:0,shown:18,f:"all",timer:0,pending:null,focus:null,busy:false};
+const NW={q:"",key:[],data:null,at:0,shown:18,f:"all",timer:0,pending:null,focus:null,busy:false};
 const nwEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const nwHref=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return""}};
 function nwAgo(t){const s=(Date.now()-Date.parse(t))/1e3;if(s<90)return"just now";const m=Math.round(s/60);if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+(h===1?" hour ago":" hours ago");const d=Math.round(h/24);if(d<7)return d+(d===1?" day ago":" days ago");return new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"})}
@@ -1787,6 +1787,17 @@ function nwCard(s,lead){
       <div class="nw-src">Sources: ${src.map(x=>`<a href="${nwEsc(nwHref(x.u))}" target="_blank" rel="noopener">${nwEsc(x.n)}</a>`).join("")}</div>
     </div></article>`;
 }
+// stories that matter for longer than a week: our own short list (data/news-key.json), then the ones most outlets covered
+function nwBig(){
+  const box=$("#nwBig");if(!box)return;const show=NW.f==="all"&&!NW.q,day=864e5,now=Date.now();
+  const L=NW.key.concat(((NW.data&&NW.data.stories)||[]).filter(s=>s.src.length>=3&&now-Date.parse(s.t)>1.5*day&&now-Date.parse(s.t)<45*day).sort((a,b)=>b.src.length-a.src.length||Date.parse(b.t)-Date.parse(a.t))).slice(0,8);
+  box.hidden=!show||!L.length;if(box.hidden)return;
+  box.innerHTML=`<h3>Big stories you may have missed</h3><div class="nw-row">${L.map(s=>{const tm=NW_TEAMS.find(t=>t[0]===s.teams[0]),go=s.src[0]?nwHref(s.src[0].u):"",key=!!s.car;
+    const pic=key?`<img class="nw-car" src="/assets/home/car-${nwEsc(s.car)}-s.webp" alt="" loading="lazy">`:s.img&&nwHref(s.img.u)?`<img src="${nwEsc(nwHref(s.img.u))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+    return `<article class="nw-b${key?" nw-key":""}" data-id="${nwEsc(s.id)}" style="--tc:${tm?tm[2]:"var(--red)"}"><div class="nw-bp"${s.bg?` style="background:${nwEsc(s.bg)}"`:""}>${pic}</div><div class="nw-bt"><small>${nwEsc(tm?tm[1]:"Formula 1")}${key?"":" · "+s.src.length+" outlets"}</small><h4><a href="${nwEsc(go)}" target="_blank" rel="noopener">${nwEsc(s.h)}</a></h4>${s.s?`<p>${nwEsc(s.s)}</p>`:""}${key?`<p class="nw-bs">${s.src.map(x=>`<a href="${nwEsc(nwHref(x.u))}" target="_blank" rel="noopener">${nwEsc(x.n)}</a>`).join("")}</p>`:""}</div></article>`}).join("")}</div>`;
+}
+const nwFold=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const nwHit=(s,q)=>{const t=nwFold([s.h,s.s,s.k,s.teams.join(" "),s.drivers.join(" "),s.src.map(x=>x.n+" "+x.u.replace(/^https?:\/\/[^/]+/,"").replace(/[^a-z0-9]+/gi," ")).join(" ")].join(" "));return q.split(/\s+/).every(w=>t.includes(w))};
 function nwFilters(){
   const box=$("#nwFilters");if(!box)return;const L=(NW.data&&NW.data.stories)||[],n=f=>L.filter(s=>nwIs(s,f)).length;
   const chip=(f,label,c,cls)=>`<button type="button" class="nw-chip${cls?" "+cls:""}${NW.data&&!n(f)?" nw-zero":""}" data-f="${f}" aria-pressed="${NW.f===f}"${c?` style="--c:${c}"`:""}>${c?"<i></i>":""}${label}${NW.data?` <small>${n(f)}</small>`:""}</button>`;
@@ -1795,13 +1806,14 @@ function nwFilters(){
 function nwRender(){
   const feed=$("#nwFeed");if(!feed)return;
   if(!NW.data){feed.innerHTML='<div class="nw-sk"></div>'.repeat(6);return}
-  const L=NW.data.stories.filter(s=>nwIs(s,NW.f));
+  nwBig();
+  const Q=nwFold(NW.q).trim(),L=(Q?NW.key.concat(NW.data.stories):NW.data.stories).filter(s=>nwIs(s,NW.f)&&(!Q||nwHit(s,Q)));
   // the biggest story of the last day and a half (three or more outlets) stays on top, however many small ones came after it
-  if(NW.f==="all"){const top=L.filter(s=>s.src.length>=3&&s.img&&Date.now()-Date.parse(s.t)<36*36e5).sort((a,b)=>b.src.length-a.src.length||Date.parse(b.t)-Date.parse(a.t))[0];if(top){L.splice(L.indexOf(top),1);L.unshift(top)}}
+  if(NW.f==="all"&&!Q){const top=L.filter(s=>s.src.length>=3&&s.img&&Date.now()-Date.parse(s.t)<36*36e5).sort((a,b)=>b.src.length-a.src.length||Date.parse(b.t)-Date.parse(a.t))[0];if(top){L.splice(L.indexOf(top),1);L.unshift(top)}}
   if(NW.focus){const i=L.findIndex(s=>s.id===NW.focus);if(i>=NW.shown)NW.shown=i+6}
   feed.setAttribute("aria-busy","false");
   const label=(NW_TEAMS.find(t=>t[0]===NW.f)||[0,NW.f==="top"?"top":NW.f==="rumour"?"rumour":""])[1];
-  feed.innerHTML=L.length?L.slice(0,NW.shown).map((s,i)=>nwCard(s,i===0&&NW.f==="all"&&!!s.img)).join(""):`<div class="nw-empty">No ${nwEsc(label)} stories in the last few days. <button type="button" class="nw-chip" data-f="all" aria-pressed="false">Show all F1 news</button></div>`;
+  feed.innerHTML=L.length?L.slice(0,NW.shown).map((s,i)=>nwCard(s,i===0&&NW.f==="all"&&!Q&&!!s.img)).join(""):`<div class="nw-empty">${Q?`Nothing about “${nwEsc(NW.q.trim())}” in the stories we have.`:`No ${nwEsc(label)} stories in the last few days.`} <button type="button" class="nw-chip" data-f="all" data-clear aria-pressed="false">Show all F1 news</button></div>`;
   $("#nwMore").hidden=L.length<=NW.shown;
   const u=$("#nwUpd");if(u&&NW.data.updated)u.textContent="Updated "+nwAgo(NW.data.updated);
   if(NW.focus){const c=feed.querySelector(`[data-id="${CSS.escape(NW.focus)}"]`);NW.focus=null;if(c){c.classList.add("nw-flash");setTimeout(()=>c.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"}),60)}}
@@ -1825,11 +1837,13 @@ function nwInit(){
     $("#nwFilters").dataset.on=1;
     $("#p-news").addEventListener("click",e=>{
       const c=e.target.closest(".nw-chip[data-f]");
-      if(c){NW.f=c.dataset.f;NW.shown=18;const qs=NW.f==="all"?"":NW_TEAMS.some(t=>t[0]===NW.f)?"?team="+NW.f:"?f="+NW.f;history.replaceState(null,"","/news"+qs);nwFilters();nwRender();
+      if(c){if("clear" in c.dataset){NW.q="";$("#nwQ").value=""}NW.f=c.dataset.f;NW.shown=18;const qs=NW.f==="all"?"":NW_TEAMS.some(t=>t[0]===NW.f)?"?team="+NW.f:"?f="+NW.f;history.replaceState(null,"","/news"+qs);nwFilters();nwRender();
         c.blur();try{window.goatcounter&&goatcounter.count({path:"news/filter/"+NW.f,title:"news filter",event:true})}catch(x){}return}
-      const a=e.target.closest(".nw-card a[href]");
-      if(a){const card=a.closest(".nw-card");try{window.goatcounter&&goatcounter.count({path:"news/open/"+(card&&card.dataset.id),title:"news open",event:true})}catch(x){}}
+      const a=e.target.closest(".nw-card a[href],.nw-b a[href]");
+      if(a){const card=a.closest("[data-id]");try{window.goatcounter&&goatcounter.count({path:"news/open/"+(card&&card.dataset.id),title:"news open",event:true})}catch(x){}}
     });
+    let qt;$("#nwQ").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{NW.q=e.target.value;NW.shown=18;nwRender();if(NW.q.trim().length>2)pwTrack("news-search")},160)});
+    fetch("/data/news-key.json").then(r=>r.json()).then(d=>{NW.key=d.stories.filter(s=>!s.until||Date.parse(s.until)>Date.now());if(NW.data)nwRender();else nwBig()}).catch(()=>{});
     $("#nwMore").addEventListener("click",()=>{NW.shown+=18;nwRender()});
     $("#nwNew").addEventListener("click",()=>{$("#nwNew").hidden=true;if(NW.pending){NW.data=NW.pending;NW.pending=null;nwFilters();nwRender()}$("#p-news").scrollIntoView({behavior:reduce?"auto":"smooth"})});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#p-news").hidden&&Date.now()-NW.at>6e4)nwLoad(true)});
