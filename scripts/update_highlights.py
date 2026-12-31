@@ -120,6 +120,9 @@ def main():
     R, A = races()
     p = os.path.join(ROOT, "data", "highlights.json")
     old = json.load(open(p)) if os.path.exists(p) else {"year": a.year, "rounds": {}}
+    if old.get("year") != a.year:  # a new season starts with an empty list; the old one is kept for the Race Centre
+        json.dump(old, open(os.path.join(os.path.dirname(p), f"highlights-{old['year']}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+        old = {"year": a.year, "rounds": {}}
     rounds = {k: dict(v) for k, v in old.get("rounds", {}).items()}
     found = []
     try:

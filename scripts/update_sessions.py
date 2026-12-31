@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Add every finished 2026 session (practice, qualifying, sprint, race) to the Race Centre.
+"""Add every finished session of this year (practice, qualifying, sprint, race) to the Race Centre.
 
-Run from the repo root:  python3 scripts/update_sessions.py [--year 2026] [--only SESSION_KEY ...]
+Run from the repo root:  python3 scripts/update_sessions.py [--year 2027] [--only SESSION_KEY ...]
 
 For each session that ended a while ago and isn't in data/index.json yet, it pulls the data
 from the free OpenF1 API, packs it into data/<session_key>.json and adds it to the index.
@@ -292,7 +292,7 @@ def track_for(meta, sk, raw, index):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=2026)
+    ap.add_argument("--year", type=int, help="default: this year")
     ap.add_argument("--only", type=int, nargs="*", help="only these session keys")
     ap.add_argument("--now", help="pretend the current UTC time is this (ISO), for testing")
     a = ap.parse_args()
@@ -301,6 +301,7 @@ def main():
     index = json.load(open(idx_path)) if os.path.exists(idx_path) else []
     have = {s["sk"] for s in index}
     now = datetime.fromisoformat(a.now) if a.now else datetime.now(timezone.utc)
+    a.year = a.year or now.year   # each season's sessions have their own numbers, so a new year never overwrites the last one
 
     try:
         sessions = get(f"sessions?year={a.year}")

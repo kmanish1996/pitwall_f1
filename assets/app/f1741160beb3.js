@@ -447,16 +447,16 @@ function renderPulse(){
       <div><h2>${esc(L.first)} ${esc(L.last)}</h2><div class="sub">${esc(L.team)} · ${wins[L.code]} wins from ${COMPLETED} races</div></div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="label">Points</div><div class="v">${L.pts}</div></div>
-      <div class="stat"><div class="label">Lead</div><div class="v red">+${lead}</div></div>
-      <div class="stat"><div class="label">Still to play</div><div class="v">${maxLeft}</div></div>
+      <div class="stat"><div class="label">${tf27On()?YEAR_NOW+" points":"Points"}</div><div class="v">${L.pts}</div></div>
+      <div class="stat"><div class="label">${tf27On()?"Won by":"Lead"}</div><div class="v red">+${lead}</div></div>
+      <div class="stat"><div class="label">${tf27On()?YEAR_NOW+1+" points":"Still to play"}</div><div class="v">${tf27On()?0:maxLeft}</div></div>
     </div>
     <div class="story">${clinchSentence()}</div>
-    <div><div class="label" style="margin-bottom:8px">Last five winners</div>
+    <div><div class="label" style="margin-bottom:8px">${tf27On()?"Last five winners of "+YEAR_NOW:"Last five winners"}</div>
       <div class="recent">${RACES.slice(COMPLETED-5,COMPLETED).reverse().map(r=>`<div class="rw" style="--team:${tc(r.winTeam)}"><span class="mono">${r.short}</span><b>${r.win}</b></div>`).join("")}</div></div>
-    <div><div class="label" style="margin-bottom:8px">Wins this season</div>
+    <div><div class="label" style="margin-bottom:8px">${tf27On()?"Wins in "+YEAR_NOW:"Wins this season"}</div>
       <div class="winbar">${Object.entries(wins).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<i style="flex:${n};--team:${tc(byCode[c].team)}" title="${c}: ${n}"><span>${c} ${n}</span></i>`).join("")}</div></div>
-    <div class="fresh">Standings through Round ${COMPLETED}, ${esc(RACES[COMPLETED-1].name)}.${champDecided()?' <button type="button" class="tap-hint" data-celebrate>🏁 Tap the card to celebrate</button>':""}</div>`;
+    <div class="fresh">${tf27On()?`The ${YEAR_NOW+1} championship starts from zero.`:`Standings through Round ${COMPLETED}, ${esc(RACES[COMPLETED-1].name)}.`}${champDecided()?' <button type="button" class="tap-hint" data-celebrate>🏁 Tap the card to celebrate</button>':""}</div>`;
 }
 
 /* ================= TITLE MATHS ================= */
@@ -570,8 +570,33 @@ function clinchSentence(){
 }
 
 /* ================= STANDINGS ================= */
-let mode="drivers",gapMode="leader";
+let mode="drivers",gapMode="leader",boardY=0;
+/* From 1 January the board starts again: everybody on zero, with last season one tap away. Once the new season's results
+   come in and YEAR_NOW moves on, tf27On() is false and this whole block steps aside. */
+function board27(){
+  const ny=YEAR_NOW+1,ys=$("#stYear"),fresh=tf27On();if(!fresh)return false;
+  if(!boardY)boardY=ny;
+  if(ys.hidden){ys.hidden=false;ys.innerHTML=[ny,YEAR_NOW].map(y=>`<button type="button" data-y="${y}">${y}</button>`).join("");
+    ys.addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(b&&+b.dataset.y!==boardY){boardY=+b.dataset.y;pwTrack("home/board/"+boardY);renderTower()}})}
+  ys.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===boardY));
+  const now=boardY===ny,S=SEED.season&&SEED.season.grid?SEED.season:board27.d;
+  $("#stAfter").textContent=now?`Round 0 of ${S?S.rounds.length:24} · nobody has scored yet`:`Final standings ${YEAR_NOW}`;
+  $("#stNote").textContent=now?`Everyone starts on zero. Teams are listed in the order they finished ${YEAR_NOW} until the first points are scored.`:"Select a driver to open their season card.";
+  $("#gapSeg").hidden=now;if(!now)return false;
+  const t=$("#tower");
+  if(!S){nextSeasonData().then(d=>{if(d&&d.grid){board27.d=d;if(boardY===ny)renderTower()}});return true}
+  const rank=x=>{const i=CONSTRUCTORS.findIndex(c=>c[0]===x);return i<0?99:i},G=S.grid.slice().sort((a,b)=>rank(a.team)-rank(b.team));
+  const anim=i=>reduce?"":` anim" style="animation-delay:${i*25}ms`,head=c=>`<div class="${c}t-row head"${c?' style="padding-left:0"':""}><span class="pos">Pos</span><span></span>${c?"<span>Team</span>":'<span style="text-align:center">No</span><span>Driver</span><span class="tm">Team</span>'}<span class="barcell"></span><span style="text-align:right">Pts</span><span style="text-align:right">Gap</span></div>`;
+  if(mode==="drivers"){
+    const D=G.flatMap(g=>g.drivers.map(([n])=>{const k=DRIVERS.find(x=>fold27(x.first+" "+x.last)===fold27(n))||DRIVERS.find(x=>fold27(x.last)===fold27(n.split(" ").pop()));return{n,team:g.team,k,r:k?DRIVERS.indexOf(k):99}}).sort((a,b)=>a.r-b.r));
+    t.innerHTML=head("")+D.map((x,i)=>{const k=x.k,no=(S.numbers||{})[x.n]||(k?k.no:""),name=k?k.first+" "+k.last:x.n;
+      return `<a href="/drivers/${fold27(name).replace(/[^a-z0-9]+/g,"-")}/" class="t-row t0${anim(i)}" aria-label="${esc(name)}, ${esc(x.team)}, 0 points. Open driver page."><span class="pos">–</span><span class="stripe" style="background:${tc(x.team)}"></span><span class="carno" style="color:${tc(x.team)}">${no}</span>
+        <span class="drv"><span class="code">${k?k.code:""}</span>${k?FLAG(NAT_FLAG[k.nat],20):""}<span class="full">${esc(name)}</span></span><span class="tm">${esc((TEAMS[x.team]||{short:x.team}).short)}</span><span class="barcell"><span class="bar"></span></span><span class="pts">0</span><span class="gap">–</span></a>`}).join("");
+  }else t.innerHTML=head("c-row ")+G.map((g,i)=>`<div class="c-row t-row t0${anim(i)}"><span class="pos">–</span><span class="stripe" style="background:${tc(g.team)}"></span><span style="min-width:0"><div class="c-name">${esc(g.team)}</div><div class="c-drivers">${esc(g.drivers.map(([n])=>n).join(" · "))}</div></span><span class="barcell"><span class="bar"></span></span><span class="pts">0</span><span class="gap">–</span></div>`).join("");
+  return true;
+}
 function renderTower(){
+  if(board27())return;
   const t=$("#tower");t.innerHTML="";
   $("#gapSeg").style.visibility=mode==="drivers"?"visible":"hidden";
   if(mode==="drivers"){
@@ -686,7 +711,7 @@ TOP.forEach(c=>{const d=byCode[c];const r=el("div",{className:"rr",style:`--team
   r.innerHTML=`<span class="c">${c}</span><div class="track"><div class="fill"></div><span class="val mono"></span></div>`;area.appendChild(r);rowEls[c]=r});
 $("#rpTicks").innerHTML=["",...RACES.slice(0,COMPLETED).map(r=>r.short)].map(s=>`<span>${s}</span>`).join("");$("#rpTicks").style.gridTemplateColumns=`repeat(${COMPLETED+1},minmax(0,1fr))`;
 {const rr=$("#rpRange");rr.max=COMPLETED;rr.value=COMPLETED;$("#rpLast").textContent="R"+COMPLETED;}
-$("#stAfter").textContent=`After round ${COMPLETED} of ${TOTAL}`;
+if(!tf27On())$("#stAfter").textContent=`After round ${COMPLETED} of ${TOTAL}`;
 $("#dataStamp").textContent=`Standings and results through Round ${COMPLETED}, ${RACES[COMPLETED-1].name}. Sources: OpenF1, formula1.com.`;
 let rd=COMPLETED,playing=false,playT=null;
 function onSeen(e,k,f){if(!("IntersectionObserver" in window))return f();const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:k});o.observe(e)}
@@ -900,8 +925,7 @@ function evalScenario(fx){
 }
 /* From 1 January 2027 (Indian time) the page starts again for the new season: everybody on zero, and a first race to
    predict. It stays like this until the 2027 results come in and YEAR_NOW moves on. ?tf=2027 shows it early. */
-const TF27=Date.UTC(2026,11,31,18,30);
-function tf27On(){return YEAR_NOW===2026&&(Date.now()>=TF27||/[?&]tf=2027/.test(location.search))}
+function tf27On(){return YEAR_NOW===2026&&(Date.now()>=Date.UTC(2026,11,31,18,30)||/[?&]tf=2027/.test(location.search))}
 const T27={pick:null};
 function renderTitle27(){
   const sec=$("#p-title-fight"),old=sec.querySelector(".sec-about");if(old&&!/2027/.test(old.textContent.slice(0,80)))old.remove();
@@ -959,7 +983,7 @@ function roundForSession(s){
 }
 async function rcLoadIndex(){
   if(RCX.idx)return RCX.idx;
-  const res=await fetch("/data/index.json",{cache:"no-cache"});RCX.idx=await res.json();
+  const res=await fetch("/data/index.json",{cache:"no-cache"});RCX.idx=await res.json();RCX.all=RCX.idx.slice();  // .all is every season, .idx this one
   RCX.idx.forEach(s=>{s.round=roundForSession(s)});
   RCX.idx=RCX.idx.filter(s=>s.round).sort((a,b)=>new Date(b.date)-new Date(a.date));
   return RCX.idx;
@@ -1942,8 +1966,8 @@ function hlLoad(){
 }
 /* F1 doesn't allow its highlights to play inside other websites, so every button is a plain link that
    opens the video on YouTube in a new tab. */
-function hlLink(rd,k,cls,label){
-  const v=hlFor(rd)[k];if(!v)return "";
+function hlLink(rd,k,cls,label,from){  // from: another season's highlights for that round
+  const v=(from||hlFor(rd))[k];if(!v)return "";
   return `<a class="${cls}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-hlt="r${rd}-${esc(k.toLowerCase().replace(/\s+/g,"-"))}" title="Watch the official ${esc(HL_SHORT[k]||k)} highlights on YouTube (opens a new tab)" aria-label="${esc(HL_SHORT[k]||k)} highlights on YouTube (opens a new tab)">${HL_ICON}<span>${esc(label)}</span></a>`;
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-hlt]");if(a){e.stopPropagation();pwTrack("highlights/"+a.dataset.hlt)}},true);
