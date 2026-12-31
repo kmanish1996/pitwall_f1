@@ -280,7 +280,7 @@ def page(path, title, desc, body, crumbs, ld=None, extra_head="", ld_list=None, 
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Pit Wall F1: race stories" href="/feed.xml">
-<script src="/assets/christmas.js" defer></script>
+<script src="/assets/newyear.js" defer></script>
 <script src="/assets/alerts.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800;900&family=Barlow:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -2479,7 +2479,7 @@ def home_page(APP, src):
     rounds and the latest highlights inside the page, so nothing moves while it loads."""
     h = only_parts(src, {"hero", "p-standings"})
     boot = ('<script>(function(d){d.classList.add("boot");setTimeout(function(){d.classList.remove("boot");d.classList.remove("xm-hold")},6000);'
-            'try{if(location.pathname==="/"&&Date.now()<Date.parse("2026-12-28T00:00:00+05:30")&&!/[?&]xmas=0/.test(location.search)&&sessionStorage.getItem("pw_xm_closed")!=="1"&&!d.classList.contains("embed"))d.classList.add("xm-hold")}catch(e){}})(document.documentElement)</script>\n')
+            'try{if(location.pathname==="/"&&Date.now()<Date.parse("2027-01-08T00:00:00+05:30")&&!/[?&]ny=0/.test(location.search)&&sessionStorage.getItem("pw_ny_closed")!=="1"&&!d.classList.contains("embed"))d.classList.add("xm-hold")}catch(e){}})(document.documentElement)</script>\n')
     h = h.replace("</head>", boot + "</head>", 1).replace('  <div class="hero">', '  <div class="xm-slot" aria-hidden="true"></div>\n  <div class="hero">', 1)
     about = section_content(APP, "home", src)
     i = h.index("\n  </section>\n", h.index('id="p-standings"')); h = h[:i] + "\n" + about + h[i:]
@@ -2490,7 +2490,7 @@ def home_page(APP, src):
     hp = os.path.join(ROOT, "data", "highlights.json")
     H = json.load(open(hp, encoding="utf-8")).get("rounds", {}) if os.path.exists(hp) else {}
     last = sorted((k for k in H if H[k].get("Race")), key=int)[-5:]
-    seed = {"season": {"year": N["year"], "testing": N["testing"], "rounds": [{k: (x[k][-1:] if k == "sessions" else x[k]) for k in keys if k in x} for x in N["rounds"]]},
+    seed = {"season": {"year": N["year"], "testing": N["testing"], "grid": N["grid"], "numbers": N.get("numbers", {}), "rounds": [{k: (x[k][-1:] if k == "sessions" else x[k]) for k in keys if k in x} for x in N["rounds"]]},
             "hl": {k: {"Race": H[k]["Race"]} for k in last}}
     h = h.replace("<script>\n(function(){\n\"use strict\";", '<script type="application/json" id="homeSeed">' + json.dumps(seed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
                   + "</script>\n<script>\n(function(){\n\"use strict\";", 1)

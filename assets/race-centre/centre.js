@@ -1,39 +1,74 @@
 /* Race Centre (/race-centre): pick a session, watch it on the map and timing tower, then open the numbers behind it.
    stats.js works out what happened, charts.js draws "Dig deeper" and the data room, centre.css is the look.
-   Data: /data/race-centre.json (race cards), /data/<session>.json (timing), /data/deep and /data/tel (mini-sectors, telemetry).
+   Data: /data/race-centre.json (which seasons there are), /data/race-centre-<year>.json (that season's race cards), /data/<session>.json (timing), /data/deep and /data/tel (mini-sectors, telemetry).
    Shared helpers (RCX, rcLoad, carState, orderAt ...) come from the app script in index.html, through window.PWApp.
-   Address: /race-centre?replay=<session>&lap=32&view=pace&d=VER,NOR */
+   Address: /race-centre?replay=<session>&lap=32&view=pace&d=VER,NOR or /race-centre?season=2027 */
 window.PWCentre = (function () {
   "use strict";
-  const { RCX, rcLoad, rcLoadIndex, roundForSession, carState, orderAt, trackPoint, inPit, pitCount, bs, fmtLap, fmtClock, tyreChip, helmet, FLAG, GP_FLAG, LONG_NAMES, YEAR_NOW, hlFor, hlLink, esc, SITE, pwTrack } = window.PWApp;
-  const C = { el: null, W: null, A: null, M: [], deep: null, ses: null, w: null, follow: null, tour: null, full: false, feed: "rc", want: null, seen: true, wasOn: false, active: false };
+  const { RCX, rcLoad, rcLoadIndex, carState, orderAt, trackPoint, inPit, pitCount, bs, fmtLap, fmtClock, tyreChip, helmet, FLAG, GP_FLAG, YEAR_NOW, hlFor, hlLink, esc, SITE, pwTrack } = window.PWApp;
+  const C = { el: null, I: null, S: {}, W: null, A: null, M: [], deep: null, ses: null, w: null, follow: null, tour: null, full: false, feed: "rc", want: null, seen: true, wasOn: false, active: false };
   const $ = (q, r) => (r || C.el).querySelector(q), $$ = (q, r) => [...(r || C.el).querySelectorAll(q)], R = k => $(`[data-r="${k}"]`);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = () => innerWidth < 900;
   const TABS = ["Practice 1", "Practice 2", "Practice 3", "Sprint Qualifying", "Sprint", "Qualifying", "Race"], TN = { "Practice 1": "Practice 1", "Practice 2": "Practice 2", "Practice 3": "Practice 3", "Sprint Qualifying": "Sprint qualifying", Sprint: "Sprint", Qualifying: "Qualifying", Race: "Race" };
   const I = { play: '<path d="M7 4.5v15l12-7.5z"/>', pause: '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>', prev: '<path d="M11 6v12l-8-6zM20 6v12l-8-6z"/>', next: '<path d="M13 6v12l8-6zM4 6v12l8-6z"/>', share: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>', x: '<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>', read: '<path d="M5 4h14v16H5zM9 9h6M9 13h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' };
   const ico = k => `<svg class="wl-i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
-  const clean = s => s.replace(/ GP$/, " Grand Prix");
-  const gp = r => clean(LONG_NAMES[r.rd] || r.name);
+  const gp = r => r.gp;
   const nm = n => C.A.name(n), sw = n => `<i class="wl-sw" style="--c:${C.A.dm[n].col}"></i>`;
 
   // ------------------------------------------------------------------ choosing a session
   async function mount(el) {
     C.active = true; const hd = document.querySelector("header.top,body>header,header"); el.style.setProperty("--hdr", (hd && getComputedStyle(hd).position === "sticky" ? hd.offsetHeight : 0) + "px");
     if (C.el !== el) { C.el = el; wire(); }
-    try { await rcLoadIndex(); if (!C.W) C.W = await (await fetch("/data/race-centre.json", { cache: "no-cache" })).json(); }
-    catch (e) { R("load").hidden = false; R("load").textContent = "The replays couldn't load. Check your connection and reload the page."; return; }
+    const q = C.want || {}; C.want = null; const ask = +new URLSearchParams(location.search).get("season");
+    let sk = RCX.pending || null; RCX.pending = null;
+    try {
+      await rcLoadIndex(); if (!C.I) C.I = await (await fetch("/data/race-centre.json", { cache: "no-cache" })).json();
+      const y = sk ? yearOf(sk) : has(ask) ? ask : C.W ? C.W.year : C.I.open; await season(has(y) ? y : C.I.open);
+    } catch (e) { fail("The replays couldn't load. Check your connection and reload the page."); return; }
     if (!C.active) return;
-    if (!R("rail").children.length) { C.W.races.forEach(w => { w.round = roundForSession({ date: w.date }); }); C.W.races = C.W.races.filter(w => w.round); C.W.picks = C.W.picks.filter(p => C.W.races.some(w => w.r && w.r.sk === p.sk)); const say = $(".wl-top p"); say.textContent = say.textContent.replace("2026", YEAR_NOW); rail(); picks(); }
-    const q = C.want || {}; C.want = null; const sk = RCX.pending || (RCX.d ? null : C.W.races[C.W.races.length - 1].r?.sk || RCX.idx[0].sk); RCX.pending = null;
+    if (!C.W.races.length) return soon();
+    if (!sk && !(RCX.d && inSeason(RCX.d.sk))) sk = lastOf(C.W);
     if (sk) open(sk, q); else if (C.wasOn) play();
+  }
+  // ------------------------------------------------------------------ seasons: each has its own file, so they never mix
+  const fail = t => { R("load").hidden = false; R("load").textContent = t; };
+  const has = y => C.I.seasons.some(s => s.year === y), yearOf = sk => { const s = RCX.all.find(x => x.sk === +sk); return s ? new Date(s.date).getUTCFullYear() : C.I.open; };
+  const inSeason = sk => C.W.races.some(w => Object.values(w.ses).includes(sk));
+  const lastOf = W => { const w = W.races[W.races.length - 1]; return w.ses.Race || w.r?.sk || Object.values(w.ses).pop(); };
+  async function season(y) {
+    if (!C.S[y]) {
+      const W = C.S[y] = await (await fetch(`/data/race-centre-${y}.json`, { cache: "no-cache" })).json();
+      W.races.forEach(w => { w.round = { rd: w.rd, name: w.name, gp: w.gp, short: w.short, year: W.year }; });
+    }
+    if (C.W === C.S[y] && R("rail").children.length) return;
+    C.W = C.S[y]; C.railed = false; R("soon").hidden = true; C.el.classList.remove("soon");
+    R("yr").innerHTML = C.I.seasons.map(s => `<button type="button" data-y="${s.year}" aria-pressed="${s.year === y}">${s.year}</button>`).join("");
+    R("say").textContent = C.W.races.length ? `Watch any ${y} session again from the pit wall. Pick a race, jump to the big moments, then open up the numbers that decided it.` : `Every ${y} session will be here to watch again, from first practice to the last race. Earlier seasons are one tap away.`;
+    rail(); picks();
+  }
+  async function pickSeason(y) {
+    if (C.W && C.W.year === y) return; pwTrack("race-centre/season/" + y);
+    endTour(); pause(); stopRadio(); C.wasOn = false; C.req = (C.req || 0) + 1;
+    try { await season(y); } catch (e) { return fail("That season couldn't load. Check your connection and try again."); }
+    if (C.W.races.length) open(lastOf(C.W)); else soon();
+  }
+  function soon() { // nothing raced yet: say when it starts
+    const n = C.W.next[0], b = R("soon"); C.el.classList.add("soon"); b.hidden = false; R("load").hidden = true; C.el.classList.remove("busy"); C.w = null; RCX.d = null; R("rail").scrollLeft = 0;
+    if (location.pathname === "/race-centre") try { history.replaceState(history.state, "", "/race-centre?season=" + C.W.year); } catch (e) {}
+    if (!n) { b.innerHTML = `<h3>The ${C.W.year} calendar isn't out yet</h3>`; return; }
+    const t = new Date(n.first || n.race), days = Math.max(0, Math.ceil((t - Date.now()) / 864e5)), back = C.I.seasons.find(s => s.year < C.W.year && s.done);
+    b.innerHTML = `<div class="wl-sn"><b>${days}</b><span>${days === 1 ? "day" : "days"}</span></div><div><h3>${days ? `Until the first ${C.W.year} session` : `The first ${C.W.year} session is today`}</h3>
+      <p>${FLAG(GP_FLAG[n.short], 20)} ${esc(n.gp)}, Practice 1: ${esc(t.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }))} your time. Each session appears here about half an hour after it ends.</p>
+      <div class="wl-sb">${back ? `<button type="button" class="wl-big" data-y="${back.year}">${ico("play")}<span><b>Watch ${back.year} again</b><small>All ${back.done} races are still here</small></span></button>` : ""}<a href="/schedule">${C.W.year} schedule</a><button type="button" data-alerts>Get race alerts</button></div></div>`;
   }
   function leave() { if (!C.active) return; C.active = false; C.wasOn = RCX.playing && !C.tour; endTour(); pause(); stopRadio(); }
   function rail() {
     R("rail").innerHTML = C.W.races.map((w, i) => `<button type="button" class="wl-card" data-w="${i}" aria-pressed="false"><span class="wl-rd">R${w.round ? w.round.rd : i + 1}</span>${w.o ? `<svg class="wl-out" viewBox="-6 -6 ${w.o[0] + 12} ${w.o[1] + 12}" aria-hidden="true"><path d="${w.o[2]}"/></svg>` : ""}
-      <span class="wl-cn">${w.round ? FLAG(GP_FLAG[w.round.short], 18) : ""}<b>${esc(w.round ? w.round.name.replace(/ GP$/, "") : w.loc)}</b></span><span class="wl-win">${w.r ? `<i class="wl-sw" style="--c:${w.r.col}"></i>${esc(w.r.name)}` : "In progress"}</span></button>`).join("");
+      <span class="wl-cn">${w.round ? FLAG(GP_FLAG[w.round.short], 18) : ""}<b>${esc(w.round ? w.round.name.replace(/ GP$/, "") : w.loc)}</b></span><span class="wl-win">${w.r ? `<i class="wl-sw" style="--c:${w.r.col}"></i>${esc(w.r.name)}` : "In progress"}</span></button>`).join("") + (C.W.next || []).map(n => `<div class="wl-card wl-later"><span class="wl-rd">R${n.rd}</span>${n.o ? `<svg class="wl-out" viewBox="-6 -6 ${n.o[0] + 12} ${n.o[1] + 12}" aria-hidden="true"><path d="${n.o[2]}"/></svg>` : ""}
+      <span class="wl-cn">${FLAG(GP_FLAG[n.short], 18)}<b>${esc(n.name.replace(/ GP$/, ""))}</b></span><span class="wl-win">${esc(new Date(n.race).toLocaleDateString(undefined, { day: "numeric", month: "short" }))}</span></div>`).join("");
   }
   function picks() {
-    const f = sk => C.W.races.find(w => Object.values(w.ses).includes(sk));
+    const f = sk => C.W.races.find(w => Object.values(w.ses).includes(sk)); $(".wl-start").hidden = !C.W.picks.length;
     R("picks").innerHTML = C.W.picks.map(p => { const w = f(p.sk); return `<button type="button" data-sk="${p.sk}" data-pick="${p.k}"><b>${esc(p.h)}</b><span>${esc(w.round.name)} · ${esc(p.p)}</span></button>`; }).join("");
   }
   function mark() {
@@ -44,6 +79,8 @@ window.PWCentre = (function () {
 
   async function open(sk, q = {}) {
     sk = +sk; const my = C.req = (C.req || 0) + 1; R("load").hidden = true; C.el.classList.add("busy");
+    if (!inSeason(sk)) { try { await season(yearOf(sk)); } catch (e) {} if (my !== C.req || !C.active) return; if (!inSeason(sk)) { C.el.classList.remove("busy"); return fail("That session isn't in the Race Centre yet."); } }
+    C.el.classList.remove("soon"); R("soon").hidden = true;
     let d; try { d = await rcLoad(sk); } catch (e) { if (my === C.req) { R("load").hidden = false; R("load").textContent = "That session couldn't load. Check your connection and pick it again."; C.el.classList.remove("busy"); } return; }
     if (my !== C.req || !C.active) return;
     endTour(); stopRadio(); RCX.d = d; C.w = C.W.races.find(w => Object.values(w.ses).includes(sk)); C.follow = null; C.deep = null; C.tel = null; C.lastFeed = ""; RCX.audioOK = true;
@@ -57,15 +94,20 @@ window.PWCentre = (function () {
   }
   function head() {
     const d = RCX.d, w = C.w, r = w.round, h = PWStats.headline(C.A), A = C.A, pod = d.note ? [] : A.finish.slice(0, 3);
-    R("head").innerHTML = `<div class="wl-hl"><p class="wl-where">${FLAG(GP_FLAG[r.short], 24)}<b>${esc(gp(r))}</b><span>${esc(TN[d.type])}, ${new Date(d.start_date || idx().date).toLocaleDateString(undefined, { day: "numeric", month: "long" })}</span></p>
+    R("head").innerHTML = `<div class="wl-hl"><p class="wl-where">${FLAG(GP_FLAG[r.short], 24)}<b>${esc(gp(r))}</b><span>${esc(TN[d.type])}, ${new Date(d.start_date || idx().date).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</span></p>
       <h3>${esc(h.h)}</h3><div class="wl-sum">${pod.length ? `<ol class="wl-pod">${pod.map((n, i) => `<li><b>${i + 1}</b>${sw(n)}<strong>${esc(A.dm[n].l)}</strong></li>`).join("")}</ol>` : ""}<ul class="wl-facts">${h.facts.map(f => `<li><b>${f[0]}</b>${esc(f[1])}</li>`).join("")}</ul></div></div>
       <div class="wl-go">${d.note ? "" : `<button type="button" class="wl-big" data-a="tour">${ico("play")}<span><b>Watch the big moments</b><small>${tourList().length} of them, in ${tourList().length * 6.5 <= 60 ? "under a minute" : "under two minutes"}</small></span></button>`}
-      <div class="wl-links"><span data-r="hl"></span>${d.type === "Race" ? `<a href="${storyUrl(r)}">${ico("read")}<span>Race story</span></a>` : ""}<button type="button" data-a="share">${ico("share")}<span>Share</span></button></div></div>`;
+      <div class="wl-links"><span data-r="hl"></span>${d.type === "Race" && r.year <= YEAR_NOW ? `<a href="${storyUrl(r)}">${ico("read")}<span>Race story</span></a>` : ""}<button type="button" data-a="share">${ico("share")}<span>Share</span></button></div></div>`;
     highlights();
   }
-  const idx = () => RCX.idx.find(s => s.sk === RCX.d.sk) || {};
-  const storyUrl = r => "/races/" + (gp(r) + " " + YEAR_NOW).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "/replay/";
-  function highlights() { const b = R("hl"); if (!b || !RCX.d || !C.w) return; const m = idx(), k = hlFor(C.w.round.rd)[m.type] ? m.type : null; b.innerHTML = k ? hlLink(C.w.round.rd, k, "wl-yt", "Highlights") : ""; }
+  const idx = () => RCX.all.find(s => s.sk === RCX.d.sk) || {};
+  const storyUrl = r => "/races/" + (gp(r) + " " + r.year).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "/replay/";
+  const HLY = {}; // highlights of earlier seasons, by year
+  function highlights() {
+    const b = R("hl"); if (!b || !RCX.d || !C.w) return; const r = C.w.round, k = idx().type; let from = null;
+    if (r.year !== YEAR_NOW) { if (!HLY[r.year]) { HLY[r.year] = { rounds: {} }; fetch(`/data/highlights-${r.year}.json`).then(x => x.ok ? x.json() : null).then(x => { if (x) { HLY[r.year] = x; highlights(); } }).catch(() => {}); } from = HLY[r.year].rounds[r.rd] || {}; }
+    b.innerHTML = (from || hlFor(r.rd))[k] ? hlLink(r.rd, k, "wl-yt", "Highlights", from) : "";
+  }
 
   // ------------------------------------------------------------------ the stage: map, tower, controls
   function shell() {
@@ -244,6 +286,7 @@ window.PWCentre = (function () {
     const el = C.el;
     el.addEventListener("click", e => {
       const b = e.target.closest("button,.wl-car"); if (!b || !el.contains(b) || b.closest('[data-r="dig"],[data-r="room"]')) return; const D = b.dataset;
+      if (D.y) return void pickSeason(+D.y);
       if (D.w) { const w = C.W.races[+D.w], s = w.ses[idx().type] && RCX.d ? w.ses[idx().type] : w.ses.Race || Object.values(w.ses).pop(); if (w !== C.w) { pwTrack("race-centre/pick"); open(s); } }
       else if (D.sk) { if (+D.sk !== RCX.d.sk) open(+D.sk); if (D.pick) pwTrack("race-centre/start/" + D.pick); }
       else if (D.m) { endTour(); const m = C.M[+D.m]; RCX.t = Math.max(RCX.d.tMin, m.t - (m.k === "start" ? 1 : 8)); if (m.n != null) { C.follow = null; follow(m.n, true); } render(true); if (!RCX.playing && !still) play(); }
