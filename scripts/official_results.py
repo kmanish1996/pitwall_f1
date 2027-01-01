@@ -16,7 +16,7 @@ import json, os, re, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_pages import ROOT, YEAR, app_data  # noqa: E402
+from build_pages import ROOT, LIVE_YEAR, app_data  # noqa: E402
 from update_standings import round_of  # noqa: E402
 
 FILES = {"Race": "race-results.yml", "Sprint": "sprint-race-results.yml", "Qualifying": "qualifying-results.yml",
@@ -58,9 +58,10 @@ def corrected(rows, official, race):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]; check = "--check" in sys.argv
     if not args: raise SystemExit(__doc__)
-    base = os.path.join(args[0], "src", "data", "seasons", str(YEAR), "races")
+    base = os.path.join(args[0], "src", "data", "seasons", str(LIVE_YEAR), "races")  # finished seasons are frozen
+    if not os.path.isdir(base): print("changed 0"); return
     folders = {int(f.split("-")[0]): os.path.join(base, f) for f in os.listdir(base)}
-    A = app_data(); short = {r["rd"]: r["name"] for r in A["RACES"]}
+    A = app_data()["LIVE"]; short = {r["rd"]: r["name"] for r in A["RACES"]}
     changed = 0
     for s in json.load(open(os.path.join(ROOT, "data", "index.json"))):
         if s["type"] not in FILES: continue

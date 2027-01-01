@@ -5,8 +5,8 @@
    Address: /race-centre?replay=<session>&lap=32&view=pace&d=VER,NOR or /race-centre?season=2027 */
 window.PWCentre = (function () {
   "use strict";
-  const { RCX, rcLoad, rcLoadIndex, carState, orderAt, trackPoint, inPit, pitCount, bs, fmtLap, fmtClock, tyreChip, helmet, FLAG, GP_FLAG, YEAR_NOW, hlFor, hlLink, esc, SITE, pwTrack } = window.PWApp;
-  const C = { el: null, I: null, S: {}, W: null, A: null, M: [], deep: null, ses: null, w: null, follow: null, tour: null, full: false, feed: "rc", want: null, seen: true, wasOn: false, active: false };
+  const { RCX, rcLoad, rcLoadIndex, carState, orderAt, trackPoint, inPit, pitCount, bs, fmtLap, fmtClock, tyreChip, helmet, FLAG, GP_FLAG, YEAR_NOW, hlFor, hlYear, hlLink, esc, SITE, pwTrack } = window.PWApp;
+  const C = { el: null, I: null, S: {}, hl: {}, W: null, A: null, M: [], deep: null, ses: null, w: null, follow: null, tour: null, full: false, feed: "rc", want: null, seen: true, wasOn: false, active: false };
   const $ = (q, r) => (r || C.el).querySelector(q), $$ = (q, r) => [...(r || C.el).querySelectorAll(q)], R = k => $(`[data-r="${k}"]`);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = () => innerWidth < 900;
   const TABS = ["Practice 1", "Practice 2", "Practice 3", "Sprint Qualifying", "Sprint", "Qualifying", "Race"], TN = { "Practice 1": "Practice 1", "Practice 2": "Practice 2", "Practice 3": "Practice 3", "Sprint Qualifying": "Sprint qualifying", Sprint: "Sprint", Qualifying: "Qualifying", Race: "Race" };
@@ -102,11 +102,10 @@ window.PWCentre = (function () {
   }
   const idx = () => RCX.all.find(s => s.sk === RCX.d.sk) || {};
   const storyUrl = r => "/races/" + (gp(r) + " " + r.year).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "/replay/";
-  const HLY = {}; // highlights of earlier seasons, by year
   function highlights() {
-    const b = R("hl"); if (!b || !RCX.d || !C.w) return; const r = C.w.round, k = idx().type; let from = null;
-    if (r.year !== YEAR_NOW) { if (!HLY[r.year]) { HLY[r.year] = { rounds: {} }; fetch(`/data/highlights-${r.year}.json`).then(x => x.ok ? x.json() : null).then(x => { if (x) { HLY[r.year] = x; highlights(); } }).catch(() => {}); } from = HLY[r.year].rounds[r.rd] || {}; }
-    b.innerHTML = (from || hlFor(r.rd))[k] ? hlLink(r.rd, k, "wl-yt", "Highlights", from) : "";
+    const b = R("hl"); if (!b || !RCX.d || !C.w) return; const r = C.w.round, k = idx().type, H = hlFor(r.rd, r.year);
+    if (!C.hl[r.year]) { C.hl[r.year] = true; if (r.year !== YEAR_NOW) hlYear(r.year).then(highlights); }
+    b.innerHTML = H[k] ? hlLink(r.rd, k, "wl-yt", "Highlights", H) : "";
   }
 
   // ------------------------------------------------------------------ the stage: map, tower, controls

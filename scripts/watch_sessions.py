@@ -75,6 +75,14 @@ def status(year, now):
     return pending, min(upcoming) if upcoming else None
 
 
+def home_due():
+    """True once, nine days before the first session of a season: the home page's off-season card gives way to the next race."""
+    code = "import sys;sys.path.insert(0,'scripts');import build_pages as B;print(B.winter(B.app_data()))"
+    want = out(f'python3 -c "{code}"') == "True"
+    p = os.path.join(ROOT, "app", "home.html")
+    return os.path.exists(p) and ('class="next is-off"' in open(p, encoding="utf-8").read()) != want
+
+
 def one_pass(push):
     """The old workflow's steps, once. Returns True if something was committed."""
     sh("python3 scripts/update_sessions.py", check=False)
@@ -86,9 +94,9 @@ def one_pass(push):
         sh("node scripts/build_race_index.mjs", check=False)
         sh("python3 scripts/update_standings.py")
         sh("python3 scripts/build_pages.py")
-    elif out("git status --porcelain index.html"):
+    elif out("git status --porcelain index.html") or home_due():
         sh("python3 scripts/build_pages.py")
-    if not out("git status --porcelain data index.html"):
+    if not out("git status --porcelain data index.html app"):
         log("no new sessions or timetable changes")
         return False
     if not push:

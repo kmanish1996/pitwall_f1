@@ -22,7 +22,17 @@ import driver_pages as DP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://pitwallf1.in"
-YEAR = 2026
+
+
+def _years():
+    """(season on show, live season). index.html holds the live season; until its first Grand Prix has a result the site shows the one before."""
+    h = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read(); i = h.index("const LIVE=seasonOf(")
+    y, n = int(re.search(r"const YEAR=(\d+);", h[i:]).group(1)), int(re.search(r"const COMPLETED=(\d+),", h[i:]).group(1))
+    return (y if n else y - 1), y
+
+
+YEAR, LIVE_YEAR = _years()   # YEAR also changes while main() goes through the finished seasons
+SHOWN = YEAR
 BRAND = "Pit Wall F1"
 INSTAGRAM = "https://www.instagram.com/pitwall_f1_/"
 NATIONS = {"ITA": "Italy", "GBR": "United Kingdom", "NED": "Netherlands", "MON": "Monaco", "AUS": "Australia", "FRA": "France",
@@ -44,18 +54,27 @@ def slug(s):
 
 
 def app_data():
+    """The site's data, read from index.html with Node. Top level: the season on show (NOW in index.html). Also every season by itself:
+    LIVE (the one the weekend scripts write to) and ARCHIVE {year: season} from data/archive."""
     js = r"""
-const fs=require('fs'),vm=require('vm');const h=fs.readFileSync(process.argv[1],'utf8');
-const a=h.indexOf('const TEAMS={'),b=h.indexOf('const POINTS=');const c={};vm.createContext(c);
-vm.runInContext(h.slice(a,b)+';this.o={TEAMS,DRIVERS,CONSTRUCTORS,PER_RACE,RACES,SPRINT_WIN,LAP_RECORD,LONG_NAMES,COMPLETED,TOTAL,SESSIONS,CHAMPIONS:typeof CHAMPIONS!=="undefined"?CHAMPIONS:[]};',c);
+const fs=require('fs'),vm=require('vm'),path=require('path');const h=fs.readFileSync(process.argv[1],'utf8'),dir=process.argv[2];
+const a=h.indexOf('const TEAMS={'),b=h.indexOf('const POINTS=');const c={J:{}};vm.createContext(c);
+if(fs.existsSync(dir))for(const f of fs.readdirSync(dir))if(/^\d{4}\.json$/.test(f))c.J[f.slice(0,4)]=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
+vm.runInContext(h.slice(a,b)+';this.o={...NOW,TEAMS,LIVE,ARCHIVE:Object.fromEntries(Object.entries(J).map(([y,s])=>[y,seasonOf(s)])),LAP_RECORD,CHAMPIONS};',c);
 const t0=h.indexOf('const TRACK_INFO={'),t1=h.indexOf('const TK={');
 if(t0>0){vm.runInContext(h.slice(t0,t1)+';this.o.TRACK_INFO=TRACK_INFO;this.o.TRACK_SOURCES=TRACK_SOURCES;',c);
  const w=h.match(/id="wallData">(.*?)<\/script>/);c.o.WALL=w?JSON.parse(w[1]):{}}
 process.stdout.write(JSON.stringify(c.o));"""
-    out = subprocess.run(["node", "-e", js, os.path.join(ROOT, "index.html")], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(["node", "-e", js, os.path.join(ROOT, "index.html"), os.path.join(ROOT, "data", "archive")], capture_output=True, text=True, check=True).stdout
     A = json.loads(out)
     A["LEARN"] = learn_content()
     return A
+
+
+def season_view(A, S):
+    """The same data with another season at the top level."""
+    rd = {t: int(r) for r, t in S["TRACK"].items()}
+    return {**A, "GRID": None, **S, "TRACK_INFO": {k: {**v, "rd": rd.get(k, 0)} for k, v in (A.get("TRACK_INFO") or {}).items()}}
 
 
 def learn_content():
@@ -147,7 +166,7 @@ def pole_at(rd, fastest=None):
     if "g" not in POLES:
         try: g = json.load(open(os.path.join(ROOT, "data", "history.json"), encoding="utf-8")).get("grid") or {}
         except (OSError, ValueError): g = {}
-        POLES["g"] = g.get("rounds", {}) if g.get("y") == YEAR else {}
+        POLES["g"] = g.get("rounds", {}) if g.get("y") == YEAR else POLES.get("old") or {}
     return next((c for c, p in POLES["g"].get(str(rd), {}).items() if p == 1), fastest)
 
 
@@ -183,10 +202,37 @@ def shell_css(css):
 SHELL = {}
 
 
+def app_source():
+    """index.html, which is written for the 2026 season. Once a later season is on show, its titles, descriptions, headings and links say so."""
+    s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read(); Y = str(SHOWN)
+    if SHOWN == 2026: return s
+    for a, b in (("live 2026 standings", f"live {Y} standings"), ("F1 2026, F1 standings", f"F1 {Y}, F1 standings"), ("Formula 1 2026 standings, stats", f"Formula 1 {Y} standings, stats"),
+                 ('<span class="nav-yr" aria-hidden="true">2026<', f'<span class="nav-yr" aria-hidden="true">{Y}<'), ('Season recap <span class="yr">2026<', f'Season recap <span class="yr">{Y}<'),
+                 ('id="rpCalH">2026,', f'id="rpCalH">{Y},'), ("/formula-1-standings-2026/", f"/formula-1-standings-{Y}/"), (">2026 standings<", f">{Y} standings<"),
+                 ("/f1-results-2026/", f"/f1-results-{Y}/"), (">2026 results<", f">{Y} results<")):
+        if a not in s: print(f"  app_source: {a!r} isn't in index.html any more")
+        s = s.replace(a, b)
+    s = re.sub(r'(id="rpCalLab">)[^<]*', r"\1Winners, highlights and replays", s, count=1); s = re.sub(r'(<p class="cal-note" id="rpNote">).*?</p>', r"\1</p>", s, count=1, flags=re.S)
+    def meta(m):
+        M = json.loads(m.group(1))
+        for k, v in M.items():
+            if k.startswith("learn/"): continue
+            for f in ("t", "d", "h", "c"):
+                if f in v: v[f] = v[f].replace("2026", Y)
+        M["replay"]["og"] = "standings"
+        if SHOWN != LIVE_YEAR or re.search(r"const COMPLETED=(\d+), TOTAL=\1;", s): return "const ROUTE_META=" + json.dumps(M, ensure_ascii=False, separators=(",", ":")) + ";\n"  # the season is over
+        M["standings"]["d"] = f"Live Formula 1 {Y} drivers' and constructors' standings, the next race countdown in your time zone, and every result of the season."
+        M["replay"].update(t=f"F1 {Y} season so far: standings, title fight and every race", h=f"F1 {Y} season recap",
+                           d=f"The {Y} Formula 1 season so far: the title fight replayed race by race, and every round's winner, highlights and replay.")
+        M["title-fight"].update(t=f"F1 {Y} title fight: who can still win the championship?", d=f"The {Y} Formula 1 title maths: points still available, who can still be champion, and a what-if for the next race.")
+        return "const ROUTE_META=" + json.dumps(M, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    return re.sub(r"const ROUTE_META=(\{.*?\});\n", meta, s, count=1)
+
+
 def shell():
     """The main site's own header and footer. Taken from index.html at build time so the two can never look different."""
     if SHELL: return SHELL
-    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    src = app_source()
     SHELL["css"] = shell_css("\n".join(re.findall(r"<style[^>]*>(.*?)</style>", src, re.S)))
     h = re.search(r'<header class="strip">.*?</header>', src, re.S).group(0)
     h = re.sub(r'<button type="button" class="champ-btn" id="champBtn"([^>]*)>(.*?)</button>', r'<a class="champ-btn" href="/formula-1-world-champions/"\1>\2</a>', h, flags=re.S)
@@ -204,7 +250,7 @@ def nav_for(path):
     if path.startswith("/circuits/"): return "/tracks"
     if path.startswith("/f1-reaction-test/"): return "/games"
     if path.startswith("/drivers/"): return "/drivers/"
-    if path.startswith(("/next-f1-race/", "/watch-f1-in-india/", "/subscribe/")) or path == f"/f1-calendar-{YEAR + 1}/" or path.endswith("-testing/") or (path.startswith("/races/") and f"-{YEAR + 1}/" in path): return "/schedule"
+    if path.startswith(("/next-f1-race/", "/watch-f1-in-india/", "/subscribe/")) or path == f"/f1-calendar-{LIVE_YEAR}/" or path.endswith("-testing/") or (path.startswith("/races/") and f"-{LIVE_YEAR}/" in path): return "/schedule"
     if path.startswith(("/races/", "/formula-1-standings-", "/f1-results-", "/f1-stats-", "/f1-calendar-")) or path.endswith("-season-review/"): return "/replay"
     return ""
 
@@ -227,6 +273,8 @@ OG_BY_PREFIX = [("/circuits/", "circuits"), ("/f1-reaction-test/", "reaction"), 
 
 def og_image(path, og):
     og = og or next((k for p, k in OG_BY_PREFIX if path.startswith(p)), None)
+    y = (re.search(r"20(?:2[7-9]|[3-9]\d)", path) or [YEAR if YEAR != 2026 else ""])[0]
+    if og and y and os.path.exists(os.path.join(ROOT, "assets", "og", f"{og}-{y}.jpg")): og = f"{og}-{y}"  # scripts/make_og.py
     return f"{SITE}/assets/og/{og}.jpg" if og and os.path.exists(os.path.join(ROOT, "assets", "og", f"{og}.jpg")) else f"{SITE}/assets/og-image.png"
 
 
@@ -249,7 +297,14 @@ def goatcounter_head():
     return f'<script data-goatcounter="https://{m.group(1)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if m and m.group(1) else ""
 
 
+def singular(t):
+    """After the first race of a season: "1 rounds", "1 wins" -> "1 round", "1 win"."""
+    t = re.sub(r"(?<![\d.,:–-])1 different drivers have", "1 driver has", t)
+    return re.sub(r"(?<![\d.,:–-])1((?:</b>)? )(round|race|win|pole|podium|point|retirement)s\b(?! finish)", r"1\1\2", t)
+
+
 def page(path, title, desc, body, crumbs, ld=None, extra_head="", ld_list=None, og=None):
+    if YEAR == LIVE_YEAR: desc, body = singular(desc), singular(body)
     url = f"{SITE}{path}"
     trail = [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate([("Home", "/")] + crumbs)]
     blocks = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": trail}] + ([ld] if ld else []) + (ld_list or [])
@@ -312,11 +367,55 @@ def page(path, title, desc, body, crumbs, ld=None, extra_head="", ld_list=None, 
 
 
 def main():
-    A = app_data()
+    """Every season in data/archive keeps its own pages (standings, races, stories, results, stats, review, drivers), made again on each
+    build so the menu and look never fall behind. Then the season on show, with everything that isn't tied to one year."""
+    global YEAR
+    A = app_data(); feed = []; pages = []
+    running = SHOWN == LIVE_YEAR and A["COMPLETED"] < A["TOTAL"]  # the live season has results: its pages take over
+    for y in sorted(int(k) for k in A["ARCHIVE"] if int(k) < SHOWN):
+        YEAR = y; pages += build(season_view(A, A["ARCHIVE"][str(y)]), feed, A, coming=running and y == SHOWN - 1)
+    early = set() if SHOWN == LIVE_YEAR else {round_at(x["date"], A["LIVE"]["RACES"]) for x in json.load(open(os.path.join(ROOT, "data", "index.json")))} - {None}
+    if early: YEAR = LIVE_YEAR; pages += build(season_view(A, A["LIVE"]), feed, races_only=True)
+    YEAR = SHOWN; rest, app_urls = build(A, feed, early=early)
+    pages += rest
+    write_sitemap(pages, app_urls)
+
+
+def write_sitemap(pages, app_urls):
+    """lastmod only moves when a page actually changes"""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    smp = os.path.join(ROOT, "sitemap.xml")
+    old = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(smp).read())) if os.path.exists(smp) else {}
+    urls = ["/"] + app_urls + pages
+    def lm(u):
+        if u == "/": return today if CHANGED.get(f"/formula-1-standings-{SHOWN}/") or SITE + "/" not in old else old[SITE + "/"]
+        return today if CHANGED.get(u, True) or SITE + u not in old else old[SITE + u]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{lm(u)}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    open(smp, "w").write(sm)
+    OG.finish()
+    print(f"Built {len(pages)} pages and sitemap.xml ({sum(1 for u in urls if lm(u) == today)} updated today)")
+
+
+def round_at(iso, RACES):
+    """The round a session belongs to: the next race within four days."""
+    t = datetime.fromisoformat(iso).timestamp(); best = None
+    for r in RACES:
+        diff = utc(r["race"]).timestamp() - t
+        if -6 * 3600 < diff < 4 * 86400 and (best is None or diff < best[0]): best = (diff, r["rd"])
+    return best[1] if best else None
+
+
+def build(A, FEED, top=None, coming=False, early=(), races_only=False):
+    """All pages of season YEAR. top: the data of the season on show, when this is an earlier one: then only the pages that belong to the
+    year are made, and with coming=True also the live season's calendar, line-ups, testing and the races still to be run.
+    early, races_only: the opening weekend, when the new season has sessions but no Grand Prix result yet."""
     T, D, C, RACES = A["TEAMS"], A["DRIVERS"], A["CONSTRUCTORS"], A["RACES"]
     done = A["COMPLETED"]; total = A["TOTAL"]
     global NAV_YEAR
-    if done == total and next_season(): NAV_YEAR = YEAR + 1
+    NAV_YEAR = LIVE_YEAR; POLES.clear(); POLES["old"] = A.get("GRID")
+    now_codes = {d["code"] for d in top["DRIVERS"]} if top else set()
+    dpath = lambda code: f"/drivers/{dslug[code]}/" + (f"{YEAR}/" if code in now_codes else "")  # a driver still racing keeps the address; old seasons get /<year>/
     by_code = {d["code"]: d for d in D}
     dslug = {d["code"]: slug(f"{d['first']} {d['last']}") for d in D}
     tslug = {t: slug(t.replace(" F1 Team", "")) for t in T}
@@ -336,16 +435,9 @@ def main():
 
     # sessions with replay data, grouped by round
     idx = json.load(open(os.path.join(ROOT, "data", "index.json")))
-    def round_of(s):
-        dt = datetime.fromisoformat(s["date"]).timestamp()
-        best = None
-        for r in RACES:
-            diff = datetime.fromisoformat(r["race"].replace("Z", "+00:00")).timestamp() - dt
-            if -6 * 3600 < diff < 4 * 86400 and (best is None or diff < best[0]): best = (diff, r["rd"])
-        return best[1] if best else None
     sess = {}
     for s in idx:
-        rd = round_of(s)
+        rd = round_at(s["date"], RACES)
         if rd: sess.setdefault(rd, {})[s["type"]] = s["sk"]
     cache = {}
     def sdata(sk):
@@ -363,33 +455,35 @@ def main():
     champ_now = CHL[0] == YEAR and CHL[1] == f"{leader['first']} {leader['last']}"
     left = (total - done) * 25
     pages = []
-    FEED = []  # race stories for /feed.xml
 
     # ---------- standings ----------
-    board = season_finish(A, D, C, RACES, None, lambda d: dslug[d["code"]], gp_long, full=True)
-    body = f"""<h1>Formula 1 standings {YEAR}</h1>
+    if not races_only:
+        board = season_finish(A, D, C, RACES, None, lambda d: dslug[d["code"]], gp_long, full=True)
+        body = f"""<h1>Formula 1 standings {YEAR}</h1>
 <p class="sub">Drivers' and constructors' championships after round {done} of {total}, the {e(gp_long(RACES[done-1]))}.</p>
 <p class="lead">{drv(leader["code"])} {"is the " + str(YEAR) + " Formula 1 World Champion. He has" if champ_now else "leads the " + str(YEAR) + " drivers' championship with"} {leader["pts"]} points, {leader["pts"]-second["pts"]} more than {drv(second["code"])}. {f"With {total-done} races left, {left} points are still available. " if done < total else ""}{team_link(C[0][0])} {"won" if done == total else "lead"} the constructors' championship on {C[0][1]} points.</p>
 {board}
 <p class="note" style="margin-top:16px">Want the title maths? <a href="/title-fight">See who can still win the {YEAR} championship</a>, or <a href="/replay">replay the season round by round</a>.</p>"""
-    pages.append(page(f"/formula-1-standings-{YEAR}/", f"F1 {YEAR} standings: drivers' & constructors' table | {BRAND}",
-                      f"Formula 1 {YEAR} championship standings after round {done}: {leader['first']} {leader['last']} leads on {leader['pts']} points. Full drivers' and constructors' tables with wins and gaps.",
-                      body, [(f"{YEAR} standings", f"/formula-1-standings-{YEAR}/")]))
+        pages.append(page(f"/formula-1-standings-{YEAR}/", f"F1 {YEAR} standings: drivers' & constructors' table | {BRAND}",
+                          f"Formula 1 {YEAR} championship standings after round {done}: {leader['first']} {leader['last']} leads on {leader['pts']} points. Full drivers' and constructors' tables with wins and gaps.",
+                          body, [(f"{YEAR} standings", f"/formula-1-standings-{YEAR}/")]))
 
-    # ---------- calendar ----------
+    # ---------- calendar (while the season runs, build_next_season makes it, with every session time) ----------
+    full_cal = not races_only and (top or done == total or not live_season())
     crow = []
     for r in RACES:
         rd = r["rd"]; res = ""
         if r.get("win"): res = f'Winner: {drv(r["win"])}'
         elif sess.get(rd): res = "Weekend under way"
         crow.append(f'<tr><td class="pos">{rd}</td><td><a href="{race_url(rd)}">{e(gp_long(r))}</a>{" · Sprint" if r["sprint"] else ""}</td><td>{e(r["circuit"])}, {e(r["place"])}</td><td>{e(r["dates"])}</td><td>{res}</td></tr>')
+    ahead = "" if LIVE_YEAR == YEAR else f'<p class="note" style="margin-top:16px"><b>Looking ahead?</b> The <a href="/f1-calendar-{LIVE_YEAR}/">{LIVE_YEAR} F1 calendar</a> is out, with 24 races and pre-season testing in Bahrain.</p>'
     body = f"""<h1>F1 calendar {YEAR}</h1>
 <p class="sub">All {total} rounds of the {YEAR} Formula 1 World Championship, with circuits, dates, winners and session results.</p>
-<p class="lead">The {YEAR} season runs from the {e(gp_long(RACES[0]))} in March to the {e(gp_long(RACES[-1]))} in December, with six sprint weekends. The Saudi Arabian Grand Prix was cancelled and the Bahrain Grand Prix moved to Sepang, Malaysia.</p>
+<p class="lead">The {YEAR} season runs from the {e(gp_long(RACES[0]))} in March to the {e(gp_long(RACES[-1]))} in December, with {["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][sum(1 for x in RACES if x["sprint"])]} sprint weekends.{" The Saudi Arabian Grand Prix was cancelled and the Bahrain Grand Prix moved to Sepang, Malaysia." if YEAR == 2026 else ""}</p>
 <div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Circuit</th><th>Dates</th><th>Result</th></tr></thead><tbody>{''.join(crow)}</tbody></table></div>
-<p class="note" style="margin-top:16px"><b>Looking ahead?</b> The <a href="/f1-calendar-{YEAR + 1}/">{YEAR + 1} F1 calendar</a> is out, with 24 races and pre-season testing in Bahrain.</p>
+{ahead}
 <p class="note" style="margin-top:8px">Session times in your own time zone, with live countdowns: <a href="/schedule">open the interactive schedule</a>. Or <a href="/subscribe/"><b>add every session to your calendar</b></a> (Google, Apple, Outlook): times update automatically.</p>"""
-    pages.append(page(f"/f1-calendar-{YEAR}/", f"F1 {YEAR} calendar: every Grand Prix, date and result | {BRAND}",
+    if full_cal: pages.append(page(f"/f1-calendar-{YEAR}/", f"F1 {YEAR} calendar: every Grand Prix, date and result | {BRAND}",
                       f"The full {YEAR} Formula 1 calendar: all {total} Grands Prix with circuits, dates, sprint weekends, winners and results.",
                       body, [(f"{YEAR} calendar", f"/f1-calendar-{YEAR}/")]))
 
@@ -419,8 +513,9 @@ def main():
 
     for i, r in enumerate(RACES):
         rd = r["rd"]; name = gp_long(r); have = sess.get(rd, {})
+        if not full_cal and not have and not r.get("win"): continue  # not started: the India-time page (build_india) is still at this address
         start = r["race"]
-        L = A["LAP_RECORD"].get(str(rd))
+        L = A["LAP_RECORD"].get(r["track"])
         pole = None
         if have.get("Qualifying"):
             d = sdata(have["Qualifying"]); dm = {x["n"]: x["c"] for x in d["drivers"]}
@@ -440,7 +535,7 @@ def main():
                 block = f"<{tag}>{e(kind)} results</{tag}>{result_table(have[kind], kind)}"
                 secs.append(block if tag == "h2" else f"<details><summary>{e(kind)} results</summary>{result_table(have[kind], kind)}</details>")
         rec = f'<div class="rec">Lap record: <b>{e(L[0])}</b>, {e(L[1])} ({e(L[2])}, {L[3]})</div>' if L else ""
-        csl = next((k for k, v in (A.get("TRACK_INFO") or {}).items() if v["rd"] == rd), None)
+        csl = r["track"] if r["track"] in (A.get("TRACK_INFO") or {}) else None
         wk = [x for x in A.get("SESSIONS", []) if x["rd"] == rd]
         if wk and not r.get("win"):
             trs = "".join(f'<tr><td>{e(x["n"])}</td><td>{datetime.fromisoformat(x["t"].replace("Z", "+00:00")).strftime("%A %d %B")}</td><td class="n">{datetime.fromisoformat(x["t"].replace("Z", "+00:00")).strftime("%H:%M")}</td><td class="n" data-local="{x["t"]}"></td></tr>' for x in wk)
@@ -451,7 +546,7 @@ def main():
         if tj and os.path.exists(tj):
             TJ = json.load(open(tj)); st = TJ["stats"]; src = TJ["source"]; I = A["TRACK_INFO"][csl]
             slow = min(TJ["corners"], key=lambda c: c["v"]) if TJ.get("corners") else None
-            laps_n = 78 if rd == 6 else math.ceil(305 / I["length"])
+            laps_n = 78 if csl == "monaco" else math.ceil(305 / I["length"])
             rec += f"""<h2>The track in numbers</h2>
 <div class="tiles"><div class="tile"><span>Length</span><b>{I["length"]:.3f} km</b></div><div class="tile"><span>Corners</span><b>{I["turns"]}</b></div><div class="tile"><span>Race laps</span><b>{laps_n}</b></div><div class="tile"><span>Top speed</span><b>{st["vmax"]} km/h</b></div><div class="tile"><span>Full throttle</span><b>{st["fullThrottle"]}%</b></div></div>
 <p>On the {src["year"]} pole lap, {e(src["driverName"])} ({e(src["team"])}) went round in {fmt_lap(TJ["lapTime"])}: a top speed of {st["vmax"]} km/h, flat out for {st["fullThrottle"]}% of the lap, {st["gearChanges"]} gear changes{f', and the slowest corner taken at {slow["v"]} km/h in {slow["gear"]}{"st" if slow["gear"] == 1 else "nd" if slow["gear"] == 2 else "rd" if slow["gear"] == 3 else "th"} gear' if slow else ''}. The lap climbs and falls {st["elev"]:.0f} metres from its lowest to its highest point.</p>"""
@@ -517,7 +612,7 @@ def main():
 {why_html}<h2>Lap by lap</h2>{RP.position_chart(d, S, f"Position of every driver on every lap of the {YEAR} {name} {word}")}
 <h2>Tyre strategy</h2>{RP.tyre_chart(d, S)}
 <h2>Final classification</h2>{result_table(sk, kind)}
-<div class="pager"><a href="{race_url(rd)}">← All {e(name)} results</a><a href="/f1-results-{YEAR}/">{YEAR} results</a><a href="/f1-stats-{YEAR}/">{YEAR} stats</a><a href="/subscribe/">Get every race story (RSS)</a></div>"""
+<div class="pager"><a href="{race_url(rd)}">← All {e(name)} results</a>{"" if races_only else f'<a href="/f1-results-{YEAR}/">{YEAR} results</a><a href="/f1-stats-{YEAR}/">{YEAR} stats</a>'}<a href="/subscribe/">Get every race story (RSS)</a></div>"""
             rld = {"@context": "https://schema.org", "@type": "Article", "headline": f"{name} {YEAR} {word} replay and lap-by-lap story",
                    "description": plain, "url": SITE + path, "inLanguage": "en", "datePublished": d["date"][:10],
                    "about": {"@id": SITE + race_url(rd) + "#event"},  # the full event (with location) lives on the race page
@@ -533,6 +628,8 @@ def main():
             pages.append(page(path, f"{name} {YEAR} {word} replay: lap-by-lap positions, pit stops & tyres | {BRAND}",
                               f"{plain} Lap-by-lap position chart, tyre strategy and full {word} replay with team radio.",
                               rbody, [(f"{YEAR} calendar", f"/f1-calendar-{YEAR}/"), (name, race_url(rd)), (f"{word.title()} replay", path)], rld, extra_head=RP.CSS, og=pog))
+
+    if races_only: return pages
 
     # ---------- season numbers shared by driver and team pages ----------
     def season(code):
@@ -572,7 +669,7 @@ def main():
         """Bar chart of points per round. series = [(colour, [points per round])], stacked."""
         n = done; W, H, L, B, T = 900, 190, 34, 22, 10
         tot = [sum(sv[i] for _, sv in series) for i in range(n)]; mx = max(tot + [1])
-        bw = (W - L - 6) / n
+        bw = (W - L - 6) / total  # room for the whole season
         bars, ticks = [], []
         for i in range(n):
             y0 = H - B
@@ -706,7 +803,11 @@ def main():
                 + (f', {wins[code]} Grand Prix win{"s" if wins[code] > 1 else ""}' if wins.get(code) else "")
                 + (f' and {swins[code]} sprint win{"s" if swins[code] > 1 else ""}' if swins.get(code) else "") + ".")
         if tm: lead += f' Teammate {drv(tm["code"])} has {tm["pts"]} points.'
-        NS = next_season()
+        here = f"/drivers/{dslug[code]}/"; before = (A.get("ARCHIVE") or {}).get(str(YEAR - 1))
+        if code in now_codes: lead += f' This is his {YEAR} season. <a href="{here}">See his {SHOWN} season</a>.'
+        elif top: lead += f' He has no race seat in {SHOWN}.'
+        elif before and SHOWN == YEAR and any(x["code"] == code for x in before["DRIVERS"]): lead += f' <a href="{here}{YEAR - 1}/">See his {YEAR - 1} season</a>.'
+        NS = None if top else next_season()
         if NS:
             st27 = next(((t["team"], st) for t in NS["grid"] for n, st in t["drivers"] if plain_name(n) == plain_name(full)), None)
             if st27:
@@ -727,20 +828,20 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Person", "name": full, "nationality": NATIONS.get(d["nat"], d["nat"]),
               "jobTitle": "Racing driver", "memberOf": {"@type": "SportsTeam", "name": d["team"], "sport": "Formula 1"}, "url": f"{SITE}/drivers/{dslug[code]}/"}
         car_desc = (f" Career: {CAR['starts']} starts, {CAR['wins']} wins, {CAR['podiums']} podiums, {CAR['poles']} poles" + (f", {len(CAR['titles'])} title{'s' if len(CAR['titles']) != 1 else ''}" if CAR["titles"] else "") + ", and his record against every team-mate.") if CAR else " Race-by-race qualifying and finishing positions."
-        pages.append(page(f"/drivers/{dslug[code]}/", f"{full}: F1 {YEAR} results and career stats | {BRAND}",
+        pages.append(page(dpath(code), f"{full}: F1 {YEAR} results and career stats | {BRAND}",
                           f"{full} in the {YEAR} Formula 1 season: P{pos} with {d['pts']} point{'s' if d['pts'] != 1 else ''} for {d['team']}.{car_desc}",
-                          body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")], ld, extra_head=DHEAD,
-                          og=OG.ensure(f"driver-{dslug[code]}", {"kicker": f"Driver · {YEAR} season", "title": [d["first"], d["last"]], "sub": f'{d["team"]} · #{d["no"]}',
+                          body, [("Drivers", "/drivers/"), (full, f"/drivers/{dslug[code]}/")] + ([(str(YEAR), dpath(code))] if code in now_codes else []), ld, extra_head=DHEAD,
+                          og=OG.ensure(f"driver-{dslug[code]}" + (f"-{YEAR}" if code in now_codes else ""), {"kicker": f"Driver · {YEAR} season", "title": [d["first"], d["last"]], "sub": f'{d["team"]} · #{d["no"]}',
                                                                   "number": d["no"], "accent": tc(d["team"]),
                                                                   "stats": [["Champ.", f"P{pos}"], ["Points", d["pts"]], ["Wins", wins.get(code, 0)], ["Podiums", SS["podiums"]]]})))
-    pages.append(page("/drivers/", f"F1 drivers {YEAR}: standings, stats and share cards for every driver | {BRAND}",
+    if not top: pages.append(page("/drivers/", f"F1 drivers {YEAR}: standings, stats and share cards for every driver | {BRAND}",
                       f"All {len(D)} Formula 1 drivers of {YEAR} by championship place or by team, with points, wins, podiums and poles, and a page of charts for each.",
                       DP.index_body(A, SEASON, D, C, tc, dslug, tslug, lambda t: home_pic(car_name(t), 150), YEAR, champ_now),
                       [("Drivers", "/drivers/")], extra_head=DHEAD))
-    write_json("data/driver-cards.json", DP.cards_json(A, SEASON, D, tc, dslug, NATIONS, YEAR, champ_now))
+    if not top: write_json("data/driver-cards.json", DP.cards_json(A, SEASON, D, tc, dslug, NATIONS, YEAR, champ_now))
 
     # ---------- teams ----------
-    for pos, (t, p) in enumerate(C, 1):
+    for pos, (t, p) in enumerate([] if top else C, 1):
         ds = [d for d in D if d["team"] == t]
         rows = []
         for r in RACES[:done]:
@@ -782,7 +883,7 @@ def main():
                           og=OG.ensure(f"team-{tslug[t]}", {"kicker": f"F1 team · {YEAR} season", "title": [t.replace(" F1 Team", "")], "sub": " & ".join(f'{x["first"]} {x["last"]}' for x in ds),
                                                             "accent": tc(t), "stats": [["Constructors'", f"P{pos}"], ["Points", p], ["Wins", tw], ["Podiums", tpod]]})))
     cards = "".join(team_card(t, tc(t), f"/teams/{tslug[t]}/", f"P{i} · {p} points", [(f'{d["first"]} {d["last"]}', f'/drivers/{dslug[d["code"]]}/', FACES.get(f'/drivers/{dslug[d["code"]]}/'), f'<em>{d["pts"]}</em>') for d in D if d["team"] == t]) for i, (t, p) in enumerate(C, 1))
-    pages.append(page("/teams/", f"F1 teams {YEAR}: every team and its drivers | {BRAND}",
+    if not top: pages.append(page("/teams/", f"F1 teams {YEAR}: every team and its drivers | {BRAND}",
                       f"All {len(C)} Formula 1 teams in {YEAR}, with their drivers and constructors' championship points.",
                       f'<h1>F1 teams {YEAR}</h1><p class="sub">Every team on the {YEAR} grid, in constructors\' championship order.</p><ol class="cg tm">{cards}</ol>',
                       [("Teams", "/teams/")], extra_head=CARDS_CSS))
@@ -853,7 +954,7 @@ def main():
 <div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Winner</th><th>Team</th><th></th></tr></thead><tbody>{w_rows}</tbody></table></div>"""
             body = f"""<h1>How {e(full_c)} won the {YEAR} F1 title</h1>
 <p class="sub">The {YEAR} Formula 1 season, told through the numbers · {"final review, all " + str(total) + " rounds" if final else f"updated after round {done} of {total}"}</p>
-<p class="lead">{drv(cc)} is the {YEAR} Formula 1 World Champion. He sealed the title at the <a href="{race_url(sr["rd"])}">{e(gp_long(sr))}</a> (round {sr["rd"]}), when his lead became bigger than the {avail(sealed)} points still available, and he did it with {total - sr["rd"]} rounds to spare. At 20, he is the youngest world champion in Formula 1 history.{f' He finished the season on {champ["pts"]} points, {gap} ahead of {drv(rival)}.' if final else ""}</p>
+<p class="lead">{drv(cc)} is the {YEAR} Formula 1 World Champion. He sealed the title at the <a href="{race_url(sr["rd"])}">{e(gp_long(sr))}</a> (round {sr["rd"]}), when his lead became bigger than the {avail(sealed)} points still available, and he did it with {total - sr["rd"]} rounds to spare.{" At 20, he is the youngest world champion in Formula 1 history." if YEAR == 2026 else ""}{f' He finished the season on {champ["pts"]} points, {gap} ahead of {drv(rival)}.' if final else ""}</p>
 <div class="tiles"><div class="tile"><span>Points</span><b>{champ["pts"]}</b></div><div class="tile"><span>Wins</span><b>{len(wins_list)}</b></div><div class="tile"><span>Podiums</span><b>{CS["podiums"]}</b></div><div class="tile"><span>Poles</span><b>{CS["poles"]}</b></div><div class="tile"><span>Lead over P2</span><b>+{gap}</b></div></div>
 <h2>The title race, round by round</h2>
 {chart}
@@ -880,6 +981,16 @@ def main():
                               body, [(f"{YEAR} season review", path)], faq, extra_head=RP.CSS,
                               og=OG.ensure(f"season-review-{YEAR}", {"kicker": f"{YEAR} season review", "title": [f"How {champ['last']}", "won the title"], "sub": f"Sealed at the {gp_long(sr)} · round {sr['rd']} of {total}",
                                                                    "number": champ["no"], "accent": tc(champ["team"]), "stats": [["Points", champ["pts"]], ["Wins", len(wins_list)], ["Podiums", CS["podiums"]], ["Poles", CS["poles"]]]})))
+
+    if top:  # an earlier season: its results and stats, and that's all
+        pages += build_results(A, RACES, done, gp_long, race_url, drv, sess, sdata)
+        pages += build_stats(A, RACES, done, gp_long, race_url, drv, team_link, sess, sdata)
+        if coming:
+            names = NameLinks({plain_name(f"{d['first']} {d['last']}"): f'<a href="/drivers/{slug(d["first"] + " " + d["last"])}/">{e(d["first"])} {e(d["last"])}</a>' for d in top["DRIVERS"]})
+            pages += build_next_season(tc, team_link, names, top["RACES"])
+            started = {r["rd"] for r in top["RACES"] if r.get("win")} | ({round_at(q["date"], top["RACES"]) for q in idx} - {None})
+            pages += build_india(A, RACES, sess, sdata, drv, race_url, gp_long, started)
+        return pages
 
     # ---------- world champions ----------
     CH = A.get("CHAMPIONS") or []
@@ -937,22 +1048,10 @@ def main():
     build_h2h(A, RACES, done, sess, sdata, finish, race_url, gp_long)
     app_urls = write_app_shells(A)
     pages.extend(build_next_season(tc, team_link, NameLinks({plain_name(f"{d['first']} {d['last']}"): drv(d["code"]) for d in D})))
-    pages.extend(build_india(A, RACES, sess, sdata, drv, race_url, gp_long))
+    pages.extend(build_india(A, RACES, sess, sdata, drv, race_url, gp_long, early))
     pages.append(write_feeds(A, RACES, FEED, race_url, gp_long))
 
-    # ---------- sitemap: lastmod only moves when a page actually changes ----------
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    smp = os.path.join(ROOT, "sitemap.xml")
-    old = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(smp).read())) if os.path.exists(smp) else {}
-    urls = ["/"] + app_urls + pages
-    def lm(u):
-        if u == "/": return today if CHANGED.get(f"/formula-1-standings-{YEAR}/") or SITE + "/" not in old else old[SITE + "/"]
-        return today if CHANGED.get(u, True) or SITE + u not in old else old[SITE + u]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f"  <url><loc>{SITE}{u}</loc><lastmod>{lm(u)}</lastmod></url>\n" for u in urls) + "</urlset>\n"
-    open(smp, "w").write(sm)
-    OG.finish()
-    print(f"Built {len(pages)} pages and sitemap.xml ({sum(1 for u in urls if lm(u) == today)} updated today)")
+    return pages, app_urls
 
 
 def ics_text(t):
@@ -984,11 +1083,20 @@ HL_ORDER = ["Practice 1", "Practice 2", "Practice 3", "Sprint Qualifying", "Spri
 HL_SHORT = {"Practice 1": "FP1", "Practice 2": "FP2", "Practice 3": "FP3", "Sprint Qualifying": "Sprint Quali"}
 
 
+def highlights_of(year):
+    """round -> session -> video. data/highlights.json is the newest season with videos; older ones are in data/highlights-<year>.json"""
+    for f in ("highlights.json", f"highlights-{year}.json"):
+        p = os.path.join(ROOT, "data", f)
+        if os.path.exists(p):
+            d = json.load(open(p, encoding="utf-8"))
+            if d.get("year") == year: return d.get("rounds", {})
+    return {}
+
+
 def highlights_html(rd, name):
     """Official FORMULA 1 highlights for this weekend (data/highlights.json), as links that open on YouTube.
     F1 blocks its videos from playing inside other websites, so there is no player here."""
-    p = os.path.join(ROOT, "data", "highlights.json")
-    H = (json.load(open(p, encoding="utf-8")).get("rounds", {}) if os.path.exists(p) else {}).get(str(rd)) or {}
+    H = highlights_of(YEAR).get(str(rd)) or {}
     ks = [k for k in HL_ORDER if k in H]
     if not ks:
         return ""
@@ -996,6 +1104,12 @@ def highlights_html(rd, name):
                    f'<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#FF2D2D"/><path d="M8 4v6l5-3z" fill="#fff"/></svg>{e(HL_SHORT.get(k, k))} highlights <span aria-hidden="true">↗</span></a>' for k in ks)
     return f"""<h2>Highlights</h2>
 <div class="hlw"><div class="hlbs">{btns}</div><p class="note">Official videos from the FORMULA 1 channel. They open on YouTube in a new tab.</p></div>"""
+
+
+def live_season():
+    """The live season's file: calendar, session times and line-ups. It is next season's in the winter and this season's once it has started."""
+    p = os.path.join(ROOT, "data", f"season-{LIVE_YEAR}.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
 def next_season():
@@ -1231,7 +1345,7 @@ def build_india_hub(A, N):
                 og=OG.ensure(f"watch-india-{Y}", {"kicker": f"{Y} season · all times in IST", "title": ["How to watch", "F1 in India"], "sub": f"FanCode, TV and all {len(R)} race times", "outline": R[0]["track"]}))
 
 
-def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
+def build_india(A, RACES, sess, sdata, drv, race_url, gp_long, started=()):
     """One page per race of next season (/races/<gp>-<year>/, the address its results will use) and /watch-f1-in-india/."""
     N = next_season()
     if not N or not N.get("india"): return []
@@ -1241,6 +1355,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
     who = lambda n: drv(by_name[plain_name(n)]) if plain_name(n) in by_name else e(n)
     now = {r["rd"]: r for r in RACES}
     for i, r in enumerate(R):
+        if r["rd"] in started: continue  # its results page has the address now
         gp = r["gp"]; short = gp.replace(" Grand Prix", " GP"); india, F = india_times(N, r); G, Qd = F["race"], F["quali"]; P = r["page"]
         other_day = G.date() != F["track"].date()
         lead = (f'The {Y} {e(gp)} starts at <b>{t12(G)} IST on {long_day(G, True)}</b>' + (f' ({F["track"].strftime("%A")} {t12(F["track"])} at the track)' if other_day else "") +
@@ -1299,7 +1414,7 @@ def build_india(A, RACES, sess, sdata, drv, race_url, gp_long):
     return out
 
 
-def build_next_season(tc, team_link, name_link):
+def build_next_season(tc, team_link, name_link, LR=()):
     """Next season: /f1-calendar-<Y>/, /f1-<Y>-grid/ and /f1-<Y>-testing/ from data/season-<Y>.json and data/testing-<Y>.json."""
     N = next_season()
     if not N:
@@ -1313,11 +1428,13 @@ def build_next_season(tc, team_link, name_link):
 
     # ---------- calendar ----------
     tags = lambda r: (' · <span class="tag">Sprint</span>' if r["sprint"] else "") + (f' · <span class="tag new" title="{e(r["new"])}">Back</span>' if r.get("new") else "")
-    rows = "".join(f'<tr><td class="pos">{r["rd"]}</td><td><a href="{r["page"]}">{e(r["gp"])}</a>{tags(r)}</td>'
+    won = {x["rd"]: x for x in LR if x.get("win")}; who = {x["code"]: x for x in app_data()["DRIVERS"]} if won else {}
+    by = lambda rd: f'{e(who[won[rd]["win"]]["first"])} {e(who[won[rd]["win"]]["last"])}' if won[rd]["win"] in who else e(won[rd]["win"])
+    rows = "".join(f'<tr><td class="pos">{r["rd"]}</td><td><a href="{r["page"]}">{e(r["gp"])}</a>{tags(r)}{f"<br><small>Won by {by(r['rd'])}</small>" if r["rd"] in won else ""}</td>'
                    f'<td class="n">{clock(utc(r["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{r["sessions"][-1]["t"]}">–</td><td class="n">{at_track(r, r["sessions"][-1]).strftime("%H:%M")}</td>'
                    f'<td>{dspan(r["from"], r["race"])}</td><td>{e(r["circuit"])}, {e(r["place"])}</td></tr>' for r in R)
     weekends = "".join(f'<details class="wk"{" open" if r["rd"] == 1 else ""}><summary><span class="pos">R{r["rd"]}</span> <b>{e(r["gp"])}</b> <span>{dspan(r["from"], r["race"])}{" · Sprint" if r["sprint"] else ""}</span></summary>'
-                       f'<div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div><p style="margin:0 14px 14px"><a href="{r["page"]}">{e(r["gp"])}: India guide and past winners</a></p></details>' for r in R)
+                       f'<div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div><p style="margin:0 14px 14px"><a href="{r["page"]}">{e(r["gp"])}: {"results and replays" if r["rd"] in won else "India guide and past winners"}</a></p></details>' for r in R)
     ist_race = lambda r: utc(r["sessions"][-1]["t"]).astimezone(IST)
     late = [r for r in R if ist_race(r).hour < 6 or ist_race(r).hour >= 23]
     qa = [(f"When does the {Y} F1 season start?", f'Pre-season testing runs in Bahrain from {dspan(T0["from"], T0["to"])}. The first race is the {e(R[0]["gp"])} on {datetime.fromisoformat(R[0]["race"]).strftime("%d %B %Y").lstrip("0")}, and the season ends at the {e(R[-1]["gp"])} on {datetime.fromisoformat(R[-1]["race"]).strftime("%d %B")}.'),
@@ -1469,15 +1586,17 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
            "X-PUBLISHED-TTL:PT6H", "REFRESH-INTERVAL;VALUE=DURATION:PT6H"] + ev + ["END:VCALENDAR"]
     txt = "\r\n".join(ics_fold(l) for l in cal) + "\r\n"
     p = os.path.join(ROOT, f"f1-{YEAR}.ics")
-    if not os.path.exists(p) or open(p, encoding="utf-8", newline="").read() != txt:
+    N = live_season()
+    if (N and N["year"] == YEAR) or (os.path.exists(p) and not A.get("SESSIONS")): pass  # written below from the season file, or finished and left alone
+    elif not os.path.exists(p) or open(p, encoding="utf-8", newline="").read() != txt:
         open(p, "w", encoding="utf-8", newline="").write(txt)
 
-    # next season: every session (testing days stay all-day events)
-    N = next_season()
+    # the live season: every session (testing days stay all-day events)
     if N:
         Y2 = N["year"]; d8 = lambda iso: iso.replace("-", "")
         nxt_day = lambda iso: (datetime.fromisoformat(iso) + timedelta(days=1)).strftime("%Y%m%d")
-        ev2 = []; one = {}
+        ev2 = []; one = {}; nm = {d["code"]: f'{d["first"]} {d["last"]}' for d in A["DRIVERS"]}
+        won = {r["rd"]: f'{nm.get(r["win"], r["win"])} ({r["winTeam"]})' for r in RACES if r.get("win")} if YEAR == Y2 else {}
         for t in N["testing"]:
             ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-testing@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d8(t['from'])}", f"DTEND;VALUE=DATE:{nxt_day(t['to'])}",
                     f"SUMMARY:{ics_text(f'F1 {Y2} pre-season testing')}", f"LOCATION:{ics_text(t['place'])}",
@@ -1488,7 +1607,7 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
                 one.setdefault(r["page"].split("/")[2], []).append(len(ev2))
                 ev2 += ["BEGIN:VEVENT", f"UID:{Y2}-r{r['rd']}-{x['k'].lower()}@pitwallf1.in", f"DTSTAMP:{stamp}", f"DTSTART:{ical(st)}", f"DTEND:{ical(st + timedelta(minutes=x['m']))}",
                         f"SUMMARY:{ics_text(('🏁 ' + r['gp']) if race else (r['gp'] + ': ' + x['n']))}", f"LOCATION:{ics_text(r['circuit'] + ', ' + r['place'])}",
-                        "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. Full timetable: {SITE}{r['page']}"),
+                        "DESCRIPTION:" + ics_text(f"Round {r['rd']} of {len(N['rounds'])}. " + (f"Winner: {won[r['rd']]}. Results and replay: " if race and r["rd"] in won else "Full timetable: ") + SITE + r["page"]),
                         f"URL:{SITE}{r['page']}", "TRANSP:TRANSPARENT", "END:VEVENT"]
         # one race at a time, for the "Add to calendar" button on the Schedule: /ics/<race>.ics and /ics/<race>-race.ics,
         # with a reminder half an hour before the race
@@ -1525,11 +1644,11 @@ def write_feeds(A, RACES, FEED, race_url, gp_long):
         open(p, "w", encoding="utf-8").write(rss)
 
     from urllib.parse import quote
-    over = bool(N) and all(r.get("win") for r in RACES)  # this season is finished: lead with the next one
+    over = bool(N) and N["year"] != YEAR  # this season is finished: lead with the next one
     SY = N["year"] if over else YEAR
     ics_url = f"{SITE}/f1-{SY}.ics"; webcal = ics_url.replace("https://", "webcal://")
     nxt_html = ""
-    if N:
+    if N and over:
         oy = YEAR if over else N["year"]
         u2 = f"{SITE}/f1-{oy}.ics"; w2 = u2.replace("https://", "webcal://")
         nxt_html = (f'<h2>The {oy} season</h2><p>' + (f'The finished {oy} season has its own calendar, with every winner and a link to each replay.' if over else
@@ -1620,8 +1739,8 @@ def build_circuits(A, RACES, race_url, gp_long, drv, by_code, total, done):
         d = json.load(open(fp)); st = d["stats"]; src = d["source"]
         r = next((x for x in RACES if x["rd"] == I["rd"]), None)
         F = None if I["rd"] else WALL.get(sl)  # not raced this season: the facts come from F1DB
-        laps = F["laps"] if F else 78 if I["rd"] == 6 else math.ceil(305 / I["length"])
-        L = F["rec"] if F else A["LAP_RECORD"].get(str(I["rd"]))
+        laps = F["laps"] if F else 78 if sl == "monaco" else math.ceil(305 / I["length"])
+        L = F["rec"] if F else A["LAP_RECORD"].get(sl)
         lt = fmt_lap(d["lapTime"]); avg = round(d["length"] / d["lapTime"] * 3.6)
         bits = [fill_bits(b, d) for b in I["bits"]]
         url = f"/circuits/{sl}/"
@@ -1677,7 +1796,7 @@ def build_circuits(A, RACES, race_url, gp_long, drv, by_code, total, done):
 <p class="sub">All {len(rows)} tracks on the {YEAR} Formula 1 calendar, with length, corners, lap records and a 3D model of each.</p>
 <p class="lead">Every circuit is rebuilt from a real pole lap: its shape, its height and the car's speed and gears all the way round. Open any of them in 3D on <a href="/tracks">Pit Wall</a>.</p>
 <div class="tbl"><table><thead><tr><th>Rd</th><th>Circuit</th><th>Location</th><th class="n">Length</th><th class="n">Corners</th><th class="n">Lap record</th><th class="n">First F1 race</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-{f'''<h2>Returning in 2027, and recent circuits</h2><p>Rebuilt in 3D from the last pole lap F1 set there.</p><div class="tbl"><table><thead><tr><th>2027</th><th>Circuit</th><th>Location</th><th class="n">Length</th><th class="n">Corners</th><th class="n">Lap record</th><th class="n">First F1 race</th></tr></thead><tbody>{"".join(more)}</tbody></table></div>''' if more else ""}"""
+{f'''<h2>{'Recent circuits' if YEAR == LIVE_YEAR else f'Returning in {LIVE_YEAR}, and recent circuits'}</h2><p>Rebuilt in 3D from the last pole lap F1 set there.</p><div class="tbl"><table><thead><tr><th>{LIVE_YEAR}</th><th>Circuit</th><th>Location</th><th class="n">Length</th><th class="n">Corners</th><th class="n">Lap record</th><th class="n">First F1 race</th></tr></thead><tbody>{"".join(more)}</tbody></table></div>''' if more else ""}"""
         out.append(page("/circuits/", f"F1 circuits {YEAR}: every track, map, length and lap record | {BRAND}",
                         f"All {len(rows)} Formula 1 circuits of {YEAR}: length, corners, lap records, first F1 race and an interactive 3D model of every track.",
                         body, [("Circuits", "/circuits/")],
@@ -1897,61 +2016,41 @@ def build_learn_pages(L, A, D):
     return out
 
 
-def fetch_next_schedule(nxt):
-    """Session times for the next round from OpenF1 (kept in data/ so builds work offline too)."""
-    cache = os.path.join(ROOT, "data", "next_schedule.json")
-    try:
-        import urllib.request
-        start = datetime.fromisoformat(nxt["race"].replace("Z", "+00:00"))
-        url = f"https://api.openf1.org/v1/sessions?year={YEAR}&date_start%3E={(start - timedelta(days=4)).strftime('%Y-%m-%d')}&date_start%3C={(start + timedelta(days=1)).strftime('%Y-%m-%d')}"
-        rows = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pitwall-pages"}), timeout=20))
-        sess = sorted(({"name": r["session_name"], "start": r["date_start"]} for r in rows), key=lambda r: r["start"])
-        if sess:
-            json.dump({"round": nxt["rd"], "sessions": sess}, open(cache, "w"), indent=1)
-            return sess
-    except Exception as ex:
-        print("  next-race schedule: OpenF1 not reachable, using saved copy", type(ex).__name__)
-    if os.path.exists(cache):
-        c = json.load(open(cache))
-        if c.get("round") == nxt["rd"]: return c["sessions"]
-    return [{"name": "Race", "start": nxt["race"]}]
-
-
-def next_season_race(A, N, TI, drv):
-    """/next-f1-race/ during the winter: the opening round of the new season."""
-    Y, r = N["year"], N["rounds"][0]
+def next_season_race(A, N, TI, drv, k=0, last=""):
+    """/next-f1-race/: round k+1 of the live season. last: a line about the race before it."""
+    Y, r = N["year"], N["rounds"][k]; nR = len(N["rounds"])
     gp = r["gp"]; race = utc(r["sessions"][-1]["t"]); q = next(x for x in r["sessions"] if x["k"] == "Q")
     ist = race.astimezone(IST); qi = utc(q["t"]).astimezone(IST); T0 = N["testing"][0]
     full = lambda d: d.strftime("%A %d %B").replace(" 0", " ")
     by_name = {plain_name(f"{d['first']} {d['last']}"): d["code"] for d in A["DRIVERS"]}
     who = lambda n: drv(by_name[plain_name(n)]) if plain_name(n) in by_name else e(n)
     wins_rows = "".join(f'<tr><td>{y}</td><td>{who(n)}</td><td>{e(t)}</td></tr>' for y, n, t in r["winners"])
-    ny, nn, nt = r["winners"][0]
     coming = "".join(f'<tr><td class="pos">{x["rd"]}</td><td><a href="{x["page"]}">{e(x["gp"])}</a>{" · Sprint" if x["sprint"] else ""}</td>'
-                     f'<td class="n">{clock(utc(x["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{x["sessions"][-1]["t"]}">–</td><td>{dspan(x["from"], x["race"])}</td></tr>' for x in N["rounds"][1:6])
+                     f'<td class="n">{clock(utc(x["sessions"][-1]["t"]).astimezone(IST))}</td><td class="n" data-local="{x["sessions"][-1]["t"]}">–</td><td>{dspan(x["from"], x["race"])}</td></tr>' for x in N["rounds"][k + 1:k + 6])
     dist = f'{r["length"]:.3f} km'
+    ended = f', or how {YEAR} ended in the <a href="/f1-{YEAR}-season-review/">season review</a>' if YEAR != Y else ""
+    before = (f'<h2>Before the race: testing</h2><p>The {Y} cars run together for the first time at pre-season testing in Bahrain, {dspan(T0["from"], T0["to"])}. Follow it on the <a href="/f1-{Y}-testing/">testing page</a>, and see who drives where on the <a href="/f1-{Y}-grid/">{Y} grid</a>.</p>\n' if not k else
+              f'<h2>Championship so far</h2><p>After round {k}, see the <a href="/formula-1-standings-{Y}/">{Y} standings</a> and <a href="/f1-results-{Y}/">every race result</a>. Results from each session appear on the <a href="{r["page"]}">{e(gp)} page</a> about half an hour after it ends.</p>\n')
+    recent = (f'<h2>Recent winners at {e(r["circuit"])}</h2>\n<p>Formula 1 last raced here in {r["winners"][0][0]}, when {who(r["winners"][0][1])} won for {e(r["winners"][0][2])}.</p>\n'
+              f'<div class="tbl"><table><thead><tr><th>Year</th><th>Winner</th><th>Team</th></tr></thead><tbody>{wins_rows}</tbody></table></div>\n') if r["winners"] else ""
+    after = (f'<h2>After {e(gp.replace(" Grand Prix", ""))}</h2>\n<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Race in India (IST)</th><th class="n" data-yours>Your time</th><th>Weekend</th></tr></thead><tbody>{coming}</tbody></table></div>') if coming else ""
     body = f"""<h1>Next F1 race: {e(gp)} {Y}</h1>
-<p class="sub">Round 1 of {len(N["rounds"])} · {e(r["circuit"])}, {e(r["place"])} · {dspan(r["from"], r["race"])} {Y}{" · Sprint weekend" if r["sprint"] else ""}</p>
-<p class="lead">The next Formula 1 race is the <b>{e(gp)}</b> on <b>{full(race)} {Y}</b>, the first round of the new season. Lights out is at <b>{ist.strftime("%H:%M")} IST</b> ({at_track(r, r["sessions"][-1]).strftime("%H:%M")} at the track, {race.strftime("%H:%M")} UTC).</p>
+<p class="sub">Round {k + 1} of {len(N["rounds"])} · {e(r["circuit"])}, {e(r["place"])} · {dspan(r["from"], r["race"])} {Y}{" · Sprint weekend" if r["sprint"] else ""}</p>
+<p class="lead">The next Formula 1 race is the <b>{e(gp)}</b> on <b>{full(race)} {Y}</b>, {"the first round of the new season" if not k else "the last round of the season" if k + 1 == len(N["rounds"]) else f"round {k + 1} of {nR}"}. Lights out is at <b>{ist.strftime("%H:%M")} IST</b> ({at_track(r, r["sessions"][-1]).strftime("%H:%M")} at the track, {race.strftime("%H:%M")} UTC).{" " + last if last else ""}</p>
 <div class="tiles"><div class="tile"><span>Lights out in</span><b id="cd">–</b></div><div class="tile"><span>Lap</span><b>{dist}</b></div><div class="tile"><span>Race laps</span><b>{r["laps"]}</b></div><div class="tile"><span>Corners</span><b>{r["turns"]}</b></div></div>
 <h2>{e(gp)} {Y} schedule: IST and local times</h2>
 <div class="tbl"><table>{SESSION_HEAD}<tbody>{session_rows(r)}</tbody></table></div>
 <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn primary" href="/subscribe/">📅 Add F1 {Y} to your calendar</a><button type="button" class="btn" data-alerts>🔔 Get race-live alerts</button><a class="btn" href="/travel">Plan a trip</a></p>
 <p>Watching from India? See the <a href="{r["page"]}">{e(gp)} India guide</a> and <a href="/watch-f1-in-india/">where to watch F1 in India</a>.</p>
-<h2>Before the race: testing</h2><p>The {Y} cars run together for the first time at pre-season testing in Bahrain, {dspan(T0["from"], T0["to"])}. Follow it on the <a href="/f1-{Y}-testing/">testing page</a>, and see who drives where on the <a href="/f1-{Y}-grid/">{Y} grid</a>.</p>
-<h2>Recent winners at {e(r["circuit"])}</h2>
-<p>Formula 1 last raced here in {ny}, when {who(nn)} won for {e(nt)}.</p>
-<div class="tbl"><table><thead><tr><th>Year</th><th>Winner</th><th>Team</th></tr></thead><tbody>{wins_rows}</tbody></table></div>
-<h2>After {e(gp.replace(" Grand Prix", ""))}</h2>
-<div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th class="n">Race in India (IST)</th><th class="n" data-yours>Your time</th><th>Weekend</th></tr></thead><tbody>{coming}</tbody></table></div>
-<p class="note" style="margin-top:10px">{e(N.get("note", ""))} See the <a href="/f1-calendar-{Y}/">full {Y} calendar</a>, or how {YEAR} ended in the <a href="/f1-{YEAR}-season-review/">season review</a>.</p>
+{before}{recent}{after}
+<p class="note" style="margin-top:10px">{e(N.get("note", ""))} See the <a href="/f1-calendar-{Y}/">full {Y} calendar</a>{ended}.</p>
 {LOCAL_JS}<script>(function(){{var t=new Date("{race.isoformat()}").getTime(),c=document.getElementById("cd");function f(){{var s=Math.max(0,(t-Date.now())/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);c.textContent=s>0?(d?d+"d ":"")+h+"h "+m+"m":"Race day!"}}f();setInterval(f,30000)}})();</script>"""
     place = {"@type": "Place", "name": r["circuit"], "address": {"@type": "PostalAddress", "addressLocality": r["place"], "addressCountry": "Bahrain" if r["short"] == "BHR" else COUNTRY.get(r["short"], "")}}
     ev = lambda nm, x, desc: {"@type": "SportsEvent", "name": nm, "sport": "Formula 1", "startDate": x["t"], "eventStatus": "https://schema.org/EventScheduled",
                               "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place, **event_extras(A, x["t"], x["m"], desc, og_image("/next-f1-race/", "next-race"))}
-    ld = {"@context": "https://schema.org", **ev(f"{Y} {gp}", r["sessions"][-1], f"Round 1 of the {Y} Formula 1 World Championship at {r['circuit']}, {r['place']}."), "url": SITE + "/next-f1-race/",
+    ld = {"@context": "https://schema.org", **ev(f"{Y} {gp}", r["sessions"][-1], f"Round {k + 1} of the {Y} Formula 1 World Championship at {r['circuit']}, {r['place']}."), "url": SITE + "/next-f1-race/",
           "subEvent": [ev(f'{gp}: {"Race" if x["k"] == "GP" else x["n"]}', x, f"{'Race' if x['k'] == 'GP' else x['n']} at the {Y} {gp}, {r['circuit']}.") for x in r["sessions"]]}
-    qa = [("When is the next F1 race?", f"The {gp} on {full(race)} {Y}, at {r['circuit']} in {r['place']}. It is the first race of the {Y} season."),
+    qa = [("When is the next F1 race?", f"The {gp} on {full(race)} {Y}, at {r['circuit']} in {r['place']}. It is {'the first race' if not k else f'round {k + 1}'} of the {Y} season."),
           (f"What time does the {gp} start in India?", f"The race starts at {ist.strftime('%H:%M')} IST on {full(ist)}. Qualifying is at {qi.strftime('%H:%M')} IST on {full(qi)}."),
           (f"Is the {Y} {gp} a sprint weekend?", ("Yes. The Sprint is at " + utc(next(x for x in r["sessions"] if x["k"] == "SPR")["t"]).astimezone(IST).strftime("%H:%M IST on %A") + ".") if r["sprint"] else "No, it has three practice sessions, qualifying and the race.")]
     return page("/next-f1-race/", f"Next F1 race: {gp} {Y} time in IST & schedule | {BRAND}",
@@ -1960,47 +2059,12 @@ def next_season_race(A, N, TI, drv):
 
 
 def build_next_race(A, RACES, done, total, gp_long, race_url, drv):
-    nxt = next((r for r in RACES if r["rd"] == done + 1), None)
-    TI = A.get("TRACK_INFO") or {}
-    last = RACES[done - 1] if done else None
-    if not nxt:
-        N = next_season()
-        if N: return [next_season_race(A, N, TI, drv)]
-        body = f"<h1>Next F1 race</h1><p class=\"lead\">The {YEAR} season is complete. The first race of {YEAR + 1} will appear here as soon as the calendar is announced.</p>"
-        return [page("/next-f1-race/", f"Next F1 race | {BRAND}", f"The {YEAR} Formula 1 season is complete.", body, [("Next F1 race", "/next-f1-race/")], og="next-race")]
-    name = gp_long(nxt)
-    sess = fetch_next_schedule(nxt)
-    csl = next((k for k, v in TI.items() if v["rd"] == nxt["rd"]), None)
-    I = TI.get(csl, {})
-    fmt = lambda iso: datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(timezone.utc)
-    rows = "".join(f'<tr><td>{e(s["name"])}</td><td>{fmt(s["start"]).strftime("%a %d %b")}</td><td class="n">{fmt(s["start"]).strftime("%H:%M")} UTC</td><td class="n" data-local="{fmt(s["start"]).isoformat()}"></td></tr>' for s in sess)
-    race_dt = fmt(nxt["race"])
-    sprint = any("Sprint" in s["name"] for s in sess)
-    lastline = f'The last race, the {e(gp_long(last))}, was won by {drv(last["win"])}.' if last and last.get("win") else ""
-    body = f"""<h1>Next F1 race: {e(name)} {YEAR}</h1>
-<p class="sub">Round {nxt["rd"]} of {total} · {e(nxt["circuit"])}, {e(nxt["place"])} · {e(nxt["dates"])} {YEAR}{" · Sprint weekend" if sprint else ""}</p>
-<p class="lead">The next Formula 1 race is the <b>{e(name)}</b> on <b>{race_dt.strftime("%A %d %B %Y")}</b>, starting at <b>{race_dt.strftime("%H:%M")} UTC</b> (<span data-local="{race_dt.isoformat()}" data-full="1"></span>). {lastline}</p>
-<div class="tiles"><div class="tile"><span>Lights out in</span><b id="cd">–</b></div><div class="tile"><span>Circuit</span><b style="font-size:16px">{e(nxt["circuit"])}</b></div>{f'<div class="tile"><span>Length</span><b>{I["length"]:.3f} km</b></div><div class="tile"><span>Race laps</span><b>{78 if I.get("rd") == 6 else math.ceil(305 / I["length"])}</b></div>' if I else ""}</div>
-<h2>Weekend schedule</h2>
-<div class="tbl"><table><thead><tr><th>Session</th><th>Day</th><th class="n">UTC</th><th class="n">Your time</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p style="margin-top:14px"><a class="btn primary" href="/subscribe/">📅 Add F1 {YEAR} to your calendar</a> <button type="button" class="btn" data-alerts style="margin-left:6px">🔔 Get race-live alerts</button> <a class="btn" href="/schedule" style="margin-left:6px">Live countdowns on Pit Wall</a> {f'<a class="btn" href="/circuits/{csl}/" style="margin-left:6px">About {e(I.get("name", "the circuit"))}</a> <a class="btn" href="/tracks/{csl}" style="margin-left:6px">Explore the track in 3D</a>' if csl else ''}</p>
-<h2>Championship so far</h2><p>After round {done}, see the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>, every <a href="/f1-results-{YEAR}/">race result</a>, and the <a href="{race_url(nxt["rd"])}">{e(name)} page</a> for results as each session finishes.</p>
-<script>
-(function(){{document.querySelectorAll("[data-local]").forEach(function(el){{var d=new Date(el.getAttribute("data-local"));el.textContent=el.dataset.full?d.toLocaleString([], {{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}})+" your time":d.toLocaleString([], {{weekday:"short",hour:"2-digit",minute:"2-digit"}})}});
-var t=new Date("{race_dt.isoformat()}").getTime(),c=document.getElementById("cd");function f(){{var s=Math.max(0,(t-Date.now())/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);c.textContent=s>0?d+"d "+h+"h "+m+"m":"Race day!"}}f();setInterval(f,30000)}})();
-</script>"""
-    ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{YEAR} {name}", "sport": "Formula 1", "startDate": nxt["race"],
-          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "location": {"@type": "Place", "name": nxt["circuit"], "address": {"@type": "PostalAddress", "addressLocality": nxt["place"], "addressCountry": COUNTRY.get(nxt["short"], "")}},
-          "url": SITE + "/next-f1-race/", **event_extras(A, nxt["race"], 120, f"Round {nxt['rd']} of the {YEAR} Formula 1 World Championship at {nxt['circuit']}, {nxt['place']}: practice, qualifying and the race.", og_image("/next-f1-race/", "next-race")),
-          "subEvent": [{"@type": "SportsEvent", "name": f'{name}: {s["name"]}', "startDate": s["start"], "sport": "Formula 1",
-                        "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": nxt["circuit"], "address": {"@type": "PostalAddress", "addressLocality": nxt["place"], "addressCountry": COUNTRY.get(nxt["short"], "")}},
-                        **event_extras(A, s["start"], 120 if s["name"] == "Race" else 60, f"{s['name']} at the {YEAR} {name}, {nxt['circuit']}.", og_image("/next-f1-race/", "next-race"))} for s in sess]}
-    qa = [(f"When is the next F1 race?", f"The {name} on {race_dt.strftime('%A %d %B %Y')} at {race_dt.strftime('%H:%M')} UTC, at {nxt['circuit']} in {nxt['place']}."),
-          (f"What time does the {name} start?", f"Lights out is at {race_dt.strftime('%H:%M')} UTC on {race_dt.strftime('%d %B')}. " + (f"Qualifying is at {fmt(next(s['start'] for s in sess if s['name'] == 'Qualifying')).strftime('%H:%M')} UTC on {fmt(next(s['start'] for s in sess if s['name'] == 'Qualifying')).strftime('%A')}." if any(s['name'] == 'Qualifying' for s in sess) else ""))]
-    return [page("/next-f1-race/", f"Next F1 race: {name} {YEAR} start time & schedule | {BRAND}",
-                 f"The next F1 race is the {name} on {race_dt.strftime('%d %B %Y')}, lights out {race_dt.strftime('%H:%M')} UTC. Full weekend schedule in your time zone, countdown and circuit guide.",
-                 body + qa_html(qa), [("Next F1 race", "/next-f1-race/")], ld, ld_list=[faq_ld(qa)], og="next-race")]
+    TI = A.get("TRACK_INFO") or {}; N = live_season(); k = 0 if YEAR != LIVE_YEAR else done
+    if N and k < len(N["rounds"]):
+        last = RACES[done - 1] if YEAR == LIVE_YEAR and done else None
+        return [next_season_race(A, N, TI, drv, k, f'The last race, the <a href="{race_url(last["rd"])}">{e(gp_long(last))}</a>, was won by {drv(last["win"])}.' if last else "")]
+    body = f"<h1>Next F1 race</h1><p class=\"lead\">The {YEAR} season is complete. The first race of {YEAR + 1} will appear here as soon as the calendar is announced.</p>"
+    return [page("/next-f1-race/", f"Next F1 race | {BRAND}", f"The {YEAR} Formula 1 season is complete.", body, [("Next F1 race", "/next-f1-race/")], og="next-race")]
 
 
 def build_results(A, RACES, done, gp_long, race_url, drv, sess, sdata):
@@ -2024,7 +2088,7 @@ def build_results(A, RACES, done, gp_long, race_url, drv, sess, sdata):
 <div class="tbl"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Winner</th><th>2nd</th><th>3rd</th><th>Pole</th><th>Sprint winner</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note" style="margin-top:12px">See also the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a> and the <a href="/next-f1-race/">next race</a>.</p>"""
     return [page(f"/f1-results-{YEAR}/", f"F1 results {YEAR}: every Grand Prix winner, podium and pole | {BRAND}",
-                 f"Formula 1 {YEAR} results: winners, podiums, pole positions and sprint winners for all {done} races so far, latest the {gp_long(last)}.",
+                 f"Formula 1 {YEAR} results: winners, podiums, pole positions and sprint winners {"for all" if done > 1 else "after"} {done} races so far, latest the {gp_long(last)}.",
                  body, [(f"{YEAR} results", f"/f1-results-{YEAR}/")], {"@context": "https://schema.org", "@type": "ItemList", "name": f"F1 {YEAR} race results", "itemListElement": items}, og="results")]
 
 
@@ -2059,7 +2123,7 @@ def build_stats(A, RACES, done, gp_long, race_url, drv, team_link, sess, sdata):
     order = sorted(S, key=lambda c: (-S[c]["pts"], -S[c]["w"], -S[c]["pod"]))
     lead = lambda k: max(order, key=lambda c: (S[c][k], S[c]["pts"]))
     mw, mp, mpo, mfl = lead("w"), lead("pod"), lead("pole"), lead("fl")
-    winners = sorted({c for c in S if S[c]["w"]}, key=lambda c: -S[c]["w"])
+    winners = sorted([c for c in order if S[c]["w"]], key=lambda c: -S[c]["w"])
     rows = "".join(f'<tr><td class="pos">{i + 1}</td><td>{drv(c)}</td><td>{team_link(teams[c])}</td><td class="n">{S[c]["pts"]}</td><td class="n">{S[c]["w"]}</td><td class="n">{S[c]["pod"]}</td><td class="n">{S[c]["pole"]}</td><td class="n">{S[c]["fl"]}</td><td class="n">{S[c]["spr"]}</td><td class="n">{S[c]["best"] or "–"}</td><td class="n">{S[c]["dnf"]}</td></tr>' for i, c in enumerate(order))
     trows = "".join(f'<tr><td>{team_link(t)}</td><td class="n">{pts}</td><td class="n">{T.get(t, {}).get("w", 0)}</td><td class="n">{T.get(t, {}).get("pod", 0)}</td><td class="n">{T.get(t, {}).get("pole", 0)}</td><td class="n">{T.get(t, {}).get("fl", 0)}</td></tr>' for t, pts in A["CONSTRUCTORS"])
     nm = lambda c: f'{D[[x["code"] for x in D].index(c)]["first"]} {D[[x["code"] for x in D].index(c)]["last"]}'
@@ -2150,7 +2214,7 @@ def write_api(A, D, C, RACES, wins, race_url, gp_long, dslug, tslug, done, total
     for sl, I in sorted(TI.items(), key=lambda kv: kv[1]["rd"]):
         fp = os.path.join(ROOT, "data", "tracks", f"{sl}.json")
         if not os.path.exists(fp): continue
-        d = json.load(open(fp)); L = A["LAP_RECORD"].get(str(I["rd"])) or (A["WALL"].get(sl) or {}).get("rec")
+        d = json.load(open(fp)); L = A["LAP_RECORD"].get(sl) or (A["WALL"].get(sl) or {}).get("rec")
         circ.append({"slug": sl, "name": I["full"], "city": I["city"], "round": I["rd"] or None, "lengthKm": I["length"], "corners": I["turns"],
                      "firstF1Race": I["firstGP"], "lapRecord": {"time": L[0], "driver": L[1], "team": L[2], "year": L[3]} if L else None,
                      "poleLap": {"driver": d["source"]["driverName"], "year": d["source"]["year"], "time": fmt_lap(d["lapTime"]), **d["stats"]},
@@ -2239,7 +2303,7 @@ def season_finish(A, D, C, RACES, N0, ds, gp_, full=False):
     def row(i, d):
         sub = e(sh(d["team"])) + (f' · {e(NATIONS.get(d["nat"], d["nat"]))}' if full else "") + (" · " + pl(w[d["code"]], "win") if w.get(d["code"]) else "")
         gap = f'<small>−{d1["pts"] - d["pts"]}</small>' if full else ""
-        return f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(d["code"].lower(), 64, f'<img src="{img(d)}" alt="" width="64" height="64" loading="lazy">')}<span><b>{e(d["first"])} {e(d["last"])}</b><small>{sub}</small></span><em>{d["pts"]}{gap}</em></a></li>'
+        return f'<li><a class="sf-r p{i}" href="{durl(d)}" style="--t:{tcol(d["team"])};--w:{max(2, d["pts"] / d1["pts"] * 100):.1f}%;--i:{i}"><i>{i}</i>{move(d["code"].lower(), 64, f'<img src="{img(d)}" alt="" width="64" height="64" loading="lazy">' if os.path.exists(ROOT + img(d)) else "")}<span><b>{e(d["first"])} {e(d["last"])}</b><small>{sub}</small></span><em>{d["pts"]}{gap}</em></a></li>'
     rows = "".join(row(i, d) for i, d in enumerate(D[1:10], 2)); n = len(D) - 10
     more = f'<li><a class="sf-r more" href="/drivers/">Show all {len(D)} drivers</a></li>' if n > 0 and not full else ""
     rest = f'<ol class="sf-rest" id="sfRest" start="11" style="--n:{-(-n // 2)}"{"" if full else " hidden"}>{"".join(row(i, d) for i, d in enumerate(D[10:], 11))}</ol>' if n > 0 and full else ""
@@ -2270,6 +2334,7 @@ def build_h2h(A, RACES, done, sess, sdata, finish, race_url, gp_long):
                 if c in pts and x[5]: pts[c][i] += int(x[5]) if float(x[5]).is_integer() else x[5]
     for d in A["DRIVERS"]:
         c = d["code"]; qt = []
+        if not os.path.exists(os.path.join(ROOT, "assets", "h2h", "drivers", f"{c.lower()}-l.webp")): continue  # a stand-in without pictures yet
         for r in R:
             sk = sess.get(r["rd"], {}).get("Qualifying"); row = None
             if sk:
@@ -2303,7 +2368,7 @@ def h2h_score(D, a, b):
 def title_reset():
     """From 1 January 2027, Indian time, the Title fight page starts again for the new season (tf27On in index.html).
     TITLE_RESET=1 shows the new text early, for testing."""
-    return YEAR == 2026 and next_season() is not None and (os.environ.get("TITLE_RESET") == "1" or datetime.now(timezone.utc) >= datetime(2026, 12, 31, 18, 30, tzinfo=timezone.utc))
+    return SHOWN < LIVE_YEAR and live_season() is not None and (os.environ.get("TITLE_RESET") == "1" or datetime.now(timezone.utc) >= datetime(LIVE_YEAR - 1, 12, 31, 18, 30, tzinfo=timezone.utc))
 
 
 TITLE_META_2027 = {"t": "F1 2027 title fight: every driver starts on zero", "h": "F1 2027 title fight", "og": "champions", "sm": 1,
@@ -2323,7 +2388,7 @@ def section_content(A, key, src):
     dl_ = lambda c: f'<a href="/drivers/{ds(by[c])}/">{e(by[c]["first"])} {e(by[c]["last"])}</a>' if c in by else e(c)
     gp_ = lambda r: A["LONG_NAMES"].get(str(r["rd"])) or r["name"].replace(" GP", " Grand Prix")
     ru = lambda r: f"/races/{slug(f'{gp_(r)} {YEAR}')}/"
-    over = done == total; N0 = next_season()
+    over = done == total; N0 = next_season(); crown = (A.get("CHAMPIONS") or [[0]])[-1][0] >= YEAR  # the title is decided, so its review page exists
     if key == "finish": return season_finish(A, D, C, RACES, N0, ds, gp_) if over and N0 else ""
     if key == "home" and over and N0: return ""   # the season summary sits in the recap section
     if key == "home":
@@ -2361,12 +2426,12 @@ def section_content(A, key, src):
             if r.get("win"): w[r["win"]] = w.get(r["win"], 0) + 1
         wt = ", ".join(f"{dl_(c)} {n}" for c, n in sorted(w.items(), key=lambda x: -x[1]))
         return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">How the {YEAR} lead changed hands</h2>
-<ul>{li}</ul><p>Grand Prix wins: {wt}. The final gap at the top {"was" if over else "is"} {D[0]["pts"] - D[1]["pts"]} points. For the long version, read the <a href="/f1-{YEAR}-season-review/">season review</a>.</p></section>"""
+<ul>{li}</ul><p>Grand Prix wins: {wt}. The {"final gap at the top was" if over else "gap at the top is"} {D[0]["pts"] - D[1]["pts"]} points.{f' For the long version, read the <a href="/f1-{YEAR}-season-review/">season review</a>.' if crown else ""}</p></section>"""
     if key == "news":
         tl = " · ".join(f'<a href="/teams/{slug(t.replace(" F1 Team", ""))}/">{e(t)}</a>' for t, _ in C)
         return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">About this F1 news feed</h2>
 <p>New stories arrive every five minutes from Autosport, Motorsport.com, Sky Sports, BBC Sport, Formula1.com, The Race, PlanetF1, GPFans, RACER, Crash.net and others. When several outlets cover the same story you see it once, with every source listed. Use the filters to follow one team, the biggest stories or only the rumours.</p>
-<p>Background for the headlines: the <a href="/f1-{YEAR + 1}-grid/">{YEAR + 1} driver line-ups</a>, <a href="/f1-calendar-{YEAR + 1}/">{YEAR + 1} race times</a>, <a href="/f1-{YEAR + 1}-testing/">pre-season testing</a> and the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>.</p><p>Teams: {tl}</p></section>"""
+<p>Background for the headlines: the <a href="/f1-{LIVE_YEAR}-grid/">{LIVE_YEAR} driver line-ups</a>, <a href="/f1-calendar-{LIVE_YEAR}/">{LIVE_YEAR} race times</a>, <a href="/f1-{LIVE_YEAR}-testing/">pre-season testing</a> and the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>.</p><p>Teams: {tl}</p></section>"""
     if key == "travel":
         T = json.load(open(os.path.join(ROOT, "data", "travel.json"), encoding="utf-8")); V = T["races"]; Y = T["year"]
         usd = lambda x: f'${x["usd"]:,}{"" if x["yr"] == Y else "*"}' if x else "–"
@@ -2405,15 +2470,18 @@ def section_content(A, key, src):
         c_lead = C[0][1] - C[1][1]
         c_txt = (f'{e(C[0][0])} have sealed the constructors\' title with {C[0][1]} points, {c_lead} ahead of {e(C[1][0])} with only {tl} left to win.' if c_lead > tl
                  else f'{e(C[0][0])} lead the constructors\' table by {c_lead} points with {tl} still available.')
+        gap = champ["pts"] - D[1]["pts"]
+        d_txt = (f"<b>Drivers:</b> {e(champ['last'])} leads {e(D[1]['first'])} {e(D[1]['last'])} by {gap} point{'' if gap == 1 else 's'}. " + f"{sum(1 for d in D[1:] if d['pts'] + dl >= champ['pts'])} drivers can still catch him on paper." if gap <= dl and left
+                 else f"<b>Second in the drivers' championship:</b> {fight}. {p2[0]['pts'] - p2[2]['pts']} points cover the three of them.")
         c2 = C[1][1] - C[2][1]
         c2_txt = (f'{e(C[1][0])} are safe in second.' if c2 > tl else f'{e(C[1][0])} hold second by {c2} points from {e(C[2][0])}, so second place is still open.')
         return css + f"""<section class="sec-about" aria-labelledby="secAboutT"><h2 id="secAboutT">The {YEAR} title maths</h2>
 <p>{champ_txt}After {done} of {total} rounds, {e(champ["first"])} {e(champ["last"])} has {champ["pts"]} points. There are <b>{dl} points left for a driver</b> ({len(left)} Grand{"s" if len(left) != 1 else ""} Prix{" and sprints" if any(r["sprint"] for r in left) else ""}) and <b>{tl} for a team</b>.</p>
-<h3>Still to fight for</h3><ul><li><b>Second in the drivers' championship:</b> {fight}. {p2[0]["pts"] - p2[2]["pts"]} points cover the three of them.</li><li><b>Constructors:</b> {c_txt} {c2_txt}</li></ul>
+<h3>{"Still to fight for" if left else "How close it was"}</h3><ul><li>{d_txt}</li><li><b>Constructors:</b> {c_txt} {c2_txt}</li></ul>
 <h3>How the maths works</h3><ul><li>A Grand Prix pays 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1 point to the top ten. A sprint pays 8 down to 1 for the top eight. There is no bonus point for the fastest lap.</li>
 <li>A title is decided once the leader's advantage is bigger than the points still available to everyone else. On equal points, the driver with more wins is ahead.</li>
 <li>A team can score at most 43 points at a Grand Prix (a 1-2) and 15 at a sprint.</li></ul>
-<p>Follow it on the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>, the <a href="/f1-stats-{YEAR}/">season stats</a> and the story of <a href="/f1-{YEAR}-season-review/">how the title was won</a>.</p></section>"""
+<p>Follow it on the <a href="/formula-1-standings-{YEAR}/">{YEAR} standings</a>{f', the <a href="/f1-stats-{YEAR}/">season stats</a> and the story of <a href="/f1-{YEAR}-season-review/">how the title was won</a>' if crown else f' and the <a href="/f1-stats-{YEAR}/">season stats</a>'}.</p></section>"""
     return ""  # other sections have no written block
 
 
@@ -2474,6 +2542,13 @@ def only_parts(h, wanted):
 SECTION_BOOT = ('<script>(function(d){d.classList.add("boot-s");if(/^\\/tracks\\/./.test(location.pathname))d.classList.add("tk-deep");setTimeout(function(){d.classList.remove("boot-s")},6000)})(document.documentElement)</script>\n')
 
 
+def winter(A):
+    """Is the home page's next-race card the off-season one? The same rule as winter() in index.html: nine days before the first session, or the season is over."""
+    L = A["LIVE"]
+    if L["COMPLETED"]: return L["COMPLETED"] >= L["TOTAL"]
+    return not L["SESSIONS"] or utc(L["SESSIONS"][0]["t"]) - datetime.now(timezone.utc) > timedelta(days=9)
+
+
 def home_page(APP, src):
     """The homepage: hero and standings. In the winter the off-season card is filled in here, with next season's
     rounds and the latest highlights inside the page, so nothing moves while it loads."""
@@ -2487,14 +2562,14 @@ def home_page(APP, src):
     if APP["COMPLETED"] < APP["TOTAL"] or not N: return h
     r = N["rounds"][0]; race = utc(r["sessions"][-1]["t"])
     keys = ("rd", "gp", "short", "circuit", "place", "from", "race", "sprint", "new", "sessions")
-    hp = os.path.join(ROOT, "data", "highlights.json")
-    H = json.load(open(hp, encoding="utf-8")).get("rounds", {}) if os.path.exists(hp) else {}
+    H = highlights_of(YEAR)
     last = sorted((k for k in H if H[k].get("Race")), key=int)[-5:]
     seed = {"season": {"year": N["year"], "testing": N["testing"], "grid": N["grid"], "numbers": N.get("numbers", {}), "rounds": [{k: (x[k][-1:] if k == "sessions" else x[k]) for k in keys if k in x} for x in N["rounds"]]},
             "hl": {k: {"Race": H[k]["Race"]} for k in last}}
     h = h.replace("<script>\n(function(){\n\"use strict\";", '<script type="application/json" id="homeSeed">' + json.dumps(seed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
                   + "</script>\n<script>\n(function(){\n\"use strict\";", 1)
     if 'id="homeSeed"' not in h: raise SystemExit("home_page: couldn't find where the app script starts")
+    if not winter(APP): return h  # the first race weekend is close: the card shows its sessions
     for a, b in (('<div class="next" id="nextCard">', '<div class="next is-off" id="nextCard">'),
                  ('id="nxRound">Next up<', f'id="nxRound">Off-season · {YEAR} is in the books<'),
                  ('id="nxName">Next Grand Prix<', f'id="nxName">See you in {"Bahrain" if r["place"] == "Sakhir" else e(r["place"])}<'),
@@ -2523,7 +2598,7 @@ def write_app_shells(APP):
     search page (calendar -> /f1-calendar-2026/, tracks -> /circuits/ …) name it as their canonical;
     the rest are canonical to themselves and go in the sitemap. Returns those sitemap paths.
     """
-    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    src = app_source()
     m = re.search(r"const ROUTE_META=(\{.*?\});\n", src)
     if not m: return []
     meta = json.loads(m.group(1))
@@ -2544,7 +2619,7 @@ def write_app_shells(APP):
         canon = M.get("c") or f"/{key}"
         title = f'{M["t"]} · {BRAND}'
         desc = M.get("d") or learn_desc.get(canon) or home_desc
-        og = f'{SITE}/assets/og/{M["og"]}.jpg' if M.get("og") and os.path.exists(os.path.join(ROOT, "assets", "og", f'{M["og"]}.jpg')) else f"{SITE}/assets/og-image.png"
+        og = og_image(canon, M["og"]) if M.get("og") else f"{SITE}/assets/og-image.png"
         h = src
         h = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>", h, count=1)
         h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', h, count=1)
@@ -2610,10 +2685,10 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 - [World champions]({SITE}/formula-1-world-champions/): every champion since 1950
 - [Next F1 race]({SITE}/next-f1-race/): date, start time and full weekend schedule of the next Grand Prix
 - [{YEAR} results]({SITE}/f1-results-{YEAR}/): winner, podium, pole and sprint winner of every race so far
-- [{YEAR} season review]({SITE}/f1-{YEAR}-season-review/): how the {YEAR} title was won, with the points race round by round
+- [{A["CHAMPIONS"][-1][0]} season review]({SITE}/f1-{A["CHAMPIONS"][-1][0]}-season-review/): how the {A["CHAMPIONS"][-1][0]} title was won, with the points race round by round
 - [{YEAR} F1 stats]({SITE}/f1-stats-{YEAR}/): wins, podiums, poles, fastest laps, sprint wins and DNFs for every driver and team
-- [{YEAR + 1} calendar]({SITE}/f1-calendar-{YEAR + 1}/), [{YEAR + 1} driver line-ups]({SITE}/f1-{YEAR + 1}-grid/) and [{YEAR + 1} pre-season testing tracker]({SITE}/f1-{YEAR + 1}-testing/)
-- [How to watch F1 in India]({SITE}/watch-f1-in-india/): broadcaster, TV channel, prices and every {YEAR + 1} race time in IST. One page per race, for example {SITE}/races/bahrain-grand-prix-{YEAR + 1}/
+- [{LIVE_YEAR} calendar]({SITE}/f1-calendar-{LIVE_YEAR}/), [{LIVE_YEAR} driver line-ups]({SITE}/f1-{LIVE_YEAR}-grid/) and [{LIVE_YEAR} pre-season testing tracker]({SITE}/f1-{LIVE_YEAR}-testing/)
+- [How to watch F1 in India]({SITE}/watch-f1-in-india/): broadcaster, TV channel, prices and every {LIVE_YEAR} race time in IST. One page per race, for example {SITE}/races/bahrain-grand-prix-{LIVE_YEAR}/
 - [Subscribe]({SITE}/subscribe/): the {YEAR} calendar as a live .ics feed ({SITE}/f1-{YEAR}.ics) and race stories by RSS ({SITE}/feed.xml)
 - [How fast is an F1 car?]({SITE}/how-fast-is-an-f1-car/): top speed, average speed and slowest corner at every circuit, from pole-lap telemetry
 - [Learn F1]({SITE}/learn-f1/): beginner's guide to Formula 1: the car, track terms, tyres, the steering wheel, 2026 car tech, race weekends, people, trophies and history
@@ -2625,7 +2700,7 @@ Current state (after round {done} of {total}, the {gp_long(last)}):
 ## Interactive app (JavaScript)
 - [Race centre]({SITE}/race-centre): every {YEAR} session replayed on a track map with live timing, plus charts of lap times, tyres, pit stops, overtakes and telemetry, and CSV downloads
 - [Season recap]({SITE}/replay): how the {YEAR} season finished, the championship table animated race by race, then every round's winner, results, highlights and replays
-- [Schedule]({SITE}/schedule): the {YEAR + 1} calendar, round by round, with countdowns
+- [Schedule]({SITE}/schedule): the {LIVE_YEAR} calendar, round by round, with countdowns
 - [F1 Circuits]({SITE}/tracks): 30 circuits in 3D, each rebuilt from a real pole lap, for example {SITE}/tracks/monza
 - [Title fight]({SITE}/title-fight): championship maths
 - [Race travel]({SITE}/travel): every 2027 race by budget and mood, 2027 ticket prices and a trip cost planner

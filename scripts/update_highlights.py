@@ -14,7 +14,7 @@ A video is matched to a session only when its title says "Highlights", names thi
 Grand Prix, and names the session (FP1, Qualifying, Sprint, Race ...). Extended cuts and other videos
 (onboards, interviews, analysis) are ignored, so nothing unrelated gets attached.
 
-Usage: python3 scripts/update_highlights.py [--year 2026]
+Usage: python3 scripts/update_highlights.py [--year 2027]
 """
 import argparse, html, json, os, re, sys, unicodedata, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -48,9 +48,9 @@ def vid_id(v):
     return m.group(1) if m else None
 
 
-def races():
+def races(year):
     import build_pages as B
-    A = B.app_data()
+    A = B.app_data(); A = next((S for S in [A["LIVE"], *A["ARCHIVE"].values()] if S["YEAR"] == year), A["LIVE"])
     long = lambda r: A["LONG_NAMES"].get(str(r["rd"])) or r["name"].replace(" GP", " Grand Prix")
     out = []
     for r in A["RACES"]:
@@ -115,9 +115,13 @@ def from_api(key, since):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=2026)
+    ap.add_argument("--year", type=int, help="default: the live season, from the day before its first session")
     a = ap.parse_args()
-    R, A = races()
+    if not a.year:
+        import build_pages as B, datetime as _d
+        L = B.app_data()["LIVE"]; first = L["SESSIONS"][0]["t"] if L["SESSIONS"] else L["RACES"][0]["race"]
+        a.year = L["YEAR"] if _d.datetime.now(_d.timezone.utc) > _d.datetime.fromisoformat(first.replace("Z", "+00:00")) - _d.timedelta(days=1) else L["YEAR"] - 1
+    R, A = races(a.year)
     p = os.path.join(ROOT, "data", "highlights.json")
     old = json.load(open(p)) if os.path.exists(p) else {"year": a.year, "rounds": {}}
     if old.get("year") != a.year:  # a new season starts with an empty list; the old one is kept for the Race Centre

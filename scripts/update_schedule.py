@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Fill in the full weekend timetable (practice, sprint, qualifying, race) for upcoming rounds.
+"""Keep the live season's session times right.
 
 Run from the repo root:  python3 scripts/update_schedule.py [file.html ...]   (default: index.html)
 
-Reads the 2026 session list from OpenF1 (free, no key) and rewrites the page's `const SESSIONS=[...]`
-block from the last completed round onwards. If OpenF1 can't be reached, the page is left as it is.
-Needs Node.js (it reads the page's own data with build_pages.app_data).
+The times F1 confirmed in December are in data/season-<year>.json: every calendar on the site is made from that file.
+For race weekends in the next two weeks this compares them with OpenF1 (free, no key) and corrects the file when a session
+has moved, then copies the whole timetable into the LIVE season of index.html. If OpenF1 can't be reached nothing changes.
 """
 import json, os, re, sys, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_pages import ROOT, app_data  # noqa: E402
+from build_pages import LIVE_YEAR, ROOT, app_data  # noqa: E402
 from update_standings import round_of  # noqa: E402
 
-YEAR = 2026
+YEAR = LIVE_YEAR
+SOON = timedelta(days=14)
 # OpenF1 session name -> (short code shown in the card, label)
 NAMES = {
     "Practice 1": ("FP1", "Practice 1"), "Practice 2": ("FP2", "Practice 2"), "Practice 3": ("FP3", "Practice 3"),
@@ -53,32 +54,46 @@ def build_rows(sessions, races, first_round):
     return rows
 
 
-def write(path, rows):
-    s = open(path, encoding="utf-8").read()
-    body = ",\n".join(f' {{rd:{rd},k:"{k}",n:"{n}",t:"{t}",m:{m}}}' for _, rd, k, n, t, m in rows)
-    new, n = re.subn(r"(// Weekend sessions[^\n]*\n)?const SESSIONS=\[\n.*?\n\]\.map\(",
-                     lambda _: "// Weekend sessions from OpenF1, written by scripts/update_schedule.py\n"
-                               f"const SESSIONS=[\n{body}\n].map(", s, count=1, flags=re.S)
-    if not n: raise SystemExit(f"SESSIONS block not found in {path}")
-    if new != s:
-        open(path, "w", encoding="utf-8").write(new)
-    return new != s
+def correct(N, rows, now):
+    """Take OpenF1's start times for weekends coming up. Returns the sessions that moved."""
+    moved = []
+    for r in N["rounds"]:
+        got = {k: (n, t, m) for _, rd, k, n, t, m in rows if rd == r["rd"]}
+        race = datetime.fromisoformat(r["sessions"][-1]["t"].replace("Z", "+00:00"))
+        if not {"Q", "GP"} <= set(got) or not (now - timedelta(days=4) < race < now + SOON): continue
+        if set(got) != {x["k"] for x in r["sessions"]}:  # a sprint added or dropped: take the whole list
+            r["sessions"] = [{"k": k, "n": n, "t": t, "m": m} for k, (n, t, m) in sorted(got.items(), key=lambda x: x[1][1])]; r["sprint"] = "SPR" in got
+            moved.append(f'R{r["rd"]} (new format)'); continue
+        for x in r["sessions"]:
+            if x["t"] != got[x["k"]][1]: moved.append(f'R{r["rd"]} {x["n"]}: {x["t"]} -> {got[x["k"]][1]}'); x["t"] = got[x["k"]][1]
+    return moved
+
+
+def write(path, N):
+    """SESSIONS, and each race's start, in the LIVE season"""
+    whole = open(path, encoding="utf-8").read(); i = whole.index("const LIVE=seasonOf("); j = whole.index("})());\n", i); s = whole[i:j]
+    body = ",\n".join(f' {{rd:{r["rd"]},k:"{x["k"]}",n:"{x["n"]}",t:"{x["t"]}",m:{x["m"]}}}' for r in N["rounds"] for x in r["sessions"])
+    s, n = re.subn(r"const SESSIONS=\[\n.*?\n\];", lambda _: f"const SESSIONS=[\n{body}\n];", s, count=1, flags=re.S)
+    for r in N["rounds"]:
+        s, k = re.subn(rf'(?m)^( \[{r["rd"]}, "[^\n]*", )[01], "[^"]*"\]', lambda m: f'{m.group(1)}{int(bool(r["sprint"]))}, "{r["sessions"][-1]["t"]}"]', s, count=1); n = n and k
+    if not n: raise SystemExit(f"{path}: the live season's SESSIONS or RACES weren't found")
+    new = whole[:i] + s + whole[j:]
+    if new != whole: open(path, "w", encoding="utf-8").write(new)
+    return new != whole
 
 
 def main():
     files = sys.argv[1:] or [os.path.join(ROOT, "index.html")]
+    p = os.path.join(ROOT, "data", f"season-{YEAR}.json"); N = json.load(open(p, encoding="utf-8")); moved = []
     try:
-        sessions = fetch()
-    except Exception as e:  # keep the page as it is if OpenF1 is down
-        print(f"OpenF1 not reachable ({e}); schedule left as it is"); return
-    A = app_data()
-    first = max(1, A["COMPLETED"])
-    rows = build_rows(sessions, A["RACES"], first)
-    if not rows:
-        print("No sessions found; schedule left as it is"); return
-    changed = [f for f in files if write(f, rows)]
-    rounds = sorted({r[1] for r in rows})
-    print(f"Schedule: {len(rows)} sessions for rounds {rounds[0]}-{rounds[-1]}" + (" (updated)" if changed else " (no change)"))
+        moved = correct(N, build_rows(fetch(), app_data()["LIVE"]["RACES"], 1), datetime.now(timezone.utc))
+    except Exception as e:
+        print(f"OpenF1 not reachable ({type(e).__name__}); session times left as they are")
+    if moved:
+        json.dump(N, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("Session times corrected:", "; ".join(moved))
+    changed = [f for f in files if write(f, N)]
+    print(f"Schedule {YEAR}: {sum(len(r['sessions']) for r in N['rounds'])} sessions" + (" (page updated)" if changed else " (no change)"))
 
 
 if __name__ == "__main__":

@@ -53,7 +53,14 @@ python3 scripts/build_pages.py   # needs Node.js to read the data in index.html
 
 ## Standings
 
-`scripts/update_standings.py` recalculates the championship from the race and sprint results in `data/` (points per round, driver and constructor totals, race and sprint winners, race times and fastest laps) and writes them into `index.html`. The workflow runs it after each new session, so standings, the calendar's winners and the title maths update automatically. The world champions list (`CHAMPIONS` in `index.html`) is edited by hand once a title is decided.
+`scripts/update_standings.py` recalculates the championship from the race and sprint results in `data/` (points per round, driver and constructor totals, race and sprint winners, race times and fastest laps) and writes them into `index.html`. The workflow runs it after each new session, so standings, the calendar's winners and the title maths update automatically. The new champion joins `CHAMPIONS` by itself once nobody can catch the leader.
+
+## Seasons
+
+`index.html` holds two seasons: `LIVE`, which the scripts write to, and `PREV`, the one before it. Finished seasons are frozen in `data/archive/<year>.json`. The site shows `PREV` until the first Grand Prix of `LIVE` has a result, then switches by itself; the next-race card and the Schedule always use `LIVE`. Pages of earlier seasons are rebuilt from the archive every time, so their addresses stay alive.
+
+- **Next winter:** write `data/season-<year>.json` (calendar, session times, line-ups), run `python3 scripts/new_season.py`, then `python3 scripts/build_pages.py`.
+- **A race is cancelled or moved:** edit `data/season-<year>.json`, run `python3 scripts/new_season.py --refresh`, then `update_standings.py` and `build_pages.py`.
 
 ## Disclaimer
 

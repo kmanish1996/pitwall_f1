@@ -5,7 +5,7 @@ Run from the repo root when a section is added or renamed:  python3 scripts/make
 Needs Python Playwright with Chromium. Writes assets/og/<key>.jpg; build_pages.py picks them up.
 Images avoid numbers that change week to week, so they don't go stale.
 """
-import base64, os
+import base64, os, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +32,9 @@ CARDS = {
     "drivers": ("F1 drivers 2026", "Every driver, number, team and points", "🧑‍🚀", "#3C8DFF"),
     "teams": ("F1 teams 2026", "Every team, its drivers and results", "🏭", "#F47600"),
 }
+# the ones with a year on them, for the seasons after 2026 (og_image in build_pages.py picks <key>-<year>.jpg)
+for _y in range(2027, 2029):
+    for _k in ("stats", "results", "standings", "calendar", "drivers", "teams"): CARDS[f"{_k}-{_y}"] = (CARDS[_k][0].replace("2026", str(_y)), *CARDS[_k][1:])
 _b = lambda *p: base64.b64encode(open(os.path.join(ROOT, *p), "rb").read()).decode()
 LOGO = "data:image/svg+xml;base64," + _b("favicon.svg")
 FONTS = "".join("@font-face{font-family:'%s';font-weight:%s;src:url(data:font/ttf;base64,%s)}" % (f, w, _b("scripts", "fonts", n + ".ttf")) for f, w, n in (
@@ -67,10 +70,13 @@ def main():
     out = os.path.join(ROOT, "assets", "og"); os.makedirs(out, exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
+        only = sys.argv[1:]  # names, to make just some of them
         for key, (t, s, emo, c) in CARDS.items():
+            if only and key not in only: continue
             pg.set_content(TPL.format(fonts=FONTS, logo=LOGO, t=t, s=s, emo=emo, c=c))
             pg.wait_for_timeout(150)
             pg.screenshot(path=os.path.join(out, f"{key}.jpg"), type="jpeg", quality=84)
+        if only: return
         pg.set_content(HOME.format(fonts=FONTS, logo=LOGO)); pg.wait_for_timeout(200)
         pg.screenshot(path=os.path.join(ROOT, "assets", "og-image.png"))
         b.close()

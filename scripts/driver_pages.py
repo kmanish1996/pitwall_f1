@@ -44,6 +44,7 @@ def collect(A, RACES, done, sess, sdata, finish, gp_long, race_url, pole_at):
     for d in A["DRIVERS"]: out["d"][d["code"]] = {k: [None] * done for k in ("r", "s", "q", "pr", "ps", "led", "sled")}
     try: grid = json.load(open(os.path.join(ROOT, "data", "history.json"), encoding="utf-8")).get("grid") or {}
     except (OSError, ValueError): grid = {}
+    out["cols"] = len(RACES)  # room in the charts for the whole season, so two races don't fill the width
     out["laps"] = [0] * done; out["slaps"] = [0] * done
     for i, r in enumerate(R):
         for kind, res, pts, ld, tot in (("Race", "r", "pr", "led", "laps"), ("Sprint", "s", "ps", "sled", "slaps")):
@@ -54,7 +55,7 @@ def collect(A, RACES, done, sess, sdata, finish, gp_long, race_url, pole_at):
                 v = out["d"].get(nm.get(x[1]))
                 if v is None: continue
                 v[res][i] = x[4] or x[0]; v[pts][i] = x[5] or 0; v[ld][i] = L.get(nm[x[1]], 0)
-        g = (grid.get("rounds", {}) if grid.get("y") == A.get("YEAR", grid.get("y")) else {}).get(str(r["rd"]), {})
+        g = (grid.get("rounds", {}) if grid.get("y") == A["YEAR"] else A.get("GRID") or {}).get(str(r["rd"]), {})
         P = pole_at(r["rd"])
         for c, v in out["d"].items():
             q = finish(r["rd"], c, "Qualifying")
@@ -81,7 +82,7 @@ def cards_json(A, S, D, tc, dslug, nations, year, over):
 
 def spark(v, n):
     t = [None if a is None and b is None else (a or 0) + (b or 0) for a, b in zip(v["pr"], v["ps"])]; mx = 33
-    return '<span class="dk-sp" aria-hidden="true">' + "".join(f'<i style="height:{max(6, (x or 0) / mx * 100):.0f}%"{" class=z" if not x else ""}></i>' for x in t) + "</span>"
+    return '<span class="dk-sp" aria-hidden="true">' + "".join(f'<i style="height:{max(6, (x or 0) / mx * 100):.0f}%"{" class=z" if not x else ""}></i>' for x in t) + '<i style="visibility:hidden"></i>' * (n - len(t)) + "</span>"
 
 
 def index_body(A, S, D, C, tc, dslug, tslug, car_pic, year, over):
@@ -92,8 +93,8 @@ def index_body(A, S, D, C, tc, dslug, tslug, car_pic, year, over):
         return (f'<li class="dk" data-team="{e(tslug[d["team"]])}" style="--t:{tc(d["team"])}"><a href="/drivers/{dslug[d["code"]]}/"><span class="dk-no" aria-hidden="true">{d["no"]}</span>'
                 f'<span class="dk-pos">{"<em>Champion</em>" if over and i == 1 else ""}P{i}</span><span class="dk-pic">{pic(d["code"], 200, "", i <= 3)}</span>'
                 f'<span class="dk-tx"><b{' class="lg"' if len(d["last"]) > 9 else ""}><small>{e(d["first"])}</small> {e(d["last"])}</b><span class="dk-tm">{e(d["team"].replace(" F1 Team", ""))}</span><span class="dk-ln">{" · ".join(f"<span>{x}</span>" for x in line.split(" · "))}</span></span>'
-                f'<span class="dk-pt"><b>{d["pts"]}</b> points</span>{spark(v, n)}</a>'
-                f'<button type="button" class="dk-sh" data-share="{d["code"]}" aria-label="Share or save {e(full)}\'s card">{SHARE}</button></li>')
+                f'<span class="dk-pt"><b>{d["pts"]}</b> points</span>{spark(v, S["cols"])}</a>'
+                + (f'<button type="button" class="dk-sh" data-share="{d["code"]}" aria-label="Share or save {e(full)}\'s card">{SHARE}</button>' if pic(d["code"], 240) else "") + "</li>")
     cards = "".join(card(i, d) for i, d in enumerate(D, 1))
     teams = "".join(f'<section class="dk-team" data-team="{e(tslug[t])}" style="--t:{tc(t)}" hidden><header><span class="dk-tp">P{i}</span><h2><a href="/teams/{tslug[t]}/">{e(t.replace(" F1 Team", ""))}</a></h2><span class="dk-tpt"><b>{p}</b> points</span>{car_pic(t)}</header><ol class="dk-g"></ol></section>' for i, (t, p) in enumerate(C, 1))
     return f"""<div class="dk-h"><div><h1>F1 drivers {year}</h1><p class="sub">{len(D)} drivers raced in {year}. Tap one for every chart of the season, or share their card.</p></div>
@@ -114,12 +115,13 @@ def bars(S, v, rval, sval, tip, mx, avg=None):
         cls = " x" if isinstance(res, str) and not a else ""
         out.append(f'<span class="b{cls}" tabindex="-1" data-t="{e(r["n"])}|{e(tip(i))}">' + (f'<i class="bs" style="height:{b / mx * 100:.1f}%"></i>' if b else "") + (f'<i class="br" style="height:{a / mx * 100:.1f}%"></i>' if a else '<i class="b0"></i>') + "</span>")
     line = f'<u style="bottom:{avg / mx * 100:.1f}%"></u>' if avg else ""
-    return f'<div class="bars" style="--n:{len(S["rounds"])}" aria-hidden="true">{line}{"".join(out)}</div>'
+    return f'<div class="bars" style="--n:{S["cols"]}" aria-hidden="true">{line}{"".join(out)}</div>'
 
 
 def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, over, career, H, lead, table):
     code = d["code"]; v = S["d"][code]; full = f'{d["first"]} {d["last"]}'; R = S["rounds"]; n = len(R); leader = D[0]; T = lambda x: x.replace(" F1 Team", "")
     sprints = any(x is not None for x in v["s"])
+    share = f'<button type="button" class="dv-share" data-share="{code}">{SHARE}Share or save</button>' if pic(code, 240) else ""  # the card needs his picture
     num = lambda a, b: f'<b class="va">{fmt(a + b)}</b><b class="vr">{fmt(a)}</b><b class="vs">{fmt(b)}</b>'
     def tip(i, what=""):
         t = []
@@ -147,7 +149,7 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
     facts = [("Won the title by" if pos == 1 and over else "Lead" if pos == 1 else "Gap to the top", *gap)]
     if tpts: facts.append((f"Share of {e(T(d['team']))}'s points", f'<b>{share:.0f}%</b>', f'{d["pts"]} of {tpts}<span class="mt" style="--v:{share:.1f}%"></span>'))
     if v["avg"]: facts.append(("Average finish", f'<b>{v["avg"]:.1f}</b>', f'started {v["avgq"]:.1f} on average' if v["avgq"] else "when he reached the flag"))
-    dn = sum(isinstance(x, str) for x in v["r"]); facts.append(("Reached the finish", f'<b>{v["st"] - sum(x == "DNF" for x in v["r"])}</b> of {v["st"]}', "no retirements all season" if not dn else pl(sum(x == "DNF" for x in v["r"]), "retirement")))
+    dn = sum(isinstance(x, str) for x in v["r"]); facts.append(("Reached the finish", f'<b>{v["st"] - sum(x == "DNF" for x in v["r"])}</b> of {v["st"]}', ("no retirements all season" if S["cols"] == n else "no retirements so far") if not dn else pl(sum(x == "DNF" for x in v["r"]), "retirement")))
     facts = '<div class="dv-facts">' + "".join(f'<section class="cd"><h3>{a}</h3><p class="fv">{b}</p><p class="fs">{c}</p></section>' for a, b, c in facts) + "</div>"
     # start to finish
     mxp = 22; y = lambda p: (p - 1) / (mxp - 1) * 100; cols = []; up = dnw = 0
@@ -160,8 +162,8 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
             if f != g: t += f' ({"gained" if f < g else "lost"} {abs(f - g)})'
         inner = (f'<i class="ln" style="top:{y(min(g, f)):.1f}%;height:{abs(y(g) - y(f)):.1f}%"></i>' if fi and gi and f != g else "") + (f'<i class="g" style="top:{y(g):.1f}%"></i>' if gi else "") + (f'<i class="f" style="top:{y(f):.1f}%"><b>{f}</b></i>' if fi else '<i class="out">×</i>')
         cols.append(f'<span class="gf{c}" data-t="{e(r["n"])}|{e(t[0].upper() + t[1:])}"><span class="in">{inner}</span><em>{r["s"]}</em></span>')
-    sf = f"""<section class="cd wide"><h3>From the grid to the flag</h3><p class="fs">Where he started and finished every Grand Prix. {f"He made up {pl(up, 'place')} and lost {dnw} over the season." if up or dnw else ""}</p>
-<div class="scr" tabindex="0" role="img" aria-label="Start and finish places at every Grand Prix. The table below has the same numbers."><div class="gfs" style="--n:{n}"><div class="ax" aria-hidden="true"><i style="top:0">1</i><i style="top:{y(5):.1f}%">5</i><i style="top:{y(10):.1f}%">10</i><i style="top:{y(15):.1f}%">15</i><i style="top:{y(20):.1f}%">20</i></div>{"".join(cols)}</div></div>
+    sf = f"""<section class="cd wide"><h3>From the grid to the flag</h3><p class="fs">Where he started and finished every Grand Prix. {f"He made up {pl(up, 'place')} and lost {dnw} {'over the season' if S['cols'] == n else 'so far'}." if up or dnw else ""}</p>
+<div class="scr" tabindex="0" role="img" aria-label="Start and finish places at every Grand Prix. The table below has the same numbers."><div class="gfs" style="--n:{S["cols"]}"><div class="ax" aria-hidden="true"><i style="top:0">1</i><i style="top:{y(5):.1f}%">5</i><i style="top:{y(10):.1f}%">10</i><i style="top:{y(15):.1f}%">15</i><i style="top:{y(20):.1f}%">20</i></div>{"".join(cols)}</div></div>
 <p class="key"><span class="k st">Start</span><span class="k up">Gained places</span><span class="k dn">Lost places</span><span class="k x2">× Did not finish</span></p></section>"""
     # running total
     def run(c): t, o = 0, []; w = S["d"][c]; [o.append(t := t + (w["pr"][i] or 0) + (w["ps"][i] or 0)) for i in range(n)]; return o
@@ -172,9 +174,9 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
     lines = "".join(f'<polyline class="{k}" style="stroke:{col}" points="0,100 ' + " ".join(f"{X(i):.2f},{100 - t / mx * 100:.2f}" for i, t in enumerate(tot[c])) + '"/>' for c, col, k in reversed(who))
     nm = {x["code"]: x["last"] for x in D}; ends = sorted(((100 - tot[c][-1] / mx * 100, c, col, k) for c, col, k in who)); last = -99; lab = ""
     for yy, c, col, k in ends: yy = max(yy, last + 9); last = yy; lab += f'<span class="{k}" style="top:{yy:.1f}%;--c:{col}">{e(nm[c])} <b>{fmt(tot[c][-1])}</b></span>'
-    hover = "".join(f'<span class="hv" style="left:{X(i) - 100 / n / 2:.2f}%;width:{100 / n:.2f}%" data-t="After the {e(r["n"])}|{e(" · ".join(f"{nm[c]} {fmt(tot[c][i])}" for c, _, _ in who))}"></span>' for i, r in enumerate(R))
+    hover = "".join(f'<span class="hv" style="left:{X(i) - 100 / n / 2:.2f}%;width:{min(100 / n, 100.01 - X(i) + 100 / n / 2):.2f}%" data-t="After the {e(r["n"])}|{e(" · ".join(f"{nm[c]} {fmt(tot[c][i])}" for c, _, _ in who))}"></span>' for i, r in enumerate(R))
     race = f"""<section class="cd wide"><h3>The points race</h3><p class="fs">Points added up after every weekend{f", next to {'his closest rival' if pos == 1 else 'the ' + ('champion' if over else 'leader')}{' and his teammate' if len(who) > 2 else ''}" if len(who) > 1 and rival["code"] != (tm or {}).get("code") else ", next to his teammate" if tm else ""}.</p>
-<div class="run" role="img" aria-label="{e("; ".join(f"{nm[c]} {fmt(tot[c][-1])} points" for c, _, _ in who))}"><div class="pl"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>{hover}</div><div class="lb">{lab}</div><div class="xr" aria-hidden="true"><span>{R[0]["s"]}</span><span>{R[n // 2]["s"]}</span><span>{R[-1]["s"]}</span></div></div></section>"""
+<div class="run" role="img" aria-label="{e("; ".join(f"{nm[c]} {fmt(tot[c][-1])} points" for c, _, _ in who))}"><div class="pl"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>{hover}</div><div class="lb">{lab}</div><div class="xr" aria-hidden="true">{"".join(f"<span>{R[i][chr(115)]}</span>" for i in dict.fromkeys((0, n // 2, n - 1)))}</div></div></section>"""
     # finishing places
     cnt = {}
     for x in v["r"]:
@@ -187,7 +189,7 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
     L = sum(x or 0 for x in v["led"]); LS = sum(x or 0 for x in v["sled"]); al = sum(S["laps"]); als = sum(S["slaps"])
     if L + LS:
         ses = sum(1 for x in v["led"] + v["sled"] if x)
-        led = f"""<section class="cd"><h3>Laps led</h3><div class="big">{num(L, LS)}<small><span class="va">{(L + LS) / (al + als) * 100:.0f}% of the season</span><span class="vr">{L / al * 100:.0f}% of the season</span><span class="vs">{LS / als * 100 if als else 0:.0f}% of the season</span></small></div>{bars(S, v, lambda i: v["led"][i] or 0, lambda i: v["sled"][i] or 0, lambda i: (f"Led {v['led'][i]} of {S['laps'][i]} laps" if v["led"][i] is not None else "Did not race") + (f" · Sprint: {v['sled'][i]} of {S['slaps'][i]}" if v["sled"][i] is not None else ""), max(80, 1))}<p class="key">In front in {ses} of {sum(1 for x in v["r"] + v["s"] if x is not None)} races and sprints</p></section>"""
+        led = f"""<section class="cd"><h3>Laps led</h3><div class="big">{num(L, LS)}<small><span class="va">{(L + LS) / (al + als) * 100:.0f}% of {"the season" if S["cols"] == n else "all laps"}</span><span class="vr">{L / al * 100:.0f}% of {"the season" if S["cols"] == n else "all laps"}</span><span class="vs">{LS / als * 100 if als else 0:.0f}% of {"the season" if S["cols"] == n else "all laps"}</span></small></div>{bars(S, v, lambda i: v["led"][i] or 0, lambda i: v["sled"][i] or 0, lambda i: (f"Led {v['led'][i]} of {S['laps'][i]} laps" if v["led"][i] is not None else "Did not race") + (f" · Sprint: {v['sled'][i]} of {S['slaps'][i]}" if v["sled"][i] is not None else ""), max(80, 1))}<p class="key">In front in {ses} of {sum(1 for x in v["r"] + v["s"] if x is not None)} races and sprints</p></section>"""
     else:
         gains = [(v["q"][i] - v["r"][i], i) for i in range(n) if isinstance(v["q"][i], int) and isinstance(v["r"][i], int)]; bg = max(gains, default=None, key=lambda x: (x[0], x[1]))
         led = f"""<section class="cd"><h3>Best drive through the field</h3><div class="big"><b>+{bg[0]}</b><small>places gained</small></div><p class="fs">{e(R[bg[1]]["n"])}: from {nth(v["q"][bg[1]])} on the grid to {nth(v["r"][bg[1]])}.</p></section>""" if bg and bg[0] > 0 else ""
@@ -215,7 +217,7 @@ def driver_body(A, S, D, C, d, pos, tm, h2h, tc, dslug, tslug, nations, year, ov
     seg = '<div class="dv-seg" role="group" aria-label="Count"><button type="button" data-v="a" aria-pressed="true">Everything</button><button type="button" data-v="r" aria-pressed="false">Grands Prix</button><button type="button" data-v="s" aria-pressed="false">Sprints</button></div>' if sprints and secs else ""
     return f"""<div class="dv" data-v="a" style="--t:{tc(d["team"])}"><div class="dv-nav"><a class="dv-all" href="/drivers/">All drivers</a><span><a href="/drivers/{dslug[pv["code"]]}/" aria-label="Previous: {e(pv["last"])}">‹</a><select aria-label="Choose a driver">{opts}</select><a href="/drivers/{dslug[nx["code"]]}/" aria-label="Next: {e(nx["last"])}">›</a></span></div>
 <div class="dv-hero" data-n="{d["no"]}">{pic(code, 340, f"{full}, drawn as a cartoon, waving", True)}<div class="dv-id">{f'<span class="dv-ch">{year} World Champion</span>' if over and pos == 1 else ""}<h1{' class="ac"' if any(ord(c) > 127 for c in d["last"]) else ""}><small>{e(d["first"])}</small> {e(d["last"])}</h1><p>#{d["no"]} · <a href="/teams/{tslug[d["team"]]}/">{e(T(d["team"]))}</a> · {e(nations.get(d["nat"], d["nat"]))}</p></div>
-<div class="dv-res"><b>P{pos}</b><span>{pl(d["pts"], "point")}</span><button type="button" class="dv-share" data-share="{code}">{SHARE}Share or save</button></div></div>
+<div class="dv-res"><b>P{pos}</b><span>{pl(d["pts"], "point")}</span>{share}</div></div>
 <div class="dv-bar"><h2>{year} season</h2>{seg}</div>
 {stat}{facts}{sf}{race}<div class="dv-two">{fin}{led}</div>{mate}{car}
 <details class="dv-more"><summary>Every {year} result in a table</summary>{table}</details>

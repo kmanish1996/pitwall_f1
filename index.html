@@ -1140,7 +1140,8 @@ nav.tabs a:first-child{padding-left:0}
   <!-- REPLAY -->
   <section class="panel" id="p-replay" hidden>
     <div class="p-head">
-      <div><div class="label">The champions, the title race and every round</div><h2 class="yr-h">Season recap <span class="yr">2026</span></h2></div>
+      <div><div class="label">The champions, the title race and every round</div><h2 class="yr-h">Season recap <span class="yr">2026</span></h2><p class="note" id="rpOld" hidden></p></div>
+      <div class="seg" role="group" aria-label="Season" id="rpYear" hidden></div>
     </div>
     <div class="rp-sub"><div class="label">Top 10, round by round</div><h3 class="rp-cal-h">The title fight, replayed</h3></div>
     <div class="replay">
@@ -1163,7 +1164,7 @@ nav.tabs a:first-child{padding-left:0}
 
     <div class="rp-cal" id="rpCal">
       <div class="p-head">
-        <div><div class="label">23 rounds · 6 sprints · winners, highlights and replays</div><h3 class="rp-cal-h">2026, race by race</h3></div>
+        <div><div class="label" id="rpCalLab">23 rounds · 6 sprints · winners, highlights and replays</div><h3 class="rp-cal-h" id="rpCalH">2026, race by race</h3></div>
         <div class="seg" role="group" aria-label="Filter races" id="calSeg">
         <button type="button" data-f="all" aria-pressed="true">All</button>
         <button type="button" data-f="up" aria-pressed="false">Upcoming</button>
@@ -1171,7 +1172,7 @@ nav.tabs a:first-child{padding-left:0}
         </div>
       </div>
       <div class="cal" id="cal"></div>
-      <p class="cal-note">The Saudi Arabian GP was cancelled. The Bahrain GP was relocated to Sepang, Malaysia, and run on 4 October. Times show in your local time zone. <a href="/subscribe/">Add every session to your calendar</a>. Looking ahead: the <a href="/schedule">2027 schedule</a>.</p>
+      <p class="cal-note" id="rpNote">The Saudi Arabian GP was cancelled. The Bahrain GP was relocated to Sepang, Malaysia, and run on 4 October. Times show in your local time zone. <a href="/subscribe/">Add every session to your calendar</a>. Looking ahead: the <a href="/schedule">2027 schedule</a>.</p>
     </div>
   </section>
 
@@ -1193,7 +1194,7 @@ nav.tabs a:first-child{padding-left:0}
   <!-- TITLE FIGHT -->
   <section class="panel" id="p-title-fight" hidden>
     <div class="p-head">
-      <div><div class="label">25 points for a win · no sprints left</div><h2>Title fight</h2></div>
+      <div><div class="label" id="tfLab">25 points for a win, 8 for a sprint</div><h2>Title fight</h2></div>
     </div>
     <div class="tf">
       <div class="box">
@@ -1202,8 +1203,8 @@ nav.tabs a:first-child{padding-left:0}
         <div class="alive" id="alive"></div>
       </div>
       <div class="box">
-        <h3 style="font-size:22px;font-weight:800" id="tfH">Mexico City: can Antonelli clinch?</h3>
-        <p class="note" id="tfNote">Pick finishing positions for Sunday and see the standings after Round 19.</p>
+        <h3 style="font-size:22px;font-weight:800" id="tfH">The next race: what if?</h3>
+        <p class="note" id="tfNote">Pick where the top three finish and see the standings after the race.</p>
         <div class="picks" id="picks"></div>
         <div class="verdict" id="verdict" aria-live="polite"></div>
         <table class="pts-table" id="afterTable"></table>
@@ -1310,7 +1311,7 @@ nav.tabs a:first-child{padding-left:0}
 <a class="cw" href="/tracks/imola" style="--i:3;--lap:6.1s" aria-label="Imola: Autodromo Enzo e Dino Ferrari"><svg viewBox="0 0 240 150" aria-hidden="true"><defs><path id="cw-imola" pathLength="1000" d="M106.9,23.2C101.7,23.2 83.2,24.8 71.1,28.1C69.9,28.5 66.7,28.6 66.6,32.3C66.4,37.3 63,38.6 61.3,39.4C59.3,40.3 56.2,41.8 53.2,43.2C51.2,44.1 49.6,47.3 49,48.9C47.2,53.4 38.6,75.9 32.1,92.8C31,95.7 31.2,96.9 31.8,98.8C32.2,100.1 32.5,101.3 32.9,102.6C33.5,105 33.3,105.9 31.7,107.4C27.9,110.9 22.9,115.3 20.8,117.1C17,120.5 13.1,123.6 10.6,125.8C7.8,128.2 8.3,134.7 14.3,134C20.2,133.3 48.4,129.3 50.9,129.1C53.4,128.8 56,128.7 60.7,129.3C65.9,130 71.8,131.3 77,132.5C80.8,133.3 83.7,131.6 85.4,128.4C86.8,125.5 89.3,119.9 90,117.4C90.7,115.5 91.3,111.4 90,105.5C89.3,102.7 86.9,92.9 86,88.3C85.9,87.9 85,84.8 86.2,83.1C88.2,80 90.5,76.6 92.1,74.1C92.8,73 94.2,72.8 95.6,73.5C96.6,74 97.3,74.4 98.6,75C99.5,75.5 100.7,75.8 102.7,75.9C105.3,75.9 107.7,75.9 108.8,75.9C120.4,75.9 136.9,75.8 151.7,75.5C153.2,75.5 154.3,75.9 154.7,77.8C155.1,79.6 157.2,79 158.4,78.5C166.7,74.9 175.5,71 176.5,70.5C185.4,66 190.1,61.4 193,58.4C197.1,54.1 200,51.4 207.7,43.6C209.4,41.8 211,40.4 213.2,39.4C219.1,36.6 221.4,35.6 227.5,33.1C230.9,31.6 231.7,30.2 230.5,27.2C229.7,25.3 228.7,23 226.9,19.1C225.4,15.7 222.7,15.7 221.2,16.3C220.8,16.5 220,16.7 218.7,17.3C211.5,20.1 194.1,26.8 186.9,29.3C186,29.6 182.7,30.2 179.8,30.2L165.1,30.2C163.5,30.2 152.3,30.3 149.4,30.3C147,30.3 144.4,29.8 142.9,29.5C136.6,28.1 129.5,26.5 124.6,25.3C120.3,24.3 113.9,23.2 106.9,23.2L106.9,23.2Z"/></defs><use href="#cw-imola" class="cw-b"/><use href="#cw-imola" class="cw-t"/><use href="#cw-imola" class="cw-h"/></svg><span class="cw-n"><svg class="flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label="IT flag"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg><b>Imola</b></span><small>Autodromo Enzo e Dino Ferrari<br>4.909 km · 19 corners</small></a>
 <a class="cw" href="/tracks/paul-ricard" style="--i:0;--lap:7.3s" aria-label="France: Circuit Paul Ricard"><svg viewBox="0 0 240 150" aria-hidden="true"><defs><path id="cw-paul-ricard" pathLength="1000" d="M206.6,56.4C187.1,61.7 150.8,71.5 117,80.7C116.3,80.9 115.7,81 115,81.2C112.2,82 112.4,82.1 112.1,83.2C111.7,85 111.4,86.2 111,87.8C110.7,88.9 110.1,89.8 108.9,90C107.5,90.3 106.5,89.6 104.7,88.8C103.9,88.4 103.1,88 102.1,88C97.7,88.1 96.8,88.1 94.1,88.1C89.9,88 87.6,88.7 85.5,89.3C59.8,96.2 40.3,101.5 38.6,102C32.7,103.5 26.9,101.7 22.2,95.3C17.6,88.9 12,81.2 10.6,79C7,73.5 9.9,65.9 15.9,64.8C23,63.4 24.5,67.5 24.8,73.4C25,79 24.9,80.3 25.1,85.2C25.2,90.7 29.4,93.7 31.9,93C34.3,92.4 34.3,90.9 36.3,87C38.2,83.2 41.6,79.5 47.4,76.5C51.3,74.6 57.8,74.6 61.5,75.8C67.8,77.8 73,70.3 70,66.3C68.5,64.3 68,63.5 66.8,61.9C65.7,60.3 65.7,58.4 68.9,58.5C72.1,58.7 149.6,61.1 153.1,61.3C154.2,61.4 155.1,61 156,60.4C157.7,59.3 158.4,58.7 158.5,56.7C158.6,55.8 158.5,50.6 163,50.2C165.6,49.9 170.3,49.4 172.3,49.7C176.2,50.2 177,50.5 179.2,50.6C183.9,50.7 189.2,51 194.6,49.8C200,48.7 204.4,47.9 210.7,47.5C212.6,47.4 213.2,48 214.4,50.3C215.7,52.6 217,53.7 218.9,53.9C220.8,54.1 221.4,53.3 226.4,49C227.7,47.8 228.5,48.7 228.9,50.1C229.6,52.2 230.3,54.6 230.8,56.4C231.6,58.9 230,60.2 228.4,61.2C225.3,63.2 219.1,61.7 215.5,59.7C212.3,57.8 210.5,55.4 206.6,56.4L206.6,56.4Z"/></defs><use href="#cw-paul-ricard" class="cw-b"/><use href="#cw-paul-ricard" class="cw-t"/><use href="#cw-paul-ricard" class="cw-h"/></svg><span class="cw-n"><svg class="flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label="FR flag"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg><b>France</b></span><small>Circuit Paul Ricard<br>5.842 km · 15 corners</small></a>
 <a class="cw" href="/tracks/sochi" style="--i:1;--lap:7.3s" aria-label="Russia: Sochi Autodrom"><svg viewBox="0 0 240 150" aria-hidden="true"><defs><path id="cw-sochi" pathLength="1000" d="M218.2,117.2L218.2,117.2C220.9,117.2 223.2,119.2 223.6,121.9L225.8,136.9C225.9,137.3 225.9,137.7 225.8,138.1C225.7,138.5 225.6,138.8 225.3,139.2C225.1,139.5 224.9,139.8 224.6,140.1C224.2,140.3 223.9,140.5 223.5,140.6C223.4,140.6 223.3,140.7 223.3,140.7C223.2,140.7 223.1,140.7 223,140.7C222.9,140.7 222.8,140.7 222.7,140.8C222.7,140.8 222.6,140.8 222.5,140.8L171.4,141C169.2,141 166.9,140.8 164.7,140.4C162.5,140 160.3,139.4 158.2,138.6C156,137.8 154,136.9 152,135.7C150.1,134.5 148.3,133.2 146.6,131.7L99.4,90.3C99.1,90 98.8,89.8 98.6,89.5C98.4,89.2 98.2,88.9 98.1,88.5C97.9,88.2 97.8,87.8 97.7,87.5C97.7,87.1 97.6,86.7 97.7,86.4C97.7,86 97.7,85.6 97.8,85.3C97.9,84.9 98,84.6 98.2,84.3C98.3,83.9 98.5,83.6 98.8,83.3C99,83.1 99.3,82.8 99.6,82.6L100,82.2C100.2,82.1 100.4,81.9 100.5,81.7C100.7,81.6 100.8,81.4 101,81.2C101.1,81 101.2,80.8 101.3,80.6C101.4,80.4 101.5,80.2 101.5,80L101.7,79.5C104.1,71.1 108.1,57.2 96.9,49.1C90.9,44.7 85,43.3 79.6,45.1C75.3,46.5 72.6,49.5 71.6,50.7C68.7,54.4 64.2,62 61.7,66.3C60.3,68.7 57,69.7 54.5,68.4C45.7,64.1 24.6,53.6 17,49.6C16.7,49.4 16.4,49.3 16.1,49C15.8,48.8 15.6,48.6 15.4,48.3C15.1,48 14.9,47.7 14.8,47.4C14.6,47.1 14.5,46.8 14.4,46.4C14.3,46.1 14.2,45.8 14.2,45.4C14.1,45.1 14.1,44.7 14.2,44.4C14.2,44 14.3,43.7 14.4,43.3C14.5,43 14.6,42.7 14.8,42.4C18,36.5 23,29.1 26.5,23.9C27.1,23 27.7,22.3 28.4,21.5C29,20.8 29.8,20.1 30.5,19.4C31.3,18.8 32.1,18.2 32.9,17.7C33.8,17.1 34.7,16.6 35.6,16.2L43.7,12.5C45.6,11.6 47.8,12 49.3,13.5L69.8,34.8C70,34.9 70.1,35.1 70.3,35.2C70.4,35.2 70.6,35.3 70.8,35.4C71,35.4 71.2,35.4 71.4,35.4C71.6,35.4 71.8,35.4 72,35.3L78.8,33C79,33 79.3,32.8 79.5,32.7C79.8,32.6 80,32.4 80.2,32.3C80.4,32.1 80.6,31.9 80.8,31.7C81,31.5 81.2,31.3 81.4,31.1L95.4,11.8C97.5,8.9 101.8,8.1 104.8,10C123.2,21.9 133.4,40.4 138.8,72C143.1,97.2 145.2,99.1 155.1,108C156.2,109.1 157.5,110.2 158.8,111.4C160.2,112.7 160.3,115 159,116.4L154.9,120.8C153.7,122.1 153.8,124.2 155.1,125.4C157.7,127.8 160.6,129.4 162.5,129.4L175.4,129.4L175.5,124.8C175.5,121.6 177.6,118.8 180.7,117.8C180.8,117.7 181,117.7 181.2,117.6C181.4,117.6 181.6,117.5 181.8,117.5C182,117.5 182.2,117.4 182.3,117.4C182.5,117.4 182.7,117.4 182.9,117.4L218.2,117.2Z"/></defs><use href="#cw-sochi" class="cw-b"/><use href="#cw-sochi" class="cw-t"/><use href="#cw-sochi" class="cw-h"/></svg><span class="cw-n"><svg class="flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label="RU flag"><rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/></svg><b>Russia</b></span><small>Sochi Autodrom<br>5.848 km · 18 corners</small></a></div>
-      <script type="application/json" id="wallData">{"bahrain":{"full":"Bahrain International Circuit","place":"Sakhir","length":"5.412","turns":15,"laps":57,"dir":"Clockwise","first":2004,"races":22,"last":[2025,"Oscar Piastri"],"most":["Lewis Hamilton",5],"rd":1,"rec":["1:31.447","Pedro de la Rosa","McLaren",2005],"weekend":["2027-03-12","2027-03-14"],"gp":"Bahrain Grand Prix","page":"/races/bahrain-grand-prix-2027/"},"jeddah":{"full":"Jeddah Corniche Circuit","place":"Jeddah","length":"6.174","turns":27,"laps":50,"dir":"Anti-clockwise","first":2021,"races":5,"last":[2025,"Oscar Piastri"],"most":["Max Verstappen",2],"rd":2,"rec":["1:30.734","Lewis Hamilton","Mercedes",2021],"weekend":["2027-03-19","2027-03-21"],"gp":"Saudi Arabian Grand Prix","page":"/races/saudi-arabian-grand-prix-2027/"},"portimao":{"full":"Algarve International Circuit","place":"Portimão","length":"4.653","turns":15,"laps":66,"dir":"Clockwise","first":2020,"races":2,"last":[2021,"Lewis Hamilton"],"most":["Lewis Hamilton",2],"rd":9,"rec":["1:18.750","Lewis Hamilton","Mercedes",2020],"weekend":["2027-06-18","2027-06-20"],"gp":"Portuguese Grand Prix","page":"/races/portuguese-grand-prix-2027/"},"istanbul":{"full":"Istanbul Park","place":"Istanbul","length":"5.338","turns":14,"laps":58,"dir":"Anti-clockwise","first":2005,"races":9,"last":[2021,"Valtteri Bottas"],"most":["Felipe Massa",3],"rd":17,"rec":["1:24.770","Juan Pablo Montoya","McLaren",2005],"weekend":["2027-10-01","2027-10-03"],"gp":"Turkish Grand Prix","page":"/races/turkish-grand-prix-2027/"},"imola":{"full":"Autodromo Enzo e Dino Ferrari","place":"Imola","length":"4.909","turns":19,"laps":63,"dir":"Anti-clockwise","first":1980,"races":32,"last":[2025,"Max Verstappen"],"most":["Michael Schumacher",7],"rd":0,"rec":["1:15.484","Lewis Hamilton","Mercedes",2020]},"paul-ricard":{"full":"Circuit Paul Ricard","place":"Le Castellet","length":"5.842","turns":15,"laps":53,"dir":"Clockwise","first":1971,"races":18,"last":[2022,"Max Verstappen"],"most":["Alain Prost",4],"rd":0,"rec":["1:32.740","Sebastian Vettel","Ferrari",2019]},"sochi":{"full":"Sochi Autodrom","place":"Sochi","length":"5.848","turns":18,"laps":53,"dir":"Clockwise","first":2014,"races":8,"last":[2021,"Lewis Hamilton"],"most":["Lewis Hamilton",5],"rd":0,"rec":["1:35.761","Lewis Hamilton","Mercedes",2019]}}</script>
+      <script type="application/json" id="wallData">{"bahrain":{"full":"Bahrain International Circuit","place":"Sakhir","length":"5.412","turns":15,"laps":57,"dir":"Clockwise","first":2004,"races":22,"last":[2025,"Oscar Piastri"],"most":["Lewis Hamilton",5],"rd":1,"rec":["1:31.447","Pedro de la Rosa","McLaren",2005],"weekend":["2027-03-12","2027-03-14"],"gp":"Bahrain Grand Prix","page":"/races/bahrain-grand-prix-2027/"},"jeddah":{"full":"Jeddah Corniche Circuit","place":"Jeddah","length":"6.174","turns":27,"laps":50,"dir":"Anti-clockwise","first":2021,"races":5,"last":[2025,"Oscar Piastri"],"most":["Max Verstappen",2],"rd":2,"rec":["1:30.734","Lewis Hamilton","Mercedes",2021],"weekend":["2027-03-19","2027-03-21"],"gp":"Saudi Arabian Grand Prix","page":"/races/saudi-arabian-grand-prix-2027/"},"portimao":{"full":"Algarve International Circuit","place":"Portimão","length":"4.653","turns":15,"laps":66,"dir":"Clockwise","first":2020,"races":2,"last":[2021,"Lewis Hamilton"],"most":["Lewis Hamilton",2],"rd":9,"rec":["1:18.750","Lewis Hamilton","Mercedes",2020],"weekend":["2027-06-18","2027-06-20"],"gp":"Portuguese Grand Prix","page":"/races/portuguese-grand-prix-2027/"},"istanbul":{"full":"Istanbul Park","place":"Istanbul","length":"5.338","turns":14,"laps":58,"dir":"Anti-clockwise","first":2005,"races":9,"last":[2021,"Valtteri Bottas"],"most":["Felipe Massa",3],"rd":17,"rec":["1:24.770","Juan Pablo Montoya","McLaren",2005],"weekend":["2027-10-01","2027-10-03"],"gp":"Turkish Grand Prix","page":"/races/turkish-grand-prix-2027/"},"barcelona":{"full":"Circuit de Barcelona-Catalunya","place":"Barcelona","length":"4.657","turns":14,"laps":66,"dir":"Clockwise","first":1991,"races":36,"last":[2026,"Lewis Hamilton"],"most":["Lewis Hamilton",7],"rd":0,"rec":["1:15.743","Oscar Piastri","McLaren",2025]},"zandvoort":{"full":"Circuit Zandvoort","place":"Zandvoort","length":"4.259","turns":14,"laps":72,"dir":"Clockwise","first":1952,"races":36,"last":[2026,"Lando Norris"],"most":["Jim Clark",4],"rd":0,"rec":["1:11.097","Lewis Hamilton","Mercedes",2021]},"sepang":{"full":"Sepang International Circuit","place":"Sepang","length":"5.543","turns":15,"laps":55,"dir":"Clockwise","first":1999,"races":20,"last":[2026,"Max Verstappen"],"most":["Sebastian Vettel",4],"rd":0,"rec":["1:34.080","Sebastian Vettel","Ferrari",2017]},"imola":{"full":"Autodromo Enzo e Dino Ferrari","place":"Imola","length":"4.909","turns":19,"laps":63,"dir":"Anti-clockwise","first":1980,"races":32,"last":[2025,"Max Verstappen"],"most":["Michael Schumacher",7],"rd":0,"rec":["1:15.484","Lewis Hamilton","Mercedes",2020]},"paul-ricard":{"full":"Circuit Paul Ricard","place":"Le Castellet","length":"5.842","turns":15,"laps":53,"dir":"Clockwise","first":1971,"races":18,"last":[2022,"Max Verstappen"],"most":["Alain Prost",4],"rd":0,"rec":["1:32.740","Sebastian Vettel","Ferrari",2019]},"sochi":{"full":"Sochi Autodrom","place":"Sochi","length":"5.848","turns":18,"laps":53,"dir":"Clockwise","first":2014,"races":8,"last":[2021,"Lewis Hamilton"],"most":["Lewis Hamilton",5],"rd":0,"rec":["1:35.761","Lewis Hamilton","Mercedes",2019]}}</script>
       <!-- WALL:END -->
       <p class="cw-src">Outlines from <a href="https://github.com/f1db/f1db" target="_blank" rel="noopener">F1DB</a> (CC BY 4.0), turned and resized to fit. Not to the same scale.</p>
     </div>
@@ -1428,7 +1429,7 @@ nav.tabs a:first-child{padding-left:0}
 <script>
 (function(){
 "use strict";
-/* ================= DATA (snapshot through R18) ================= */
+/* ================= DATA ================= */
 const TEAMS={
   "Mercedes":{c:"#00D7B6",short:"Mercedes"},
   "Ferrari":{c:"#ED1131",short:"Ferrari"},
@@ -1442,128 +1443,284 @@ const TEAMS={
   "Aston Martin":{c:"#229971",short:"Aston Martin"},
   "Cadillac":{c:"#D4B26A",short:"Cadillac"}
 };
-// code, first, last, number, nationality, team, points
-const DRIVERS=[
- ["ANT","Kimi","Antonelli",12,"ITA","Mercedes",442],
- ["VER","Max","Verstappen",3,"NED","Red Bull Racing",341],
- ["RUS","George","Russell",63,"GBR","Mercedes",294],
- ["NOR","Lando","Norris",1,"GBR","McLaren",284],
- ["HAM","Lewis","Hamilton",44,"GBR","Ferrari",283],
- ["LEC","Charles","Leclerc",16,"MON","Ferrari",262],
- ["PIA","Oscar","Piastri",81,"AUS","McLaren",200],
- ["HAD","Isack","Hadjar",6,"FRA","Red Bull Racing",130],
- ["LAW","Liam","Lawson",30,"NZL","Racing Bulls",91],
- ["GAS","Pierre","Gasly",10,"FRA","Alpine",54],
- ["LIN","Arvid","Lindblad",41,"GBR","Racing Bulls",38],
- ["COL","Franco","Colapinto",43,"ARG","Alpine",35],
- ["BEA","Oliver","Bearman",87,"GBR","Haas F1 Team",24],
- ["BOR","Gabriel","Bortoleto",5,"BRA","Audi",15],
- ["HUL","Nico","Hülkenberg",27,"GER","Audi",14],
- ["SAI","Carlos","Sainz",55,"ESP","Williams",11],
- ["OCO","Esteban","Ocon",31,"FRA","Haas F1 Team",7],
- ["ALO","Fernando","Alonso",14,"ESP","Aston Martin",7],
- ["ALB","Alexander","Albon",23,"THA","Williams",5],
- ["TSU","Yuki","Tsunoda",22,"JPN","Racing Bulls",1],
- ["HIR","Ryo","Hirakawa",50,"JPN","Haas F1 Team",1],
- ["STR","Lance","Stroll",18,"CAN","Aston Martin",0],
- ["BOT","Valtteri","Bottas",77,"FIN","Cadillac",0],
- ["PER","Sergio","Pérez",11,"MEX","Cadillac",0],
- ["CAM","Rafael","Câmara",51,"BRA","Haas F1 Team",0]
-].map(d=>({code:d[0],first:d[1],last:d[2],no:d[3],nat:d[4],team:d[5],pts:d[6]}));
-
-const CONSTRUCTORS=[["Mercedes", 736], ["Ferrari", 545], ["Red Bull Racing", 485], ["McLaren", 484], ["Racing Bulls", 116], ["Alpine", 89], ["Haas F1 Team", 32], ["Audi", 29], ["Williams", 16], ["Aston Martin", 7], ["Cadillac", 0]];
-
-// points per round (sprint points included) for the current top 10
-const PER_RACE={
- ANT:[18, 29, 25, 28, 31, 25, 0, 15, 8, 25, 15, 23, 25, 25, 10, 18, 20, 25, 15, 10, 12, 25, 15],
- VER:[8, 0, 4, 14, 17, 0, 12, 18, 3, 15, 18, 3, 15, 18, 18, 25, 33, 15, 25, 18, 25, 12, 25],
- RUS:[25, 26, 12, 17, 8, 0, 18, 25, 23, 0, 6, 23, 18, 10, 25, 0, 2, 4, 8, 12, 2, 18, 12],
- NOR:[10, 5, 10, 26, 7, 0, 15, 6, 18, 6, 25, 31, 12, 15, 0, 2, 13, 10, 10, 25, 18, 10, 10],
- HAM:[12, 21, 8, 10, 21, 18, 25, 10, 22, 12, 10, 14, 8, 0, 8, 15, 15, 12, 18, 2, 6, 8, 8],
- LEC:[15, 19, 15, 10, 16, 0, 0, 4, 29, 18, 12, 17, 0, 12, 12, 12, 24, 18, 12, 4, 1, 6, 6],
- PIA:[0, 3, 18, 22, 5, 12, 10, 12, 2, 10, 0, 12, 10, 4, 0, 8, 10, 6, 0, 8, 15, 15, 18],
- HAD:[0, 4, 0, 0, 10, 15, 8, 8, 10, 8, 8, 0, 0, 0, 15, 10, 1, 8, 2, 15, 0, 4, 4],
- LAW:[0, 8, 2, 0, 6, 10, 4, 2, 9, 0, 4, 6, 0, 8, 0, 6, 10, 2, 6, 6, 0, 2, 0],
- GAS:[1, 8, 6, 1, 4, 6, 6, 0, 1, 0, 0, 2, 6, 0, 0, 0, 0, 1, 0, 0, 10, 0, 2],
- LIN:[4, 0, 0, 0, 1, 8, 2, 1, 6, 2, 1, 0, 4, 2, 6, 1, 0, 0, 0, 0, 0, 0, 0],
- COL:[0, 1, 0, 6, 8, 0, 1, 0, 2, 1, 0, 0, 2, 6, 0, 0, 0, 0, 0, 0, 8, 0, 0],
- BEA:[6, 11, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0, 0, 0, 1],
- BOR:[2, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 1, 0],
- HUL:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 0, 1, 0, 0, 6, 0, 0, 1, 0, 0, 0],
- SAI:[0, 2, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0],
- OCO:[0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0],
- ALO:[0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0],
- ALB:[0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- TSU:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- HIR:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
- STR:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- BOT:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- PER:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- CAM:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+/* Official race lap records, by circuit: fastest lap set during a Grand Prix on the layout in use (lightsoutblog.com and F1DB).
+   A faster lap in the results below replaces the record by itself. */
+const LAP_RECORD={
+ "albert-park":["1:19.813", "Charles Leclerc", "Ferrari", 2024, "#ED1131"],
+ "shanghai":["1:32.238", "Michael Schumacher", "Ferrari", 2004, "#ED1131"],
+ "suzuka":["1:30.965", "Kimi Antonelli", "Mercedes", 2025, "#00D7B6"],
+ "miami":["1:29.708", "Max Verstappen", "Red Bull", 2023, "#4781D7"],
+ "montreal":["1:13.078", "Valtteri Bottas", "Mercedes", 2019, "#00D7B6"],
+ "monaco":["1:12.909", "Lewis Hamilton", "Mercedes", 2021, "#00D7B6"],
+ "barcelona":["1:15.743", "Oscar Piastri", "McLaren", 2025, "#F47600"],
+ "red-bull-ring":["1:05.619", "Carlos Sainz", "McLaren", 2020, "#F47600"],
+ "silverstone":["1:27.097", "Max Verstappen", "Red Bull", 2020, "#4781D7"],
+ "spa":["1:44.701", "Sergio Pérez", "Red Bull", 2024, "#4781D7"],
+ "hungaroring":["1:16.627", "Lewis Hamilton", "Mercedes", 2020, "#00D7B6"],
+ "zandvoort":["1:11.097", "Lewis Hamilton", "Mercedes", 2021, "#00D7B6"],
+ "monza":["1:20.901", "Lando Norris", "McLaren", 2025, "#F47600"],
+ "madring":["1:35.587", "George Russell", "Mercedes", 2026, "#00D7B6"],
+ "baku":["1:43.009", "Charles Leclerc", "Ferrari", 2019, "#ED1131"],
+ "sepang":["1:34.080", "Sebastian Vettel", "Ferrari", 2017, "#ED1131"],
+ "marina-bay":["1:33.808", "Lewis Hamilton", "Ferrari", 2025, "#ED1131"],
+ "cota":["1:36.169", "Charles Leclerc", "Ferrari", 2019, "#ED1131"],
+ "mexico-city":["1:17.774", "Valtteri Bottas", "Mercedes", 2021, "#00D7B6"],
+ "interlagos":["1:10.540", "Valtteri Bottas", "Mercedes", 2018, "#00D7B6"],
+ "las-vegas":["1:33.365", "Max Verstappen", "Red Bull", 2025, "#4781D7"],
+ "lusail":["1:22.384", "Lando Norris", "McLaren", 2024, "#F47600"],
+ "yas-marina":["1:25.637", "Kevin Magnussen", "Haas", 2024, "#9C9FA2"],
+ "bahrain":["1:31.447", "Pedro de la Rosa", "McLaren", 2005, "#F47600"],
+ "jeddah":["1:30.734", "Lewis Hamilton", "Mercedes", 2021, "#00D7B6"],
+ "portimao":["1:18.750", "Lewis Hamilton", "Mercedes", 2020, "#00D7B6"],
+ "istanbul":["1:24.770", "Juan Pablo Montoya", "McLaren", 2005, "#F47600"],
+ "imola":["1:15.484", "Lewis Hamilton", "Mercedes", 2020, "#00D7B6"],
+ "paul-ricard":["1:32.740", "Sebastian Vettel", "Ferrari", 2019, "#ED1131"],
+ "sochi":["1:35.761", "Lewis Hamilton", "Mercedes", 2019, "#00D7B6"]
 };
-
-// round, name, short, circuit, place, dates label, sprint, raceUTC, winner code, winner team, race time
-const RACES=[
- [1,"Australian GP","AUS","Albert Park","Melbourne","6–8 Mar",0,"2026-03-08T04:00Z","RUS","Mercedes","1:23:06.801"],
- [2,"Chinese GP","CHN","Shanghai International Circuit","Shanghai","13–15 Mar",1,"2026-03-15T07:00Z","ANT","Mercedes","1:33:15.607"],
- [3,"Japanese GP","JPN","Suzuka","Suzuka","27–29 Mar",0,"2026-03-29T05:00Z","ANT","Mercedes","1:28:03.403"],
- [4,"Miami GP","MIA","Miami International Autodrome","Miami","1–3 May",1,"2026-05-03T20:00Z","ANT","Mercedes","1:33:19.273"],
- [5,"Canadian GP","CAN","Circuit Gilles-Villeneuve","Montréal","22–24 May",1,"2026-05-24T20:00Z","ANT","Mercedes","1:28:15.758"],
- [6,"Monaco GP","MON","Circuit de Monaco","Monte Carlo","5–7 Jun",0,"2026-06-07T13:00Z","ANT","Mercedes","2:23:31.243"],
- [7,"Barcelona-Catalunya GP","BCN","Circuit de Barcelona-Catalunya","Barcelona","12–14 Jun",0,"2026-06-14T13:00Z","HAM","Ferrari","1:32:28.105"],
- [8,"Austrian GP","AUT","Red Bull Ring","Spielberg","26–28 Jun",0,"2026-06-28T13:00Z","RUS","Mercedes","1:26:37.979"],
- [9,"British GP","GBR","Silverstone Circuit","Silverstone","3–5 Jul",1,"2026-07-05T14:00Z","LEC","Ferrari","1:27:11.335"],
- [10,"Belgian GP","BEL","Spa-Francorchamps","Stavelot","17–19 Jul",0,"2026-07-19T13:00Z","ANT","Mercedes","1:24:42.479"],
- [11,"Hungarian GP","HUN","Hungaroring","Budapest","24–26 Jul",0,"2026-07-26T13:00Z","NOR","McLaren","1:39:56.180"],
- [12,"Dutch GP","NED","Circuit Zandvoort","Zandvoort","21–23 Aug",1,"2026-08-23T13:00Z","NOR","McLaren","2:04:44.859"],
- [13,"Italian GP","ITA","Monza","Monza","4–6 Sep",0,"2026-09-06T13:00Z","ANT","Mercedes","1:51:15.281"],
- [14,"Spanish GP","ESP","Madring","Madrid","11–13 Sep",0,"2026-09-13T13:00Z","ANT","Mercedes","1:34:23.754"],
- [15,"Azerbaijan GP","AZE","Baku City Circuit","Baku","24–26 Sep",0,"2026-09-26T11:00Z","RUS","Mercedes","1:38:02.143"],
- [16,"Bahrain GP","BHR","Sepang International Circuit","Sepang, Malaysia","2–4 Oct",0,"2026-10-04T07:00Z","VER","Red Bull Racing","1:47:14.808"],
- [17,"Singapore GP","SGP","Marina Bay Street Circuit","Singapore","9–11 Oct",1,"2026-10-11T12:00Z","VER","Red Bull Racing","1:42:00.785"],
- [18,"United States GP","USA","Circuit of the Americas","Austin","23–25 Oct",0,"2026-10-25T19:00Z","ANT","Mercedes","1:35:16.650"],
- [19,"Mexico City GP","MEX","Autódromo Hermanos Rodríguez","Mexico City","30 Oct–1 Nov",0,"2026-11-01T20:00Z"],
- [20,"São Paulo GP","BRA","Autódromo José Carlos Pace","São Paulo","6–8 Nov",0,"2026-11-08T17:00Z"],
- [21,"Las Vegas GP","LVG","Las Vegas Strip Circuit","Las Vegas","19–21 Nov",0,"2026-11-22T04:00Z"],
- [22,"Qatar GP","QAT","Lusail International Circuit","Lusail","27–29 Nov",0,"2026-11-29T16:00Z"],
- [23,"Abu Dhabi GP","ABU","Yas Marina Circuit","Abu Dhabi","4–6 Dec",0,"2026-12-06T13:00Z"]
-].map(r=>({rd:r[0],name:r[1],short:r[2],circuit:r[3],place:r[4],dates:r[5],sprint:!!r[6],race:new Date(r[7]),win:r[8]||null,winTeam:r[9]||null,time:r[10]||null}));
-// Sprint winners (Saturday). Points: 8-7-6-5-4-3-2-1.
-const SPRINT_WIN={"2": ["RUS", "Mercedes", "Shanghai"], "4": ["NOR", "McLaren", "Miami Gardens"], "5": ["RUS", "Mercedes", "Montréal"], "9": ["ANT", "Mercedes", "Silverstone"], "12": ["RUS", "Mercedes", "Zandvoort"], "17": ["VER", "Red Bull Racing", "Marina Bay"]};
-Object.values(SPRINT_WIN).forEach(v=>v[2]="Sprint winner");
-const REPLAY={"1":{"r":11234},"2":{"s":11240,"r":11245},"3":{"r":11253},"4":{"s":11275,"r":11280},"5":{"s":11286,"r":11291},"6":{"r":11299},"7":{"r":11307},"8":{"r":11315},"9":{"s":11321,"r":11326},"10":{"r":11334},"11":{"r":11342},"12":{"s":11348,"r":11353},"13":{"r":11361},"14":{"r":11369},"15":{"r":11377},"16":{"r":11731},"17":{"s":11383,"r":11388},"18":{"r":11396}};
-// Official race lap records: fastest lap set during a Grand Prix (lightsoutblog.com, updated 13 Sep 2026; checked against 2026 race laps to Austin)
-const LAP_RECORD={1:["1:19.813","Charles Leclerc","Ferrari",2024,"#ED1131"],2:["1:32.238","Michael Schumacher","Ferrari",2004,"#ED1131"],3:["1:30.965","Kimi Antonelli","Mercedes",2025,"#00D7B6"],4:["1:29.708","Max Verstappen","Red Bull",2023,"#4781D7"],5:["1:13.078","Valtteri Bottas","Mercedes",2019,"#00D7B6"],6:["1:12.909","Lewis Hamilton","Mercedes",2021,"#00D7B6"],7:["1:15.743","Oscar Piastri","McLaren",2025,"#F47600"],8:["1:05.619","Carlos Sainz","McLaren",2020,"#F47600"],9:["1:27.097","Max Verstappen","Red Bull",2020,"#4781D7"],10:["1:44.701","Sergio Pérez","Red Bull",2024,"#4781D7"],11:["1:16.627","Lewis Hamilton","Mercedes",2020,"#00D7B6"],12:["1:11.097","Lewis Hamilton","Mercedes",2021,"#00D7B6"],13:["1:20.901","Lando Norris","McLaren",2025,"#F47600"],14:["1:35.587","George Russell","Mercedes",2026,"#00D7B6"],15:["1:43.009","Charles Leclerc","Ferrari",2019,"#ED1131"],16:["1:34.223","Juan Pablo Montoya","Williams",2004,"#1868DB"],17:["1:33.808","Lewis Hamilton","Ferrari",2025,"#ED1131"],18:["1:36.169","Charles Leclerc","Ferrari",2019,"#ED1131"],19:["1:17.774","Valtteri Bottas","Mercedes",2021,"#00D7B6"],20:["1:10.540","Valtteri Bottas","Mercedes",2018,"#00D7B6"],21:["1:33.365","Max Verstappen","Red Bull",2025,"#4781D7"],22:["1:22.384","Lando Norris","McLaren",2024,"#F47600"],23:["1:25.637","Kevin Magnussen","Haas",2024,"#9C9FA2"]};
-// sessions with replays, per round: from data/index.json once loaded, else the built-in list
-let SESSIONS_BY_RD=null;
-function sessionsFor(rd){
-  if(SESSIONS_BY_RD)return SESSIONS_BY_RD[rd]||[];
-  const r=REPLAY[rd]||{};return [r.s&&{sk:r.s,type:"Sprint"},r.r&&{sk:r.r,type:"Race"}].filter(Boolean);
-}
-// race results calculated from session data by scripts/update_standings.py: {round:[winner, team, race time, fastest lap (s), fastest lap by]}
-const RACE_RESULTS={"1": ["RUS", "Mercedes", "1:23:06.801", 82.091, "VER"], "2": ["ANT", "Mercedes", "1:33:15.607", 95.275, "ANT"], "3": ["ANT", "Mercedes", "1:28:03.403", 92.432, "ANT"], "4": ["ANT", "Mercedes", "1:33:19.273", 91.869, "NOR"], "5": ["ANT", "Mercedes", "1:28:15.758", 74.21, "ANT"], "6": ["ANT", "Mercedes", "2:23:31.243", 73.481, "ANT"], "7": ["HAM", "Ferrari", "1:32:28.105", 80.122, "HAM"], "8": ["RUS", "Mercedes", "1:26:37.979", 70.374, "ANT"], "9": ["LEC", "Ferrari", "1:27:11.335", 91.777, "ANT"], "10": ["ANT", "Mercedes", "1:24:42.479", 108.89, "NOR"], "11": ["NOR", "McLaren", "1:39:56.180", 82.0, "LEC"], "12": ["NOR", "McLaren", "2:04:44.859", 74.23, "LEC"], "13": ["ANT", "Mercedes", "1:51:15.281", 83.504, "ANT"], "14": ["ANT", "Mercedes", "1:34:23.754", 95.587, "RUS"], "15": ["RUS", "Mercedes", "1:38:02.143", 104.916, "RUS"], "16": ["VER", "Red Bull Racing", "1:47:14.808", 98.22, "VER"], "17": ["VER", "Red Bull Racing", "1:42:00.785", 95.202, "LEC"], "18": ["ANT", "Mercedes", "1:35:16.650", 97.976, "LEC"], "19": ["VER", "Red Bull Racing", "2:20:28.772", 79.268, "HAM"], "20": ["NOR", "McLaren", "1:35:23.504", 72.689, "ANT"], "21": ["VER", "Red Bull Racing", "1:27:39.624", 95.591, "LAW"], "22": ["ANT", "Mercedes", "1:23:58.209", 85.407, "ANT"], "23": ["VER", "Red Bull Racing", "1:27:36.635", 87.335, "VER"]};
-RACES.forEach(r=>{const x=RACE_RESULTS[r.rd];if(!x)return;r.win=x[0];r.winTeam=x[1];r.time=x[2];r.fl=x[3];r.flBy=x[4];
-  const L=LAP_RECORD[r.rd],d=DRIVERS.find(z=>z.code===x[4]);
-  if(x[3]&&d&&(!L||x[3]<lapSecs(L[0])-1e-6))LAP_RECORD[r.rd]=[fmtLapRec(x[3]),`${d.first} ${d.last}`,TEAMS[d.team]?TEAMS[d.team].short:d.team,2026,(TEAMS[d.team]||{c:"#888"}).c]});
 function lapSecs(s){const p=String(s).split(":");return p.length>1?+p[0]*60+ +p[1]:+p[0]}
 function fmtLapRec(v){const m=Math.floor(v/60);return `${m}:${(v-m*60).toFixed(3).padStart(6,"0")}`}
+/* a season in the compact form of data/archive/<year>.json -> the objects the page works with */
+function seasonOf(s){
+  const DRIVERS=s.DRIVERS.map(d=>({code:d[0],first:d[1],last:d[2],no:d[3],nat:d[4],team:d[5],pts:d[6]})),byCode=Object.fromEntries(DRIVERS.map(d=>[d.code,d])),wins={};
+  const RACES=s.RACES.map(r=>({rd:r[0],name:r[1],short:r[2],circuit:r[3],place:r[4],dates:r[5],sprint:!!r[6],race:new Date(r[7]),track:s.TRACK[r[0]],win:null,winTeam:null,time:null}));
+  RACES.forEach(r=>{const x=s.RACE_RESULTS[r.rd];if(!x)return;r.win=x[0];r.winTeam=x[1];r.time=x[2];r.fl=x[3];r.flBy=x[4];wins[r.win]=(wins[r.win]||0)+1;
+    const L=LAP_RECORD[r.track],d=byCode[x[4]],t=d&&(TEAMS[d.team]||{short:d.team,c:"#888"});
+    if(x[3]&&d&&(!L||x[3]<lapSecs(L[0])-1e-6))LAP_RECORD[r.track]=[fmtLapRec(x[3]),`${d.first} ${d.last}`,t.short,s.YEAR,t.c]});
+  const SPRINT_WIN=Object.fromEntries(Object.entries(s.SPRINT_WIN).map(([k,v])=>[k,[v[0],v[1],"Sprint winner"]]));
+  const SESSIONS=(s.SESSIONS||[]).map(x=>({...x,start:new Date(x.t),end:new Date(new Date(x.t).getTime()+x.m*60000)}));
+  return {...s,DRIVERS,byCode,wins,RACES,SPRINT_WIN,SESSIONS};
+}
+/* ---------- LAST SEASON, frozen: a copy of data/archive/<year>.json, put here by scripts/new_season.py ---------- */
+const PREV=seasonOf({"YEAR":2026,"COMPLETED":23,"TOTAL":23,"DRIVERS":[["ANT","Kimi","Antonelli",12,"ITA","Mercedes",442],["VER","Max","Verstappen",3,"NED","Red Bull Racing",341],["RUS","George","Russell",63,"GBR","Mercedes",294],["NOR","Lando","Norris",1,"GBR","McLaren",284],["HAM","Lewis","Hamilton",44,"GBR","Ferrari",283],["LEC","Charles","Leclerc",16,"MON","Ferrari",262],["PIA","Oscar","Piastri",81,"AUS","McLaren",200],["HAD","Isack","Hadjar",6,"FRA","Red Bull Racing",130],["LAW","Liam","Lawson",30,"NZL","Racing Bulls",91],["GAS","Pierre","Gasly",10,"FRA","Alpine",54],["LIN","Arvid","Lindblad",41,"GBR","Racing Bulls",38],["COL","Franco","Colapinto",43,"ARG","Alpine",35],["BEA","Oliver","Bearman",87,"GBR","Haas F1 Team",24],["BOR","Gabriel","Bortoleto",5,"BRA","Audi",15],["HUL","Nico","Hülkenberg",27,"GER","Audi",14],["SAI","Carlos","Sainz",55,"ESP","Williams",11],["OCO","Esteban","Ocon",31,"FRA","Haas F1 Team",7],["ALO","Fernando","Alonso",14,"ESP","Aston Martin",7],["ALB","Alexander","Albon",23,"THA","Williams",5],["TSU","Yuki","Tsunoda",22,"JPN","Racing Bulls",1],["HIR","Ryo","Hirakawa",50,"JPN","Haas F1 Team",1],["STR","Lance","Stroll",18,"CAN","Aston Martin",0],["BOT","Valtteri","Bottas",77,"FIN","Cadillac",0],["PER","Sergio","Pérez",11,"MEX","Cadillac",0],["CAM","Rafael","Câmara",51,"BRA","Haas F1 Team",0]],"CONSTRUCTORS":[["Mercedes",736],["Ferrari",545],["Red Bull Racing",485],["McLaren",484],["Racing Bulls",116],["Alpine",89],["Haas F1 Team",32],["Audi",29],["Williams",16],["Aston Martin",7],["Cadillac",0]],"PER_RACE":{"ANT":[18,29,25,28,31,25,0,15,8,25,15,23,25,25,10,18,20,25,15,10,12,25,15],"VER":[8,0,4,14,17,0,12,18,3,15,18,3,15,18,18,25,33,15,25,18,25,12,25],"RUS":[25,26,12,17,8,0,18,25,23,0,6,23,18,10,25,0,2,4,8,12,2,18,12],"NOR":[10,5,10,26,7,0,15,6,18,6,25,31,12,15,0,2,13,10,10,25,18,10,10],"HAM":[12,21,8,10,21,18,25,10,22,12,10,14,8,0,8,15,15,12,18,2,6,8,8],"LEC":[15,19,15,10,16,0,0,4,29,18,12,17,0,12,12,12,24,18,12,4,1,6,6],"PIA":[0,3,18,22,5,12,10,12,2,10,0,12,10,4,0,8,10,6,0,8,15,15,18],"HAD":[0,4,0,0,10,15,8,8,10,8,8,0,0,0,15,10,1,8,2,15,0,4,4],"LAW":[0,8,2,0,6,10,4,2,9,0,4,6,0,8,0,6,10,2,6,6,0,2,0],"GAS":[1,8,6,1,4,6,6,0,1,0,0,2,6,0,0,0,0,1,0,0,10,0,2],"LIN":[4,0,0,0,1,8,2,1,6,2,1,0,4,2,6,1,0,0,0,0,0,0,0],"COL":[0,1,0,6,8,0,1,0,2,1,0,0,2,6,0,0,0,0,0,0,8,0,0],"BEA":[6,11,0,0,1,0,0,0,0,0,0,0,0,0,2,0,3,0,0,0,0,0,1],"BOR":[2,0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0,0,4,0,0,1,0],"HUL":[0,0,0,0,0,0,0,0,0,0,2,4,0,1,0,0,6,0,0,1,0,0,0],"SAI":[0,2,0,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,4,0,0],"OCO":[0,0,1,0,0,2,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0],"ALO":[0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,4,0,0,0,0,0,0,0],"ALB":[0,0,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"TSU":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],"HIR":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"STR":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"BOT":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"PER":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"CAM":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"RACES":[[1,"Australian GP","AUS","Albert Park","Melbourne","6–8 Mar",0,"2026-03-08T04:00Z"],[2,"Chinese GP","CHN","Shanghai International Circuit","Shanghai","13–15 Mar",1,"2026-03-15T07:00Z"],[3,"Japanese GP","JPN","Suzuka","Suzuka","27–29 Mar",0,"2026-03-29T05:00Z"],[4,"Miami GP","MIA","Miami International Autodrome","Miami","1–3 May",1,"2026-05-03T20:00Z"],[5,"Canadian GP","CAN","Circuit Gilles-Villeneuve","Montréal","22–24 May",1,"2026-05-24T20:00Z"],[6,"Monaco GP","MON","Circuit de Monaco","Monte Carlo","5–7 Jun",0,"2026-06-07T13:00Z"],[7,"Barcelona-Catalunya GP","BCN","Circuit de Barcelona-Catalunya","Barcelona","12–14 Jun",0,"2026-06-14T13:00Z"],[8,"Austrian GP","AUT","Red Bull Ring","Spielberg","26–28 Jun",0,"2026-06-28T13:00Z"],[9,"British GP","GBR","Silverstone Circuit","Silverstone","3–5 Jul",1,"2026-07-05T14:00Z"],[10,"Belgian GP","BEL","Spa-Francorchamps","Stavelot","17–19 Jul",0,"2026-07-19T13:00Z"],[11,"Hungarian GP","HUN","Hungaroring","Budapest","24–26 Jul",0,"2026-07-26T13:00Z"],[12,"Dutch GP","NED","Circuit Zandvoort","Zandvoort","21–23 Aug",1,"2026-08-23T13:00Z"],[13,"Italian GP","ITA","Monza","Monza","4–6 Sep",0,"2026-09-06T13:00Z"],[14,"Spanish GP","ESP","Madring","Madrid","11–13 Sep",0,"2026-09-13T13:00Z"],[15,"Azerbaijan GP","AZE","Baku City Circuit","Baku","24–26 Sep",0,"2026-09-26T11:00Z"],[16,"Bahrain GP","BHR","Sepang International Circuit","Sepang, Malaysia","2–4 Oct",0,"2026-10-04T07:00Z"],[17,"Singapore GP","SGP","Marina Bay Street Circuit","Singapore","9–11 Oct",1,"2026-10-11T12:00Z"],[18,"United States GP","USA","Circuit of the Americas","Austin","23–25 Oct",0,"2026-10-25T19:00Z"],[19,"Mexico City GP","MEX","Autódromo Hermanos Rodríguez","Mexico City","30 Oct–1 Nov",0,"2026-11-01T20:00Z"],[20,"São Paulo GP","BRA","Autódromo José Carlos Pace","São Paulo","6–8 Nov",0,"2026-11-08T17:00Z"],[21,"Las Vegas GP","LVG","Las Vegas Strip Circuit","Las Vegas","19–21 Nov",0,"2026-11-22T04:00Z"],[22,"Qatar GP","QAT","Lusail International Circuit","Lusail","27–29 Nov",0,"2026-11-29T16:00Z"],[23,"Abu Dhabi GP","ABU","Yas Marina Circuit","Abu Dhabi","4–6 Dec",0,"2026-12-06T13:00Z"]],"LONG_NAMES":{"19":"Mexico City Grand Prix","20":"São Paulo Grand Prix","21":"Las Vegas Grand Prix","22":"Qatar Grand Prix","23":"Abu Dhabi Grand Prix"},"SPRINT_WIN":{"2":["RUS","Mercedes","Sprint winner"],"4":["NOR","McLaren","Sprint winner"],"5":["RUS","Mercedes","Sprint winner"],"9":["ANT","Mercedes","Sprint winner"],"12":["RUS","Mercedes","Sprint winner"],"17":["VER","Red Bull Racing","Sprint winner"]},"RACE_RESULTS":{"1":["RUS","Mercedes","1:23:06.801",82.091,"VER"],"2":["ANT","Mercedes","1:33:15.607",95.275,"ANT"],"3":["ANT","Mercedes","1:28:03.403",92.432,"ANT"],"4":["ANT","Mercedes","1:33:19.273",91.869,"NOR"],"5":["ANT","Mercedes","1:28:15.758",74.21,"ANT"],"6":["ANT","Mercedes","2:23:31.243",73.481,"ANT"],"7":["HAM","Ferrari","1:32:28.105",80.122,"HAM"],"8":["RUS","Mercedes","1:26:37.979",70.374,"ANT"],"9":["LEC","Ferrari","1:27:11.335",91.777,"ANT"],"10":["ANT","Mercedes","1:24:42.479",108.89,"NOR"],"11":["NOR","McLaren","1:39:56.180",82,"LEC"],"12":["NOR","McLaren","2:04:44.859",74.23,"LEC"],"13":["ANT","Mercedes","1:51:15.281",83.504,"ANT"],"14":["ANT","Mercedes","1:34:23.754",95.587,"RUS"],"15":["RUS","Mercedes","1:38:02.143",104.916,"RUS"],"16":["VER","Red Bull Racing","1:47:14.808",98.22,"VER"],"17":["VER","Red Bull Racing","1:42:00.785",95.202,"LEC"],"18":["ANT","Mercedes","1:35:16.650",97.976,"LEC"],"19":["VER","Red Bull Racing","2:20:28.772",79.268,"HAM"],"20":["NOR","McLaren","1:35:23.504",72.689,"ANT"],"21":["VER","Red Bull Racing","1:27:39.624",95.591,"LAW"],"22":["ANT","Mercedes","1:23:58.209",85.407,"ANT"],"23":["VER","Red Bull Racing","1:27:36.635",87.335,"VER"]},"REPLAY":{"1":{"r":11234},"2":{"s":11240,"r":11245},"3":{"r":11253},"4":{"s":11275,"r":11280},"5":{"s":11286,"r":11291},"6":{"r":11299},"7":{"r":11307},"8":{"r":11315},"9":{"s":11321,"r":11326},"10":{"r":11334},"11":{"r":11342},"12":{"s":11348,"r":11353},"13":{"r":11361},"14":{"r":11369},"15":{"r":11377},"16":{"r":11731},"17":{"s":11383,"r":11388},"18":{"r":11396},"19":{"r":11404},"20":{"r":11412},"21":{"r":11420},"22":{"r":11428},"23":{"r":11436}},"TRACK":{"1":"albert-park","2":"shanghai","3":"suzuka","4":"miami","5":"montreal","6":"monaco","7":"barcelona","8":"red-bull-ring","9":"silverstone","10":"spa","11":"hungaroring","12":"zandvoort","13":"monza","14":"madring","15":"baku","16":"sepang","17":"marina-bay","18":"cota","19":"mexico-city","20":"interlagos","21":"las-vegas","22":"lusail","23":"yas-marina"}});
+/* ---------- THE LIVE SEASON: the weekend scripts write here (update_standings.py, update_schedule.py) ---------- */
+const LIVE=seasonOf((()=>{
+const YEAR=2027;
+// code, first, last, number, nationality, team, points
+const DRIVERS=[
+ ["ANT", "Kimi", "Antonelli", 12, "ITA", "Mercedes", 0],
+ ["RUS", "George", "Russell", 63, "GBR", "Mercedes", 0],
+ ["HAM", "Lewis", "Hamilton", 44, "GBR", "Ferrari", 0],
+ ["LEC", "Charles", "Leclerc", 16, "MON", "Ferrari", 0],
+ ["VER", "Max", "Verstappen", 3, "NED", "Red Bull Racing", 0],
+ ["HAD", "Isack", "Hadjar", 6, "FRA", "Red Bull Racing", 0],
+ ["NOR", "Lando", "Norris", 4, "GBR", "McLaren", 0],
+ ["PIA", "Oscar", "Piastri", 81, "AUS", "McLaren", 0],
+ ["LAW", "Liam", "Lawson", 30, "NZL", "Racing Bulls", 0],
+ ["LIN", "Arvid", "Lindblad", 41, "GBR", "Racing Bulls", 0],
+ ["GAS", "Pierre", "Gasly", 10, "FRA", "Alpine", 0],
+ ["COL", "Franco", "Colapinto", 43, "ARG", "Alpine", 0],
+ ["BEA", "Oliver", "Bearman", 87, "GBR", "Haas F1 Team", 0],
+ ["CAM", "Rafael", "Câmara", 50, "BRA", "Haas F1 Team", 0],
+ ["BOR", "Gabriel", "Bortoleto", 5, "BRA", "Audi", 0],
+ ["HUL", "Nico", "Hülkenberg", 27, "GER", "Audi", 0],
+ ["SAI", "Carlos", "Sainz", 55, "ESP", "Williams", 0],
+ ["ALB", "Alexander", "Albon", 23, "THA", "Williams", 0],
+ ["ALO", "Fernando", "Alonso", 14, "ESP", "Aston Martin", 0],
+ ["STR", "Lance", "Stroll", 18, "CAN", "Aston Martin", 0],
+ ["BOT", "Valtteri", "Bottas", 77, "FIN", "Cadillac", 0],
+ ["PER", "Sergio", "Pérez", 11, "MEX", "Cadillac", 0]
+];
+const CONSTRUCTORS=[["Mercedes", 0], ["Ferrari", 0], ["Red Bull Racing", 0], ["McLaren", 0], ["Racing Bulls", 0], ["Alpine", 0], ["Haas F1 Team", 0], ["Audi", 0], ["Williams", 0], ["Aston Martin", 0], ["Cadillac", 0]];
+// points per round, sprint points included
+const PER_RACE={
+ ANT:[],
+ RUS:[],
+ HAM:[],
+ LEC:[],
+ VER:[],
+ HAD:[],
+ NOR:[],
+ PIA:[],
+ LAW:[],
+ LIN:[],
+ GAS:[],
+ COL:[],
+ BEA:[],
+ CAM:[],
+ BOR:[],
+ HUL:[],
+ SAI:[],
+ ALB:[],
+ ALO:[],
+ STR:[],
+ BOT:[],
+ PER:[]
+};
+// round, name, short, circuit, place, dates label, sprint, race start (UTC)
+const RACES=[
+ [1, "Bahrain GP", "BHR", "Bahrain International Circuit", "Sakhir", "12–14 Mar", 1, "2027-03-14T15:00Z"],
+ [2, "Saudi Arabian GP", "SAU", "Jeddah Corniche Circuit", "Jeddah", "19–21 Mar", 0, "2027-03-21T18:00Z"],
+ [3, "Australian GP", "AUS", "Albert Park", "Melbourne", "2–4 Apr", 1, "2027-04-04T05:00Z"],
+ [4, "Japanese GP", "JPN", "Suzuka", "Suzuka", "9–11 Apr", 1, "2027-04-11T06:00Z"],
+ [5, "Chinese GP", "CHN", "Shanghai International Circuit", "Shanghai", "16–18 Apr", 0, "2027-04-18T07:00Z"],
+ [6, "Miami GP", "MIA", "Miami International Autodrome", "Miami", "30 Apr–2 May", 0, "2027-05-02T20:00Z"],
+ [7, "Canadian GP", "CAN", "Circuit Gilles Villeneuve", "Montréal", "21–23 May", 1, "2027-05-23T19:00Z"],
+ [8, "Monaco GP", "MON", "Circuit de Monaco", "Monte Carlo", "4–6 Jun", 1, "2027-06-06T13:00Z"],
+ [9, "Portuguese GP", "POR", "Algarve International Circuit", "Portimão", "18–20 Jun", 0, "2027-06-20T14:00Z"],
+ [10, "British GP", "GBR", "Silverstone", "Silverstone", "2–4 Jul", 1, "2027-07-04T14:00Z"],
+ [11, "Austrian GP", "AUT", "Red Bull Ring", "Spielberg", "9–11 Jul", 0, "2027-07-11T13:00Z"],
+ [12, "Belgian GP", "BEL", "Spa-Francorchamps", "Spa", "23–25 Jul", 0, "2027-07-25T13:00Z"],
+ [13, "Hungarian GP", "HUN", "Hungaroring", "Budapest", "30 Jul–1 Aug", 0, "2027-08-01T13:00Z"],
+ [14, "Italian GP", "ITA", "Monza", "Monza", "3–5 Sep", 1, "2027-09-05T13:00Z"],
+ [15, "Spanish GP", "ESP", "Madring", "Madrid", "10–12 Sep", 0, "2027-09-12T13:00Z"],
+ [16, "Azerbaijan GP", "AZE", "Baku City Circuit", "Baku", "24–26 Sep", 0, "2027-09-26T11:00Z"],
+ [17, "Turkish GP", "TUR", "Istanbul Park", "Istanbul", "1–3 Oct", 0, "2027-10-03T12:00Z"],
+ [18, "Singapore GP", "SGP", "Marina Bay Street Circuit", "Singapore", "8–10 Oct", 0, "2027-10-10T12:00Z"],
+ [19, "United States GP", "USA", "Circuit of the Americas", "Austin", "22–24 Oct", 0, "2027-10-24T20:00Z"],
+ [20, "Mexico City GP", "MEX", "Autódromo Hermanos Rodríguez", "Mexico City", "29–31 Oct", 0, "2027-10-31T20:00Z"],
+ [21, "São Paulo GP", "BRA", "Interlagos", "São Paulo", "5–7 Nov", 1, "2027-11-07T17:00Z"],
+ [22, "Las Vegas GP", "LVG", "Las Vegas Strip Circuit", "Las Vegas", "18–20 Nov", 0, "2027-11-21T04:00Z"],
+ [23, "Qatar GP", "QAT", "Lusail International Circuit", "Lusail", "3–5 Dec", 1, "2027-12-05T16:00Z"],
+ [24, "Abu Dhabi GP", "ABU", "Yas Marina Circuit", "Abu Dhabi", "10–12 Dec", 1, "2027-12-12T13:00Z"]
+];
+// our circuit page for each round
+const TRACK={"1": "bahrain", "2": "jeddah", "3": "albert-park", "4": "suzuka", "5": "shanghai", "6": "miami", "7": "montreal", "8": "monaco", "9": "portimao", "10": "silverstone", "11": "red-bull-ring", "12": "spa", "13": "hungaroring", "14": "monza", "15": "madring", "16": "baku", "17": "istanbul", "18": "marina-bay", "19": "cota", "20": "mexico-city", "21": "interlagos", "22": "las-vegas", "23": "lusail", "24": "yas-marina"};
+// sprint winners: round -> [driver, team, place]
+const SPRINT_WIN={};
+// {round:[winner, team, race time, fastest lap (s), fastest lap by]}
+const RACE_RESULTS={};
+// replays known when the page was built, until data/index.json has loaded: round -> sprint (s) and race (r) session
+const REPLAY={};
+const LONG_NAMES={};
+const COMPLETED=0, TOTAL=24;
+// Weekend sessions, written by scripts/update_schedule.py
+const SESSIONS=[
+ {rd:1,k:"FP1",n:"Practice 1",t:"2027-03-12T11:30Z",m:60},
+ {rd:1,k:"SQ",n:"Sprint Qualifying",t:"2027-03-12T15:30Z",m:45},
+ {rd:1,k:"SPR",n:"Sprint",t:"2027-03-13T12:00Z",m:60},
+ {rd:1,k:"Q",n:"Qualifying",t:"2027-03-13T16:00Z",m:60},
+ {rd:1,k:"GP",n:"Grand Prix",t:"2027-03-14T15:00Z",m:120},
+ {rd:2,k:"FP1",n:"Practice 1",t:"2027-03-19T13:30Z",m:60},
+ {rd:2,k:"FP2",n:"Practice 2",t:"2027-03-19T17:00Z",m:60},
+ {rd:2,k:"FP3",n:"Practice 3",t:"2027-03-20T13:30Z",m:60},
+ {rd:2,k:"Q",n:"Qualifying",t:"2027-03-20T17:00Z",m:60},
+ {rd:2,k:"GP",n:"Grand Prix",t:"2027-03-21T18:00Z",m:120},
+ {rd:3,k:"FP1",n:"Practice 1",t:"2027-04-02T01:30Z",m:60},
+ {rd:3,k:"SQ",n:"Sprint Qualifying",t:"2027-04-02T05:30Z",m:45},
+ {rd:3,k:"SPR",n:"Sprint",t:"2027-04-03T01:00Z",m:60},
+ {rd:3,k:"Q",n:"Qualifying",t:"2027-04-03T05:00Z",m:60},
+ {rd:3,k:"GP",n:"Grand Prix",t:"2027-04-04T05:00Z",m:120},
+ {rd:4,k:"FP1",n:"Practice 1",t:"2027-04-09T02:30Z",m:60},
+ {rd:4,k:"SQ",n:"Sprint Qualifying",t:"2027-04-09T06:30Z",m:45},
+ {rd:4,k:"SPR",n:"Sprint",t:"2027-04-10T02:00Z",m:60},
+ {rd:4,k:"Q",n:"Qualifying",t:"2027-04-10T06:00Z",m:60},
+ {rd:4,k:"GP",n:"Grand Prix",t:"2027-04-11T06:00Z",m:120},
+ {rd:5,k:"FP1",n:"Practice 1",t:"2027-04-16T05:30Z",m:60},
+ {rd:5,k:"FP2",n:"Practice 2",t:"2027-04-16T09:00Z",m:60},
+ {rd:5,k:"FP3",n:"Practice 3",t:"2027-04-17T04:30Z",m:60},
+ {rd:5,k:"Q",n:"Qualifying",t:"2027-04-17T08:00Z",m:60},
+ {rd:5,k:"GP",n:"Grand Prix",t:"2027-04-18T07:00Z",m:120},
+ {rd:6,k:"FP1",n:"Practice 1",t:"2027-04-30T17:30Z",m:60},
+ {rd:6,k:"FP2",n:"Practice 2",t:"2027-04-30T21:00Z",m:60},
+ {rd:6,k:"FP3",n:"Practice 3",t:"2027-05-01T16:30Z",m:60},
+ {rd:6,k:"Q",n:"Qualifying",t:"2027-05-01T20:00Z",m:60},
+ {rd:6,k:"GP",n:"Grand Prix",t:"2027-05-02T20:00Z",m:120},
+ {rd:7,k:"FP1",n:"Practice 1",t:"2027-05-21T16:30Z",m:60},
+ {rd:7,k:"SQ",n:"Sprint Qualifying",t:"2027-05-21T20:30Z",m:45},
+ {rd:7,k:"SPR",n:"Sprint",t:"2027-05-22T16:00Z",m:60},
+ {rd:7,k:"Q",n:"Qualifying",t:"2027-05-22T20:00Z",m:60},
+ {rd:7,k:"GP",n:"Grand Prix",t:"2027-05-23T19:00Z",m:120},
+ {rd:8,k:"FP1",n:"Practice 1",t:"2027-06-04T10:30Z",m:60},
+ {rd:8,k:"SQ",n:"Sprint Qualifying",t:"2027-06-04T14:30Z",m:45},
+ {rd:8,k:"SPR",n:"Sprint",t:"2027-06-05T10:00Z",m:60},
+ {rd:8,k:"Q",n:"Qualifying",t:"2027-06-05T14:00Z",m:60},
+ {rd:8,k:"GP",n:"Grand Prix",t:"2027-06-06T13:00Z",m:120},
+ {rd:9,k:"FP1",n:"Practice 1",t:"2027-06-18T12:30Z",m:60},
+ {rd:9,k:"FP2",n:"Practice 2",t:"2027-06-18T16:00Z",m:60},
+ {rd:9,k:"FP3",n:"Practice 3",t:"2027-06-19T11:30Z",m:60},
+ {rd:9,k:"Q",n:"Qualifying",t:"2027-06-19T15:00Z",m:60},
+ {rd:9,k:"GP",n:"Grand Prix",t:"2027-06-20T14:00Z",m:120},
+ {rd:10,k:"FP1",n:"Practice 1",t:"2027-07-02T11:30Z",m:60},
+ {rd:10,k:"SQ",n:"Sprint Qualifying",t:"2027-07-02T15:30Z",m:45},
+ {rd:10,k:"SPR",n:"Sprint",t:"2027-07-03T11:00Z",m:60},
+ {rd:10,k:"Q",n:"Qualifying",t:"2027-07-03T15:00Z",m:60},
+ {rd:10,k:"GP",n:"Grand Prix",t:"2027-07-04T14:00Z",m:120},
+ {rd:11,k:"FP1",n:"Practice 1",t:"2027-07-09T11:30Z",m:60},
+ {rd:11,k:"FP2",n:"Practice 2",t:"2027-07-09T15:00Z",m:60},
+ {rd:11,k:"FP3",n:"Practice 3",t:"2027-07-10T10:30Z",m:60},
+ {rd:11,k:"Q",n:"Qualifying",t:"2027-07-10T14:00Z",m:60},
+ {rd:11,k:"GP",n:"Grand Prix",t:"2027-07-11T13:00Z",m:120},
+ {rd:12,k:"FP1",n:"Practice 1",t:"2027-07-23T11:30Z",m:60},
+ {rd:12,k:"FP2",n:"Practice 2",t:"2027-07-23T15:00Z",m:60},
+ {rd:12,k:"FP3",n:"Practice 3",t:"2027-07-24T10:30Z",m:60},
+ {rd:12,k:"Q",n:"Qualifying",t:"2027-07-24T14:00Z",m:60},
+ {rd:12,k:"GP",n:"Grand Prix",t:"2027-07-25T13:00Z",m:120},
+ {rd:13,k:"FP1",n:"Practice 1",t:"2027-07-30T11:30Z",m:60},
+ {rd:13,k:"FP2",n:"Practice 2",t:"2027-07-30T15:00Z",m:60},
+ {rd:13,k:"FP3",n:"Practice 3",t:"2027-07-31T10:30Z",m:60},
+ {rd:13,k:"Q",n:"Qualifying",t:"2027-07-31T14:00Z",m:60},
+ {rd:13,k:"GP",n:"Grand Prix",t:"2027-08-01T13:00Z",m:120},
+ {rd:14,k:"FP1",n:"Practice 1",t:"2027-09-03T10:30Z",m:60},
+ {rd:14,k:"SQ",n:"Sprint Qualifying",t:"2027-09-03T14:30Z",m:45},
+ {rd:14,k:"SPR",n:"Sprint",t:"2027-09-04T10:00Z",m:60},
+ {rd:14,k:"Q",n:"Qualifying",t:"2027-09-04T14:00Z",m:60},
+ {rd:14,k:"GP",n:"Grand Prix",t:"2027-09-05T13:00Z",m:120},
+ {rd:15,k:"FP1",n:"Practice 1",t:"2027-09-10T11:30Z",m:60},
+ {rd:15,k:"FP2",n:"Practice 2",t:"2027-09-10T15:00Z",m:60},
+ {rd:15,k:"FP3",n:"Practice 3",t:"2027-09-11T10:30Z",m:60},
+ {rd:15,k:"Q",n:"Qualifying",t:"2027-09-11T14:00Z",m:60},
+ {rd:15,k:"GP",n:"Grand Prix",t:"2027-09-12T13:00Z",m:120},
+ {rd:16,k:"FP1",n:"Practice 1",t:"2027-09-24T08:30Z",m:60},
+ {rd:16,k:"FP2",n:"Practice 2",t:"2027-09-24T12:00Z",m:60},
+ {rd:16,k:"FP3",n:"Practice 3",t:"2027-09-25T08:30Z",m:60},
+ {rd:16,k:"Q",n:"Qualifying",t:"2027-09-25T12:00Z",m:60},
+ {rd:16,k:"GP",n:"Grand Prix",t:"2027-09-26T11:00Z",m:120},
+ {rd:17,k:"FP1",n:"Practice 1",t:"2027-10-01T10:30Z",m:60},
+ {rd:17,k:"FP2",n:"Practice 2",t:"2027-10-01T14:00Z",m:60},
+ {rd:17,k:"FP3",n:"Practice 3",t:"2027-10-02T09:30Z",m:60},
+ {rd:17,k:"Q",n:"Qualifying",t:"2027-10-02T13:00Z",m:60},
+ {rd:17,k:"GP",n:"Grand Prix",t:"2027-10-03T12:00Z",m:120},
+ {rd:18,k:"FP1",n:"Practice 1",t:"2027-10-08T09:30Z",m:60},
+ {rd:18,k:"FP2",n:"Practice 2",t:"2027-10-08T13:00Z",m:60},
+ {rd:18,k:"FP3",n:"Practice 3",t:"2027-10-09T09:30Z",m:60},
+ {rd:18,k:"Q",n:"Qualifying",t:"2027-10-09T13:00Z",m:60},
+ {rd:18,k:"GP",n:"Grand Prix",t:"2027-10-10T12:00Z",m:120},
+ {rd:19,k:"FP1",n:"Practice 1",t:"2027-10-22T17:30Z",m:60},
+ {rd:19,k:"FP2",n:"Practice 2",t:"2027-10-22T21:00Z",m:60},
+ {rd:19,k:"FP3",n:"Practice 3",t:"2027-10-23T17:30Z",m:60},
+ {rd:19,k:"Q",n:"Qualifying",t:"2027-10-23T21:00Z",m:60},
+ {rd:19,k:"GP",n:"Grand Prix",t:"2027-10-24T20:00Z",m:120},
+ {rd:20,k:"FP1",n:"Practice 1",t:"2027-10-29T17:30Z",m:60},
+ {rd:20,k:"FP2",n:"Practice 2",t:"2027-10-29T21:00Z",m:60},
+ {rd:20,k:"FP3",n:"Practice 3",t:"2027-10-30T17:30Z",m:60},
+ {rd:20,k:"Q",n:"Qualifying",t:"2027-10-30T21:00Z",m:60},
+ {rd:20,k:"GP",n:"Grand Prix",t:"2027-10-31T20:00Z",m:120},
+ {rd:21,k:"FP1",n:"Practice 1",t:"2027-11-05T14:30Z",m:60},
+ {rd:21,k:"SQ",n:"Sprint Qualifying",t:"2027-11-05T18:30Z",m:45},
+ {rd:21,k:"SPR",n:"Sprint",t:"2027-11-06T14:00Z",m:60},
+ {rd:21,k:"Q",n:"Qualifying",t:"2027-11-06T18:00Z",m:60},
+ {rd:21,k:"GP",n:"Grand Prix",t:"2027-11-07T17:00Z",m:120},
+ {rd:22,k:"FP1",n:"Practice 1",t:"2027-11-19T00:30Z",m:60},
+ {rd:22,k:"FP2",n:"Practice 2",t:"2027-11-19T04:00Z",m:60},
+ {rd:22,k:"FP3",n:"Practice 3",t:"2027-11-20T00:30Z",m:60},
+ {rd:22,k:"Q",n:"Qualifying",t:"2027-11-20T04:00Z",m:60},
+ {rd:22,k:"GP",n:"Grand Prix",t:"2027-11-21T04:00Z",m:120},
+ {rd:23,k:"FP1",n:"Practice 1",t:"2027-12-03T13:30Z",m:60},
+ {rd:23,k:"SQ",n:"Sprint Qualifying",t:"2027-12-03T17:30Z",m:45},
+ {rd:23,k:"SPR",n:"Sprint",t:"2027-12-04T14:00Z",m:60},
+ {rd:23,k:"Q",n:"Qualifying",t:"2027-12-04T18:00Z",m:60},
+ {rd:23,k:"GP",n:"Grand Prix",t:"2027-12-05T16:00Z",m:120},
+ {rd:24,k:"FP1",n:"Practice 1",t:"2027-12-10T09:30Z",m:60},
+ {rd:24,k:"SQ",n:"Sprint Qualifying",t:"2027-12-10T13:30Z",m:45},
+ {rd:24,k:"SPR",n:"Sprint",t:"2027-12-11T10:00Z",m:60},
+ {rd:24,k:"Q",n:"Qualifying",t:"2027-12-11T14:00Z",m:60},
+ {rd:24,k:"GP",n:"Grand Prix",t:"2027-12-12T13:00Z",m:120}
+];
+return {YEAR,DRIVERS,CONSTRUCTORS,PER_RACE,RACES,TRACK,SPRINT_WIN,RACE_RESULTS,REPLAY,LONG_NAMES,COMPLETED,TOTAL,SESSIONS}})());
+/* The season on show: last season until the first Grand Prix of the new one has a result, then the new one.
+   The next-race card and the Schedule always use LIVE. */
+const NOW=LIVE.COMPLETED?LIVE:PREV,YEAR_NOW=NOW.YEAR;
+const {DRIVERS,CONSTRUCTORS,PER_RACE,RACES,SPRINT_WIN,LONG_NAMES,COMPLETED,TOTAL,wins,byCode}=NOW;
+// sessions with replays, per round and season: from data/index.json once loaded, else the built-in list
+let SESSIONS_BY_RD=null;
+function sessionsFor(rd,S=NOW){
+  if(SESSIONS_BY_RD)return(SESSIONS_BY_RD[S.YEAR]||{})[rd]||[];
+  const r=S.REPLAY[rd]||{};return [r.s&&{sk:r.s,type:"Sprint"},r.r&&{sk:r.r,type:"Race"}].filter(Boolean);
+}
 // World Drivers' Champions, 1950 onwards: [year, driver, flag code, team]
 const CHAMPIONS=[[1950, "Nino Farina", "it", "Alfa Romeo"], [1951, "Juan Manuel Fangio", "ar", "Alfa Romeo"], [1952, "Alberto Ascari", "it", "Ferrari"], [1953, "Alberto Ascari", "it", "Ferrari"], [1954, "Juan Manuel Fangio", "ar", "Maserati / Mercedes"], [1955, "Juan Manuel Fangio", "ar", "Mercedes"], [1956, "Juan Manuel Fangio", "ar", "Ferrari"], [1957, "Juan Manuel Fangio", "ar", "Maserati"], [1958, "Mike Hawthorn", "gb", "Ferrari"], [1959, "Jack Brabham", "au", "Cooper"], [1960, "Jack Brabham", "au", "Cooper"], [1961, "Phil Hill", "us", "Ferrari"], [1962, "Graham Hill", "gb", "BRM"], [1963, "Jim Clark", "gb", "Lotus"], [1964, "John Surtees", "gb", "Ferrari"], [1965, "Jim Clark", "gb", "Lotus"], [1966, "Jack Brabham", "au", "Brabham"], [1967, "Denny Hulme", "nz", "Brabham"], [1968, "Graham Hill", "gb", "Lotus"], [1969, "Jackie Stewart", "gb", "Matra"], [1970, "Jochen Rindt", "at", "Lotus"], [1971, "Jackie Stewart", "gb", "Tyrrell"], [1972, "Emerson Fittipaldi", "br", "Lotus"], [1973, "Jackie Stewart", "gb", "Tyrrell"], [1974, "Emerson Fittipaldi", "br", "McLaren"], [1975, "Niki Lauda", "at", "Ferrari"], [1976, "James Hunt", "gb", "McLaren"], [1977, "Niki Lauda", "at", "Ferrari"], [1978, "Mario Andretti", "us", "Lotus"], [1979, "Jody Scheckter", "za", "Ferrari"], [1980, "Alan Jones", "au", "Williams"], [1981, "Nelson Piquet", "br", "Brabham"], [1982, "Keke Rosberg", "fi", "Williams"], [1983, "Nelson Piquet", "br", "Brabham"], [1984, "Niki Lauda", "at", "McLaren"], [1985, "Alain Prost", "fr", "McLaren"], [1986, "Alain Prost", "fr", "McLaren"], [1987, "Nelson Piquet", "br", "Williams"], [1988, "Ayrton Senna", "br", "McLaren"], [1989, "Alain Prost", "fr", "McLaren"], [1990, "Ayrton Senna", "br", "McLaren"], [1991, "Ayrton Senna", "br", "McLaren"], [1992, "Nigel Mansell", "gb", "Williams"], [1993, "Alain Prost", "fr", "Williams"], [1994, "Michael Schumacher", "de", "Benetton"], [1995, "Michael Schumacher", "de", "Benetton"], [1996, "Damon Hill", "gb", "Williams"], [1997, "Jacques Villeneuve", "ca", "Williams"], [1998, "Mika Häkkinen", "fi", "McLaren"], [1999, "Mika Häkkinen", "fi", "McLaren"], [2000, "Michael Schumacher", "de", "Ferrari"], [2001, "Michael Schumacher", "de", "Ferrari"], [2002, "Michael Schumacher", "de", "Ferrari"], [2003, "Michael Schumacher", "de", "Ferrari"], [2004, "Michael Schumacher", "de", "Ferrari"], [2005, "Fernando Alonso", "es", "Renault"], [2006, "Fernando Alonso", "es", "Renault"], [2007, "Kimi Räikkönen", "fi", "Ferrari"], [2008, "Lewis Hamilton", "gb", "McLaren"], [2009, "Jenson Button", "gb", "Brawn"], [2010, "Sebastian Vettel", "de", "Red Bull"], [2011, "Sebastian Vettel", "de", "Red Bull"], [2012, "Sebastian Vettel", "de", "Red Bull"], [2013, "Sebastian Vettel", "de", "Red Bull"], [2014, "Lewis Hamilton", "gb", "Mercedes"], [2015, "Lewis Hamilton", "gb", "Mercedes"], [2016, "Nico Rosberg", "de", "Mercedes"], [2017, "Lewis Hamilton", "gb", "Mercedes"], [2018, "Lewis Hamilton", "gb", "Mercedes"], [2019, "Lewis Hamilton", "gb", "Mercedes"], [2020, "Lewis Hamilton", "gb", "Mercedes"], [2021, "Max Verstappen", "nl", "Red Bull"], [2022, "Max Verstappen", "nl", "Red Bull"], [2023, "Max Verstappen", "nl", "Red Bull"], [2024, "Max Verstappen", "nl", "Red Bull"], [2025, "Lando Norris", "gb", "McLaren"], [2026, "Kimi Antonelli", "it", "Mercedes"]];
-const LONG_NAMES={19:"Mexico City Grand Prix",20:"São Paulo Grand Prix",21:"Las Vegas Grand Prix",22:"Qatar Grand Prix",23:"Abu Dhabi Grand Prix"};
-const COMPLETED=23, TOTAL=23;
-
-// Weekend sessions from OpenF1, written by scripts/update_schedule.py
-const SESSIONS=[
- {rd:23,k:"FP1",n:"Practice 1",t:"2026-12-04T09:30Z",m:60},
- {rd:23,k:"FP2",n:"Practice 2",t:"2026-12-04T13:00Z",m:60},
- {rd:23,k:"FP3",n:"Practice 3",t:"2026-12-05T10:30Z",m:60},
- {rd:23,k:"Q",n:"Qualifying",t:"2026-12-05T14:00Z",m:60},
- {rd:23,k:"GP",n:"Grand Prix",t:"2026-12-06T13:00Z",m:120}
-].map(s=>({...s,start:new Date(s.t),end:new Date(new Date(s.t).getTime()+s.m*60000)}));
 
 const POINTS=[25,18,15,12,10,8,6,4,2,1];
-const byCode=Object.fromEntries(DRIVERS.map(d=>[d.code,d]));
-const wins={};RACES.forEach(r=>{if(r.win)wins[r.win]=(wins[r.win]||0)+1});
 const tc=t=>(TEAMS[t]||{c:"#888"}).c;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Only the section on screen stays in the page; the others (and the home hero) wait in PARK, so every address shows,
@@ -1648,26 +1805,30 @@ const fmtDate=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"});
 
 /* ================= HERO: NEXT SESSION + COUNTDOWN ================= */
 function currentState(now){
-  const live=SESSIONS.find(s=>now>=s.start&&now<s.end);
-  const next=SESSIONS.find(s=>now<s.start);
+  const live=LIVE.SESSIONS.find(s=>now>=s.start&&now<s.end);
+  const next=LIVE.SESSIONS.find(s=>now<s.start);
   return {live,next};
 }
 function nextRound(now){
   // the round whose race hasn't finished yet
-  return RACES.find(r=>r.rd>COMPLETED && now < new Date(r.race.getTime()+2*3600e3)) || null;
+  return LIVE.RACES.find(r=>r.rd>LIVE.COMPLETED && now < new Date(r.race.getTime()+2*3600e3)) || null;
 }
+// the winter: nothing raced yet this season and the first session is still more than nine days away
+const WINTER_DAYS=9;
+function winter(now){const s=LIVE.SESSIONS[0];return !LIVE.COMPLETED&&!!s&&s.start-now>WINTER_DAYS*864e5}
 // after a race the card keeps that weekend (results and highlights) for two more days, so fans in every
 // time zone can catch up, with the next race in a short note below. It gives way early if a session
 // of the next weekend is live or about to start.
 const RECAP_HOURS=48;
 function recapRound(now){
   const after=r=>r.race.getTime()+2*3600e3;
-  const r=[...RACES].reverse().find(r=>r.race&&now>=after(r));
+  const r=[...LIVE.RACES].reverse().find(r=>r.race&&now>=after(r));
   if(!r||now>=after(r)+RECAP_HOURS*3600e3)return null;
   const st=currentState(now);
   if(st.live||(st.next&&st.next.start-now<12*3600e3))return null;
   return r;
 }
+const gpLong=(r,S=NOW)=>S.LONG_NAMES[r.rd]||r.name.replace(/ GP$/," Grand Prix");
 function cdShort(ms){
   ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
   return d?`${d}d ${h}h ${String(m).padStart(2,"0")}m`:`${h}h ${String(m).padStart(2,"0")}m`;
@@ -1742,37 +1903,38 @@ function offRender(){
 function renderUpNext(now){
   const box=$("#nxUp");if(!box)return;
   const rc=recapRound(now);box.hidden=!rc;if(!rc)return;
-  const nr=nextRound(now)&&nextRound(now).rd!==rc.rd?nextRound(now):RACES.find(r=>r.rd>rc.rd);
-  if(!nr){box.innerHTML=`<span class="label">Season complete</span><span>That was the final race of ${YEAR_NOW}. See you next season.</span>`;return}
-  const first=SESSIONS.filter(s=>s.rd===nr.rd).sort((a,b)=>a.start-b.start)[0];
+  const nr=nextRound(now)&&nextRound(now).rd!==rc.rd?nextRound(now):LIVE.RACES.find(r=>r.rd>rc.rd);
+  if(!nr){box.innerHTML=`<span class="label">Season complete</span><span>That was the final race of ${LIVE.YEAR}. See you next season.</span>`;return}
+  const first=LIVE.SESSIONS.filter(s=>s.rd===nr.rd).sort((a,b)=>a.start-b.start)[0];
   const t=first||{n:"Grand Prix",start:nr.race};
-  box.innerHTML=`<span class="label">Up next</span><span>Round ${nr.rd} · <b>${esc(LONG_NAMES[nr.rd]||nr.name)}</b> · ${esc(t.n)} in <span class="mono">${cdShort(t.start-now)}</span> · ${fmtDay.format(t.start)}, ${fmtTime.format(t.start)}</span><a href="/schedule">Full schedule</a>`;
+  box.innerHTML=`<span class="label">Up next</span><span>Round ${nr.rd} · <b>${esc(gpLong(nr,LIVE))}</b> · ${esc(t.n)} in <span class="mono">${cdShort(t.start-now)}</span> · ${fmtDay.format(t.start)}, ${fmtTime.format(t.start)}</span><a href="/schedule">Full schedule</a>`;
 }
 function renderSessions(now){
+  const {TOTAL,DRIVERS}=LIVE,hl=rd=>hlFor(rd,LIVE.YEAR);
   const rc=recapRound(now);
   const rd=rc||nextRound(now);
   $("#nextCard").classList.toggle("is-recap",!!rc);
-  if(!rd){$("#sessions").innerHTML="";offRender();return}
+  if(!rd||winter(now)){$("#sessions").innerHTML="";offRender();return}
   if($("#offSeason")){$("#nextCard").classList.remove("is-off");$("#offSeason").hidden=true;$("#offCal").hidden=true;$("#offExplore").hidden=true}
   $("#nxRound").textContent=`Round ${rd.rd} of ${TOTAL} · ${rc?"Weekend recap":"Next up"}`;
   const win=$("#nxWin"),wd=rc&&rd.win&&DRIVERS.find(z=>z.code===rd.win);
   win.hidden=!wd;
   if(wd){win.style.setProperty("--win",tc(wd.team));win.innerHTML=`<span class="tr" aria-hidden="true">🏆</span><span>Winner <b>${esc(wd.first)} ${esc(wd.last)}</b></span><small>${esc(rd.winTeam||wd.team)}${rd.time?" · "+esc(rd.time):""}</small>`}
-  $("#nxName").textContent=LONG_NAMES[rd.rd]||rd.name;
+  $("#nxName").textContent=gpLong(rd,LIVE);
   $("#nxCircuit").textContent=`${rd.circuit} · ${rd.place}`;
-  const list=SESSIONS.filter(s=>s.rd===rd.rd);
+  const list=LIVE.SESSIONS.filter(s=>s.rd===rd.rd);
   const st=currentState(now);
   const box=$("#sessions");box.innerHTML="";
-  const have=sessionsFor(rd.rd);
-  box.classList.toggle("with-hl",list.some(s=>hlFor(rd.rd)[s.k==="GP"?"Race":s.n]));
+  const have=sessionsFor(rd.rd,LIVE);
+  box.classList.toggle("with-hl",list.some(s=>hl(rd.rd)[s.k==="GP"?"Race":s.n]));
   list.forEach(s=>{
     const done=now>=s.end, live=now>=s.start&&now<s.end, isNext=st.next===s&&!st.live;
     const res=done&&have.find(x=>x.type===(s.k==="GP"?"Race":s.n));
-    const hk=s.k==="GP"?"Race":s.n,hv=hlFor(rd.rd)[hk];
+    const hk=s.k==="GP"?"Race":s.n,hv=hl(rd.rd)[hk];
     const row=el("div",{className:"sess"+(done?" is-done":"")+(isNext||live?" is-next":"")+(res?" has-res":"")+(hv?" has-hl":"")});
     if(res){row.dataset.sess=res.sk;row.tabIndex=0;row.setAttribute("role","button");row.setAttribute("aria-label",`${s.n}: show results`)}
     row.innerHTML=`<span class="k">${s.k}</span><span>${s.n}</span><span class="when mono">${fmtDay.format(s.start)} · ${fmtTime.format(s.start)}</span>`+
-      `${hv?hlLink(rd.rd,hk,"hl-chip","Highlights"):""}<span class="chip ${live?"live":res?"res":done?"done":isNext?"nextup":""}"${done&&!res?' title="Results appear about 30 to 45 minutes after the session ends"':""}>${live?"Live":res?"Results":done?"Results soon":isNext?"Next":"Upcoming"}</span>`;
+      `${hv?hlLink(rd.rd,hk,"hl-chip","Highlights",hl(rd.rd)):""}<span class="chip ${live?"live":res?"res":done?"done":isNext?"nextup":""}"${done&&!res?' title="Results appear about 30 to 45 minutes after the session ends"':""}>${live?"Live":res?"Results":done?"Results soon":isNext?"Next":"Upcoming"}</span>`;
     box.appendChild(row);
   });
   if(list.length===1){box.appendChild(el("div",{className:"sess"},`<span class="k"></span><span class="when" style="grid-column:2/-1">Practice and qualifying times for this weekend arrive with the next data update.</span>`))}
@@ -1795,7 +1957,7 @@ function tickCountdown(){
   let ms=Math.max(0,target-now);
   const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const s=Math.floor(ms/1e3);
   setNum("cdD",d);setNum("cdH",h);setNum("cdM",m);setNum("cdS",s);
-  const sess=st.live||st.next;const rd=RACES.find(r=>r.rd===sess.rd);
+  const sess=st.live||st.next;const rd=LIVE.RACES.find(r=>r.rd===sess.rd);
   $("#cdFor").innerHTML=st.live?`<strong>${sess.n}</strong> is live now · time left in the session`:`Until <strong>${sess.n}</strong> · ${esc(rd.name)} · ${fmtDay.format(sess.start)}, ${fmtTime.format(sess.start)}`;
   if(!tickCountdown.min||tickCountdown.min!==now.getMinutes()){tickCountdown.min=now.getMinutes();renderSessions(now);const nr=nextRound(now);if(!$("#p-replay").hidden&&(nr&&nr.rd)!==calRd){calRd=nr&&nr.rd;renderCalendar(false)}}
 }
@@ -1859,7 +2021,7 @@ function champPicPlay(){
   if(document.readyState==="complete")near();else addEventListener("load",near,{once:true});
 }
 function renderPulse(){
-  const L=DRIVERS[0],P2=DRIVERS[1];const left=TOTAL-COMPLETED;const maxLeft=left*25;
+  const L=DRIVERS[0],P2=DRIVERS[1];const maxLeft=ptsLeft(COMPLETED);
   const lead=L.pts-P2.pts;
   const card=$("#pulse");card.style.setProperty("--team",tc(L.team));
   const isChamp=champDecided();card.classList.toggle("is-champ",isChamp);
@@ -1871,7 +2033,7 @@ function renderPulse(){
     ${champDecided()?`<button type="button" class="champ-badge" data-champions>${TROPHY_SVG}<span>${YEAR_NOW} World Champion</span></button>`:'<div class="label">Championship leader</div>'}
     <div class="leader" style="--team:${tc(L.team)}">
       ${pic?"":helmet(L.team,L.no,72)}
-      <div><h2>${esc(L.first)} ${esc(L.last)}</h2><div class="sub">${esc(L.team)} · ${wins[L.code]} wins from ${COMPLETED} races</div></div>
+      <div><h2>${esc(L.first)} ${esc(L.last)}</h2><div class="sub">${esc(L.team)} · ${nWins(wins[L.code])} from ${COMPLETED} race${COMPLETED===1?"":"s"}</div></div>
     </div>
     <div class="stats">
       <div class="stat"><div class="label">${tf27On()?YEAR_NOW+" points":"Points"}</div><div class="v">${L.pts}</div></div>
@@ -1879,35 +2041,38 @@ function renderPulse(){
       <div class="stat"><div class="label">${tf27On()?YEAR_NOW+1+" points":"Still to play"}</div><div class="v">${tf27On()?0:maxLeft}</div></div>
     </div>
     <div class="story">${clinchSentence()}</div>
-    <div><div class="label" style="margin-bottom:8px">${tf27On()?"Last five winners of "+YEAR_NOW:"Last five winners"}</div>
-      <div class="recent">${RACES.slice(COMPLETED-5,COMPLETED).reverse().map(r=>`<div class="rw" style="--team:${tc(r.winTeam)}"><span class="mono">${r.short}</span><b>${r.win}</b></div>`).join("")}</div></div>
+    <div><div class="label" style="margin-bottom:8px">${tf27On()?"Last five winners of "+YEAR_NOW:COMPLETED<5?"Winners so far":"Last five winners"}</div>
+      <div class="recent">${RACES.slice(Math.max(0,COMPLETED-5),COMPLETED).reverse().map(r=>`<div class="rw" style="--team:${tc(r.winTeam)}"><span class="mono">${r.short}</span><b>${r.win}</b></div>`).join("")}</div></div>
     <div><div class="label" style="margin-bottom:8px">${tf27On()?"Wins in "+YEAR_NOW:"Wins this season"}</div>
       <div class="winbar">${Object.entries(wins).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<i style="flex:${n};--team:${tc(byCode[c].team)}" title="${c}: ${n}"><span>${c} ${n}</span></i>`).join("")}</div></div>
     <div class="fresh">${tf27On()?`The ${YEAR_NOW+1} championship starts from zero.`:`Standings through Round ${COMPLETED}, ${esc(RACES[COMPLETED-1].name)}.`}${champDecided()?' <button type="button" class="tap-hint" data-celebrate>🏁 Tap the card to celebrate</button>':""}</div>`;
 }
 
 /* ================= TITLE MATHS ================= */
-function isClinched(table,leaderCode,racesLeft,winsMap){
-  const L=table[leaderCode];
+/* points a driver can still win after round n: 25 a race, 8 a sprint */
+const ptsLeft=n=>RACES.slice(n).reduce((a,r)=>a+25+(r.sprint?8:0),0),nWins=n=>`${n||0} win${n===1?"":"s"}`;
+function isClinched(table,leaderCode,n,winsMap){  // after round n
+  const L=table[leaderCode],left=ptsLeft(n);
   return Object.keys(table).every(c=>{
     if(c===leaderCode)return true;
-    const max=table[c]+racesLeft*25;
+    const max=table[c]+left;
     if(max<L)return true;
-    if(max===L){return (winsMap[c]||0)+racesLeft < (winsMap[leaderCode]||0)}
+    if(max===L){return (winsMap[c]||0)+TOTAL-n < (winsMap[leaderCode]||0)}
     return false;
   });
 }
 function baseTable(){return Object.fromEntries(DRIVERS.map(d=>[d.code,d.pts]))}
-function contenders(){const L=DRIVERS[0].pts;const left=TOTAL-COMPLETED;return DRIVERS.filter((d,i)=>i>0&&d.pts+left*25>=L)}
+function contenders(){const L=DRIVERS[0].pts,left=ptsLeft(COMPLETED);return DRIVERS.filter((d,i)=>i>0&&d.pts+left>=L)}
 
 /* ================= WORLD CHAMPIONS ================= */
-const YEAR_NOW=2026;
+// a line for champions who set a record
+const CHAMP_NOTE={"2026ANT":["At 20, he is the youngest champion in Formula 1 history.","youngest champion ever"]},champNote=(i=0)=>(CHAMP_NOTE[YEAR_NOW+DRIVERS[0].code]||["",""])[i];
 const TROPHY_SVG=`<svg class="troph" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3a1 1 0 0 1 1 1v1.5A4.5 4.5 0 0 1 16.9 12 5.5 5.5 0 0 1 13 15.4V18h3v3H8v-3h3v-2.6A5.5 5.5 0 0 1 7.1 12 4.5 4.5 0 0 1 3 7.5V6a1 1 0 0 1 1-1h3V3Zm10 4v3.2A2.5 2.5 0 0 0 19 7.6V7h-2ZM5 7v.6A2.5 2.5 0 0 0 7 10.2V7H5Z" fill="currentColor"/></svg>`;
 function champDecided(){return contenders().length===0}
 function clinchRound(){ // first round after which the leader could no longer be caught
   const L=DRIVERS[0].code;const cum={};
   for(let k=1;k<=COMPLETED;k++){DRIVERS.forEach(d=>{cum[d.code]=(cum[d.code]||0)+((PER_RACE[d.code]||[])[k-1]||0)});
-    const left=(TOTAL-k)*25;if(DRIVERS.every(d=>d.code===L||cum[d.code]+left<cum[L]))return k}
+    const left=ptsLeft(k);if(DRIVERS.every(d=>d.code===L||cum[d.code]+left<cum[L]))return k}
   return null;
 }
 function openChampions(from){
@@ -1921,7 +2086,7 @@ function openChampions(from){
   const drawer=$("#drawer");drawer.style.setProperty("--team","#D4AF37");drawer.setAttribute("aria-label","Formula 1 world champions");
   $("#drBody").innerHTML=`<div class="ch-hero">${TROPHY_SVG}<div><div class="label">Formula 1 World Drivers' Champions</div><h3>1950–${latest[0]}</h3></div></div>
     ${champDecided()&&latest[0]===YEAR_NOW?`<div class="ch-new" style="--team:${tc(ld.team)}">${helmet(ld.team,ld.no,56)}<div><div class="label">${YEAR_NOW} champion</div><b>${esc(latest[1])}</b>
-      <span>${esc(ld.team)} · ${ld.pts} points · ${wins[ld.code]||0} wins${cr?` · clinched at the ${esc((LONG_NAMES[cr]||RACES[cr-1].name).replace(/ GP$/," Grand Prix"))}`:""}. The youngest world champion in the sport's history, at 20.</span></div></div>`:""}
+      <span>${esc(ld.team)} · ${ld.pts} points · ${nWins(wins[ld.code])}${cr?` · clinched at the ${esc((LONG_NAMES[cr]||RACES[cr-1].name).replace(/ GP$/," Grand Prix"))}`:""}. ${champNote()}</span></div></div>`:""}
     <div class="label dr-h">Most titles</div>
     <div class="ch-top">${top.map(([n,k])=>`<div class="ch-t"><b class="mono">${k}</b><span>${esc(n)}<small>${yrs(n).join(", ")}</small></span></div>`).join("")}</div>
     <div class="label dr-h">Every champion</div>
@@ -1937,12 +2102,12 @@ function celebrate(ox,oy){
   if(celebrating)return;celebrating=true;
   const L=DRIVERS[0],col=tc(L.team);
   const wrap=el("div",{className:"celebr",role:"dialog","aria-label":`${L.first} ${L.last}, ${YEAR_NOW} World Champion`});
-  wrap.innerHTML=`<canvas></canvas><div class="celebr-card" style="--team:${col}">${TROPHY_SVG}<div class="celebr-k">${YEAR_NOW} Formula 1 World Champion</div><div class="celebr-n">${esc(L.first)} <b>${esc(L.last)}</b></div><div class="celebr-s">${esc(L.team)} · ${L.pts} points · ${wins[L.code]||0} wins · youngest champion ever</div><div class="celebr-hint">Tap anywhere to close</div></div>`;
+  wrap.innerHTML=`<canvas></canvas><div class="celebr-card" style="--team:${col}">${TROPHY_SVG}<div class="celebr-k">${YEAR_NOW} Formula 1 World Champion</div><div class="celebr-n">${esc(L.first)} <b>${esc(L.last)}</b></div><div class="celebr-s">${esc(L.team)} · ${L.pts} points · ${nWins(wins[L.code])}${champNote(1)?" · "+champNote(1):""}</div><div class="celebr-hint">Tap anywhere to close</div></div>`;
   document.body.appendChild(wrap);
   const cv=wrap.querySelector("canvas"),cx=cv.getContext("2d");
   const dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0;
   const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
-  const EMO=["🏆","🏆","🎉","🎊","🏁","🏁","🍾","🥂","✨","🥇","👑","🏎️","🔥","🇮🇹"];
+  const EMO=["🏆","🏆","🎉","🎊","🏁","🏁","🍾","🥂","✨","🥇","👑","🏎️","🔥",...({"ITA":["🇮🇹"],"GBR":["🇬🇧"],"NED":["🇳🇱"],"MON":["🇲🇨"],"AUS":["🇦🇺"],"FRA":["🇫🇷"],"ESP":["🇪🇸"]}[L.nat]||[])];
   const COL=[col,"#E9C46A","#F1F3F7","#E10600","#FFFFFF","#D4AF37"];
   const P=[];const rnd=(a,b)=>a+Math.random()*(b-a);
   const add=(x,y,burst)=>{const t=Math.random();
@@ -1978,40 +2143,44 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{const b=e.target.closest("[data-celebrate]");if(!b)return;const r=b.getBoundingClientRect();celebrate(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)});
 function clinchSentence(){
-  const left=TOTAL-COMPLETED;const L=DRIVERS[0];const rivals=contenders();
-  if(!rivals.length){const cr=clinchRound();return `<b>${esc(L.first)} ${esc(L.last)}</b> is the ${YEAR_NOW} world champion${cr?`, sealed at the ${esc((LONG_NAMES[cr]||RACES[cr-1].name).replace(/ GP$/," Grand Prix"))}`:""}. At 20, he is the youngest champion in Formula 1 history. <a class="linkish" href="/f1-${YEAR_NOW}-season-review/">How he won it ›</a> · <button type="button" class="linkish" data-champions>Every champion since 1950 ›</button>`}
-  // for each rival winning in Mexico, find the worst finish that still clinches for the leader
+  const L=DRIVERS[0],rivals=contenders();
+  if(!rivals.length){const cr=clinchRound();return `<b>${esc(L.first)} ${esc(L.last)}</b> is the ${YEAR_NOW} world champion${cr?`, sealed at the ${esc(gpLong(RACES[cr-1]))}`:""}. ${champNote()} <a class="linkish" href="/f1-${YEAR_NOW}-season-review/">How he won it ›</a> · <button type="button" class="linkish" data-champions>Every champion since 1950 ›</button>`}
+  const nx=RACES[COMPLETED],left=ptsLeft(COMPLETED),gap=L.pts-DRIVERS[1].pts,plain=`<b>${esc(L.last)}</b> leads ${esc(DRIVERS[1].last)} by ${gap} point${gap===1?"":"s"}, with ${left} still to win. Next: the ${esc(gpLong(nx))}. <a class="linkish" href="/title-fight">Who can still win it ›</a>`;
+  if(rivals.length>3||nx.sprint)return plain;  // the sums below are for one race and a handful of rivals
+  // for each rival winning the next race, find the worst finish that still clinches for the leader
   const parts=rivals.map(r=>{
     for(let p=11;p>=1;p--){ // 11 = no points
       const t=baseTable();t[r.code]+=25;t[L.code]+=(POINTS[p-1]||0);
       const w={...wins};w[r.code]=(w[r.code]||0)+1;
-      if(p===11&&isClinched(t,L.code,left-1,w))return null;
-      if(isClinched(t,L.code,left-1,w)){return {r,needP:p}}
+      if(p===11&&isClinched(t,L.code,COMPLETED+1,w))return null;
+      if(isClinched(t,L.code,COMPLETED+1,w)){return {r,needP:p}}
     }
     return {r,needP:0};
   }).filter(Boolean);
-  const rivalsText=rivals.map(r=>`<b>${r.last}</b>`).join(" and ");
-  if(!parts.length)return `<b>${L.last}</b> can be champion in Mexico City whatever happens. Only ${rivalsText} can still catch him on paper.`;
-  const cond=parts.map(x=>x.needP>=10?`${x.r.last} wins and ${L.last} scores nothing`:`${x.r.last} wins and ${L.last} finishes P${x.needP+1} or lower`).join(", or ");
-  return `<b>${L.last}</b> becomes champion in Mexico City unless ${cond}. Only ${rivalsText} can still catch him.`;
+  if(parts.some(x=>!x.needP))return plain;
+  const at=esc(gpLong(nx)),rivalsText=rivals.map(r=>`<b>${esc(r.last)}</b>`).join(" and ");
+  if(!parts.length)return `<b>${esc(L.last)}</b> will be champion at the ${at} whatever happens. Only ${rivalsText} can still catch him on paper.`;
+  const cond=parts.map(x=>x.needP>=10?`${esc(x.r.last)} wins and ${esc(L.last)} scores nothing`:`${esc(x.r.last)} wins and ${esc(L.last)} finishes P${x.needP+1} or lower`).join(", or ");
+  return `<b>${esc(L.last)}</b> becomes champion at the ${at} unless ${cond}. Only ${rivalsText} can still catch him.`;
 }
 
 /* ================= STANDINGS ================= */
 let mode="drivers",gapMode="leader",boardY=0;
-/* From 1 January the board starts again: everybody on zero, with last season one tap away. Once the new season's results
-   come in and YEAR_NOW moves on, tf27On() is false and this whole block steps aside. */
-function board27(){
-  const ny=YEAR_NOW+1,ys=$("#stYear"),fresh=tf27On();if(!fresh)return false;
-  if(!boardY)boardY=ny;
-  if(ys.hidden){ys.hidden=false;ys.innerHTML=[ny,YEAR_NOW].map(y=>`<button type="button" data-y="${y}">${y}</button>`).join("");
+/* The board has a switch between the live season and the one before it. Until the live season's first result everybody is on zero. */
+function boardYears(){
+  const ys=$("#stYear");if(!boardY)boardY=LIVE.COMPLETED||tf27On()?LIVE.YEAR:PREV.YEAR;
+  if(ys.hidden&&(LIVE.COMPLETED||tf27On())){ys.hidden=false;ys.innerHTML=[LIVE.YEAR,PREV.YEAR].map(y=>`<button type="button" data-y="${y}">${y}</button>`).join("");
     ys.addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(b&&+b.dataset.y!==boardY){boardY=+b.dataset.y;pwTrack("home/board/"+boardY);renderTower()}})}
   ys.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===boardY));
-  const now=boardY===ny,S=SEED.season&&SEED.season.grid?SEED.season:board27.d;
-  $("#stAfter").textContent=now?`Round 0 of ${S?S.rounds.length:24} · nobody has scored yet`:`Final standings ${YEAR_NOW}`;
-  $("#stNote").textContent=now?`Everyone starts on zero. Teams are listed in the order they finished ${YEAR_NOW} until the first points are scored.`:"Select a driver to open their season card.";
+  return boardY===LIVE.YEAR?LIVE:PREV;
+}
+function board27(B){
+  const now=B===LIVE&&!LIVE.COMPLETED,S=SEED.season&&SEED.season.grid?SEED.season:board27.d;
+  $("#stAfter").textContent=now?`Round 0 of ${LIVE.TOTAL} · nobody has scored yet`:B.COMPLETED<B.TOTAL?`After round ${B.COMPLETED} of ${B.TOTAL}`:`Final standings ${B.YEAR}`;
+  $("#stNote").textContent=now?`Everyone starts on zero. Teams are listed in the order they finished ${PREV.YEAR} until the first points are scored.`:"Select a driver to open their season card.";
   $("#gapSeg").hidden=now;if(!now)return false;
   const t=$("#tower");
-  if(!S){nextSeasonData().then(d=>{if(d&&d.grid){board27.d=d;if(boardY===ny)renderTower()}});return true}
+  if(!S){nextSeasonData().then(d=>{if(d&&d.grid){board27.d=d;if(boardY===LIVE.YEAR)renderTower()}});return true}
   const rank=x=>{const i=CONSTRUCTORS.findIndex(c=>c[0]===x);return i<0?99:i},G=S.grid.slice().sort((a,b)=>rank(a.team)-rank(b.team));
   const anim=i=>reduce?"":` anim" style="animation-delay:${i*25}ms`,head=c=>`<div class="${c}t-row head"${c?' style="padding-left:0"':""}><span class="pos">Pos</span><span></span>${c?"<span>Team</span>":'<span style="text-align:center">No</span><span>Driver</span><span class="tm">Team</span>'}<span class="barcell"></span><span style="text-align:right">Pts</span><span style="text-align:right">Gap</span></div>`;
   if(mode==="drivers"){
@@ -2023,7 +2192,7 @@ function board27(){
   return true;
 }
 function renderTower(){
-  if(board27())return;
+  const B=boardYears(),{DRIVERS,CONSTRUCTORS,wins}=B;if(board27(B))return;
   const t=$("#tower");t.innerHTML="";
   $("#gapSeg").style.visibility=mode==="drivers"?"visible":"hidden";
   if(mode==="drivers"){
@@ -2038,7 +2207,7 @@ function renderTower(){
         <span class="tm">${esc(TEAMS[d.team].short)}</span>
         <span class="barcell"><span class="bar" style="animation-delay:${i*35+150}ms"><i style="--w:${max?d.pts/max*100:0}%"></i></span></span>
         <span class="pts">${d.pts}</span><span class="gap${i===0?" lead":""}">${gap}</span>`;
-      b.addEventListener("click",()=>openDriver(d.code,b));
+      b.addEventListener("click",()=>openDriver(d.code,b,B));
       t.appendChild(b);
     });
   }else{
@@ -2048,7 +2217,7 @@ function renderTower(){
       const ds=DRIVERS.filter(d=>d.team===team).map(d=>d.last).join(" · ");
       const r=el("div",{className:"c-row t-row"+(reduce?"":" anim")+(i===0?" p1":""),style:`--team:${tc(team)};animation-delay:${i*45}ms`});
       r.innerHTML=`<span class="pos">${i+1}</span><span class="stripe"></span><span style="min-width:0"><div class="c-name">${esc(team)}</div><div class="c-drivers">${esc(ds)}</div></span>
-        <span class="barcell"><span class="bar"><i style="--w:${pts/max*100}%"></i></span></span>
+        <span class="barcell"><span class="bar"><i style="--w:${max?pts/max*100:0}%"></i></span></span>
         <span class="pts">${pts}</span><span class="gap${i===0?" lead":""}">${i===0?"Leader":"+"+(max-pts)}</span>`;
       t.appendChild(r);
     });
@@ -2062,7 +2231,8 @@ $("#gapInt").onclick=()=>{gapMode="int";setPressed($("#gapInt"),$("#gapLeader"))
 
 /* driver drawer */
 let lastFocus=null;
-function openDriver(code,from){
+function openDriver(code,from,S=NOW){
+  const {DRIVERS,CONSTRUCTORS,PER_RACE,RACES,SPRINT_WIN,wins,byCode,COMPLETED,TOTAL}=S,left=RACES.slice(COMPLETED).reduce((a,r)=>a+25+(r.sprint?8:0),0);
   const d=byCode[code];const i=DRIVERS.indexOf(d);const per=PER_RACE[code];
   lastFocus=from||null;
   const teammate=DRIVERS.find(x=>x.team===d.team&&x.code!==code);
@@ -2093,7 +2263,7 @@ function openDriver(code,from){
     ${teammate?`<div class="label dr-h">Teammate battle</div>
       <div class="al" style="--team:${tc(d.team)}"><span class="c">${d.code}</span><div class="rng"><div class="now" style="width:${d.pts/Math.max(d.pts,teammate.pts,1)*100}%"></div></div><span class="mono">${d.pts}</span></div>
       <div class="al" style="--team:${tc(d.team)};margin-top:6px;opacity:.7"><span class="c">${teammate.code}</span><div class="rng"><div class="now" style="width:${teammate.pts/Math.max(d.pts,teammate.pts,1)*100}%"></div></div><span class="mono">${teammate.pts}</span></div>`:""}
-    <p class="note" style="margin-top:18px">${i===0?"Leads the championship.":`${DRIVERS[0].pts-d.pts} points behind the leader. ${d.pts+(TOTAL-COMPLETED)*25>=DRIVERS[0].pts?"Still mathematically in the title fight.":"Out of the title fight on points."}`}</p>`;
+    <p class="note" style="margin-top:18px">${i===0?(left?"Leads the championship.":`${S.YEAR} world champion.`):`${DRIVERS[0].pts-d.pts} points behind the ${left?"leader":"champion"}.${!left?"":d.pts+left>=DRIVERS[0].pts?" Still mathematically in the title fight.":" Out of the title fight on points."}`}</p>`;
   drawer.classList.add("open");drawer.inert=false;$("#scrim").classList.add("open");
   $("#drClose").focus();
 }
@@ -2105,7 +2275,7 @@ async function openSessionResults(sk,from){
   const drawer=$("#drawer");$("#drBody").innerHTML='<p class="note" style="margin-top:40px">Loading results…</p>';
   drawer.classList.add("open");drawer.inert=false;drawer.setAttribute("aria-label","Session results");$("#scrim").classList.add("open");$("#drClose").focus();
   let d;try{await rcLoadIndex();d=await rcLoad(sk)}catch(e){$("#drBody").innerHTML='<p class="note" style="margin-top:40px">These results couldn\'t load. Check your connection and try again.</p>';return}
-  const meta=(RCX.idx||[]).find(x=>x.sk==sk)||{};const R=meta.round||{};
+  const meta=(RCX.idx||[]).find(x=>x.sk==sk)||{},R=meta.round||{},S=meta.S||NOW;
   const isQ=/Qualifying/.test(d.type),isRace=!d.timed,sq=d.type==="Sprint Qualifying"?"SQ":"Q";
   const lead=d.result[0]&&d.dm[d.result[0][1]];drawer.style.setProperty("--team",lead?lead.col:"var(--red)");
   const rows=d.result.filter(r=>d.dm[r[1]]).map((r,i)=>{
@@ -2116,12 +2286,12 @@ async function openSessionResults(sk,from){
     const ko=isQ&&r[0]>(d.drivers.length>20?16:15)?" ko":"";
     return `<tr class="${i===0?"top":""}${ko}" style="--team:${x.col}"><td class="p">${pos}</td><td class="dv"><b>${x.c}</b><span>${esc(x.l)}</span></td>${cells}<td class="m">${r[2]??""}</td></tr>`}).join("");
   const head=isQ?`<th>${sq}1</th><th>${sq}2</th><th>${sq}3</th>`:d.timed?"<th>Best lap</th><th>Gap</th>":"<th>Time / gap</th><th>Pts</th>";
-  const nm=R.rd?(LONG_NAMES[R.rd]||R.name).replace(/ GP$/," Grand Prix"):d.loc;
+  const nm=R.rd?gpLong(R,S):d.loc;
   $("#drBody").innerHTML=`<div class="sr-head"><span class="sr-kind">${esc(d.type)}</span><h3>${R.short?FLAG(GP_FLAG[R.short],30):""}<span>${esc(nm)}</span></h3>
     <span class="note">${R.circuit?esc(R.circuit)+" · ":""}${new Date(d.date).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}${lead&&!d.note?` · ${isRace?"Winner":"Fastest"}: <b style="color:var(--fg)">${esc(lead.f)} ${esc(lead.l)}</b>`:""}</span></div>
     ${d.note?`<p class="note" style="margin:10px 0">${esc(d.note)}</p>`:""}
     <div class="sr-scroll"><table class="sr-tab"><thead><tr><th>Pos</th><th>Driver</th>${head}<th>Laps</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="sr-act"><a href="/race-centre" class="btn primary" data-replay="${sk}">Watch the replay</a>${R.rd?hlLink(R.rd,d.type,"hl-btn","Highlights"):""}<span class="note">${d.note?"Laps run, from F1 timing via OpenF1.":"Official classification from F1 timing via OpenF1."}</span></div>`;
+    <div class="sr-act"><a href="/race-centre" class="btn primary" data-replay="${sk}">Watch the replay</a>${R.rd?hlLink(R.rd,d.type,"hl-btn","Highlights",hlFor(R.rd,S.YEAR)):""}<span class="note">${d.note?"Laps run, from F1 timing via OpenF1.":"Official classification from F1 timing via OpenF1."}</span></div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("#sessions [data-sess]");if(!b)return;openSessionResults(+b.dataset.sess,b)});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#sessions [data-sess]")){e.preventDefault();openSessionResults(+e.target.dataset.sess,e.target)}});
@@ -2131,18 +2301,31 @@ $("#drClose").onclick=closeDriver;$("#scrim").onclick=closeDriver;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer").classList.contains("open"))closeDriver()});
 
 /* ================= REPLAY ================= */
-const TOP=DRIVERS.slice(0,10).map(d=>d.code).filter(c=>PER_RACE[c]);
-const CUM={};TOP.forEach(c=>{let s=0;CUM[c]=[0,...PER_RACE[c].map(p=>s+=p)]});
-const area=$("#raceArea");const rowEls={};
-TOP.forEach(c=>{const d=byCode[c];const r=el("div",{className:"rr",style:`--team:${tc(d.team)}`});
-  r.innerHTML=`<span class="c">${c}</span><div class="track"><div class="fill"></div><span class="val mono"></span></div>`;area.appendChild(r);rowEls[c]=r});
-$("#rpTicks").innerHTML=["",...RACES.slice(0,COMPLETED).map(r=>r.short)].map(s=>`<span>${s}</span>`).join("");$("#rpTicks").style.gridTemplateColumns=`repeat(${COMPLETED+1},minmax(0,1fr))`;
-{const rr=$("#rpRange");rr.max=COMPLETED;rr.value=COMPLETED;$("#rpLast").textContent="R"+COMPLETED;}
-if(!tf27On())$("#stAfter").textContent=`After round ${COMPLETED} of ${TOTAL}`;
-$("#dataStamp").textContent=`Standings and results through Round ${COMPLETED}, ${RACES[COMPLETED-1].name}. Sources: OpenF1, formula1.com.`;
+let RS=NOW,TOP=[],CUM={},rowEls={};  // the season in the recap: the one on show, or last season from the switch
+const area=$("#raceArea");
+function recapSeason(S){
+  RS=S;const {DRIVERS,PER_RACE,RACES,COMPLETED,byCode}=S;
+  TOP=DRIVERS.slice(0,10).map(d=>d.code).filter(c=>PER_RACE[c]);CUM={};TOP.forEach(c=>{let s=0;CUM[c]=[0,...PER_RACE[c].map(p=>s+=p)]});
+  area.innerHTML="";rowEls={};
+  TOP.forEach(c=>{const d=byCode[c];const r=el("div",{className:"rr",style:`--team:${tc(d.team)}`});
+    r.innerHTML=`<span class="c">${c}</span><div class="track"><div class="fill"></div><span class="val mono"></span></div>`;area.appendChild(r);rowEls[c]=r});
+  $("#rpTicks").innerHTML=["",...RACES.slice(0,COMPLETED).map(r=>r.short)].map(s=>`<span>${s}</span>`).join("");$("#rpTicks").style.gridTemplateColumns=`repeat(${COMPLETED+1},minmax(0,1fr))`;
+  const rr=$("#rpRange");rr.max=COMPLETED;rr.value=COMPLETED;$("#rpLast").textContent="R"+COMPLETED;
+  const sp=RACES.filter(r=>r.sprint).length;
+  $("#p-replay .yr").textContent=S.YEAR;$("#rpCalLab").textContent=`${RACES.length} rounds · ${sp} sprints · winners, highlights and replays`;$("#rpCalH").textContent=`${S.YEAR}, race by race`;
+  $("#rpNote").innerHTML=(S.YEAR===2026?"The Saudi Arabian GP was cancelled. The Bahrain GP was relocated to Sepang, Malaysia, and run on 4 October. ":"")+`Times show in your local time zone. <a href="/subscribe/">Add every session to your calendar</a>. `+(S===LIVE?`Coming up: the <a href="/schedule">${LIVE.YEAR} schedule</a>.`:`Looking ahead: the <a href="/schedule">${LIVE.YEAR} schedule</a>.`);
+  const sf=$("#p-replay .sf");if(sf)sf.hidden=S!==NOW;
+  const ys=$("#rpYear");if(ys&&LIVE.COMPLETED){ys.hidden=false;ys.innerHTML=[LIVE,PREV].map(x=>`<button type="button" data-y="${x.YEAR}" aria-pressed="${x===S}">${x.YEAR}</button>`).join("")}
+  const li=$("#rpOld");if(li){li.hidden=S!==PREV||NOW===PREV;li.innerHTML=`<a href="/f1-${PREV.YEAR}-season-review/">How the ${PREV.YEAR} title was won</a> · <a href="/formula-1-standings-${PREV.YEAR}/">Final standings</a> · <a href="/f1-stats-${PREV.YEAR}/">Season stats</a>`}
+}
+recapSeason(NOW);
+$("#rpYear").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b||+b.dataset.y===RS.YEAR)return;stop();pwTrack("recap/season/"+b.dataset.y);recapSeason(+b.dataset.y===LIVE.YEAR?LIVE:PREV);rd=RS.COMPLETED;calFilter="all";hlYear(RS.YEAR).then(()=>renderCalendar(false));drawReplay();stop();renderCalendar(true)});
+document.querySelectorAll(".nav-yr").forEach(x=>{x.textContent=YEAR_NOW});
+$("#dataStamp").textContent=`Standings and results through Round ${COMPLETED}, ${RACES[COMPLETED-1].name} ${YEAR_NOW}. Sources: OpenF1, formula1.com.`;
 let rd=COMPLETED,playing=false,playT=null;
 function onSeen(e,k,f){if(!("IntersectionObserver" in window))return f();const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:k});o.observe(e)}
 function drawReplay(){
+  const {DRIVERS,PER_RACE,RACES,byCode}=RS;
   const order=[...TOP].sort((a,b)=>CUM[b][rd]-CUM[a][rd]||DRIVERS.indexOf(byCode[a])-DRIVERS.indexOf(byCode[b]));
   const max=Math.max(25,...TOP.map(c=>CUM[c][rd]));const cap=area.clientWidth&&area.clientWidth<560?58:80;
   const race=rd>0?RACES[rd-1]:null;
@@ -2152,16 +2335,16 @@ function drawReplay(){
     const gained=rd>0?PER_RACE[c][rd-1]:0;
     val.innerHTML=`${v}${rd>0?` <span style="color:var(--muted);font-weight:500">+${gained}</span>`:""}${race&&race.win===c?'<span class="won"><i class="chq"></i>WIN</span>':""}`;
   });
-  $("#rpRound").innerHTML=race?`<small>Round ${rd} · ${race.dates}${race.sprint?" · Sprint":""}</small>${esc(race.name)}`:`<small>Start of season</small>Melbourne awaits`;
+  $("#rpRound").innerHTML=race?`<small>Round ${rd} · ${race.dates}${race.sprint?" · Sprint":""}</small>${esc(race.name)}`:`<small>Start of season</small>${esc(RACES[0].place)} awaits`;
   $("#rpRange").value=rd;
 }
-function step(n){rd=Math.min(COMPLETED,Math.max(0,rd+n));drawReplay()}
+function step(n){rd=Math.min(RS.COMPLETED,Math.max(0,rd+n));drawReplay()}
 function play(){
   if(playing){stop();return}
-  if(rd>=COMPLETED)rd=0;playing=true;$("#rpPlay").textContent="Pause";drawReplay();
-  playT=setInterval(()=>{if(rd>=COMPLETED){stop();return}step(1)},reduce?400:1100);
+  if(rd>=RS.COMPLETED)rd=0;playing=true;$("#rpPlay").textContent="Pause";drawReplay();
+  playT=setInterval(()=>{if(rd>=RS.COMPLETED){stop();return}step(1)},reduce?400:1100);
 }
-function stop(){playing=false;clearInterval(playT);$("#rpPlay").textContent=rd>=COMPLETED?"Replay":"Play"}
+function stop(){playing=false;clearInterval(playT);$("#rpPlay").textContent=rd>=RS.COMPLETED?"Replay":"Play"}
 $("#rpPlay").onclick=()=>{if(!playing)pwTrack("replay/season");play()};$("#rpBack").onclick=()=>{stop();step(-1)};$("#rpFwd").onclick=()=>{stop();step(1)};
 $("#rpRange").oninput=e=>{stop();rd=+e.target.value;drawReplay()};
 
@@ -2169,55 +2352,59 @@ $("#rpRange").oninput=e=>{stop();rd=+e.target.value;drawReplay()};
 let calFilter="all";
 let calRd=null;
 function renderCalendar(animate){
-  /* Schedule: three calm columns. Races still to come first (in order), then results, latest first.
+  /* The recap's list: results, latest first (races still to come are in the Schedule).
      Each card: round, dates and status on one line; the Grand Prix; then either the winner (with the sprint
      winner, fastest lap and lap record underneath) or the countdown; and one replay button with the other
      sessions as small links. */
-  const now=new Date();const nr=nextRound(now);const box=$("#cal");box.innerHTML="";let i=0;
-  const up=RACES.filter(r=>r.rd>COMPLETED),past=RACES.filter(r=>r.rd<=COMPLETED).reverse();
+  const {RACES,COMPLETED}=RS,now=new Date();const box=$("#cal");box.innerHTML="";let i=0;
+  const up=RS===LIVE?[]:RACES.filter(r=>r.rd>COMPLETED),past=RACES.filter(r=>r.rd<=COMPLETED).reverse();
   {const sg=$("#calSeg");if(sg){sg.hidden=!up.length;if(!up.length)calFilter="all"}}
   const order=[];
   if(calFilter!=="done"&&up.length)order.push(["Still to come",up.length+(up.length===1?" race":" races")],...up);
   if(calFilter!=="up"&&past.length)order.push(["Results",`${past.length} rounds · latest first`],...past);
   order.forEach(r=>{
     if(Array.isArray(r)){box.appendChild(el("h3",{className:"sc-month",innerHTML:`${esc(r[0])} <small>${esc(r[1])}</small>`}));return}
-    const done=r.rd<=COMPLETED;const pendingResult=!done&&now>r.race;
-    const isNext=nr&&nr.rd===r.rd;
-    const c=el("article",{className:"sc"+(done?" sc-done":isNext?" sc-next":" sc-up"),style:(done?`--team:${tc(r.winTeam)};`:"")+(animate?`animation-delay:${(i++%12)*30}ms`:"animation:none")});
-    const days=Math.ceil((r.race-now)/864e5);
-    const state=done?'<span class="sc-state ok">Result</span>':isNext?'<span class="sc-state nx">Next</span>':pendingResult?'<span class="sc-state">Finished</span>':`<span class="sc-state">${days} days</span>`;
-    const L=LAP_RECORD[r.rd];
-    const rec=L?`<div title="Fastest lap ever set in a Grand Prix at this circuit"><dt>Lap record${L[3]===2026?' <em>new</em>':""}</dt><dd><b class="mono">${L[0]}</b> ${esc(L[1].split(" ").slice(-1)[0])} ’${String(L[3]).slice(2)}</dd></div>`:"";
-    let mid="";
-    if(done){
-      const w=byCode[r.win];const sp=SPRINT_WIN[r.rd];const s=sp&&byCode[sp[0]];
-      mid=`<div class="sc-win">${helmet(r.winTeam,w.no,46)}<div class="sc-who"><span class="sc-lab">${r.sprint?"Grand Prix winner":"Winner"}</span><div><b>${w.code}</b> ${FLAG(NAT_FLAG[w.nat],15)} <span>${esc(w.first)} ${esc(w.last)}</span></div><div class="sc-sm">${esc(TEAMS[r.winTeam].short)} · <span class="mono">${r.time}</span></div></div></div>`+
-        (s?`<div class="sc-spr" style="--t2:${tc(sp[1])}"><span class="sc-lab">Sprint winner</span><b>${s.code}</b> <span>${esc(s.last)} · ${esc(TEAMS[sp[1]].short)}</span></div>`:"")+
-        `<dl class="sc-stats">${r.fl?`<div><dt>Fastest lap</dt><dd><b class="mono">${fmtLapRec(r.fl)}</b> ${esc(r.flBy||"")}</dd></div>`:""}${rec}</dl>`;
-    }else if(pendingResult){
-      mid=`<p class="sc-wait">Race finished. The result appears with the next data update.</p><dl class="sc-stats">${rec}</dl>`;
-    }else{
-      mid=`<div class="sc-cd"><b>${days<=1?"Race day":days}</b>${days<=1?"":` day${days===1?"":"s"} to go`}<div class="sc-sm">Lights out ${fmtDay.format(r.race)}, ${fmtTime.format(r.race)}</div></div><dl class="sc-stats">${rec}</dl>`;
-    }
-    const sl=sessionsFor(r.rd);
-    const main=sl.find(x=>x.type==="Race")||sl.find(x=>x.type==="Sprint");
-    const rest=sl.filter(x=>x!==main);
-    const hb=hlBest(r.rd);
-    const hlb=hb?hlLink(r.rd,hb,"hl-btn sm",hb==="Race"?"Race highlights":(HL_SHORT[hb]||hb)+" highlights"):"";
-    const rp=sl.length||hb?`<div class="sc-rp">${hlb}${main?`<a href="/race-centre" class="sc-play" data-replay="${main.sk}">${main.type==="Race"?"Race replay":"Sprint replay"}</a>`:""}${rest.length?`<span class="sc-more">${main?"":"Replays: "}${rest.map(x=>`<a href="/race-centre" data-replay="${x.sk}" title="${esc(x.type)} replay">${esc(SESSION_CODE[x.type]||x.type)}</a>`).join("")}</span>`:""}</div>`:"";
-    if(main){c.dataset.replay=main.sk;c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label",`${r.name}: open the replay`);c.classList.add("has-replay")}
-    c.innerHTML=`<div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${r.dates}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${state}</div>
-      <h4>${FLAG(GP_FLAG[r.short],24)}<span>${esc(r.name)}</span></h4><div class="sc-cir">${esc(r.circuit)} · ${esc(r.place)}</div>${mid}${rp}`;
-    box.appendChild(c);
+    box.appendChild(raceCard(RS,r,now,animate,i++));
   });
+}
+function raceCard(S,r,now,animate,i){
+  const {COMPLETED,byCode,SPRINT_WIN}=S,nr=S===LIVE?nextRound(now):null;
+  const done=r.rd<=COMPLETED;const pendingResult=!done&&now>r.race;
+  const isNext=nr&&nr.rd===r.rd;
+  const c=el("article",{className:"sc"+(done?" sc-done":isNext?" sc-next":" sc-up"),style:(done?`--team:${tc(r.winTeam)};`:"")+(animate?`animation-delay:${(i%12)*30}ms`:"animation:none")});
+  const day0=d=>new Date(d).setHours(0,0,0,0),days=Math.round((day0(r.race)-day0(now))/864e5);
+  const state=done?'<span class="sc-state ok">Result</span>':isNext?'<span class="sc-state nx">Next</span>':pendingResult?'<span class="sc-state">Finished</span>':`<span class="sc-state">${days} days</span>`;
+  const L=LAP_RECORD[r.track];
+  const rec=L?`<div title="Fastest lap ever set in a Grand Prix at this circuit"><dt>Lap record${L[3]===S.YEAR?' <em>new</em>':""}</dt><dd><b class="mono">${L[0]}</b> ${esc(L[1].split(" ").slice(-1)[0])} ’${String(L[3]).slice(2)}</dd></div>`:"";
+  let mid="";
+  if(done){
+    const w=byCode[r.win];const sp=SPRINT_WIN[r.rd];const s=sp&&byCode[sp[0]];
+    mid=`<div class="sc-win">${helmet(r.winTeam,w.no,46)}<div class="sc-who"><span class="sc-lab">${r.sprint?"Grand Prix winner":"Winner"}</span><div><b>${w.code}</b> ${FLAG(NAT_FLAG[w.nat],15)} <span>${esc(w.first)} ${esc(w.last)}</span></div><div class="sc-sm">${esc(TEAMS[r.winTeam].short)} · <span class="mono">${r.time}</span></div></div></div>`+
+      (s?`<div class="sc-spr" style="--t2:${tc(sp[1])}"><span class="sc-lab">Sprint winner</span><b>${s.code}</b> <span>${esc(s.last)} · ${esc(TEAMS[sp[1]].short)}</span></div>`:"")+
+      `<dl class="sc-stats">${r.fl?`<div><dt>Fastest lap</dt><dd><b class="mono">${fmtLapRec(r.fl)}</b> ${esc(r.flBy||"")}</dd></div>`:""}${rec}</dl>`;
+  }else if(pendingResult){
+    mid=`<p class="sc-wait">Race finished. The result appears with the next data update.</p><dl class="sc-stats">${rec}</dl>`;
+  }else{
+    mid=`<div class="sc-cd"><b>${days<1?"Race day":days}</b>${days<1?"":` day${days===1?"":"s"} to go`}<div class="sc-sm">Lights out ${fmtDay.format(r.race)}, ${fmtTime.format(r.race)}</div></div><dl class="sc-stats">${rec}</dl>`;
+  }
+  const sl=sessionsFor(r.rd,S);
+  const main=sl.find(x=>x.type==="Race")||sl.find(x=>x.type==="Sprint");
+  const rest=sl.filter(x=>x!==main);
+  const hb=hlBest(r.rd,S.YEAR);
+  const hlb=hb?hlLink(r.rd,hb,"hl-btn sm",hb==="Race"?"Race highlights":(HL_SHORT[hb]||hb)+" highlights",hlFor(r.rd,S.YEAR)):"";
+  const rp=sl.length||hb?`<div class="sc-rp">${hlb}${main?`<a href="/race-centre" class="sc-play" data-replay="${main.sk}">${main.type==="Race"?"Race replay":"Sprint replay"}</a>`:""}${rest.length?`<span class="sc-more">${main?"":"Replays: "}${rest.map(x=>`<a href="/race-centre" data-replay="${x.sk}" title="${esc(x.type)} replay">${esc(SESSION_CODE[x.type]||x.type)}</a>`).join("")}</span>`:""}</div>`:"";
+  if(main){c.dataset.replay=main.sk;c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label",`${r.name}: open the replay`);c.classList.add("has-replay")}
+  c.innerHTML=`<div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${r.dates}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${state}</div>
+    <h4>${FLAG(GP_FLAG[r.short],24)}<span>${esc(r.name)}</span></h4><div class="sc-cir">${esc(r.circuit)} · ${esc(r.place)}</div>${mid}${rp}`;
+  return c;
 }
 $("#calSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;calFilter=b.dataset.f;$("#calSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCalendar(true)});
 
-/* ---------- Schedule: next season's calendar (data/season-<year>.json), card by card ---------- */
+/* ---------- Schedule: the live season (data/season-<year>.json), card by card. A race that has been run moves below, as a result ---------- */
 const S27={f:"all"};
 const fold27=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function nextSeasonData(){
-  if(!nextSeasonData.p)nextSeasonData.p=fetch(`/data/season-${YEAR_NOW+1}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!nextSeasonData.p)nextSeasonData.p=fetch(`/data/season-${LIVE.YEAR}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
   return nextSeasonData.p;
 }
 function renderSchedule27(animate){
@@ -2229,7 +2416,9 @@ function renderSchedule27(animate){
     $("#s27Lab").textContent=`${R.length} rounds · ${R.filter(r=>r.sprint).length} sprints · ${offDate(R[0].race,R[0].race)} to ${offDate(R[R.length-1].race,R[R.length-1].race)}`;
     const list=R.filter(r=>S27.f==="all"||(S27.f==="sprint"?r.sprint:!!r.new));
     let i=0,cur="",html="";
-    const items=S27.f==="all"&&T?[{test:1,...T},...list]:list;
+    const nowD=new Date(),nr=nextRound(nowD),run=r=>{const L=LIVE.RACES[r.rd-1];return!!L&&(r.rd<=LIVE.COMPLETED||nowD-L.race>2*3600e3)},past=list.filter(run).reverse(),soon=list.filter(r=>!run(r));
+    const testing=S27.f==="all"&&T&&nowD<new Date(T.to+"T20:00:00Z"),items=testing?[{test:1,...T},...soon]:soon;
+    if(past.length&&soon.length)html+=`<h3 class="sc-month">Still to come <small>${soon.length} race${soon.length===1?"":"s"}</small></h3>`;
     items.forEach(r=>{
       const m=(r.test?r.from:r.from).slice(0,7);
       const st=`style="${animate?`animation-delay:${(i++%12)*30}ms`:"animation:none"}"`;
@@ -2238,16 +2427,18 @@ function renderSchedule27(animate){
         <div class="sc-cd"><b>${offDays(r.from)}</b> days to go<div class="sc-sm">${offDays(r.to)-offDays(r.from)+1} days of running before the season</div></div>
         <div class="sc-rp"><a class="s27-go" href="/f1-${ny}-testing/">Testing guide</a></div></article>`;return}
       const dd=offDays(r.race);
-      html+=`<article class="sc sc-up${r.rd===1?" sc-next":""}" ${st}>
-        <div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${offDate(r.from,r.race)}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${r.new?'<span class="sc-tag s27-back">Back</span>':""}<span class="sc-state${r.rd===1?" nx":""}">${r.rd===1?"Opener":r.rd===R.length?"Finale":dd+" days"}</span></div>
+      html+=`<article class="sc sc-up${nr&&nr.rd===r.rd?" sc-next":""}" ${st}>
+        <div class="sc-top"><span class="sc-rd">R${String(r.rd).padStart(2,"0")}</span><span class="sc-date">${offDate(r.from,r.race)}</span>${r.sprint?'<span class="sc-tag">Sprint</span>':""}${r.new?'<span class="sc-tag s27-back">Back</span>':""}<span class="sc-state${nr&&nr.rd===r.rd?" nx":""}">${r.rd===1?"Opener":nr&&nr.rd===r.rd?"Next":r.rd===R.length?"Finale":dd+" days"}</span></div>
         <h4>${FLAG(GP_FLAG[r.short],24)}${r.page?`<a href="${r.page}">${esc(r.gp.replace(/ Grand Prix$/," GP"))}</a>`:`<span>${esc(r.gp.replace(/ Grand Prix$/," GP"))}</span>`}</h4><div class="sc-cir">${esc(r.circuit)}${fold27(r.circuit).includes(fold27(r.place))?"":" · "+esc(r.place)}</div>
-        <div class="sc-cd"><b>${dd}</b> days to go<div class="sc-sm">${r.sprint?"Sprint weekend":"Race weekend"}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
+        <div class="sc-cd"><b>${dd||"Race day"}</b>${dd?dd===1?" day to go":" days to go":""}<div class="sc-sm">${r.sprint?"Sprint weekend":"Race weekend"}${r.new?" · "+esc(r.new.toLowerCase())+"":""}</div></div>
         ${r.sessions?`<ul class="s27-ss">${r.sessions.map(x=>{const t=new Date(x.t);return`<li${x.k==="GP"?' class="gp"':""}><span>${esc(x.k==="GP"?"Race":x.k==="SQ"?"Sprint Quali":x.k==="Q"?"Qualifying":x.k==="SPR"?"Sprint":x.n)}</span><time datetime="${x.t}">${fmtDay.format(t)} · ${fmtTime.format(t)}</time></li>`}).join("")}</ul>`:""}
         ${r.sessions&&r.page?`<div class="s27-act"><button type="button" data-act="cal" data-rd="${r.rd}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7M12 12.6v5M9.5 15.1h5"/></svg>Add to calendar</button><button type="button" data-act="share" data-rd="${r.rd}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2l1.2-4.1A8.4 8.4 0 1 1 8 19.1z"/><path class="f" d="M9 7.9c.6-.5 1-.3 1.3.4l.5 1.1c.1.4 0 .6-.6 1.3.8 1.5 1.9 2.4 3.3 3 .6-.8.9-1.1 1.3-.9l1.4.7c.5.3.5.5.3 1-.4 1-1.4 1.6-2.5 1.4-3-.6-5.700-3.200-6.100-6-.1-.9.300-1.500 1.100-2z"/></svg>Share</button></div><div class="s27-pop" hidden></div>`:""}
         <a class="s27-trip" href="/travel">Plan a trip to this race</a></article>`;
     });
     S27.R=Object.fromEntries(R.map(r=>[r.rd,r]));S27.y=ny;
-    box.innerHTML=html||'<p class="note">No races match this filter.</p>';
+    box.innerHTML=html;
+    if(past.length){box.appendChild(el("h3",{className:"sc-month",innerHTML:`Results <small>${past.length} round${past.length===1?"":"s"} · latest first</small>`}));past.forEach(r=>box.appendChild(raceCard(LIVE,LIVE.RACES[r.rd-1],nowD,animate,i++)))}
+    if(!items.length&&!past.length)box.innerHTML='<p class="note">No races match this filter.</p>';
     const n=$("#s27Note");if(n&&d.note&&!n.dataset.on){n.dataset.on=1;n.insertAdjacentHTML("afterbegin",esc(d.note)+" ")}
   });
 }
@@ -2316,14 +2507,16 @@ $("#cal27").addEventListener("click",e=>{
 function renderTitleDecided(){
   const L=DRIVERS[0];const cr=clinchRound();const box=$("#tfH").closest(".box");
   box.innerHTML=`<div class="ch-card" style="--team:${tc(L.team)}">${TROPHY_SVG}<div class="label">${YEAR_NOW} World Champion</div><h3>${esc(L.first)} ${esc(L.last)}</h3>
-    <p>${esc(L.team)} · ${L.pts} points · ${wins[L.code]||0} Grand Prix wins${cr?` · clinched at the ${esc((LONG_NAMES[cr]||RACES[cr-1].name).replace(/ GP$/," Grand Prix"))}, round ${cr} of ${TOTAL}`:""}.</p>
-    <p class="note">The youngest world champion in Formula 1 history, at 20. ${TOTAL-COMPLETED} races remain in the fight for second place.</p>
+    <p>${esc(L.team)} · ${L.pts} points · ${wins[L.code]||0} Grand Prix wins${cr?` · clinched at the ${esc(gpLong(RACES[cr-1]))}, round ${cr} of ${TOTAL}`:""}.</p>
+    <p class="note">${champNote()} ${TOTAL>COMPLETED?`${TOTAL-COMPLETED} race${TOTAL-COMPLETED===1?"":"s"} remain in the fight for second place.`:""}</p>
     <button type="button" class="btn primary" data-champions>Every world champion since 1950</button></div><span id="tfH" hidden></span>`;
 }
 function renderAlive(){
-  const left=TOTAL-COMPLETED;const L=DRIVERS[0].pts;const top=DRIVERS.slice(0,7);const scale=Math.max(...top.map(d=>d.pts+left*25));
-  $("#aliveNote").textContent=champDecided()?`${DRIVERS[0].last} can no longer be caught: no one can reach his ${L} points with ${left*25} still available. Striped bars show each driver's best possible total.`:`${left} races left, so ${left*25} points are still available. Striped bars show each driver's best possible total. The red line is ${DRIVERS[0].last}'s current score.`;
-  $("#alive").innerHTML=top.map((d,i)=>{const max=d.pts+left*25;const ok=i===0||max>=L;
+  const n=TOTAL-COMPLETED,left=ptsLeft(COMPLETED),ns=RACES.slice(COMPLETED).filter(r=>r.sprint).length,L=DRIVERS[0].pts,top=DRIVERS.slice(0,7),scale=Math.max(...top.map(d=>d.pts+left)),nx=RACES[COMPLETED];
+  $("#tfLab").textContent=n?`${n} race${n===1?"":"s"}${ns?` and ${ns} sprint${ns===1?"":"s"}`:""} to go · 25 points for a win${ns?", 8 for a sprint":""}`:"The season is over";
+  if(nx&&$("#tfH"))$("#tfH").textContent=`${nx.place}: what if?`;if(nx&&$("#tfNote"))$("#tfNote").textContent=`Pick where the top three finish at the ${gpLong(nx)} and see the standings after round ${COMPLETED+1}.${nx.sprint?" Sprint points are not counted here.":""}`;
+  $("#aliveNote").textContent=!left?`${DRIVERS[0].last} finished on ${L} points. The bars show how the rest of the top seven compare.`:champDecided()?`${DRIVERS[0].last} can no longer be caught: no one can reach his ${L} points with ${left} still available. Striped bars show each driver's best possible total.`:`${left} points are still available to every driver. Striped bars show each driver's best possible total. The red line is ${DRIVERS[0].last}'s current score.`;
+  $("#alive").innerHTML=top.map((d,i)=>{const max=d.pts+left;const ok=i===0||max>=L;
     return `<div class="al" style="--team:${tc(d.team)}"><span class="c">${d.code}</span>
       <div class="rng"><div class="pot" style="left:0;width:${max/scale*100}%"></div><div class="now" style="width:${d.pts/scale*100}%"></div><div class="line" style="left:${L/scale*100}%"></div></div>
       <span class="st ${ok?"in":"out"}">${i===0?"Leader":ok?"Alive · max "+max:"Out · max "+max}</span></div>`}).join("");
@@ -2342,17 +2535,17 @@ function evalScenario(fx){
   if(new Set(used).size!==used.length){v.className="verdict err";v.innerHTML=`<div class="vh">Same position twice</div><p>Two drivers can't finish in the same place. Change one of the picks.</p>`;$("#afterTable").innerHTML="";return}
   const t=baseTable();const w={...wins};
   PICK.forEach(c=>{t[c]+=POINTS[picks[c]-1]||0;if(picks[c]===1)w[c]=(w[c]||0)+1});
-  const left=TOTAL-COMPLETED-1;const order=Object.keys(t).sort((a,b)=>t[b]-t[a]||(w[b]||0)-(w[a]||0));const lead=order[0];
-  const champ=isClinched(t,lead,left,w);
+  const left=ptsLeft(COMPLETED+1);const order=Object.keys(t).sort((a,b)=>t[b]-t[a]||(w[b]||0)-(w[a]||0));const lead=order[0];
+  const champ=isClinched(t,lead,COMPLETED+1,w);
   const ld=byCode[lead];const second=order[1];
-  if(champ){v.className="verdict champ";v.innerHTML=`<div class="vh">${esc(ld.last)} is world champion</div><p>${t[lead]} points with ${left*25} left to play. ${esc(byCode[second].last)} can reach ${t[second]+left*25} at most${t[second]+left*25===t[lead]?", and would lose the tie on wins":""}. First title for ${esc(ld.first)} ${esc(ld.last)}.</p>`;if(fx)flagFall()}
-  else{v.className="verdict";const gap=t[lead]-t[second];const nx=RACES[COMPLETED+1];v.innerHTML=`<div class="vh">${nx?"The fight goes to "+esc(nx.place):"Decided at the finale"}</div><p>${esc(ld.last)} leads ${esc(byCode[second].last)} by ${gap} with ${left*25} points left. He needs a lead of ${left*25} or more to settle it.</p>`}
+  if(champ){v.className="verdict champ";v.innerHTML=`<div class="vh">${esc(ld.last)} is world champion</div><p>${t[lead]} points with ${left} left to play. ${esc(byCode[second].last)} can reach ${t[second]+left} at most${t[second]+left===t[lead]?", and would lose the tie on wins":""}.${CHAMPIONS.some(c=>c[1]===ld.first+" "+ld.last)?"":` First title for ${esc(ld.first)} ${esc(ld.last)}.`}</p>`;if(fx)flagFall()}
+  else{v.className="verdict";const gap=t[lead]-t[second];const nx=RACES[COMPLETED+1];v.innerHTML=`<div class="vh">${nx?"The fight goes to "+esc(nx.place):"Decided at the finale"}</div><p>${esc(ld.last)} leads ${esc(byCode[second].last)} by ${gap} with ${left} points left.</p>`}
   $("#afterTable").innerHTML=`<tr><th>Pos</th><th>Driver</th><th style="text-align:right">Pts</th><th style="text-align:right">Max possible</th></tr>`+
-    order.slice(0,5).map((c,i)=>`<tr><td class="mono">P${i+1}</td><td><span style="display:inline-block;width:4px;height:12px;background:${tc(byCode[c].team)};margin-right:6px;vertical-align:-1px"></span>${esc(byCode[c].first)} ${esc(byCode[c].last)}</td><td class="mono">${t[c]}</td><td class="mono">${t[c]+left*25}</td></tr>`).join("");
+    order.slice(0,5).map((c,i)=>`<tr><td class="mono">P${i+1}</td><td><span style="display:inline-block;width:4px;height:12px;background:${tc(byCode[c].team)};margin-right:6px;vertical-align:-1px"></span>${esc(byCode[c].first)} ${esc(byCode[c].last)}</td><td class="mono">${t[c]}</td><td class="mono">${t[c]+left}</td></tr>`).join("");
 }
 /* From 1 January 2027 (Indian time) the page starts again for the new season: everybody on zero, and a first race to
-   predict. It stays like this until the 2027 results come in and YEAR_NOW moves on. ?tf=2027 shows it early. */
-function tf27On(){return YEAR_NOW===2026&&(Date.now()>=Date.UTC(2026,11,31,18,30)||/[?&]tf=2027/.test(location.search))}
+   predict. It stays like this until the first 2027 result is in. ?tf=2027 shows it early. */
+function tf27On(){return !LIVE.COMPLETED&&(Date.now()>=Date.UTC(LIVE.YEAR-1,11,31,18,30)||/[?&]tf=2027/.test(location.search))}
 const T27={pick:null};
 function renderTitle27(){
   const sec=$("#p-title-fight"),old=sec.querySelector(".sec-about");if(old&&!/2027/.test(old.textContent.slice(0,80)))old.remove();
@@ -2403,14 +2596,14 @@ const TYRE={S:["S","#E10600","Soft"],M:["M","#FFC93C","Medium"],H:["H","#E8EAEE"
 const tyreChip=(c,age,size=22)=>{const [l,col,name]=TYRE[c]||TYRE.U;return `<span class="tyre" style="--ty:${col};width:${size}px;height:${size}px" title="${name}${age!=null?`, ${age} laps old`:""}">${l}</span>`};
 const bs=(arr,t,key=x=>x[0])=>{let lo=0,hi=arr.length-1,ans=-1;while(lo<=hi){const m=(lo+hi)>>1;if(key(arr[m])<=t){ans=m;lo=m+1}else hi=m-1}return ans};
 
-function roundForSession(s){
+function roundForSession(s){  // sets s.S, the season it belongs to, and returns its round
   const dt=new Date(s.date);let best=null,bd=1e15;
-  RACES.forEach(r=>{const diff=r.race-dt;if(diff>-6*3600e3&&diff<4*864e5&&diff<bd){bd=diff;best=r}});
+  [LIVE,PREV].forEach(S=>S.RACES.forEach(r=>{const diff=r.race-dt;if(diff>-6*3600e3&&diff<4*864e5&&diff<bd){bd=diff;best=r;s.S=S}}));
   return best;
 }
 async function rcLoadIndex(){
   if(RCX.idx)return RCX.idx;
-  const res=await fetch("/data/index.json",{cache:"no-cache"});RCX.idx=await res.json();RCX.all=RCX.idx.slice();  // .all is every season, .idx this one
+  const res=await fetch("/data/index.json",{cache:"no-cache"});RCX.idx=await res.json();RCX.all=RCX.idx.slice();  // .all is every season, .idx the live one and the one before
   RCX.idx.forEach(s=>{s.round=roundForSession(s)});
   RCX.idx=RCX.idx.filter(s=>s.round).sort((a,b)=>new Date(b.date)-new Date(a.date));
   return RCX.idx;
@@ -2488,7 +2681,7 @@ const SESSION_CODE={"Practice 1":"FP1","Practice 2":"FP2","Practice 3":"FP3","Qu
 /* the page itself lives in assets/race-centre/ and is loaded when the section opens */
 let rcOn=false;
 function rcInit(){
-  rcOn=true;window.PWApp={RCX,rcLoad,rcLoadIndex,roundForSession,carState,orderAt,trackPoint,inPit,pitCount,bs,fmtLap,fmtClock,tyreChip,helmet,FLAG,GP_FLAG,LONG_NAMES,YEAR_NOW,hlFor,hlLink,esc,SITE,pwTrack};
+  rcOn=true;window.PWApp={RCX,rcLoad,rcLoadIndex,roundForSession,carState,orderAt,trackPoint,inPit,pitCount,bs,fmtLap,fmtClock,tyreChip,helmet,FLAG,GP_FLAG,LONG_NAMES,YEAR_NOW,hlFor,hlYear,hlLink,esc,SITE,pwTrack};
   const el=$("#p-race-centre"),ok=()=>window.PWStats&&window.PWDig&&window.PWCentre,go=()=>{if(rcOn&&ok()){if(RCX.want){PWCentre.want(RCX.want);RCX.want=null}PWCentre.mount(el)}};if(ok())return go();if(document.getElementById("rcJs1"))return;
   ["stats","charts","centre"].forEach((f,i)=>{const j=document.createElement("script");j.id="rcJs"+i;j.src="/assets/race-centre/"+f+".js";j.async=false;j.onload=go;j.onerror=()=>j.remove();document.head.appendChild(j)});
 }
@@ -2701,168 +2894,170 @@ function gmLeave(){gmOn=false;if(window.PWReaction)PWReaction.stop()}
    Lengths, corner counts and first-race years: Wikipedia's list of Formula One circuits (Albert Park's corner count: F1/Autosport).
    {ELEV} {VMAX} {VMIN} {FT} {DRV} {YEAR} are filled in from the lap data. */
 const TRACK_INFO={
-  "albert-park":{name:"Albert Park",full:"Albert Park Circuit",city:"Melbourne",flag:"au",rd:1,length:5.278,turns:14,firstGP:1996,bits:[
+  "albert-park":{name:"Albert Park",full:"Albert Park Circuit",city:"Melbourne",flag:"au",length:5.278,turns:14,firstGP:1996,bits:[
     "<b>A race track in a city park.</b> The circuit runs on Albert Park's everyday roads and loops around Albert Park Lake. It's a temporary street circuit, built up for race week.",
     "<b>The season opener's home since 1996,</b> when the Australian Grand Prix moved to Melbourne from Adelaide.",
     "<b>Rebuilt for speed in 2022.</b> The old Turn 9–10 chicane was removed and Turn 6 widened by more than 7.5 m, worth about 70 km/h there. The changes were expected to cut lap times by around five seconds, and the corner count dropped from 16 to 14.",
     "<b>Almost pancake flat.</b> On the pole lap, the highest and lowest points of the track are only {ELEV} m apart, so the 3D view exaggerates the height to make it visible.",
     "<b>Michael Schumacher won here four times,</b> more than any other driver."]},
-  "shanghai":{name:"Shanghai",full:"Shanghai International Circuit",city:"Shanghai",flag:"cn",rd:2,length:5.451,turns:16,firstGP:2004,bits:[
+  "shanghai":{name:"Shanghai",full:"Shanghai International Circuit",city:"Shanghai",flag:"cn",length:5.451,turns:16,firstGP:2004,bits:[
     "<b>Shaped like a word.</b> The layout follows the Chinese character 上 (shàng), meaning \"above\" or \"rise\", the first character of Shanghai's name.",
     "<b>A first corner that never seems to end.</b> Turns 1 and 2 keep tightening as they curl back on themselves, so drivers brake and turn at the same time for a long way.",
     "<b>Built on marshland.</b> The track sits on a foundation of polystyrene blocks to stop it sinking into the soft ground.",
     "<b>A huge back straight</b> of around 1.2 km into the Turn 14 hairpin, the best overtaking spot on the lap."]},
-  "suzuka":{name:"Suzuka",full:"Suzuka International Racing Course",city:"Suzuka",flag:"jp",rd:3,length:5.807,turns:18,firstGP:1987,bits:[
+  "suzuka":{name:"Suzuka",full:"Suzuka International Racing Course",city:"Suzuka",flag:"jp",length:5.807,turns:18,firstGP:1987,bits:[
     "<b>A figure of eight.</b> It's the only track on the calendar that crosses over itself, with the back straight running over a bridge above the first part of the lap.",
     "<b>Built by Honda</b> in 1962 as a test track, and still owned by a Honda company.",
     "<b>The S Curves and 130R.</b> The flowing first sector and the near-flat-out 130R left-hander are among the most respected corners in racing.",
     "<b>Where titles are won.</b> Suzuka has settled many world championships, including the Senna–Prost collisions of 1989 and 1990.",
     "<b>Real hills.</b> The pole lap climbs and falls {ELEV} m between its lowest and highest points."]},
-  "miami":{name:"Miami",full:"Miami International Autodrome",city:"Miami Gardens",flag:"us",rd:4,length:5.412,turns:19,firstGP:2022,bits:[
+  "miami":{name:"Miami",full:"Miami International Autodrome",city:"Miami Gardens",flag:"us",length:5.412,turns:19,firstGP:2022,bits:[
     "<b>Built around a stadium.</b> The track winds around Hard Rock Stadium, home of the NFL's Miami Dolphins, in Miami Gardens.",
     "<b>The famous fake marina.</b> The yachts in the \"marina\" sit on a painted deck with no water underneath.",
     "<b>A tight, twisty chicane</b> at Turns 14–15 sits beside very fast sections, so the cars need to be good at both.",
     "<b>Flat out for top speed.</b> The pole lap peaked at {VMAX} km/h on the long back straight."]},
-  "montreal":{name:"Montréal",full:"Circuit Gilles Villeneuve",city:"Montréal",flag:"ca",rd:5,length:4.361,turns:14,firstGP:1978,bits:[
+  "montreal":{name:"Montréal",full:"Circuit Gilles Villeneuve",city:"Montréal",flag:"ca",length:4.361,turns:14,firstGP:1978,bits:[
     "<b>On an island.</b> The circuit is on Île Notre-Dame, a man-made island in the St Lawrence River built for the Expo 67 world's fair.",
     "<b>The Wall of Champions.</b> The wall at the exit of the final chicane got its name in 1999, when Damon Hill, Michael Schumacher and Jacques Villeneuve all crashed into it.",
     "<b>Named after Gilles Villeneuve,</b> who won the first Grand Prix held here in 1978.",
     "<b>Stop, go, stop, go.</b> Long straights into slow chicanes make it hard on brakes: the slowest point of the pole lap was {VMIN} km/h."]},
-  "monaco":{name:"Monaco",full:"Circuit de Monaco",city:"Monte Carlo",flag:"mc",rd:6,length:3.337,turns:19,firstGP:1950,bits:[
+  "monaco":{name:"Monaco",full:"Circuit de Monaco",city:"Monte Carlo",flag:"mc",length:3.337,turns:19,firstGP:1950,bits:[
     "<b>The shortest and slowest lap of the season,</b> squeezed between the barriers on the streets of Monte Carlo.",
     "<b>The slowest corner in F1.</b> The Fairmont hairpin dropped the pole lap to just {VMIN} km/h.",
     "<b>A tunnel on the track.</b> Cars race through the tunnel under the Fairmont hotel, the only one on the calendar, flat out from darkness into daylight.",
     "<b>On the calendar since 1950,</b> the first season of the world championship.",
     "<b>Up and down the hill.</b> From the harbour up to Casino Square and back, the lap covers {ELEV} m of height."]},
-  "barcelona":{name:"Barcelona",full:"Circuit de Barcelona-Catalunya",city:"Montmeló",flag:"es",rd:7,length:4.657,turns:14,firstGP:1991,bits:[
+  "barcelona":{name:"Barcelona",full:"Circuit de Barcelona-Catalunya",city:"Montmeló",flag:"es",length:4.657,turns:14,firstGP:1991,bits:[
     "<b>Opened in 1991,</b> in time for the Barcelona Olympics the following year.",
     "<b>Teams know every bump.</b> It has long been a favourite pre-season testing venue, so car set-ups here are rarely a surprise.",
     "<b>The final chicane is gone.</b> The slow chicane before the last corner was removed in 2023, bringing back the fast sweep onto the main straight.",
     "<b>Now its own Grand Prix.</b> With the Spanish Grand Prix moving to Madrid in 2026, Barcelona races as the Barcelona-Catalunya Grand Prix."]},
-  "red-bull-ring":{name:"Red Bull Ring",full:"Red Bull Ring",city:"Spielberg",flag:"at",rd:8,length:4.318,turns:10,firstGP:1970,bits:[
+  "red-bull-ring":{name:"Red Bull Ring",full:"Red Bull Ring",city:"Spielberg",flag:"at",length:4.318,turns:10,firstGP:1970,bits:[
     "<b>One lap, about a minute.</b> With just 10 corners, the pole lap took barely over a minute, one of the shortest laps of the year.",
     "<b>Up the mountain and back.</b> Set in the hills of Styria, the lap climbs and falls {ELEV} m.",
     "<b>Three names, one place.</b> It was the Österreichring from 1970, the shorter A1-Ring from 1997, and the Red Bull Ring since F1 returned in 2014."]},
-  "silverstone":{name:"Silverstone",full:"Silverstone Circuit",city:"Silverstone",flag:"gb",rd:9,length:5.891,turns:18,firstGP:1950,bits:[
+  "silverstone":{name:"Silverstone",full:"Silverstone Circuit",city:"Silverstone",flag:"gb",length:5.891,turns:18,firstGP:1950,bits:[
     "<b>Where it all began.</b> Silverstone hosted the first ever Formula 1 World Championship race, on 13 May 1950.",
     "<b>An old airfield.</b> The track was built on a Second World War RAF bomber base, and the first layouts used its runways.",
     "<b>Maggotts, Becketts and Chapel.</b> This flick left-right-left-right is one of the fastest series of direction changes in F1.",
     "<b>Fast and flowing.</b> Most of the lap is at high speed: the slowest point of the pole lap was {VMIN} km/h."]},
-  "spa":{name:"Spa",full:"Circuit de Spa-Francorchamps",city:"Stavelot",flag:"be",rd:10,length:7.004,turns:20,firstGP:1950,bits:[
+  "spa":{name:"Spa",full:"Circuit de Spa-Francorchamps",city:"Stavelot",flag:"be",length:7.004,turns:20,firstGP:1950,bits:[
     "<b>The longest lap of the year,</b> at just over 7 km through the forests of the Ardennes.",
     "<b>Eau Rouge and Raidillon.</b> Cars plunge into a dip and then climb steeply uphill through this left-right-left, almost flat out.",
     "<b>Rain on one side, sun on the other.</b> The lap is so long that it can be raining on one part of the track and dry on another.",
     "<b>A real roller coaster.</b> The pole lap covers {ELEV} m between its lowest and highest points, the most of any track here.",
     "<b>Flat out for {FT}% of the lap</b> on the pole lap."]},
-  "hungaroring":{name:"Hungaroring",full:"Hungaroring",city:"Mogyoród",flag:"hu",rd:11,length:4.381,turns:14,firstGP:1986,bits:[
+  "hungaroring":{name:"Hungaroring",full:"Hungaroring",city:"Mogyoród",flag:"hu",length:4.381,turns:14,firstGP:1986,bits:[
     "<b>Behind the Iron Curtain.</b> In 1986 it hosted the first Formula 1 race in a communist country.",
     "<b>\"Monaco without the walls\".</b> It's tight and twisty, so overtaking is hard and qualifying matters a lot.",
     "<b>Built in a valley.</b> Fans on the hillsides can see much of the lap from one spot.",
     "<b>Busy on the pedals.</b> The pole lap was at full throttle for only {FT}% of the lap, one of the lowest figures of the year."]},
-  "zandvoort":{name:"Zandvoort",full:"Circuit Zandvoort",city:"Zandvoort",flag:"nl",rd:12,length:4.259,turns:14,firstGP:1952,bits:[
+  "zandvoort":{name:"Zandvoort",full:"Circuit Zandvoort",city:"Zandvoort",flag:"nl",length:4.259,turns:14,firstGP:1952,bits:[
     "<b>In the dunes.</b> The circuit winds through the sand dunes just behind the North Sea beach.",
     "<b>Back after 36 years.</b> F1 returned in 2021 after last racing here in 1985.",
     "<b>Banked corners.</b> Turn 3 and the final corner are banked at up to 19 degrees, far steeper than most F1 corners.",
     "<b>A sea of orange.</b> Packed with Max Verstappen's fans, it's one of the loudest crowds of the season."]},
-  "monza":{name:"Monza",full:"Autodromo Nazionale Monza",city:"Monza",flag:"it",rd:13,length:5.793,turns:11,firstGP:1950,bits:[
+  "monza":{name:"Monza",full:"Autodromo Nazionale Monza",city:"Monza",flag:"it",length:5.793,turns:11,firstGP:1950,bits:[
     "<b>The Temple of Speed.</b> On the pole lap the car was at full throttle for {FT}% of the lap, the most of any track here.",
     "<b>More world championship Grands Prix than anywhere else.</b> Monza has been on the calendar almost every year since 1950.",
     "<b>Built in 1922</b> inside the royal park of Monza. The old banked oval still stands next to the modern track.",
     "<b>Low downforce.</b> Teams bring their slimmest wings here, and the pole lap reached {VMAX} km/h."]},
-  "madring":{name:"Madring",full:"Madring",city:"Madrid",flag:"es",rd:14,length:5.414,turns:22,firstGP:2026,bits:[
+  "madring":{name:"Madring",full:"Madring",city:"Madrid",flag:"es",length:5.414,turns:22,firstGP:2026,bits:[
     "<b>Brand new for 2026.</b> Part street circuit, part purpose-built, it runs around the IFEMA exhibition centre in Madrid.",
     "<b>The Spanish Grand Prix comes to Madrid</b> for the first time since 1981, when it was held at Jarama.",
     "<b>La Monumental.</b> Its signature corner is a long, banked turn.",
     "<b>Lots of corners.</b> With 22 turns, it has more corners than any other track on the 2026 calendar."]},
-  "baku":{name:"Baku",full:"Baku City Circuit",city:"Baku",flag:"az",rd:15,length:6.003,turns:20,firstGP:2016,bits:[
+  "baku":{name:"Baku",full:"Baku City Circuit",city:"Baku",flag:"az",length:6.003,turns:20,firstGP:2016,bits:[
     "<b>Two tracks in one.</b> A flat-out run of about 2.2 km along the seafront meets a tight, twisty section past the old city walls.",
     "<b>The castle section.</b> At its narrowest, near Turn 8, the track is only about 7.6 m wide.",
     "<b>First race in 2016,</b> when it hosted the European Grand Prix, before becoming the Azerbaijan Grand Prix in 2017.",
     "<b>Top speed.</b> The pole lap hit {VMAX} km/h on the long run to the finish line."]},
-  "sepang":{name:"Sepang",full:"Sepang International Circuit",city:"Sepang",flag:"my",rd:16,length:5.543,turns:15,firstGP:1999,bits:[
+  "sepang":{name:"Sepang",full:"Sepang International Circuit",city:"Sepang",flag:"my",length:5.543,turns:15,firstGP:1999,bits:[
     "<b>The first of a new generation.</b> Opened in 1999, it was the first F1 track designed by Hermann Tilke, who went on to design many more.",
     "<b>Home of the Malaysian Grand Prix</b> from 1999 to 2017.",
     "<b>Heat, humidity and sudden storms.</b> Tropical downpours can soak the track within minutes.",
     "<b>Two long straights</b> meet at the tight final hairpin, side by side in front of the main grandstand."]},
-  "marina-bay":{name:"Marina Bay",full:"Marina Bay Street Circuit",city:"Singapore",flag:"sg",rd:17,length:4.940,turns:19,firstGP:2008,bits:[
+  "marina-bay":{name:"Marina Bay",full:"Marina Bay Street Circuit",city:"Singapore",flag:"sg",length:4.940,turns:19,firstGP:2008,bits:[
     "<b>F1's first night race,</b> held in 2008 under floodlights through the city centre.",
     "<b>Brutal on drivers.</b> Heat, humidity and a long race make it one of the most physically demanding of the year.",
     "<b>A new layout in 2023.</b> The tight section under a grandstand at the old Turns 16–19 was replaced by a straight, shortening the lap.",
     "<b>Corner after corner.</b> {DRV}'s pole lap used {GEARS} gear changes."]},
-  "cota":{name:"Austin",full:"Circuit of the Americas",city:"Austin",flag:"us",rd:18,length:5.513,turns:20,firstGP:2012,bits:[
+  "cota":{name:"Austin",full:"Circuit of the Americas",city:"Austin",flag:"us",length:5.513,turns:20,firstGP:2012,bits:[
     "<b>A wall of a first corner.</b> Turn 1 is a blind hairpin at the top of a steep climb from the start line.",
     "<b>Greatest hits.</b> The fast esses in the first sector were inspired by famous corners elsewhere, such as Silverstone's Maggotts and Becketts.",
     "<b>F1 back in America.</b> Opened in 2012, it gave the United States Grand Prix a permanent home.",
     "<b>Up and down.</b> The pole lap covers {ELEV} m from lowest to highest point."]},
-  "mexico-city":{name:"Mexico City",full:"Autódromo Hermanos Rodríguez",city:"Mexico City",flag:"mx",rd:19,length:4.304,turns:17,firstGP:1963,bits:[
+  "mexico-city":{name:"Mexico City",full:"Autódromo Hermanos Rodríguez",city:"Mexico City",flag:"mx",length:4.304,turns:17,firstGP:1963,bits:[
     "<b>Thin air.</b> At about 2,200 m above sea level, there's less drag and less downforce. The pole lap hit {VMAX} km/h, the highest top speed of any track here.",
     "<b>Through a stadium.</b> The lap passes through the Foro Sol, a former baseball stadium, in front of a huge grandstand.",
     "<b>Named after two brothers,</b> Ricardo and Pedro Rodríguez, Mexico's racing heroes of the 1960s.",
     "<b>Engines and brakes struggle to stay cool</b> in the thin air, so teams open up their cooling."]},
-  "interlagos":{name:"Interlagos",full:"Autódromo José Carlos Pace",city:"São Paulo",flag:"br",rd:20,length:4.309,turns:15,firstGP:1973,bits:[
+  "interlagos":{name:"Interlagos",full:"Autódromo José Carlos Pace",city:"São Paulo",flag:"br",length:4.309,turns:15,firstGP:1973,bits:[
     "<b>\"Between lakes\".</b> That's what Interlagos means; the circuit sits between two reservoirs in São Paulo.",
     "<b>Anti-clockwise,</b> one of the few tracks on the calendar to run that way, which tests drivers' necks.",
     "<b>Named after José Carlos Pace,</b> the Brazilian driver who won here in 1975.",
     "<b>A natural bowl.</b> The lap rises and falls {ELEV} m, from the Senna S down to the Juncão and back up the hill."]},
-  "las-vegas":{name:"Las Vegas",full:"Las Vegas Strip Circuit",city:"Las Vegas",flag:"us",rd:21,length:6.201,turns:17,firstGP:2023,bits:[
+  "las-vegas":{name:"Las Vegas",full:"Las Vegas Strip Circuit",city:"Las Vegas",flag:"us",length:6.201,turns:17,firstGP:2023,bits:[
     "<b>Down the Strip at night.</b> Cars race on public roads, past the casinos of the Las Vegas Strip.",
     "<b>Not Vegas's first F1 race.</b> In 1981 and 1982, the Caesars Palace Grand Prix was held in a hotel car park.",
     "<b>A very long lap,</b> second only to Spa, with a long flat-out run down the Strip.",
     "<b>Wet in 2025.</b> This lap is Lando Norris's 2025 pole, set on a wet track, so it's slower than a dry lap would be."]},
-  "lusail":{name:"Lusail",full:"Lusail International Circuit",city:"Lusail",flag:"qa",rd:22,length:5.419,turns:16,firstGP:2021,bits:[
+  "lusail":{name:"Lusail",full:"Lusail International Circuit",city:"Lusail",flag:"qa",length:5.419,turns:16,firstGP:2021,bits:[
     "<b>Built for motorbikes.</b> The circuit opened in 2004 for MotoGP and first hosted F1 in 2021.",
     "<b>A floodlit night race</b> in the desert north of Doha.",
     "<b>Fast, flowing corners</b> one after another make it very hard on tyres and on drivers' necks.",
     "<b>Hardly any slow corners.</b> The slowest point of the pole lap was {VMIN} km/h."]},
-  "yas-marina":{name:"Yas Marina",full:"Yas Marina Circuit",city:"Abu Dhabi",flag:"ae",rd:23,length:5.281,turns:16,firstGP:2009,bits:[
+  "yas-marina":{name:"Yas Marina",full:"Yas Marina Circuit",city:"Abu Dhabi",flag:"ae",length:5.281,turns:16,firstGP:2009,bits:[
     "<b>Day into night.</b> The race starts in daylight and finishes under floodlights.",
     "<b>A tunnel for the pit lane.</b> The pit exit dives under the track before rejoining.",
     "<b>The finale.</b> It has hosted the last race of the season most years, including the 2021 title decider between Max Verstappen and Lewis Hamilton.",
     "<b>Redesigned in 2021</b> to remove slow corners and give more chances to overtake."]},
   /* rd:0 = not on the 2026 calendar: returning in 2027, or a recent circuit. The rest of their facts are in #wallData. */
-  "bahrain":{name:"Bahrain",full:"Bahrain International Circuit",city:"Sakhir",flag:"bh",rd:0,length:5.412,turns:15,firstGP:2004,bits:[
+  "bahrain":{name:"Bahrain",full:"Bahrain International Circuit",city:"Sakhir",flag:"bh",length:5.412,turns:15,firstGP:2004,bits:[
     "<b>First in the Middle East.</b> Bahrain hosted the region's first Grand Prix in 2004, and Michael Schumacher won it.",
     "<b>A race under lights since 2014.</b> It starts around sunset, so the track cools as the race goes on.",
     "<b>Hard on tyres and brakes.</b> The rough surface wears the rear tyres, desert sand blows onto the track, and long straights end in heavy braking zones.",
     "<b>A second, much shorter F1 lap.</b> The 2020 Sakhir Grand Prix used the 3.543 km outer circuit. Sergio Pérez won it, his first F1 victory.",
     "<b>Not as flat as it looks.</b> The pole lap rises and falls {ELEV} m."]},
-  "jeddah":{name:"Jeddah",full:"Jeddah Corniche Circuit",city:"Jeddah",flag:"sa",rd:0,length:6.174,turns:27,firstGP:2021,bits:[
+  "jeddah":{name:"Jeddah",full:"Jeddah Corniche Circuit",city:"Jeddah",flag:"sa",length:6.174,turns:27,firstGP:2021,bits:[
     "<b>27 corners,</b> more than any other circuit on the calendar.",
     "<b>A street circuit at racetrack speed.</b> {DRV}'s {YEAR} pole lap topped out at {VMAX} km/h and never dropped below {VMIN} km/h.",
     "<b>Flat out between the walls.</b> The car was at full throttle for {FT}% of the lap, through long runs of fast, blind bends.",
     "<b>Beside the Red Sea.</b> The track follows Jeddah's waterfront, the Corniche, and climbs only {ELEV} m from its lowest to its highest point.",
     "<b>First raced in December 2021,</b> when Lewis Hamilton beat Max Verstappen to arrive at the final round level on points."]},
-  "portimao":{name:"Portimão",full:"Algarve International Circuit",city:"Portimão",flag:"pt",rd:0,length:4.653,turns:15,firstGP:2020,bits:[
+  "portimao":{name:"Portimão",full:"Algarve International Circuit",city:"Portimão",flag:"pt",length:4.653,turns:15,firstGP:2020,bits:[
     "<b>The rollercoaster.</b> The lap rises and falls {ELEV} m over crests and blind drops, all the way round.",
     "<b>Record breaker.</b> Lewis Hamilton won here in 2020 for his 92nd victory, passing Michael Schumacher's record of 91.",
     "<b>It joined F1 in the pandemic.</b> Portugal had been off the calendar since 1996 when Portimão stepped in for 2020 and 2021.",
     "<b>Back in 2027,</b> as round 9 of the season.",
     "<b>A plunge onto the straight.</b> The last corner is a long, fast right-hander that drops downhill towards the finish line."]},
-  "istanbul":{name:"Istanbul",full:"Istanbul Park",city:"Istanbul",flag:"tr",rd:0,length:5.338,turns:14,firstGP:2005,bits:[
+  "istanbul":{name:"Istanbul",full:"Istanbul Park",city:"Istanbul",flag:"tr",length:5.338,turns:14,firstGP:2005,bits:[
     "<b>Turn 8.</b> One long left-hander with four apexes, taken at high speed. It's one of the most famous corners of modern F1.",
     "<b>Felipe Massa's track.</b> He won here three years in a row, from 2006 to 2008.",
     "<b>Where Hamilton matched Schumacher.</b> His 2020 win in the wet sealed a seventh world title.",
     "<b>Anti-clockwise and hilly.</b> The lap turns the opposite way to most circuits and covers {ELEV} m from lowest to highest point.",
     "<b>Back in 2027,</b> for the first time since 2021."]},
-  "imola":{name:"Imola",full:"Autodromo Enzo e Dino Ferrari",city:"Imola",flag:"it",rd:0,length:4.909,turns:19,firstGP:1980,bits:[
+  "imola":{name:"Imola",full:"Autodromo Enzo e Dino Ferrari",city:"Imola",flag:"it",length:4.909,turns:19,firstGP:1980,bits:[
     "<b>Named after Enzo Ferrari and his son Dino.</b> Ferrari's home, Maranello, is under 100 km away.",
     "<b>Three different Grands Prix.</b> It hosted the Italian Grand Prix in 1980, the San Marino Grand Prix from 1981 to 2006, and the Emilia Romagna Grand Prix from 2020.",
     "<b>The weekend that changed F1.</b> Roland Ratzenberger and Ayrton Senna lost their lives here in 1994. The Tamburello corner was rebuilt as a chicane, and safety rules changed across the sport.",
     "<b>Schumacher's seven.</b> Michael Schumacher won here seven times, more than anyone else.",
     "<b>Up into the hills.</b> The lap climbs and drops {ELEV} m."]},
-  "paul-ricard":{name:"Paul Ricard",full:"Circuit Paul Ricard",city:"Le Castellet",flag:"fr",rd:0,length:5.842,turns:15,firstGP:1971,bits:[
+  "paul-ricard":{name:"Paul Ricard",full:"Circuit Paul Ricard",city:"Le Castellet",flag:"fr",length:5.842,turns:15,firstGP:1971,bits:[
     "<b>The stripes have a job.</b> The blue and red bands beside the track are abrasive, to slow down cars that run wide.",
     "<b>The Mistral straight.</b> Named after the strong local wind, it's split by a chicane in the F1 layout.",
     "<b>Built by a drinks maker.</b> Paul Ricard, who made his name with pastis, opened the circuit in 1970.",
     "<b>Alain Prost's home win record.</b> He won here four times.",
     "<b>Last raced in 2022,</b> when Max Verstappen won the French Grand Prix."]},
-  "sochi":{name:"Sochi",full:"Sochi Autodrom",city:"Sochi",flag:"ru",rd:0,length:5.848,turns:18,firstGP:2014,bits:[
+  "sochi":{name:"Sochi",full:"Sochi Autodrom",city:"Sochi",flag:"ru",length:5.848,turns:18,firstGP:2014,bits:[
     "<b>An Olympic park with a race track.</b> The lap winds around the venues of the 2014 Winter Olympics.",
     "<b>Mercedes won every race here,</b> eight out of eight from 2014 to 2021.",
     "<b>Hamilton's 100th.</b> Lewis Hamilton took his 100th Grand Prix win here in 2021, after late rain caught out leader Lando Norris.",
     "<b>Pancake flat.</b> The lap changes height by only {ELEV} m.",
     "<b>Off the calendar.</b> F1 cancelled the 2022 race and ended its contract with Russia's promoter."]}
 };
+// which round of the season on show each circuit hosts (0: not on its calendar; the facts are in #wallData)
+Object.keys(TRACK_INFO).forEach(k=>{TRACK_INFO[k].rd=(RACES.find(r=>r.track===k)||{rd:0}).rd});
 const TRACK_SOURCES=[["Wikipedia: List of Formula One circuits","https://en.wikipedia.org/wiki/List_of_Formula_One_circuits"],["Sky Sports Albert Park guide","https://www.skysports.com/f1/grandprix/australia/circuit-guide"],["Autosport on Albert Park's 2022 changes","https://www.autosport.com/f1/news/f1-australian-gp-track-changes-albert-park/9517500/"]];
 const TK={ready:false,slug:"albert-park",data:null,mode:"3d",cam:"orbit",t:0,rate:1,playing:!reduce,speedMap:true,night:(()=>{try{return localStorage.getItem("pw-tk-day")!=="1"}catch(e){return true}})(),ex:10,raf:0,last:0,
   three:null,v2:{s:1,rot:0,ox:0,oy:0},labels:[],hintT:0};
@@ -2900,13 +3095,13 @@ function cwFlat(s){
     <div class="cw-facts">${cell("Lap",f.length+" km")}${cell("Corners",f.turns)}${cell("Race laps",f.laps)}${cell("Direction",f.dir)}${cell("First race",f.first)}${cell("Races held",f.races)}${cell("Last winner",esc(f.last[1]),f.last[0])}${cell("Most wins",esc(f.most[0]),f.most[1]===1?"1 win each":f.most[1]+" wins")}</div>
     <p class="cw-src">There's no 3D lap for this circuit yet.${f.rd?` See the <a href="${esc(f.page)}">${esc(f.gp)} times in India and past winners</a>.`:""}</p>`;
 }
-function tkDefaultSlug(){const next=RACES.find(r=>r.rd===COMPLETED+1),hit=next&&Object.keys(TRACK_INFO).find(k=>TRACK_INFO[k].rd===next.rd);return hit||"albert-park"}
+function tkDefaultSlug(){return(LIVE.RACES.find(r=>r.rd===LIVE.COMPLETED+1)||LIVE.RACES[0]).track}  // where F1 goes next
 function tkInit(){
   if(TK.ready){const want=tkSlugFromHash();if(want&&want!==TK.slug)tkLoad(want);else{tkResize();tkLoop()}return}
   TK.ready=true;
   const pick=$("#tkPick");
   const grids=[...document.querySelectorAll("#tkWall .cw-grid")].map(g=>[...g.querySelectorAll(".cw")].map(a=>a.getAttribute("href").split("/").pop()));
-  const order=[...(grids[0]||[]),...(grids[1]||[])],at=k=>{const i=order.indexOf(k);return i<0?99:i},next=(RACES.find(r=>r.rd===COMPLETED+1)?tkDefaultSlug():order[0]);
+  const order=[...(grids[0]||[]),...(grids[1]||[])],at=k=>{const i=order.indexOf(k);return i<0?99:i},next=tkDefaultSlug();
   pick.innerHTML=Object.entries(TRACK_INFO).sort((a,b)=>at(a[0])-at(b[0])).map(([k,t])=>{const rd=(grids[0]||[]).indexOf(k)+1;return`<button type="button" role="tab" data-track="${k}" aria-selected="false"><svg class="tk-th" viewBox="0 0 240 150" aria-hidden="true"><use href="#cw-${k}"/></svg><span><b>${FLAG(t.flag,20)}${esc(t.name)}</b><small>${rd?"2027 · Round "+rd:"Not in 2027"}${k===next?'<i class="nx">NEXT</i>':""}</small></span></button>`}).join("");
   TK.order=[...pick.querySelectorAll("[data-track]")].map(b=>b.dataset.track);
   const hop=k=>{const i=TK.order.indexOf(TK.slug);tkLoad(TK.order[(i+k+TK.order.length)%TK.order.length])};
@@ -3145,10 +3340,10 @@ function tkProfileMarker(c){
 
 /* ---------- facts ---------- */
 function tkFacts(){
-  const d=TK.data,I=TRACK_INFO[d.slug],W=WALL_FACTS[d.slug],race=RACES.find(r=>r.rd===I.rd),rec=LAP_RECORD[I.rd]||(W&&W.rec),st=d.stats;
+  const d=TK.data,I=TRACK_INFO[d.slug],W=I.rd?null:WALL_FACTS[d.slug],race=RACES.find(r=>r.rd===I.rd),rec=LAP_RECORD[d.slug]||(W&&W.rec),st=d.stats;
   const lt=d.lapTime,lm=Math.floor(lt/60),lts=lm+":"+(lt-lm*60).toFixed(3).padStart(6,"0");
   const win=race&&race.win?DRIVERS.find(x=>x.code===race.win):null;
-  const laps=W?W.laps:I.rd===6?78:Math.ceil(305/I.length);
+  const laps=W?W.laps:d.slug==="monaco"?78:Math.ceil(305/I.length);
   const avg=Math.round(d.cum[d.n-1]/d.lapTime*3.6);
   const raceCard=win?[`${YEAR_NOW} winner`,`${win.first[0]}. ${win.last}`,race.time||""]:race?[`${YEAR_NOW} race`,race.race.toLocaleDateString(undefined,{day:"numeric",month:"short"}),race.rd===COMPLETED+1?"Next race":"Coming up"]:W?["Last winner",W.last[1],`${W.last[0]} · ${W.races} F1 race${W.races>1?"s":""} held here`]:["Race","–",""];
   const cards=[["Length",I.length.toFixed(3)+" km",`${laps} laps · ${(I.length*laps).toFixed(3)} km race`],["Corners",I.turns,I.full],
@@ -3160,7 +3355,7 @@ function tkFacts(){
   $("#tkLapTitle").textContent=`${d.source.driverName}'s ${d.source.year} pole lap in numbers`;
   $("#tkNums").innerHTML=[[st.vmax+" km/h","top speed"],[st.vmin+" km/h","slowest point"],[avg+" km/h","average speed"],[st.fullThrottle+"%","of the lap at full throttle"],[st.gearChanges,"gear changes"],[st.elev+" m","from lowest to highest point"]]
     .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
-  $("#tkSrc").innerHTML=`Circuit shape, height and telemetry come from ${esc(d.source.driverName)}'s ${d.source.year} qualifying lap in ${d.source.via==="TracingInsights"?'<a href="https://github.com/TracingInsights-Archive" target="_blank" rel="noopener">TracingInsights</a>':'<a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>'} data, so they can differ slightly from the official map${W?`. F1 didn't race here in ${YEAR_NOW}, so this is the pole lap from ${d.source.year}`:d.source.year<YEAR_NOW?`. This circuit hasn't raced in ${YEAR_NOW} yet, so the lap is from ${d.source.year}`:""}. Hills in the 3D view are exaggerated, and the scenery around the track is illustrative. Facts: ${TRACK_SOURCES.filter(([t])=>d.slug==="albert-park"||!t.includes("Albert Park")).concat(W?[["F1DB","https://github.com/f1db/f1db"]]:[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.`;
+  $("#tkSrc").innerHTML=`Circuit shape, height and telemetry come from ${esc(d.source.driverName)}'s ${d.source.year} qualifying lap in ${d.source.via==="TracingInsights"?'<a href="https://github.com/TracingInsights-Archive" target="_blank" rel="noopener">TracingInsights</a>':'<a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>'} data, so they can differ slightly from the official map${W?`. F1 didn't race here in ${YEAR_NOW}, so this is the pole lap from ${d.source.year}`:d.source.year<YEAR_NOW&&!(race&&race.win)?`. This circuit hasn't raced in ${YEAR_NOW} yet, so the lap is from ${d.source.year}`:""}. Hills in the 3D view are exaggerated, and the scenery around the track is illustrative. Facts: ${TRACK_SOURCES.filter(([t])=>d.slug==="albert-park"||!t.includes("Albert Park")).concat(W?[["F1DB","https://github.com/f1db/f1db"]]:[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.`;
 }
 
 /* ================= LEARN F1 =================
@@ -3378,13 +3573,15 @@ function renderLastRace(){
    YouTube in privacy-enhanced mode and only loads when someone opens it. */
 const HL_ORDER=["Practice 1","Practice 2","Practice 3","Sprint Qualifying","Sprint","Qualifying","Race"];
 const HL_SHORT={"Practice 1":"FP1","Practice 2":"FP2","Practice 3":"FP3","Sprint Qualifying":"Sprint Quali","Sprint":"Sprint","Qualifying":"Qualifying","Race":"Race"};
-let HL=SEED.hl||{};
-const hlFor=rd=>HL[String(rd)]||{};
-const hlBest=rd=>{const h=hlFor(rd);return ["Race","Sprint","Qualifying","Sprint Qualifying","Practice 3","Practice 2","Practice 1"].find(k=>h[k])};
+const HLY={[YEAR_NOW]:SEED.hl||{}},HLP={};  // season -> round -> session -> video
+const hlFor=(rd,y=YEAR_NOW)=>(HLY[y]||{})[String(rd)]||{};
+// data/highlights.json holds the newest season with videos; older ones are in data/highlights-<year>.json
+const hlYear=y=>HLP[y]||(y===LIVE.YEAR?Promise.resolve():(HLP[y]=fetch(`/data/highlights-${y}.json`).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.rounds)HLY[y]=d.rounds}).catch(()=>{})));
+const hlBest=(rd,y)=>{const h=hlFor(rd,y);return ["Race","Sprint","Qualifying","Sprint Qualifying","Practice 3","Practice 2","Practice 1"].find(k=>h[k])};
 const HL_ICON='<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="currentColor"/><path d="M8 4v6l5-3z" fill="#fff"/></svg>';
 function hlLoad(){
-  return fetch("/data/highlights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
-    if(!d||!d.rounds)return;HL=d.rounds;
+  return fetch("/data/highlights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(async d=>{
+    if(!d||!d.rounds)return;HLY[d.year]=d.rounds;HLP[d.year]=Promise.resolve();if(d.year!==YEAR_NOW)await hlYear(YEAR_NOW);
     try{renderSessions(new Date())}catch(e){}
     if(!$("#p-replay").hidden)renderCalendar(false);
     if(window.PWCentre)PWCentre.highlights();
@@ -3407,7 +3604,7 @@ if(/^\/calendar\/?$/.test(location.pathname)||location.hash==="#calendar")histor
 {const m=(location.hash||"").match(/^#([\w-]+(?:\/[\w-]+)?)$/);if(m&&APP_PATH.test("/"+m[1])&&!document.documentElement.classList.contains("embed"))history.replaceState(null,"","/"+m[1]+location.search)}
 renderFooter();renderPulse();champPicPlay();renderPicks();
 try{const q=new URLSearchParams(location.search).get("replay");if(q&&/^\d+$/.test(q)){const p=new URLSearchParams(location.search);RCX.pending=+q;RCX.want={lap:p.get("lap"),t:p.get("t"),view:p.get("view"),d:p.get("d")};if(location.pathname!=="/race-centre")history.replaceState(null,"","/race-centre")}}catch(e){}
-rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{(SESSIONS_BY_RD[x.round.rd]=SESSIONS_BY_RD[x.round.rd]||[]).push(x)});if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawReplay();renderSessions(new Date());
+rcLoadIndex().then(idx=>{SESSIONS_BY_RD={};idx.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(x=>{const Y=SESSIONS_BY_RD[x.S.YEAR]=SESSIONS_BY_RD[x.S.YEAR]||{};(Y[x.round.rd]=Y[x.round.rd]||[]).push(x)});if(!$("#p-schedule").hidden&&LIVE.COMPLETED)renderSchedule27(false);if(!$("#p-replay").hidden)renderCalendar(false);renderSessions(new Date())}).catch(()=>{});drawReplay();renderSessions(new Date());
 route();tickCountdown();document.documentElement.classList.remove("boot","boot-s");if(location.hash==="#rpCal")setTimeout(()=>hashTo("rpCal"),300);setInterval(tickCountdown,1000);
 if(!reduce)setTimeout(()=>runLights(false),400);
 })();

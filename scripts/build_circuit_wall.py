@@ -27,8 +27,9 @@ NOW = [("bahrain", "Bahrain", "bh", "bahrain-1", 0), ("jeddah", "Saudi Arabia", 
        ("las-vegas", "Las Vegas", "us", "las-vegas-1", 0), ("lusail", "Qatar", "qa", "lusail-1", 0), ("yas-marina", "Abu Dhabi", "ae", "yas-marina-2", 279)]
 PAST = [("barcelona", "Barcelona", "es", "catalunya-6", 57), ("zandvoort", "Netherlands", "nl", "zandvoort-5", 0), ("sepang", "Malaysia", "my", "sepang-1", 0),
         ("imola", "Imola", "it", "imola-3", 0), ("paul-ricard", "France", "fr", "paul-ricard-3", 144), ("sochi", "Russia", "ru", "sirius-1", 342)]
-PLACE = {"bahrain": "Sakhir", "jeddah": "Jeddah", "portimao": "Portimão", "istanbul": "Istanbul", "imola": "Imola", "paul-ricard": "Le Castellet", "sochi": "Sochi"}
-FULL = {"istanbul": "Istanbul Park", "sochi": "Sochi Autodrom", "imola": "Autodromo Enzo e Dino Ferrari"}
+PLACE = {"bahrain": "Sakhir", "jeddah": "Jeddah", "portimao": "Portimão", "istanbul": "Istanbul", "imola": "Imola", "paul-ricard": "Le Castellet", "sochi": "Sochi", "barcelona": "Barcelona", "zandvoort": "Zandvoort", "sepang": "Sepang"}
+FULL = {"istanbul": "Istanbul Park", "sochi": "Sochi Autodrom", "imola": "Autodromo Enzo e Dino Ferrari",
+        "zandvoort": "Circuit Zandvoort", "sepang": "Sepang International Circuit"}  # without the sponsor in front
 load = lambda f: yaml.load(open(f, encoding="utf-8"), Loader=yaml.BaseLoader)
 
 
@@ -85,8 +86,9 @@ def main():
     flags = json.loads(subprocess.run(["node", "-e", js + f";console.log(JSON.stringify(Object.fromEntries({json.dumps(codes)}.map(c=>[c,FLAG(c,24)]))))"], capture_output=True, text=True, check=True).stdout)
     if not all(flags.values()): raise SystemExit("missing flag: " + ", ".join(c for c in codes if not flags[c]))
 
-    # results at the circuits that weren't on the 2026 calendar (rd:0 in TRACK_INFO): RACES and LAP_RECORD don't cover them
-    this_year = set(re.findall(r'"([\w-]+)":\{name:[^\n]*?rd:[1-9]', block))
+    # results at the circuits that aren't on both calendars in index.html (last season's and the live one): the season on show may not cover them
+    cal = [set(v.values()) for v in map(json.loads, (re.search(r'const PREV=.*?"TRACK":(\{.*?\})', src).group(1), re.search(r"const TRACK=(\{.*?\});", src).group(1)))]
+    this_year = cal[0] & cal[1]
     layout_of = {c[0]: c[3] for c in NOW + PAST}; laps = collections.defaultdict(list)
     need = {c[3].rsplit("-", 1)[0]: c[0] for c in NOW + PAST if c[0] not in this_year}; wins = collections.defaultdict(list)
     for d in sorted(glob.glob(os.path.join(base, "src/data/seasons/*/races/*"))):
