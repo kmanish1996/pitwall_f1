@@ -2335,7 +2335,7 @@ function drawReplay(){
     const gained=rd>0?PER_RACE[c][rd-1]:0;
     val.innerHTML=`${v}${rd>0?` <span style="color:var(--muted);font-weight:500">+${gained}</span>`:""}${race&&race.win===c?'<span class="won"><i class="chq"></i>WIN</span>':""}`;
   });
-  $("#rpRound").innerHTML=race?`<small>Round ${rd} · ${race.dates}${race.sprint?" · Sprint":""}</small>${esc(race.name)}`:`<small>Start of season</small>${esc(RACES[0].place)} awaits`;
+  $("#rpRound").innerHTML=race?`<small>Round ${rd} · ${race.dates}${race.sprint?" · Sprint":""}</small>${esc(race.name)}`:`<small>Start of season</small>${RACES[0].place==="Sakhir"?"Bahrain":esc(RACES[0].place)} awaits`;
   $("#rpRange").value=rd;
 }
 function step(n){rd=Math.min(RS.COMPLETED,Math.max(0,rd+n));drawReplay()}
@@ -2361,7 +2361,7 @@ function renderCalendar(animate){
   {const sg=$("#calSeg");if(sg){sg.hidden=!up.length;if(!up.length)calFilter="all"}}
   const order=[];
   if(calFilter!=="done"&&up.length)order.push(["Still to come",up.length+(up.length===1?" race":" races")],...up);
-  if(calFilter!=="up"&&past.length)order.push(["Results",`${past.length} rounds · latest first`],...past);
+  if(calFilter!=="up"&&past.length)order.push(["Results",`${past.length} round${past.length===1?"":"s"} · latest first`],...past);
   order.forEach(r=>{
     if(Array.isArray(r)){box.appendChild(el("h3",{className:"sc-month",innerHTML:`${esc(r[0])} <small>${esc(r[1])}</small>`}));return}
     box.appendChild(raceCard(RS,r,now,animate,i++));
